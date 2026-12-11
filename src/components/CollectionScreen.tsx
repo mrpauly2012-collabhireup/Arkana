@@ -30,6 +30,7 @@ import {
   AnimationState,
   CharacterDef,
   FactionId,
+  MAX_BATTLE_EVOLUTION_LEVEL,
   MAX_EVOLUTION_LEVEL,
   UnitProgressionState,
 } from '../game/types';
@@ -110,7 +111,7 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
     sound.playClick();
     const prog = getProg(char.id);
     setSelected(char);
-    setPreviewEvo(Math.max(1, Math.min(MAX_EVOLUTION_LEVEL, prog.level)));
+    setPreviewEvo(Math.max(1, Math.min(MAX_BATTLE_EVOLUTION_LEVEL, prog.level)));
     setPreviewAnim('idle');
   };
 
@@ -202,7 +203,7 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
               <CartoonUnitCard
                 key={char.id}
                 char={char}
-                evoLevel={prog.level}
+                evoLevel={Math.min(MAX_BATTLE_EVOLUTION_LEVEL, prog.level)}
                 badgeValue={`L${prog.level}`}
                 compact
                 portraitSize={90}
@@ -236,7 +237,7 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
           const st = getUnitStatsForEvo(selected, previewEvo, prog.selectedMasteries, prog.level);
           const tier =
             selected.evolutions[
-              Math.min(MAX_EVOLUTION_LEVEL - 1, Math.max(0, previewEvo - 1))
+              Math.min(MAX_BATTLE_EVOLUTION_LEVEL - 1, Math.max(0, previewEvo - 1))
             ];
           const visualScale = getLevelVisualScale(previewEvo);
           const investChunk = Math.min(unallocatedUnitExp, 60);
@@ -403,10 +404,13 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
                         : 'Evolution Tiers Lv.1 – Lv.5 & Battlefield Size Scaling'}
                     </div>
                     <div className="grid grid-cols-5 gap-1.5 sm:gap-2">
-                      {selected.evolutions.map((evoTier) => {
+                      {selected.evolutions.slice(0, MAX_BATTLE_EVOLUTION_LEVEL).map((evoTier) => {
                         const active = previewEvo === evoTier.level;
                         const reached =
-                          Math.max(prog.level, discoveredEvolutions[selected.id] ?? 1) >=
+                          Math.max(
+                            Math.min(MAX_BATTLE_EVOLUTION_LEVEL, prog.level),
+                            Math.min(MAX_BATTLE_EVOLUTION_LEVEL, discoveredEvolutions[selected.id] ?? 1)
+                          ) >=
                           evoTier.level;
                         return (
                           <button
