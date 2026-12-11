@@ -744,10 +744,15 @@ export const MatchEndScreen: React.FC<MatchEndScreenProps> = ({
                           +{g.expGained} EXP
                           {g.leveledUp && (
                             <span className="ml-1 text-emerald-700">
-                              Lv.{g.fromLevel}→Lv.{g.toLevel}!
+                              Card Lv.{g.fromLevel}→Lv.{g.toLevel}!
                             </span>
                           )}
                         </div>
+                        {g.unlockedMasteries.length > 0 && (
+                          <div className="mt-1 rounded-lg border border-fuchsia-200 bg-fuchsia-50 px-1.5 py-1 text-[9.5px] font-extrabold text-fuchsia-900">
+                            Mastery unlocked: {g.unlockedMasteries.join(', ')}
+                          </div>
+                        )}
                       </div>
                     </div>
                   );
