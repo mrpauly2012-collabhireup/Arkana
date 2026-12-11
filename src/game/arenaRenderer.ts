@@ -1349,17 +1349,26 @@ function drawCrateCluster(ctx: CanvasRenderingContext2D, x: number, y: number) {
 }
 
 /**
- * Authoritative base scale for battlefield sprites so Lv.1 units render ~2.35x larger
- * (~50 CSS px on standard mobile phones) as bold, readable cartoon figures across all classes,
- * while higher levels and bosses remain proportional and unclipped inside the 640x920 arena.
+ * Shared battlefield body scale for clearer spacing and less oversized unit models.
+ * Standard Lv.1 units target roughly 41 CSS px on a typical mobile viewport.
+ * Swarm-role units receive an additional reduction so groups of small units stay visibly
+ * smaller than individual frontline, ranged, and support characters.
+ * Evolution growth and boss scaling continue to apply on top of these role-based sizes.
  */
-export const BATTLEFIELD_UNIT_VISUAL_BOOST = 1.72;
+export const BATTLEFIELD_UNIT_VISUAL_BOOST = 1.42;
+export const BATTLEFIELD_SWARM_SIZE_MULTIPLIER = 0.78;
 export const BATTLEFIELD_UNIT_BASE_SCALE = 1.0 * BATTLEFIELD_UNIT_VISUAL_BOOST;
 
-export function getBattlefieldUnitRenderScale(evoLevel: number, popScale = 1, bossScale = 1): number {
+export function getBattlefieldUnitRenderScale(
+  evoLevel: number,
+  popScale = 1,
+  bossScale = 1,
+  isSwarm = false
+): number {
   const levelScale = getLevelVisualScale(evoLevel);
   const clampedBossScale = bossScale > 1 ? Math.min(1.32, bossScale) : bossScale;
-  return BATTLEFIELD_UNIT_BASE_SCALE * levelScale * popScale * clampedBossScale;
+  const roleScale = isSwarm ? BATTLEFIELD_SWARM_SIZE_MULTIPLIER : 1;
+  return BATTLEFIELD_UNIT_BASE_SCALE * levelScale * popScale * clampedBossScale * roleScale;
 }
 
 function drawCombatUnitWithHud(
@@ -1378,7 +1387,10 @@ function drawCombatUnitWithHud(
   const rawBossScale = u.bossScale ?? 1;
   const bossScale = rawBossScale > 1 ? Math.min(1.32, rawBossScale) : rawBossScale;
   const levelScale = getLevelVisualScale(u.evoLevel);
-  const effectiveRenderScale = BATTLEFIELD_UNIT_BASE_SCALE * levelScale * bossScale;
+  const roleSizeScale =
+    def.role === 'Swarm' ? BATTLEFIELD_SWARM_SIZE_MULTIPLIER : 1;
+  const effectiveRenderScale =
+    BATTLEFIELD_UNIT_BASE_SCALE * levelScale * bossScale * roleSizeScale;
   const evoFlash = u.evoFlash ?? 0;
 
   // Subtle team-colored base indicator scaled cleanly to unit footprint
@@ -1443,7 +1455,7 @@ function drawCombatUnitWithHud(
   drawCartoonUnit(ctx, def, u.evoLevel, {
     x: u.x,
     y: u.y - dropH,
-    scale: BATTLEFIELD_UNIT_BASE_SCALE * popScale * bossScale,
+    scale: BATTLEFIELD_UNIT_BASE_SCALE * popScale * bossScale * roleSizeScale,
     facing: u.facing,
     team: u.team,
     animState: u.animState,
