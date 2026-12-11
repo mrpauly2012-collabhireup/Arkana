@@ -40,6 +40,7 @@ import {
   RareCampaignCardId,
   StoryBattleNode,
   UnitExpGainSummary,
+  MAX_BATTLE_EVOLUTION_LEVEL,
   MAX_EVOLUTION_LEVEL,
 } from './game/types';
 
