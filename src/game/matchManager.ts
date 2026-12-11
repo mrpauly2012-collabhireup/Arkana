@@ -776,9 +776,10 @@ function generateSingleRewardSet(
 
 function syncSquadMasteriesForLevel(sq: SquadState, def: CharacterDef, extraMasteryId?: string): void {
   const topEvo = Math.min(MAX_EVOLUTION_LEVEL, Math.max(1, ...sq.unitLevels));
+  const masteryLevel = Math.max(topEvo, sq.progressionLevel ?? 1);
   const current = new Set(sq.masteryIds ?? []);
   if (extraMasteryId) current.add(extraMasteryId);
-  const resolved = getActiveMasteriesForUnit(def, topEvo, Array.from(current)).map((m) => m.id);
+  const resolved = getActiveMasteriesForUnit(def, masteryLevel, Array.from(current)).map((m) => m.id);
   sq.masteryIds = Array.from(new Set(resolved));
   if (topEvo >= 2) {
     sq.abilityUnlocked = true;
