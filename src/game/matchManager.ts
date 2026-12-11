@@ -8,7 +8,9 @@ import {
 import {
   ArmyState,
   CharacterDef,
+  MAX_BATTLE_EVOLUTION_LEVEL,
   MAX_EVOLUTION_LEVEL,
+  UnitProgressionState,
   RareCampaignCardId,
   RareSpecialKind,
   RewardCard,
@@ -141,6 +143,38 @@ export function addDraftedCharacter(
   const squads = [...army.squads, createSquadFromDef(def, startUnlocked)];
   // Zero faction synergies or hidden squad combination bonuses
   return { ...army, squads, activeSynergyIds: [] };
+}
+
+/**
+ * Applies persistent player unit-card progression to a deployed army.
+ * Card levels 1–3 set the minimum starting battle evolution; card levels 4–5
+ * keep the battle form at Level 3 and activate their additional mastery milestones.
+ */
+export function applyPersistentUnitProgression(
+  army: ArmyState,
+  unitProgression?: Record<string, UnitProgressionState>
+): ArmyState {
+  return {
+    ...army,
+    squads: army.squads.map((sq) => {
+      const saved = unitProgression?.[sq.characterId];
+      const progressionLevel = Math.max(
+        1,
+        Math.min(MAX_EVOLUTION_LEVEL, Math.floor(saved?.level ?? 1))
+      );
+      const startingBattleEvolution = Math.min(MAX_BATTLE_EVOLUTION_LEVEL, progressionLevel);
+      return {
+        ...sq,
+        progressionLevel,
+        unitLevels: sq.unitLevels.map((level) =>
+          Math.min(MAX_BATTLE_EVOLUTION_LEVEL, Math.max(level, startingBattleEvolution))
+        ),
+        abilityUnlocked: sq.abilityUnlocked || startingBattleEvolution >= 2,
+        abilityRank: Math.min(3, Math.max(sq.abilityRank ?? 1, startingBattleEvolution)),
+        masteryIds: saved ? [...saved.selectedMasteries] : [...(sq.masteryIds ?? [])],
+      };
+    }),
+  };
 }
 
 /**
