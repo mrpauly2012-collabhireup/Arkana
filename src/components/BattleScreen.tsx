@@ -51,6 +51,7 @@ import {
   RareCampaignCardId,
   RewardCard,
   StoryBattleNode,
+  MAX_BATTLE_EVOLUTION_LEVEL,
 } from '../game/types';
 import { ArmyOverviewModal } from './ArmyOverviewModal';
 import { ArmyRosterBar } from './ArmyRosterBar';
