@@ -92,9 +92,15 @@ function syncPlayerUnitProgression(
         1,
         Math.min(MAX_EVOLUTION_LEVEL, Math.floor(saved?.level ?? 1))
       );
+      const startingBattleEvolution = Math.min(3, progressionLevel);
       return {
         ...sq,
         progressionLevel,
+        unitLevels: sq.unitLevels.map((level) =>
+          Math.min(3, Math.max(level, startingBattleEvolution))
+        ),
+        abilityUnlocked: sq.abilityUnlocked || startingBattleEvolution >= 2,
+        abilityRank: Math.min(3, Math.max(sq.abilityRank ?? 1, startingBattleEvolution)),
         masteryIds: saved
           ? [...saved.selectedMasteries]
           : [...(sq.masteryIds ?? [])],
@@ -247,7 +253,8 @@ export default function App() {
 
     const selectedPlayerArmy = syncPlayerUnitProgression(
       cleanRoster.reduce(
-        (army, characterId) => addDraftedCharacter(army, characterId),
+        (army, characterId) =>
+          addDraftedCharacter(army, characterId, progress.story.unlockedAbilities),
         createEmptyArmy('player', progress.playerName, cleanRoster)
       ),
       progress.unitProgression
