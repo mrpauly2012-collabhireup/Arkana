@@ -284,6 +284,7 @@ export class CombatEngine {
           attackCooldown: 0.15 + Math.random() * 0.25,
           abilityCooldown: abilityMaxCd * (0.48 + Math.random() * 0.28),
           abilityMaxCooldown: abilityMaxCd,
+          abilityPowerMult: stats.abilityPowerMult,
           abilityUnlocked: Boolean(sq.abilityUnlocked),
           abilityRank: Math.max(1, sq.abilityRank ?? 1),
           targetUid: null,
@@ -2587,7 +2588,9 @@ export class CombatEngine {
   ) {
     const def = CHARACTER_MAP[u.characterId];
     const rankMult = 1 + (u.abilityRank - 1) * 0.22;
-    const dmgBase = Math.round(u.damage * u.buffDmgMult * rankMult * overtimeMult);
+    const dmgBase = Math.round(
+      u.damage * u.buffDmgMult * rankMult * (u.abilityPowerMult ?? 1) * overtimeMult
+    );
     const enemies = living.filter((o) => o.team !== u.team && !o.dead && !o.vanished);
     const allies = living.filter((o) => o.team === u.team && !o.dead && !o.vanished);
 
@@ -3992,6 +3995,7 @@ function makeStageUnit(
     attackCooldown: 0,
     abilityCooldown: 0,
     abilityMaxCooldown: def.abilityCooldown,
+    abilityPowerMult: stats.abilityPowerMult,
     abilityUnlocked: sq.abilityUnlocked,
     abilityRank: sq.abilityRank,
     targetUid: null,
@@ -4285,6 +4289,7 @@ export function queueLiveRewardAnimation(
             u.armor = stats.armor;
             u.damage = Math.round(stats.damage * totalDmgBonus * (1 + sq.bonusDmgPct / 100));
             u.attackSpeed = stats.attackSpeed * totalSpdBonus * (1 + sq.bonusAtkSpdPct / 100);
+            u.abilityPowerMult = stats.abilityPowerMult;
             u.shield = startShield;
             u.abilityUnlocked = sq.abilityUnlocked;
             u.abilityRank = sq.abilityRank;
