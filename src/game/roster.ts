@@ -1857,9 +1857,11 @@ export function getMilestoneMasteryForLevel(
 export function getUnitStatsForEvo(
   def: CharacterDef,
   evoLevel: number,
-  selectedMasteries?: string[]
+  selectedMasteries?: string[],
+  progressionLevel = evoLevel
 ) {
   const clamped = Math.max(1, Math.min(MAX_EVOLUTION_LEVEL, Math.round(evoLevel)));
+  const clampedProgression = Math.max(1, Math.min(MAX_EVOLUTION_LEVEL, Math.round(progressionLevel)));
   const tier = def.evolutions[clamped - 1];
   const tuning = getRoleCombatTuning(def);
   const evoArmorBonus = def.baseArmor >= 12 ? (clamped - 1) * 4 : (clamped - 1) * 2;
