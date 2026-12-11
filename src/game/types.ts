@@ -323,6 +323,8 @@ export interface CombatUnit {
   attackCooldown: number;
   abilityCooldown: number;
   abilityMaxCooldown: number;
+  /** Multiplier applied only to ability effects from persistent mastery progress. */
+  abilityPowerMult?: number;
   abilityUnlocked: boolean;
   abilityRank: number;
   targetUid: string | null;
