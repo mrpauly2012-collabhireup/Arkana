@@ -214,7 +214,7 @@ export class CombatEngine {
         };
         const x = clamp(slot.x, 54, ARENA_W - 54);
         const y = clamp(slot.y, 102, ARENA_H - 42);
-        const stats = getUnitStatsForEvo(def, evoLevel, sq.masteryIds);
+        const stats = getUnitStatsForEvo(def, evoLevel, sq.masteryIds, sq.progressionLevel);
         const combatLine = getUnitCombatLine(def);
         const isVanguardRole = def.role === 'Tank' || def.role === 'Frontline' || def.role === 'Melee';
         const isArcaneRole =
@@ -3958,7 +3958,7 @@ function makeStageUnit(
 ): CombatUnit {
   const def = CHARACTER_MAP[sq.characterId];
   const { totalHpBonus, totalDmgBonus, totalSpdBonus, startShield } = computeArmyBuffMultipliers(army);
-  const stats = getUnitStatsForEvo(def, evoLevel, sq.masteryIds);
+  const stats = getUnitStatsForEvo(def, evoLevel, sq.masteryIds, sq.progressionLevel);
   const maxHp = Math.round(stats.hp * totalHpBonus * (1 + sq.bonusHpPct / 100));
   const damage = Math.round(stats.damage * totalDmgBonus * (1 + sq.bonusDmgPct / 100));
 
@@ -4277,7 +4277,7 @@ export function queueLiveRewardAnimation(
         stage.events.push({
           triggerAt: 0.16 + idx * interval,
           run: () => {
-            const stats = getUnitStatsForEvo(def, nextEvo, sq.masteryIds);
+            const stats = getUnitStatsForEvo(def, nextEvo, sq.masteryIds, sq.progressionLevel);
             u.evoLevel = nextEvo;
             u.masteryIds = sq.masteryIds ? [...sq.masteryIds] : [];
             u.maxHp = Math.round(stats.hp * totalHpBonus * (1 + sq.bonusHpPct / 100));
@@ -4579,7 +4579,7 @@ export function queueLiveRewardAnimation(
         const sq = updatedArmy.squads.find((s) => s.characterId === u.characterId);
         const def = CHARACTER_MAP[u.characterId];
         if (sq && def) {
-          const stats = getUnitStatsForEvo(def, u.evoLevel, sq.masteryIds);
+          const stats = getUnitStatsForEvo(def, u.evoLevel, sq.masteryIds, sq.progressionLevel);
           u.maxHp = Math.round(stats.hp * totalHpBonus * (1 + sq.bonusHpPct / 100));
           u.hp = u.maxHp;
           u.damage = Math.round(stats.damage * totalDmgBonus * (1 + sq.bonusDmgPct / 100));
