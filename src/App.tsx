@@ -263,7 +263,7 @@ export default function App() {
 
     const enemyStartEvo = Math.max(
       1,
-      Math.min(3, Math.floor(activeStoryBattle?.enemyStartEvo ?? 1))
+      Math.min(MAX_BATTLE_EVOLUTION_LEVEL, Math.floor(activeStoryBattle?.enemyStartEvo ?? 1))
     );
     const selectedAiArmy: ArmyState = {
       ...aiArmy,
