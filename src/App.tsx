@@ -98,7 +98,7 @@ function syncPlayerUnitProgression(
         ...sq,
         progressionLevel,
         unitLevels: sq.unitLevels.map((level) =>
-          Math.min(3, Math.max(level, startingBattleEvolution))
+          Math.min(MAX_BATTLE_EVOLUTION_LEVEL, Math.max(level, startingBattleEvolution))
         ),
         abilityUnlocked: sq.abilityUnlocked || startingBattleEvolution >= 2,
         abilityRank: Math.min(3, Math.max(sq.abilityRank ?? 1, startingBattleEvolution)),
