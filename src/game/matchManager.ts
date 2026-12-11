@@ -171,7 +171,10 @@ export function applyPersistentUnitProgression(
         ),
         abilityUnlocked: sq.abilityUnlocked || startingBattleEvolution >= 2,
         abilityRank: Math.min(3, Math.max(sq.abilityRank ?? 1, startingBattleEvolution)),
-        masteryIds: saved ? [...saved.selectedMasteries] : [...(sq.masteryIds ?? [])],
+        masteryIds:
+          saved?.selectedMasteries.length
+            ? [...saved.selectedMasteries]
+            : [...(sq.masteryIds ?? [])],
       };
     }),
   };
