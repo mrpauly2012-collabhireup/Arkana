@@ -798,8 +798,11 @@ export const MatchEndScreen: React.FC<MatchEndScreenProps> = ({
                     >
                       <RoleCartoonIcon role={def.role} className="w-3 h-3 shrink-0" />
                       <span className="font-num text-[9.5px] font-black text-white text-stroke-cartoon">
-                        Lv.{topEvo}
+                        Card Lv.{sq.progressionLevel ?? 1}
                       </span>
+                    </div>
+                    <div className="relative z-10 mt-0.5 text-[9px] font-num font-extrabold text-white/90">
+                      Battle Evo Lv.{topEvo}
                     </div>
                   </div>
                 );
