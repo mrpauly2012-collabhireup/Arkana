@@ -724,7 +724,7 @@ export const MatchEndScreen: React.FC<MatchEndScreenProps> = ({
           {unitExpGains.length > 0 && (
             <div className="bg-sky-50 border-2 border-sky-300 rounded-2xl p-3 text-left">
               <div className="text-[11px] font-display font-black uppercase tracking-wide text-sky-900 mb-2">
-                Unit Combat EXP Earned (Deployed Units)
+                Unit Card EXP Earned (Deployed Units)
               </div>
               <div className="grid grid-cols-2 gap-1.5">
                 {unitExpGains.map((g) => {
