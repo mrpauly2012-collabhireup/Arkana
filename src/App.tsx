@@ -4,6 +4,7 @@ import { HomeScreen } from './components/HomeScreen';
 import { ARENA_MODE_MAP, ARENA_MUTATOR_MAP } from './game/arenaMode';
 import {
   addDraftedCharacter,
+  applyPersistentUnitProgression,
   createEmptyArmy,
   createSquadFromDef,
   randomAiName,
@@ -79,36 +80,6 @@ const ScreenLoadingFallback = () => (
     </div>
   </div>
 );
-
-/** Attach saved card progression to a player's deployed squads without changing match evolution. */
-function syncPlayerUnitProgression(
-  army: ArmyState,
-  unitProgression: PlayerProgress['unitProgression']
-): ArmyState {
-  return {
-    ...army,
-    squads: army.squads.map((sq) => {
-      const saved = unitProgression?.[sq.characterId];
-      const progressionLevel = Math.max(
-        1,
-        Math.min(MAX_EVOLUTION_LEVEL, Math.floor(saved?.level ?? 1))
-      );
-      const startingBattleEvolution = Math.min(MAX_BATTLE_EVOLUTION_LEVEL, progressionLevel);
-      return {
-        ...sq,
-        progressionLevel,
-        unitLevels: sq.unitLevels.map((level) =>
-          Math.min(MAX_BATTLE_EVOLUTION_LEVEL, Math.max(level, startingBattleEvolution))
-        ),
-        abilityUnlocked: sq.abilityUnlocked || startingBattleEvolution >= 2,
-        abilityRank: Math.min(3, Math.max(sq.abilityRank ?? 1, startingBattleEvolution)),
-        masteryIds: saved
-          ? [...saved.selectedMasteries]
-          : [...(sq.masteryIds ?? [])],
-      };
-    }),
-  };
-}
 
 export default function App() {
   const [progress, setProgress] = useState<PlayerProgress>(() => loadProgress());
@@ -252,7 +223,7 @@ export default function App() {
     const cleanRoster = rosterIds.slice(0, 4);
     setPlayerRosterIds(cleanRoster);
 
-    const selectedPlayerArmy = syncPlayerUnitProgression(
+    const selectedPlayerArmy = applyPersistentUnitProgression(
       cleanRoster.reduce(
         (army, characterId) =>
           addDraftedCharacter(army, characterId, progress.story.unlockedAbilities),
@@ -340,7 +311,7 @@ export default function App() {
    * newly discovered units/evolutions, and launches Round 1 combat!
    */
   const handleCompletePreBattle = (finalPlayerArmy: ArmyState, finalAiArmy: ArmyState) => {
-    const seededPlayerArmy = syncPlayerUnitProgression(finalPlayerArmy, progress.unitProgression);
+    const seededPlayerArmy = applyPersistentUnitProgression(finalPlayerArmy, progress.unitProgression);
     setPlayerArmy(seededPlayerArmy);
     setAiArmy(finalAiArmy);
 
@@ -383,7 +354,7 @@ export default function App() {
       setMatchUnitExpGains((prev) => mergeUnitExpSummaries(prev, expAward.summaries));
     }
 
-    const progressedPlayerArmy = syncPlayerUnitProgression(
+    const progressedPlayerArmy = applyPersistentUnitProgression(
       updatedPlayerArmy,
       expAward.next.unitProgression
     );
@@ -416,7 +387,7 @@ export default function App() {
       matchUnitExpGains,
       finalExpAward.summaries
     );
-    const finalProgressedPlayerArmy = syncPlayerUnitProgression(
+    const finalProgressedPlayerArmy = applyPersistentUnitProgression(
       playerArmy,
       finalExpAward.next.unitProgression
     );
