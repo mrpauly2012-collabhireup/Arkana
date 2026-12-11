@@ -51,6 +51,7 @@ import {
   RareCampaignCardId,
   RewardCard,
   StoryBattleNode,
+  MAX_EVOLUTION_LEVEL,
 } from '../game/types';
 import { ArmyOverviewModal } from './ArmyOverviewModal';
 import { ArmyRosterBar } from './ArmyRosterBar';
@@ -497,12 +498,14 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
 
             const used = new Set<string>();
             const isStory = Boolean(storyBattleRef.current);
+            const maxRewardEvolutionLevel = isStory ? MAX_EVOLUTION_LEVEL : 3;
             const firstSet = generateRewardOffer(currentArmy, roundRef.current, 0, used, {
               unlockedRareCards: isStory ? unlockedRareCardsRef.current : undefined,
               eligibleOwnedUnitIds: eligibleOwnedUnitIdsRef.current,
               recentRewardTypes: recentRewardTypesRef.current,
               allowReserveRecruit: false,
               maxActiveSquads: 6,
+              maxEvolutionLevel: maxRewardEvolutionLevel,
             });
             firstSet.forEach((c) => used.add(getRewardCardSignature(c)));
             recentRewardTypesRef.current = firstSet.map((c) => c.type);
@@ -626,7 +629,8 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
             affectedName: CHARACTER_MAP[resolvedTargetId]?.name ?? card.affectedName,
           }
         : card;
-    const updatedArmy = applyRewardToArmy(workingArmy, card, targetCharacterId);
+    const maxRewardEvolutionLevel = storyBattleRef.current ? MAX_EVOLUTION_LEVEL : 3;
+    const updatedArmy = applyRewardToArmy(workingArmy, card, targetCharacterId, maxRewardEvolutionLevel);
     setWorkingArmy(updatedArmy);
     workingArmyRef.current = updatedArmy;
     setPlayerRoundPicks((prev) => [...prev, resolvedCard]);
@@ -638,7 +642,8 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
       currentStep - 1,
       aiUsedSignaturesRef.current,
       storyBattleRef.current?.enemyAiSmartness,
-      aiRecentRewardTypesRef.current
+      aiRecentRewardTypesRef.current,
+      maxRewardEvolutionLevel
     );
     const updatedAi = aiPick ? aiPick.updatedArmy : workingAiArmyRef.current;
     if (aiPick) {
@@ -683,6 +688,7 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
               recentRewardTypes: recentRewardTypesRef.current,
               allowReserveRecruit: false,
               maxActiveSquads: 6,
+              maxEvolutionLevel: maxRewardEvolutionLevel,
             }
           );
           freshSet.forEach((c) => usedSignaturesRef.current.add(getRewardCardSignature(c)));
