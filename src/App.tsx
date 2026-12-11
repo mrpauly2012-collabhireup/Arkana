@@ -40,6 +40,7 @@ import {
   RareCampaignCardId,
   StoryBattleNode,
   UnitExpGainSummary,
+  MAX_EVOLUTION_LEVEL,
 } from './game/types';
 
 const ArenaHubScreen = lazy(() =>
@@ -77,6 +78,30 @@ const ScreenLoadingFallback = () => (
     </div>
   </div>
 );
+
+/** Attach saved card progression to a player's deployed squads without changing match evolution. */
+function syncPlayerUnitProgression(
+  army: ArmyState,
+  unitProgression: PlayerProgress['unitProgression']
+): ArmyState {
+  return {
+    ...army,
+    squads: army.squads.map((sq) => {
+      const saved = unitProgression?.[sq.characterId];
+      const progressionLevel = Math.max(
+        1,
+        Math.min(MAX_EVOLUTION_LEVEL, Math.floor(saved?.level ?? 1))
+      );
+      return {
+        ...sq,
+        progressionLevel,
+        masteryIds: Array.from(
+          new Set([...(sq.masteryIds ?? []), ...(saved?.selectedMasteries ?? [])])
+        ),
+      };
+    }),
+  };
+}
 
 export default function App() {
   const [progress, setProgress] = useState<PlayerProgress>(() => loadProgress());
@@ -220,9 +245,12 @@ export default function App() {
     const cleanRoster = rosterIds.slice(0, 4);
     setPlayerRosterIds(cleanRoster);
 
-    const selectedPlayerArmy = cleanRoster.reduce(
-      (army, characterId) => addDraftedCharacter(army, characterId),
-      createEmptyArmy('player', progress.playerName, cleanRoster)
+    const selectedPlayerArmy = syncPlayerUnitProgression(
+      cleanRoster.reduce(
+        (army, characterId) => addDraftedCharacter(army, characterId),
+        createEmptyArmy('player', progress.playerName, cleanRoster)
+      ),
+      progress.unitProgression
     );
 
     const enemyStartEvo = Math.max(
@@ -304,14 +332,7 @@ export default function App() {
    * newly discovered units/evolutions, and launches Round 1 combat!
    */
   const handleCompletePreBattle = (finalPlayerArmy: ArmyState, finalAiArmy: ArmyState) => {
-    const seededPlayerArmy: ArmyState = {
-      ...finalPlayerArmy,
-      squads: finalPlayerArmy.squads.map((sq) => {
-        const savedMasteries = progress.unitProgression?.[sq.characterId]?.selectedMasteries ?? [];
-        const merged = Array.from(new Set([...(sq.masteryIds ?? []), ...savedMasteries]));
-        return { ...sq, masteryIds: merged };
-      }),
-    };
+    const seededPlayerArmy = syncPlayerUnitProgression(finalPlayerArmy, progress.unitProgression);
     setPlayerArmy(seededPlayerArmy);
     setAiArmy(finalAiArmy);
 
@@ -342,7 +363,6 @@ export default function App() {
     setPlayerLives(nextPlayerLives);
     setAiLives(nextAiLives);
 
-    setPlayerArmy(updatedPlayerArmy);
     setAiArmy(updatedAiArmy);
 
     const expAward = awardUnitBattleExp(
@@ -355,9 +375,14 @@ export default function App() {
       setMatchUnitExpGains((prev) => mergeUnitExpSummaries(prev, expAward.summaries));
     }
 
+    const progressedPlayerArmy = syncPlayerUnitProgression(
+      updatedPlayerArmy,
+      expAward.next.unitProgression
+    );
+    setPlayerArmy(progressedPlayerArmy);
     const mergedEvos = mergeEvolutionDiscoveries(
       expAward.next.discoveredEvolutions,
-      updatedPlayerArmy
+      progressedPlayerArmy
     );
     handleUpdateProgress({ ...expAward.next, discoveredEvolutions: mergedEvos });
 
@@ -383,6 +408,11 @@ export default function App() {
       matchUnitExpGains,
       finalExpAward.summaries
     );
+    const finalProgressedPlayerArmy = syncPlayerUnitProgression(
+      playerArmy,
+      finalExpAward.next.unitProgression
+    );
+    setPlayerArmy(finalProgressedPlayerArmy);
     setMatchUnitExpGains(totalMatchUnitExpGains);
 
     if (activeStoryBattle) {
@@ -393,7 +423,7 @@ export default function App() {
         region,
         won,
         round,
-        playerArmy
+        finalProgressedPlayerArmy
       );
       setProgress(awarded.next);
       const nextNode = won
@@ -422,7 +452,7 @@ export default function App() {
         },
       });
     } else {
-      const awarded = awardMatchProgress(finalExpAward.next, won, round, playerArmy);
+      const awarded = awardMatchProgress(finalExpAward.next, won, round, finalProgressedPlayerArmy);
       setProgress(awarded.next);
       setMatchSummary({
         won,
