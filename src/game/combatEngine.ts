@@ -81,7 +81,9 @@ export interface CombatCallbacks {
   bossModifier?: BossBattleModifier;
   bossEntity?: BossEntityConfig;
   challenge?: StageChallengeConfig;
-  /** When true (Story Mode), disables faction/tag synergy bonuses completely */
+  /** Enables shorter pacing for the main Play Battle and Story battle loop. */
+  fastMatchPacing?: boolean;
+  /** When true, disables faction/tag synergy bonuses completely */
   disableSynergies?: boolean;
   /** Optional Arena mutators active for this battle */
   mutators?: ArenaMutatorId[];
@@ -124,6 +126,7 @@ export class CombatEngine {
   private bossUnitUid: string | null = null;
   private challengeConfig?: StageChallengeConfig;
   private disableSynergies: boolean;
+  private fastMatchPacing: boolean;
   private aiArmyRef: ArmyState;
   private currentWaveIdx = 0;
   private reinforcementTimer = 0;
@@ -147,6 +150,7 @@ export class CombatEngine {
     this.bossEntityConfig = callbacks.bossEntity;
     this.challengeConfig = callbacks.challenge;
     this.disableSynergies = Boolean(callbacks.disableSynergies);
+    this.fastMatchPacing = Boolean(callbacks.fastMatchPacing);
     this.mutators = new Set(callbacks.mutators ?? []);
     this.playerInitialHpRatio = clamp(callbacks.playerInitialHpRatio ?? 1, 0.25, 1);
     this.aiArmyRef = aiArmy;
@@ -1407,6 +1411,12 @@ export class CombatEngine {
     }
   }
 
+  /** Main match overtime starts early; Arena keeps its longer legacy safety timer. */
+  private getOvertimeStartSec(): number {
+    if (!this.fastMatchPacing) return this.bossEntityConfig ? 240 : 120;
+    return this.bossEntityConfig ? 75 : 45;
+  }
+
   /**
    * Advances the real-time battle simulation by dt seconds.
    */
@@ -1417,9 +1427,10 @@ export class CombatEngine {
     this.stepParity = (this.stepParity + 1) & 1;
     if (this.sfxCooldown > 0) this.sfxCooldown -= clampedDt;
 
-    // Rare anti-stall safety overtime (2m00s normal / 4m00s boss); normal battles finish organically in 30-50s
-    const overtimeStart = this.bossEntityConfig ? 240 : 120;
-    const overtimeMult = this.elapsed > overtimeStart ? 1 + (this.elapsed - overtimeStart) * 0.03 : 1;
+    // Accelerate stalled main-mode fights before they reach the old 2–4 minute safety window.
+    const overtimeStart = this.getOvertimeStartSec();
+    const overtimeRamp = this.fastMatchPacing ? 0.08 : 0.03;
+    const overtimeMult = this.elapsed > overtimeStart ? 1 + (this.elapsed - overtimeStart) * overtimeRamp : 1;
     if (!this.overtimeAnnounced && this.elapsed > overtimeStart) {
       this.overtimeAnnounced = true;
       this.callbacks.onImpactEvent?.('overtime');
@@ -3485,9 +3496,10 @@ export class CombatEngine {
   private applyHeal(target: CombatUnit, amount: number) {
     if (target.dead) return;
     let healMult = this.mutators.has('reduced_healing') ? 0.6 : 1;
-    const overtimeStart = this.bossEntityConfig ? 240 : 120;
+    const overtimeStart = this.getOvertimeStartSec();
     if (this.elapsed > overtimeStart) {
-      healMult *= Math.max(0.2, 1 - (this.elapsed - overtimeStart) * 0.012);
+      const healFade = this.fastMatchPacing ? 0.018 : 0.012;
+      healMult *= Math.max(0.2, 1 - (this.elapsed - overtimeStart) * healFade);
     }
     const actual = Math.min(target.maxHp - target.hp, Math.round(amount * healMult));
     if (actual <= 0) return;
@@ -3595,7 +3607,7 @@ export class CombatEngine {
         else aHp += Math.max(0, u.hp);
       }
     }
-    const overtimeStart = this.bossEntityConfig ? 240 : 120;
+    const overtimeStart = this.getOvertimeStartSec();
     return {
       elapsedSec: Math.floor(this.elapsed),
       overtime: this.elapsed > overtimeStart,
