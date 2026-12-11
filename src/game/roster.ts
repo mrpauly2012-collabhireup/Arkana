@@ -1899,6 +1899,7 @@ export function getUnitStatsForEvo(
     moveSpeed: Math.round(def.moveSpeed * (1 + masteryMoveSpdPct / 100)),
     critChance: Math.min(0.65, tuning.critChance + (clamped - 1) * 0.025 + masteryCrit),
     abilityCooldown: Number((def.abilityCooldown * tuning.cooldownScale * cdrMult).toFixed(2)),
+    abilityPowerMult: 1 + masteryAbilityPowerPct / 100,
     scale: tier.scaleMult,
     title: tier.title,
     activeMasteries,
