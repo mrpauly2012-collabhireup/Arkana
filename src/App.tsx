@@ -3,9 +3,12 @@ import { WifiOff } from 'lucide-react';
 import { HomeScreen } from './components/HomeScreen';
 import { ARENA_MODE_MAP, ARENA_MUTATOR_MAP } from './game/arenaMode';
 import {
+  addDraftedCharacter,
   createEmptyArmy,
+  createSquadFromDef,
   randomAiName,
 } from './game/matchManager';
+import { CHARACTER_MAP } from './game/roster';
 import { useOfflineManager } from './game/offlineManager';
 import { preloadCharacterSprites } from './game/characterSprites';
 import { sound } from './game/sound';
@@ -209,14 +212,34 @@ export default function App() {
   };
 
   /**
-   * Player locked in their 4-unit team roster (NOT deployed yet!).
-   * Advances to DraftScreen for Steps 2-7: Starting Formation (3 picks + visible AI picks)
-   * -> Teams Confirmed -> First Reward Phase (3 picks) -> Ready for Round 1.
+   * Story Mode uses the same Round 1 setup as Play Battle once the player has chosen
+   * their own four units: deploy the complete team and the stage's complete enemy roster,
+   * then enter the shared BattleScreen without extra formation or pre-battle reward picks.
    */
   const handleConfirmRoster = (rosterIds: string[]) => {
     const cleanRoster = rosterIds.slice(0, 4);
     setPlayerRosterIds(cleanRoster);
-    setPlayerArmy(createEmptyArmy('player', progress.playerName, cleanRoster));
+
+    const selectedPlayerArmy = cleanRoster.reduce(
+      (army, characterId) => addDraftedCharacter(army, characterId),
+      createEmptyArmy('player', progress.playerName, cleanRoster)
+    );
+
+    const enemyStartEvo = Math.max(
+      1,
+      Math.min(3, Math.floor(activeStoryBattle?.enemyStartEvo ?? 1))
+    );
+    const selectedAiArmy: ArmyState = {
+      ...aiArmy,
+      rosterIds: [...aiRosterIds],
+      squads: aiRosterIds.flatMap((characterId) => {
+        const def = CHARACTER_MAP[characterId];
+        return def ? [createSquadFromDef(def, false, enemyStartEvo)] : [];
+      }),
+    };
+
+    setPlayerArmy(selectedPlayerArmy);
+    setAiArmy(selectedAiArmy);
 
     const mergedDiscovered = Array.from(new Set([...progress.discoveredUnits, ...cleanRoster]));
     if (mergedDiscovered.length !== progress.discoveredUnits.length) {
@@ -226,7 +249,7 @@ export default function App() {
       });
     }
 
-    setScreen('draft');
+    setScreen('battle');
   };
 
   const mergeUnitExpSummaries = (
