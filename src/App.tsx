@@ -93,7 +93,7 @@ function syncPlayerUnitProgression(
         1,
         Math.min(MAX_EVOLUTION_LEVEL, Math.floor(saved?.level ?? 1))
       );
-      const startingBattleEvolution = Math.min(3, progressionLevel);
+      const startingBattleEvolution = Math.min(MAX_BATTLE_EVOLUTION_LEVEL, progressionLevel);
       return {
         ...sq,
         progressionLevel,
