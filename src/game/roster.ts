@@ -1884,6 +1884,7 @@ export function getUnitStatsForEvo(
     masteryMoveSpdPct += m.moveSpdBonusPct ?? 0;
     masteryCrit += m.critBonus ?? 0;
     masteryCdrPct += m.cooldownReductionPct ?? 0;
+    masteryAbilityPowerPct += m.abilityPowerPct ?? 0;
   }
 
   const cdrMult = Math.max(0.55, 1 - masteryCdrPct / 100);
