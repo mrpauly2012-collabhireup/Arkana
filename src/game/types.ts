@@ -54,6 +54,8 @@ export type AbilityEffectType =
   | 'missile_barrage';
 
 export const MAX_EVOLUTION_LEVEL = 5 as const;
+/** Maximum in-battle evolution form; card levels 4–5 unlock masteries instead. */
+export const MAX_BATTLE_EVOLUTION_LEVEL = 3 as const;
 
 export interface EvolutionTier {
   level: 1 | 2 | 3 | 4 | 5;
