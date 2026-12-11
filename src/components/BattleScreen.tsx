@@ -51,7 +51,6 @@ import {
   RareCampaignCardId,
   RewardCard,
   StoryBattleNode,
-  MAX_EVOLUTION_LEVEL,
 } from '../game/types';
 import { ArmyOverviewModal } from './ArmyOverviewModal';
 import { ArmyRosterBar } from './ArmyRosterBar';
@@ -125,7 +124,8 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
   const shakeControlsRef = useRef(shakeControls);
   shakeControlsRef.current = shakeControls;
   const [paused, setPaused] = useState(false);
-  const [speed, setSpeed] = useState<1 | 2 | 3>(initialSpeed);
+  // Start main-mode battles at 2× so normal rounds do not drag; the player can still select 1× or 3×.
+  const [speed, setSpeed] = useState<1 | 2 | 3>(initialSpeed === 1 ? 2 : initialSpeed);
   const [aliveCounts, setAliveCounts] = useState({ player: 0, ai: 0 });
   const [momentum, setMomentum] = useState<BattleMomentumSnapshot>({
     elapsedSec: 0,
@@ -257,7 +257,7 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
       bossModifier: storyBattle?.bossModifier,
       bossEntity: storyBattle?.bossEntity,
       challenge: storyBattle?.challenge,
-      disableSynergies: Boolean(storyBattle),
+      fastMatchPacing: true,
     });
     engineRef.current = engine;
     stageRef.current = null;
@@ -498,7 +498,7 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
 
             const used = new Set<string>();
             const isStory = Boolean(storyBattleRef.current);
-            const maxRewardEvolutionLevel = isStory ? MAX_EVOLUTION_LEVEL : 3;
+            const maxRewardEvolutionLevel = 3;
             const firstSet = generateRewardOffer(currentArmy, roundRef.current, 0, used, {
               unlockedRareCards: isStory ? unlockedRareCardsRef.current : undefined,
               eligibleOwnedUnitIds: eligibleOwnedUnitIdsRef.current,
@@ -629,7 +629,7 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
             affectedName: CHARACTER_MAP[resolvedTargetId]?.name ?? card.affectedName,
           }
         : card;
-    const maxRewardEvolutionLevel = storyBattleRef.current ? MAX_EVOLUTION_LEVEL : 3;
+    const maxRewardEvolutionLevel = 3;
     const updatedArmy = applyRewardToArmy(workingArmy, card, targetCharacterId, maxRewardEvolutionLevel);
     setWorkingArmy(updatedArmy);
     workingArmyRef.current = updatedArmy;
