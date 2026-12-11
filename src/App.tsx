@@ -95,9 +95,9 @@ function syncPlayerUnitProgression(
       return {
         ...sq,
         progressionLevel,
-        masteryIds: Array.from(
-          new Set([...(sq.masteryIds ?? []), ...(saved?.selectedMasteries ?? [])])
-        ),
+        masteryIds: saved
+          ? [...saved.selectedMasteries]
+          : [...(sq.masteryIds ?? [])],
       };
     }),
   };
