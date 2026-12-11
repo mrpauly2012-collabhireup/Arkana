@@ -499,7 +499,7 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
 
             const used = new Set<string>();
             const isStory = Boolean(storyBattleRef.current);
-            const maxRewardEvolutionLevel = 3;
+            const maxRewardEvolutionLevel = MAX_BATTLE_EVOLUTION_LEVEL;
             const firstSet = generateRewardOffer(currentArmy, roundRef.current, 0, used, {
               unlockedRareCards: isStory ? unlockedRareCardsRef.current : undefined,
               eligibleOwnedUnitIds: eligibleOwnedUnitIdsRef.current,
@@ -630,7 +630,7 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
             affectedName: CHARACTER_MAP[resolvedTargetId]?.name ?? card.affectedName,
           }
         : card;
-    const maxRewardEvolutionLevel = 3;
+    const maxRewardEvolutionLevel = MAX_BATTLE_EVOLUTION_LEVEL;
     const updatedArmy = applyRewardToArmy(workingArmy, card, targetCharacterId, maxRewardEvolutionLevel);
     setWorkingArmy(updatedArmy);
     workingArmyRef.current = updatedArmy;
