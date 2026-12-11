@@ -244,8 +244,10 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
 
           const lv2Options = allMasteries.filter((m) => m.unlockLevel === 2);
           const chosenLv2 =
-            lv2Options.find((m) => prog.selectedMasteries.includes(m.id)) ??
-            getActiveMasteriesForUnit(selected, 2, []).find((m) => m.unlockLevel === 2);
+            prog.level >= 2
+              ? lv2Options.find((m) => prog.selectedMasteries.includes(m.id)) ??
+                getActiveMasteriesForUnit(selected, 2, []).find((m) => m.unlockLevel === 2)
+              : undefined;
           const upperMasteries = allMasteries.filter((m) => m.unlockLevel >= 3);
 
           return (
@@ -396,7 +398,7 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
                     </div>
                   </div>
 
-                  {/* Lv.1 -> Lv.5 Evolution & Visual Scale Preview Strip */}
+                  {/* Three available battle evolution forms, separate from permanent card levels 1–5. */}
                   <div>
                     <div className="text-xs font-display font-black uppercase tracking-wide text-[#312e81] mb-2">
                       {APPROVED_MAPPED_SPRITES[selected.id]?.formCount === 1
