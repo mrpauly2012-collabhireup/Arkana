@@ -595,6 +595,7 @@ export default function App() {
               unlockedAbilities={progress.story.unlockedAbilities}
               unlockedRareCards={progress.story.unlockedRareCards}
               eligibleOwnedUnitIds={progress.discoveredUnits}
+              unitProgression={progress.unitProgression}
               onCompletePreBattle={handleCompletePreBattle}
               onCancelToHome={() => setScreen(activeStoryBattle ? 'story_map' : 'home')}
             />
