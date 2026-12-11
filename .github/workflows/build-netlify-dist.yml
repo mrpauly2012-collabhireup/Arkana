@@ -4,6 +4,13 @@ on:
   push:
     branches:
       - gameplay/refight-level-3-cap
+  pull_request:
+    branches:
+      - main
+    types:
+      - opened
+      - synchronize
+      - reopened
   workflow_dispatch:
 
 permissions:
