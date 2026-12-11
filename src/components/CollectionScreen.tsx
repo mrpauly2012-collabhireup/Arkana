@@ -564,7 +564,7 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
                     {/* Lv.3 Tactical, Lv.4 Special, Lv.5 Ultimate */}
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                       {upperMasteries.map((m) => {
-                        const activeAtPreview = prog.level >= m.unlockLevel;
+                        const activeAtPreview = Math.max(prog.level, previewEvo) >= m.unlockLevel;
                         return (
                           <div
                             key={m.id}
