@@ -193,6 +193,8 @@ export interface SquadState {
   bonusHpPct: number;
   bonusDmgPct: number;
   bonusAtkSpdPct: number;
+  /** Persistent unit-card progression level (1..5), independent of this match's evolution levels. */
+  progressionLevel?: number;
   /** Active mastery specialization IDs for this squad */
   masteryIds?: string[];
   /** Match-time EXP accumulated toward next unit level */
