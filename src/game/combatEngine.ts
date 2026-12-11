@@ -4496,13 +4496,14 @@ export function queueLiveRewardAnimation(
       stage.events.push({
         triggerAt: 0.14 + idx * interval,
         run: () => {
-          const stats = getUnitStatsForEvo(def, nextEvo);
+          const stats = getUnitStatsForEvo(def, nextEvo, sq.masteryIds, sq.progressionLevel);
           u.evoLevel = nextEvo;
           u.maxHp = Math.round(stats.hp * totalHpBonus * (1 + sq.bonusHpPct / 100));
           u.hp = u.maxHp;
           u.armor = stats.armor;
           u.damage = Math.round(stats.damage * totalDmgBonus * (1 + sq.bonusDmgPct / 100));
-          u.attackSpeed = def.attackSpeed * totalSpdBonus * (1 + sq.bonusAtkSpdPct / 100);
+          u.attackSpeed = stats.attackSpeed * totalSpdBonus * (1 + sq.bonusAtkSpdPct / 100);
+          u.abilityPowerMult = stats.abilityPowerMult;
           u.shield = startShield;
           u.abilityUnlocked = sq.abilityUnlocked;
           u.abilityRank = sq.abilityRank;
