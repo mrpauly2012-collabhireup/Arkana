@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { CHARACTER_MAP, RARITY_META } from '../game/roster';
+import { CHARACTER_MAP, getActiveMasteriesForUnit, RARITY_META } from '../game/roster';
 import { ArmyState } from '../game/types';
 import { UnitPortrait } from './UnitPortrait';
 
@@ -69,6 +69,11 @@ export const ArmyRosterBar: React.FC<ArmyRosterBarProps> = ({
             const rarity = RARITY_META[def.rarity];
             const shownEvo = Math.max(1, ...sq.unitLevels);
             const shownCardLevel = sq.progressionLevel ?? 1;
+            const activeMasteryCount = getActiveMasteriesForUnit(
+              def,
+              Math.max(shownEvo, shownCardLevel),
+              sq.masteryIds
+            ).length;
 
             return (
               <button
@@ -103,9 +108,9 @@ export const ArmyRosterBar: React.FC<ArmyRosterBarProps> = ({
                     <span className="inline-flex items-center rounded-md bg-[#0c4a6e]/90 border border-sky-300/80 px-1.5 py-0.5 font-num font-black text-[9px] sm:text-[9.5px] text-sky-100 leading-none">
                       Evo Lv.{shownEvo}
                     </span>
-                    {sq.masteryIds && sq.masteryIds.length > 0 && (
+                    {activeMasteryCount > 0 && (
                       <span className="inline-flex items-center rounded-md bg-purple-950/90 border border-fuchsia-300/80 px-1.5 py-0.5 font-num font-black text-[9px] sm:text-[9.5px] text-fuchsia-100 leading-none">
-                        Mastery ×{sq.masteryIds.length}
+                        Mastery ×{activeMasteryCount}
                       </span>
                     )}
                   </div>
@@ -160,6 +165,13 @@ export const ArmyRosterBar: React.FC<ArmyRosterBarProps> = ({
             liveCounts?.[charId] ?? (sq ? sq.unitLevels.length : 0);
           const shownEvo =
             liveTopEvo?.[charId] ?? (sq ? Math.max(1, ...sq.unitLevels) : 1);
+          const activeMasteryCount = sq
+            ? getActiveMasteriesForUnit(
+                def,
+                Math.max(shownEvo, sq.progressionLevel ?? 1),
+                sq.masteryIds
+              ).length
+            : 0;
           const isDeployed = Boolean(sq) && shownCount > 0;
           const isActiveTarget =
             isDeployed &&
@@ -212,9 +224,9 @@ export const ArmyRosterBar: React.FC<ArmyRosterBarProps> = ({
                     <span className="inline-flex items-center rounded-md bg-[#0c4a6e]/90 border border-sky-300/80 px-1.5 py-0.5 font-num font-black text-[9px] sm:text-[9.5px] text-sky-100 leading-none">
                       Evo Lv.{shownEvo}
                     </span>
-                    {sq?.masteryIds && sq.masteryIds.length > 0 && (
+                    {activeMasteryCount > 0 && (
                       <span className="inline-flex items-center rounded-md bg-purple-950/90 border border-fuchsia-300/80 px-1.5 py-0.5 font-num font-black text-[9px] sm:text-[9.5px] text-fuchsia-100 leading-none">
-                        Mastery ×{sq.masteryIds.length}
+                        Mastery ×{activeMasteryCount}
                       </span>
                     )}
                   </div>
