@@ -1874,6 +1874,7 @@ export function getUnitStatsForEvo(
   let masteryMoveSpdPct = 0;
   let masteryCrit = 0;
   let masteryCdrPct = 0;
+  let masteryAbilityPowerPct = 0;
 
   for (const m of activeMasteries) {
     masteryHpPct += m.hpBonusPct ?? 0;
