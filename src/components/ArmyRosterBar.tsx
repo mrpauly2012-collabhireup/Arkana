@@ -67,6 +67,8 @@ export const ArmyRosterBar: React.FC<ArmyRosterBarProps> = ({
             const def = CHARACTER_MAP[sq.characterId];
             if (!def) return null;
             const rarity = RARITY_META[def.rarity];
+            const shownEvo = Math.max(1, ...sq.unitLevels);
+            const shownCardLevel = sq.progressionLevel ?? 1;
 
             return (
               <button
@@ -82,7 +84,7 @@ export const ArmyRosterBar: React.FC<ArmyRosterBarProps> = ({
                 <div className="relative z-10 shrink-0">
                   <UnitPortrait
                     characterId={sq.characterId}
-                    evoLevel={1}
+                    evoLevel={shownEvo}
                     size={48}
                     responsiveClassName="w-[40px] h-[40px] sm:w-[46px] sm:h-[46px]"
                   />
@@ -95,9 +97,17 @@ export const ArmyRosterBar: React.FC<ArmyRosterBarProps> = ({
                     <span className="inline-flex items-center rounded-md bg-[#181026]/85 border border-amber-300/80 px-1.5 py-0.5 font-num font-black text-[10px] sm:text-[10.5px] text-amber-300 leading-none">
                       ×{sq.unitLevels.length}
                     </span>
-                    <span className="inline-flex items-center rounded-md bg-[#0c4a6e]/90 border border-sky-300/80 px-1.5 py-0.5 font-num font-black text-[9.5px] sm:text-[10px] text-sky-100 leading-none">
-                      Lv.1
+                    <span className="inline-flex items-center rounded-md bg-[#075985]/95 border border-cyan-300/80 px-1.5 py-0.5 font-num font-black text-[9px] sm:text-[9.5px] text-cyan-100 leading-none">
+                      Card Lv.{shownCardLevel}
                     </span>
+                    <span className="inline-flex items-center rounded-md bg-[#0c4a6e]/90 border border-sky-300/80 px-1.5 py-0.5 font-num font-black text-[9px] sm:text-[9.5px] text-sky-100 leading-none">
+                      Evo Lv.{shownEvo}
+                    </span>
+                    {sq.masteryIds && sq.masteryIds.length > 0 && (
+                      <span className="inline-flex items-center rounded-md bg-purple-950/90 border border-fuchsia-300/80 px-1.5 py-0.5 font-num font-black text-[9px] sm:text-[9.5px] text-fuchsia-100 leading-none">
+                        Mastery ×{sq.masteryIds.length}
+                      </span>
+                    )}
                   </div>
                 </div>
               </button>
