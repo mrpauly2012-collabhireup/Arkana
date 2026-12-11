@@ -1,0 +1,20 @@
+{
+  "animation": "Run",
+  "frames": [
+    "Run_Frame_001.png",
+    "Run_Frame_002.png",
+    "Run_Frame_003.png",
+    "Run_Frame_004.png"
+  ],
+  "frameDurationMs": 150,
+  "loop": true,
+  "sheet": "Run_SpriteSheet.png",
+  "sheetGrid": [
+    4,
+    1
+  ],
+  "frameSize": [
+    128,
+    128
+  ]
+}

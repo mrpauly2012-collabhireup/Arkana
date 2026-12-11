@@ -1,0 +1,20 @@
+{
+  "animation": "Attack",
+  "frames": [
+    "Attack_Frame_001.png",
+    "Attack_Frame_002.png",
+    "Attack_Frame_003.png",
+    "Attack_Frame_004.png"
+  ],
+  "frameDurationMs": 150,
+  "loop": false,
+  "sheet": "Attack_SpriteSheet.png",
+  "sheetGrid": [
+    4,
+    1
+  ],
+  "frameSize": [
+    128,
+    128
+  ]
+}

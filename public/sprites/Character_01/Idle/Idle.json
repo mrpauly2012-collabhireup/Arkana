@@ -1,0 +1,20 @@
+{
+  "animation": "Idle",
+  "frames": [
+    "Idle_Frame_001.png",
+    "Idle_Frame_002.png",
+    "Idle_Frame_003.png",
+    "Idle_Frame_004.png"
+  ],
+  "frameDurationMs": 220,
+  "loop": true,
+  "sheet": "Idle_SpriteSheet.png",
+  "sheetGrid": [
+    4,
+    1
+  ],
+  "frameSize": [
+    128,
+    128
+  ]
+}

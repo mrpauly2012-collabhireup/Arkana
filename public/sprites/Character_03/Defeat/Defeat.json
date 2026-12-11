@@ -1,0 +1,20 @@
+{
+  "animation": "Defeat",
+  "frames": [
+    "Defeat_Frame_001.png",
+    "Defeat_Frame_002.png",
+    "Defeat_Frame_003.png",
+    "Defeat_Frame_004.png"
+  ],
+  "frameDurationMs": 220,
+  "loop": false,
+  "sheet": "Defeat_SpriteSheet.png",
+  "sheetGrid": [
+    4,
+    1
+  ],
+  "frameSize": [
+    128,
+    128
+  ]
+}

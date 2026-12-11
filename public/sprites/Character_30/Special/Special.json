@@ -1,0 +1,20 @@
+{
+  "animation": "Special",
+  "frames": [
+    "Special_Frame_001.png",
+    "Special_Frame_002.png",
+    "Special_Frame_003.png",
+    "Special_Frame_004.png"
+  ],
+  "frameDurationMs": 150,
+  "loop": true,
+  "sheet": "Special_SpriteSheet.png",
+  "sheetGrid": [
+    4,
+    1
+  ],
+  "frameSize": [
+    128,
+    128
+  ]
+}

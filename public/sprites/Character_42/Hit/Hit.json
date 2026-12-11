@@ -1,0 +1,20 @@
+{
+  "animation": "Hit",
+  "frames": [
+    "Hit_Frame_001.png",
+    "Hit_Frame_002.png",
+    "Hit_Frame_003.png",
+    "Hit_Frame_004.png"
+  ],
+  "frameDurationMs": 220,
+  "loop": false,
+  "sheet": "Hit_SpriteSheet.png",
+  "sheetGrid": [
+    4,
+    1
+  ],
+  "frameSize": [
+    128,
+    128
+  ]
+}
