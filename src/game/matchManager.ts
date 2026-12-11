@@ -451,7 +451,7 @@ export function isRewardCardValidForArmy(
   army: ArmyState,
   card: RewardCard,
   _maxActiveSquads = DEFAULT_MAX_ACTIVE_SQUADS,
-  maxEvolutionLevel = MAX_EVOLUTION_LEVEL
+  maxEvolutionLevel: number = MAX_EVOLUTION_LEVEL
 ): boolean {
   if (!APPROVED_REWARD_TYPES.has(card.type)) return false;
   if (!card.characterId) return false;
@@ -757,7 +757,7 @@ export function applyRewardToArmy(
   army: ArmyState,
   card: RewardCard,
   overrideTargetCharacterId?: string,
-  maxEvolutionLevel = MAX_EVOLUTION_LEVEL
+  maxEvolutionLevel: number = MAX_EVOLUTION_LEVEL
 ): ArmyState {
   const evolutionCap = resolveEvolutionCap(maxEvolutionLevel);
   const next: ArmyState = {
@@ -922,7 +922,7 @@ export function pickNextAiRewardCard(
   usedSigs: Set<string>,
   storySmartness?: number,
   recentRewardTypes?: RewardType[],
-  maxEvolutionLevel = MAX_EVOLUTION_LEVEL
+  maxEvolutionLevel: number = MAX_EVOLUTION_LEVEL
 ): { updatedArmy: ArmyState; pickedCard: RewardCard } | null {
   const options = generateRewardOffer(aiArmy, round, stepIdx, usedSigs, {
     allowReserveRecruit: false,
