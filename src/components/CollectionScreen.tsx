@@ -147,7 +147,7 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
                     : `${activeFactionLabel} - Unit Collection`}
                 </h1>
                 <p className="text-[10px] sm:text-[11px] text-[#f3e8ff] font-bold leading-none mt-0.5 truncate">
-                  {CHARACTERS.length} Units · {discoveredUnits.length} Drafted · Lv.1–Lv.5 Mastery
+                  {CHARACTERS.length} Units · {discoveredUnits.length} Drafted · Card Lv.1–Lv.5
                 </p>
               </div>
             </div>
@@ -400,10 +400,10 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
                   <div>
                     <div className="text-xs font-display font-black uppercase tracking-wide text-[#312e81] mb-2">
                       {APPROVED_MAPPED_SPRITES[selected.id]?.formCount === 1
-                        ? 'Upgrade Tiers Lv.1 – Lv.5 & Battlefield Size Scaling'
-                        : 'Evolution Tiers Lv.1 – Lv.5 & Battlefield Size Scaling'}
+                        ? 'Battle Forms Lv.1 – Lv.3 & Battlefield Size Scaling'
+                        : 'Battle Evolution Lv.1 – Lv.3 & Battlefield Size Scaling'}
                     </div>
-                    <div className="grid grid-cols-5 gap-1.5 sm:gap-2">
+                    <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
                       {selected.evolutions.slice(0, MAX_BATTLE_EVOLUTION_LEVEL).map((evoTier) => {
                         const active = previewEvo === evoTier.level;
                         const reached =
@@ -495,6 +495,12 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
                       <div className="text-[10px] font-extrabold text-slate-500">SQUAD</div>
                       <div className="font-num font-black text-xs text-slate-800">
                         ×{selected.baseQuantity}
+                      </div>
+                    </div>
+                    <div>
+                      <div className="text-[10px] font-extrabold text-slate-500">ABILITY POWER</div>
+                      <div className="font-num font-black text-xs text-slate-800">
+                        {Math.round((st.abilityPowerMult ?? 1) * 100)}%
                       </div>
                     </div>
                   </div>
