@@ -111,7 +111,7 @@ export const RosterSelectScreen: React.FC<RosterSelectScreenProps> = ({
           <div className="min-w-0">
             <div className="flex items-center gap-1.5">
               <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-lg border-[2px] border-[#181026] bg-gradient-to-b from-[#fde047] to-[#f59e0b] text-[#181026]">
-                {arenaContext ? 'ARENA SQUAD' : 'STEP 1 OF 3'}
+                {arenaContext ? 'ARENA SQUAD' : storyBattle ? 'STORY TEAM' : 'TEAM SETUP'}
               </span>
               <span className="text-[11px] font-bold text-[#e9d5ff] truncate">
                 {arenaContext
@@ -122,7 +122,7 @@ export const RosterSelectScreen: React.FC<RosterSelectScreenProps> = ({
               </span>
             </div>
             <h1 className="font-display font-black text-base sm:text-xl text-white text-stroke-cartoon leading-tight truncate">
-              {arenaContext ? 'Select Your 4 Starting Arena Squads' : 'Build Your 4-Unit Team Roster'}
+              {arenaContext ? 'Select Your 4 Starting Arena Squads' : 'Select Your 4-Unit Battle Team'}
             </h1>
           </div>
         </div>
@@ -150,7 +150,7 @@ export const RosterSelectScreen: React.FC<RosterSelectScreenProps> = ({
             <span className="text-[10.5px] sm:text-xs font-extrabold text-[#78350f] text-right">
               {arenaContext
                 ? 'Start Wave 1 with these 4 squads · Unlock reserves & upgrades between waves!'
-                : 'Next: Pick your Round 1 starting formation from these 4'}
+                : 'All 4 selected units enter Round 1 together.'}
             </span>
           </div>
 
@@ -275,7 +275,7 @@ export const RosterSelectScreen: React.FC<RosterSelectScreenProps> = ({
             {ready
               ? arenaContext
                 ? '4 Arena squads locked! Deploy directly into Wave 1!'
-                : '4-unit team roster ready! Next, select your Round 1 starting formation.'
+                : '4-unit team locked! Your team is ready for Round 1.'
               : `Select ${4 - selectedIds.length} more ${4 - selectedIds.length === 1 ? 'unit' : 'units'} to complete your 4-unit roster.`}
           </div>
           <button
@@ -297,7 +297,7 @@ export const RosterSelectScreen: React.FC<RosterSelectScreenProps> = ({
               {ready
                 ? arenaContext
                   ? 'Enter Arena Wave 1 →'
-                  : 'Choose Starting Team →'
+                  : 'Enter Story Battle →'
                 : `Pick 4 Units (${selectedIds.length}/4)`}
             </span>
           </button>
