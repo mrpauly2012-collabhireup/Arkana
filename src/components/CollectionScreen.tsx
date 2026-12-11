@@ -357,7 +357,7 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
                     <div className="flex items-center justify-between gap-2 mb-1.5">
                       <div className="flex items-center gap-2">
                         <span className="font-display font-black text-sm text-[#181026]">
-                          Unit Level {prog.level}/{MAX_EVOLUTION_LEVEL}
+                          Unit Card Level {prog.level}/{MAX_EVOLUTION_LEVEL}
                         </span>
                         <span className="text-[11px] font-bold text-slate-500">
                           ({prog.battlesParticipated} battles fought)
