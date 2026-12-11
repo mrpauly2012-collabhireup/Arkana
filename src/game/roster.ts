@@ -1866,7 +1866,7 @@ export function getUnitStatsForEvo(
   const tuning = getRoleCombatTuning(def);
   const evoArmorBonus = def.baseArmor >= 12 ? (clamped - 1) * 4 : (clamped - 1) * 2;
 
-  const activeMasteries = getActiveMasteriesForUnit(def, clamped, selectedMasteries);
+  const activeMasteries = getActiveMasteriesForUnit(def, clampedProgression, selectedMasteries);
   let masteryHpPct = 0;
   let masteryDmgPct = 0;
   let masteryArmor = 0;
