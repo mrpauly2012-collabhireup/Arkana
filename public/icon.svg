@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0284c7" />
+      <stop offset="55%" stop-color="#1d4ed8" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fef08a" />
+      <stop offset="50%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#b45309" />
+    </linearGradient>
+    <linearGradient id="shieldFace" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="50%" stop-color="#2563eb" />
+      <stop offset="100%" stop-color="#1e3a8a" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="108" fill="url(#bg)" />
+  <circle cx="256" cy="240" r="190" fill="#38bdf8" opacity="0.18" />
+  <!-- Royal Crown -->
+  <path d="M168 148 L194 94 L232 132 L256 80 L280 132 L318 94 L344 148 Z" fill="url(#gold)" stroke="#0f172a" stroke-width="12" stroke-linejoin="round" />
+  <rect x="168" y="144" width="176" height="24" rx="8" fill="url(#gold)" stroke="#0f172a" stroke-width="10" />
+  <!-- Heater Shield -->
+  <path d="M138 186 L374 186 L374 294 C374 374 298 424 256 446 C214 424 138 374 138 294 Z" fill="url(#gold)" stroke="#0f172a" stroke-width="14" stroke-linejoin="round" />
+  <path d="M162 208 L350 208 L350 292 C350 356 289 398 256 418 C223 398 162 356 162 292 Z" fill="url(#shieldFace)" stroke="#0f172a" stroke-width="8" stroke-linejoin="round" />
+  <!-- Arkana Star-Sword Crest -->
+  <path d="M256 226 L282 288 L334 296 L288 326 L300 378 L256 348 L212 378 L224 326 L178 296 L230 288 Z" fill="url(#gold)" stroke="#0f172a" stroke-width="8" stroke-linejoin="round" />
+</svg>

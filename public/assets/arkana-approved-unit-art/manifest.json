@@ -1,0 +1,3995 @@
+{
+  "version": 1,
+  "source": "/assets/aistudio/ARKANA_24_Unit_Approved_Art_Reference_b4f9fe56.pdf",
+  "units": [
+    {
+      "number": "01",
+      "slug": "forest_guardian",
+      "unitKey": "01_forest_guardian",
+      "name": "Forest Guardian",
+      "formCount": 3,
+      "mappedRosterId": "nano_medic",
+      "sourceSheet": "/assets/arkana-approved-unit-art/source-sheets/01_forest_guardian.jpg",
+      "forms": {
+        "base": {
+          "panelPath": "/assets/arkana-approved-unit-art/forms/base/01_forest_guardian.png",
+          "animations": {
+            "idle": {
+              "src": "/assets/arkana-approved-unit-art/frames/01_forest_guardian/base/idle.png",
+              "frameCount": 5,
+              "frameW": 80,
+              "frameH": 79,
+              "anchorX": 40,
+              "anchorY": 77
+            },
+            "walk": {
+              "src": "/assets/arkana-approved-unit-art/frames/01_forest_guardian/base/walk.png",
+              "frameCount": 8,
+              "frameW": 54,
+              "frameH": 65,
+              "anchorX": 26,
+              "anchorY": 63
+            },
+            "run": {
+              "src": "/assets/arkana-approved-unit-art/frames/01_forest_guardian/base/run.png",
+              "frameCount": 7,
+              "frameW": 108,
+              "frameH": 67,
+              "anchorX": 38,
+              "anchorY": 65
+            },
+            "attack": {
+              "src": "/assets/arkana-approved-unit-art/frames/01_forest_guardian/base/attack.png",
+              "frameCount": 6,
+              "frameW": 100,
+              "frameH": 67,
+              "anchorX": 39,
+              "anchorY": 65
+            },
+            "hit": {
+              "src": "/assets/arkana-approved-unit-art/frames/01_forest_guardian/base/hit.png",
+              "frameCount": 3,
+              "frameW": 90,
+              "frameH": 67,
+              "anchorX": 49,
+              "anchorY": 65
+            },
+            "defeat": {
+              "src": "/assets/arkana-approved-unit-art/frames/01_forest_guardian/base/defeat.png",
+              "frameCount": 5,
+              "frameW": 104,
+              "frameH": 67,
+              "anchorX": 49,
+              "anchorY": 65
+            }
+          }
+        },
+        "upgrade_1": {
+          "panelPath": "/assets/arkana-approved-unit-art/forms/upgrade-1/01_forest_guardian.png",
+          "animations": {
+            "idle": {
+              "src": "/assets/arkana-approved-unit-art/frames/01_forest_guardian/upgrade_1/idle.png",
+              "frameCount": 5,
+              "frameW": 79,
+              "frameH": 80,
+              "anchorX": 39,
+              "anchorY": 78
+            },
+            "walk": {
+              "src": "/assets/arkana-approved-unit-art/frames/01_forest_guardian/upgrade_1/walk.png",
+              "frameCount": 8,
+              "frameW": 55,
+              "frameH": 66,
+              "anchorX": 27,
+              "anchorY": 64
+            },
+            "run": {
+              "src": "/assets/arkana-approved-unit-art/frames/01_forest_guardian/upgrade_1/run.png",
+              "frameCount": 7,
+              "frameW": 105,
+              "frameH": 66,
+              "anchorX": 35,
+              "anchorY": 64
+            },
+            "attack": {
+              "src": "/assets/arkana-approved-unit-art/frames/01_forest_guardian/upgrade_1/attack.png",
+              "frameCount": 6,
+              "frameW": 82,
+              "frameH": 68,
+              "anchorX": 39,
+              "anchorY": 66
+            },
+            "hit": {
+              "src": "/assets/arkana-approved-unit-art/frames/01_forest_guardian/upgrade_1/hit.png",
+              "frameCount": 4,
+              "frameW": 74,
+              "frameH": 63,
+              "anchorX": 35,
+              "anchorY": 61
+            },
+            "defeat": {
+              "src": "/assets/arkana-approved-unit-art/frames/01_forest_guardian/upgrade_1/defeat.png",
+              "frameCount": 5,
+              "frameW": 104,
+              "frameH": 67,
+              "anchorX": 48,
+              "anchorY": 65
+            }
+          }
+        },
+        "upgrade_2": {
+          "panelPath": "/assets/arkana-approved-unit-art/forms/upgrade-2/01_forest_guardian.png",
+          "animations": {
+            "idle": {
+              "src": "/assets/arkana-approved-unit-art/frames/01_forest_guardian/upgrade_2/idle.png",
+              "frameCount": 5,
+              "frameW": 83,
+              "frameH": 86,
+              "anchorX": 42,
+              "anchorY": 84
+            },
+            "walk": {
+              "src": "/assets/arkana-approved-unit-art/frames/01_forest_guardian/upgrade_2/walk.png",
+              "frameCount": 8,
+              "frameW": 56,
+              "frameH": 67,
+              "anchorX": 27,
+              "anchorY": 65
+            },
+            "run": {
+              "src": "/assets/arkana-approved-unit-art/frames/01_forest_guardian/upgrade_2/run.png",
+              "frameCount": 7,
+              "frameW": 104,
+              "frameH": 67,
+              "anchorX": 35,
+              "anchorY": 65
+            },
+            "attack": {
+              "src": "/assets/arkana-approved-unit-art/frames/01_forest_guardian/upgrade_2/attack.png",
+              "frameCount": 5,
+              "frameW": 88,
+              "frameH": 72,
+              "anchorX": 45,
+              "anchorY": 70
+            },
+            "hit": {
+              "src": "/assets/arkana-approved-unit-art/frames/01_forest_guardian/upgrade_2/hit.png",
+              "frameCount": 3,
+              "frameW": 91,
+              "frameH": 69,
+              "anchorX": 49,
+              "anchorY": 67
+            },
+            "defeat": {
+              "src": "/assets/arkana-approved-unit-art/frames/01_forest_guardian/upgrade_2/defeat.png",
+              "frameCount": 5,
+              "frameW": 102,
+              "frameH": 66,
+              "anchorX": 47,
+              "anchorY": 64
+            }
+          }
+        }
+      },
+      "mappedDisplayName": "Forest Guardian"
+    },
+    {
+      "number": "02",
+      "slug": "bombardier",
+      "unitKey": "02_bombardier",
+      "name": "Bombardier",
+      "formCount": 3,
+      "mappedRosterId": "volt_turret",
+      "sourceSheet": "/assets/arkana-approved-unit-art/source-sheets/02_bombardier.jpg",
+      "forms": {
+        "base": {
+          "panelPath": "/assets/arkana-approved-unit-art/forms/base/02_bombardier.png",
+          "animations": {
+            "idle": {
+              "src": "/assets/arkana-approved-unit-art/frames/02_bombardier/base/idle.png",
+              "frameCount": 5,
+              "frameW": 71,
+              "frameH": 65,
+              "anchorX": 33,
+              "anchorY": 63
+            },
+            "walk": {
+              "src": "/assets/arkana-approved-unit-art/frames/02_bombardier/base/walk.png",
+              "frameCount": 8,
+              "frameW": 53,
+              "frameH": 56,
+              "anchorX": 25,
+              "anchorY": 54
+            },
+            "run": {
+              "src": "/assets/arkana-approved-unit-art/frames/02_bombardier/base/run.png",
+              "frameCount": 7,
+              "frameW": 104,
+              "frameH": 65,
+              "anchorX": 36,
+              "anchorY": 63
+            },
+            "attack": {
+              "src": "/assets/arkana-approved-unit-art/frames/02_bombardier/base/attack.png",
+              "frameCount": 6,
+              "frameW": 86,
+              "frameH": 70,
+              "anchorX": 45,
+              "anchorY": 68
+            },
+            "hit": {
+              "src": "/assets/arkana-approved-unit-art/frames/02_bombardier/base/hit.png",
+              "frameCount": 3,
+              "frameW": 86,
+              "frameH": 63,
+              "anchorX": 33,
+              "anchorY": 61
+            },
+            "defeat": {
+              "src": "/assets/arkana-approved-unit-art/frames/02_bombardier/base/defeat.png",
+              "frameCount": 5,
+              "frameW": 95,
+              "frameH": 63,
+              "anchorX": 51,
+              "anchorY": 61
+            }
+          }
+        },
+        "upgrade_1": {
+          "panelPath": "/assets/arkana-approved-unit-art/forms/upgrade-1/02_bombardier.png",
+          "animations": {
+            "idle": {
+              "src": "/assets/arkana-approved-unit-art/frames/02_bombardier/upgrade_1/idle.png",
+              "frameCount": 5,
+              "frameW": 71,
+              "frameH": 65,
+              "anchorX": 33,
+              "anchorY": 63
+            },
+            "walk": {
+              "src": "/assets/arkana-approved-unit-art/frames/02_bombardier/upgrade_1/walk.png",
+              "frameCount": 8,
+              "frameW": 52,
+              "frameH": 57,
+              "anchorX": 24,
+              "anchorY": 55
+            },
+            "run": {
+              "src": "/assets/arkana-approved-unit-art/frames/02_bombardier/upgrade_1/run.png",
+              "frameCount": 7,
+              "frameW": 104,
+              "frameH": 65,
+              "anchorX": 35,
+              "anchorY": 63
+            },
+            "attack": {
+              "src": "/assets/arkana-approved-unit-art/frames/02_bombardier/upgrade_1/attack.png",
+              "frameCount": 6,
+              "frameW": 88,
+              "frameH": 71,
+              "anchorX": 46,
+              "anchorY": 69
+            },
+            "hit": {
+              "src": "/assets/arkana-approved-unit-art/frames/02_bombardier/upgrade_1/hit.png",
+              "frameCount": 4,
+              "frameW": 66,
+              "frameH": 58,
+              "anchorX": 32,
+              "anchorY": 56
+            },
+            "defeat": {
+              "src": "/assets/arkana-approved-unit-art/frames/02_bombardier/upgrade_1/defeat.png",
+              "frameCount": 5,
+              "frameW": 95,
+              "frameH": 62,
+              "anchorX": 52,
+              "anchorY": 60
+            }
+          }
+        },
+        "upgrade_2": {
+          "panelPath": "/assets/arkana-approved-unit-art/forms/upgrade-2/02_bombardier.png",
+          "animations": {
+            "idle": {
+              "src": "/assets/arkana-approved-unit-art/frames/02_bombardier/upgrade_2/idle.png",
+              "frameCount": 5,
+              "frameW": 74,
+              "frameH": 67,
+              "anchorX": 35,
+              "anchorY": 65
+            },
+            "walk": {
+              "src": "/assets/arkana-approved-unit-art/frames/02_bombardier/upgrade_2/walk.png",
+              "frameCount": 8,
+              "frameW": 53,
+              "frameH": 59,
+              "anchorX": 25,
+              "anchorY": 57
+            },
+            "run": {
+              "src": "/assets/arkana-approved-unit-art/frames/02_bombardier/upgrade_2/run.png",
+              "frameCount": 7,
+              "frameW": 106,
+              "frameH": 66,
+              "anchorX": 36,
+              "anchorY": 64
+            },
+            "attack": {
+              "src": "/assets/arkana-approved-unit-art/frames/02_bombardier/upgrade_2/attack.png",
+              "frameCount": 5,
+              "frameW": 98,
+              "frameH": 72,
+              "anchorX": 49,
+              "anchorY": 70
+            },
+            "hit": {
+              "src": "/assets/arkana-approved-unit-art/frames/02_bombardier/upgrade_2/hit.png",
+              "frameCount": 3,
+              "frameW": 87,
+              "frameH": 65,
+              "anchorX": 34,
+              "anchorY": 63
+            },
+            "defeat": {
+              "src": "/assets/arkana-approved-unit-art/frames/02_bombardier/upgrade_2/defeat.png",
+              "frameCount": 5,
+              "frameW": 100,
+              "frameH": 60,
+              "anchorX": 52,
+              "anchorY": 58
+            }
+          }
+        }
+      },
+      "mappedDisplayName": "Bombardier"
+    },
+    {
+      "number": "03",
+      "slug": "frost_archer",
+      "unitKey": "03_frost_archer",
+      "name": "Frost Archer",
+      "formCount": 3,
+      "mappedRosterId": "skybow",
+      "sourceSheet": "/assets/arkana-approved-unit-art/source-sheets/03_frost_archer.jpg",
+      "forms": {
+        "base": {
+          "panelPath": "/assets/arkana-approved-unit-art/forms/base/03_frost_archer.png",
+          "animations": {
+            "idle": {
+              "src": "/assets/arkana-approved-unit-art/frames/03_frost_archer/base/idle.png",
+              "frameCount": 5,
+              "frameW": 72,
+              "frameH": 76,
+              "anchorX": 36,
+              "anchorY": 74
+            },
+            "walk": {
+              "src": "/assets/arkana-approved-unit-art/frames/03_frost_archer/base/walk.png",
+              "frameCount": 8,
+              "frameW": 52,
+              "frameH": 59,
+              "anchorX": 26,
+              "anchorY": 57
+            },
+            "run": {
+              "src": "/assets/arkana-approved-unit-art/frames/03_frost_archer/base/run.png",
+              "frameCount": 7,
+              "frameW": 102,
+              "frameH": 66,
+              "anchorX": 34,
+              "anchorY": 64
+            },
+            "attack": {
+              "src": "/assets/arkana-approved-unit-art/frames/03_frost_archer/base/attack.png",
+              "frameCount": 5,
+              "frameW": 95,
+              "frameH": 57,
+              "anchorX": 50,
+              "anchorY": 55
+            },
+            "hit": {
+              "src": "/assets/arkana-approved-unit-art/frames/03_frost_archer/base/hit.png",
+              "frameCount": 3,
+              "frameW": 92,
+              "frameH": 64,
+              "anchorX": 38,
+              "anchorY": 62
+            },
+            "defeat": {
+              "src": "/assets/arkana-approved-unit-art/frames/03_frost_archer/base/defeat.png",
+              "frameCount": 5,
+              "frameW": 95,
+              "frameH": 56,
+              "anchorX": 46,
+              "anchorY": 54
+            }
+          }
+        },
+        "upgrade_1": {
+          "panelPath": "/assets/arkana-approved-unit-art/forms/upgrade-1/03_frost_archer.png",
+          "animations": {
+            "idle": {
+              "src": "/assets/arkana-approved-unit-art/frames/03_frost_archer/upgrade_1/idle.png",
+              "frameCount": 5,
+              "frameW": 72,
+              "frameH": 76,
+              "anchorX": 36,
+              "anchorY": 74
+            },
+            "walk": {
+              "src": "/assets/arkana-approved-unit-art/frames/03_frost_archer/upgrade_1/walk.png",
+              "frameCount": 8,
+              "frameW": 53,
+              "frameH": 58,
+              "anchorX": 26,
+              "anchorY": 56
+            },
+            "run": {
+              "src": "/assets/arkana-approved-unit-art/frames/03_frost_archer/upgrade_1/run.png",
+              "frameCount": 7,
+              "frameW": 103,
+              "frameH": 66,
+              "anchorX": 34,
+              "anchorY": 64
+            },
+            "attack": {
+              "src": "/assets/arkana-approved-unit-art/frames/03_frost_archer/upgrade_1/attack.png",
+              "frameCount": 5,
+              "frameW": 96,
+              "frameH": 65,
+              "anchorX": 50,
+              "anchorY": 63
+            },
+            "hit": {
+              "src": "/assets/arkana-approved-unit-art/frames/03_frost_archer/upgrade_1/hit.png",
+              "frameCount": 4,
+              "frameW": 69,
+              "frameH": 57,
+              "anchorX": 33,
+              "anchorY": 55
+            },
+            "defeat": {
+              "src": "/assets/arkana-approved-unit-art/frames/03_frost_archer/upgrade_1/defeat.png",
+              "frameCount": 5,
+              "frameW": 100,
+              "frameH": 63,
+              "anchorX": 51,
+              "anchorY": 61
+            }
+          }
+        },
+        "upgrade_2": {
+          "panelPath": "/assets/arkana-approved-unit-art/forms/upgrade-2/03_frost_archer.png",
+          "animations": {
+            "idle": {
+              "src": "/assets/arkana-approved-unit-art/frames/03_frost_archer/upgrade_2/idle.png",
+              "frameCount": 5,
+              "frameW": 72,
+              "frameH": 77,
+              "anchorX": 36,
+              "anchorY": 75
+            },
+            "walk": {
+              "src": "/assets/arkana-approved-unit-art/frames/03_frost_archer/upgrade_2/walk.png",
+              "frameCount": 8,
+              "frameW": 54,
+              "frameH": 60,
+              "anchorX": 26,
+              "anchorY": 58
+            },
+            "run": {
+              "src": "/assets/arkana-approved-unit-art/frames/03_frost_archer/upgrade_2/run.png",
+              "frameCount": 7,
+              "frameW": 103,
+              "frameH": 71,
+              "anchorX": 33,
+              "anchorY": 69
+            },
+            "attack": {
+              "src": "/assets/arkana-approved-unit-art/frames/03_frost_archer/upgrade_2/attack.png",
+              "frameCount": 5,
+              "frameW": 95,
+              "frameH": 69,
+              "anchorX": 47,
+              "anchorY": 67
+            },
+            "hit": {
+              "src": "/assets/arkana-approved-unit-art/frames/03_frost_archer/upgrade_2/hit.png",
+              "frameCount": 3,
+              "frameW": 80,
+              "frameH": 65,
+              "anchorX": 39,
+              "anchorY": 63
+            },
+            "defeat": {
+              "src": "/assets/arkana-approved-unit-art/frames/03_frost_archer/upgrade_2/defeat.png",
+              "frameCount": 5,
+              "frameW": 103,
+              "frameH": 67,
+              "anchorX": 54,
+              "anchorY": 65
+            }
+          }
+        }
+      },
+      "mappedDisplayName": "Frost Archer"
+    },
+    {
+      "number": "04",
+      "slug": "rock_golem",
+      "unitKey": "04_rock_golem",
+      "name": "Rock Golem",
+      "formCount": 3,
+      "mappedRosterId": "moss_golem",
+      "sourceSheet": "/assets/arkana-approved-unit-art/source-sheets/04_rock_golem.jpg",
+      "forms": {
+        "base": {
+          "panelPath": "/assets/arkana-approved-unit-art/forms/base/04_rock_golem.png",
+          "animations": {
+            "idle": {
+              "src": "/assets/arkana-approved-unit-art/frames/04_rock_golem/base/idle.png",
+              "frameCount": 5,
+              "frameW": 82,
+              "frameH": 67,
+              "anchorX": 40,
+              "anchorY": 65
+            },
+            "walk": {
+              "src": "/assets/arkana-approved-unit-art/frames/04_rock_golem/base/walk.png",
+              "frameCount": 8,
+              "frameW": 53,
+              "frameH": 58,
+              "anchorX": 26,
+              "anchorY": 56
+            },
+            "run": {
+              "src": "/assets/arkana-approved-unit-art/frames/04_rock_golem/base/run.png",
+              "frameCount": 7,
+              "frameW": 102,
+              "frameH": 62,
+              "anchorX": 35,
+              "anchorY": 60
+            },
+            "attack": {
+              "src": "/assets/arkana-approved-unit-art/frames/04_rock_golem/base/attack.png",
+              "frameCount": 6,
+              "frameW": 65,
+              "frameH": 56,
+              "anchorX": 31,
+              "anchorY": 54
+            },
+            "hit": {
+              "src": "/assets/arkana-approved-unit-art/frames/04_rock_golem/base/hit.png",
+              "frameCount": 4,
+              "frameW": 68,
+              "frameH": 57,
+              "anchorX": 34,
+              "anchorY": 55
+            },
+            "defeat": {
+              "src": "/assets/arkana-approved-unit-art/frames/04_rock_golem/base/defeat.png",
+              "frameCount": 5,
+              "frameW": 96,
+              "frameH": 62,
+              "anchorX": 48,
+              "anchorY": 60
+            }
+          },
+          "vfxAttack": {
+            "src": "/assets/arkana-approved-unit-art/frames/04_rock_golem/base/vfx_attack.png",
+            "frameW": 96,
+            "frameH": 65,
+            "anchorX": 49,
+            "anchorY": 63
+          }
+        },
+        "upgrade_1": {
+          "panelPath": "/assets/arkana-approved-unit-art/forms/upgrade-1/04_rock_golem.png",
+          "animations": {
+            "idle": {
+              "src": "/assets/arkana-approved-unit-art/frames/04_rock_golem/upgrade_1/idle.png",
+              "frameCount": 5,
+              "frameW": 82,
+              "frameH": 68,
+              "anchorX": 40,
+              "anchorY": 66
+            },
+            "walk": {
+              "src": "/assets/arkana-approved-unit-art/frames/04_rock_golem/upgrade_1/walk.png",
+              "frameCount": 8,
+              "frameW": 53,
+              "frameH": 57,
+              "anchorX": 26,
+              "anchorY": 55
+            },
+            "run": {
+              "src": "/assets/arkana-approved-unit-art/frames/04_rock_golem/upgrade_1/run.png",
+              "frameCount": 7,
+              "frameW": 102,
+              "frameH": 62,
+              "anchorX": 34,
+              "anchorY": 60
+            },
+            "attack": {
+              "src": "/assets/arkana-approved-unit-art/frames/04_rock_golem/upgrade_1/attack.png",
+              "frameCount": 6,
+              "frameW": 65,
+              "frameH": 65,
+              "anchorX": 32,
+              "anchorY": 63
+            },
+            "hit": {
+              "src": "/assets/arkana-approved-unit-art/frames/04_rock_golem/upgrade_1/hit.png",
+              "frameCount": 3,
+              "frameW": 91,
+              "frameH": 64,
+              "anchorX": 37,
+              "anchorY": 62
+            },
+            "defeat": {
+              "src": "/assets/arkana-approved-unit-art/frames/04_rock_golem/upgrade_1/defeat.png",
+              "frameCount": 5,
+              "frameW": 98,
+              "frameH": 65,
+              "anchorX": 48,
+              "anchorY": 63
+            }
+          },
+          "vfxAttack": {
+            "src": "/assets/arkana-approved-unit-art/frames/04_rock_golem/upgrade_1/vfx_attack.png",
+            "frameW": 56,
+            "frameH": 70,
+            "anchorX": 25,
+            "anchorY": 68
+          }
+        },
+        "upgrade_2": {
+          "panelPath": "/assets/arkana-approved-unit-art/forms/upgrade-2/04_rock_golem.png",
+          "animations": {
+            "idle": {
+              "src": "/assets/arkana-approved-unit-art/frames/04_rock_golem/upgrade_2/idle.png",
+              "frameCount": 5,
+              "frameW": 80,
+              "frameH": 73,
+              "anchorX": 38,
+              "anchorY": 71
+            },
+            "walk": {
+              "src": "/assets/arkana-approved-unit-art/frames/04_rock_golem/upgrade_2/walk.png",
+              "frameCount": 8,
+              "frameW": 53,
+              "frameH": 64,
+              "anchorX": 25,
+              "anchorY": 62
+            },
+            "run": {
+              "src": "/assets/arkana-approved-unit-art/frames/04_rock_golem/upgrade_2/run.png",
+              "frameCount": 7,
+              "frameW": 104,
+              "frameH": 67,
+              "anchorX": 35,
+              "anchorY": 65
+            },
+            "attack": {
+              "src": "/assets/arkana-approved-unit-art/frames/04_rock_golem/upgrade_2/attack.png",
+              "frameCount": 6,
+              "frameW": 69,
+              "frameH": 66,
+              "anchorX": 36,
+              "anchorY": 64
+            },
+            "hit": {
+              "src": "/assets/arkana-approved-unit-art/frames/04_rock_golem/upgrade_2/hit.png",
+              "frameCount": 3,
+              "frameW": 79,
+              "frameH": 63,
+              "anchorX": 39,
+              "anchorY": 61
+            },
+            "defeat": {
+              "src": "/assets/arkana-approved-unit-art/frames/04_rock_golem/upgrade_2/defeat.png",
+              "frameCount": 5,
+              "frameW": 104,
+              "frameH": 65,
+              "anchorX": 52,
+              "anchorY": 63
+            }
+          },
+          "vfxAttack": {
+            "src": "/assets/arkana-approved-unit-art/frames/04_rock_golem/upgrade_2/vfx_attack.png",
+            "frameW": 41,
+            "frameH": 64,
+            "anchorX": 17,
+            "anchorY": 62
+          }
+        }
+      },
+      "mappedDisplayName": "Rock Golem"
+    },
+    {
+      "number": "05",
+      "slug": "shadow_assassin_05",
+      "unitKey": "05_shadow_assassin_05",
+      "name": "Shadow Assassin (Unit 05)",
+      "formCount": 3,
+      "mappedRosterId": "scrap_imp",
+      "sourceSheet": "/assets/arkana-approved-unit-art/source-sheets/05_shadow_assassin_05.jpg",
+      "forms": {
+        "base": {
+          "panelPath": "/assets/arkana-approved-unit-art/forms/base/05_shadow_assassin_05.png",
+          "animations": {
+            "idle": {
+              "src": "/assets/arkana-approved-unit-art/frames/05_shadow_assassin_05/base/idle.png",
+              "frameCount": 5,
+              "frameW": 63,
+              "frameH": 70,
+              "anchorX": 32,
+              "anchorY": 68
+            },
+            "walk": {
+              "src": "/assets/arkana-approved-unit-art/frames/05_shadow_assassin_05/base/walk.png",
+              "frameCount": 8,
+              "frameW": 52,
+              "frameH": 58,
+              "anchorX": 26,
+              "anchorY": 56
+            },
+            "run": {
+              "src": "/assets/arkana-approved-unit-art/frames/05_shadow_assassin_05/base/run.png",
+              "frameCount": 7,
+              "frameW": 71,
+              "frameH": 64,
+              "anchorX": 33,
+              "anchorY": 62
+            },
+            "attack": {
+              "src": "/assets/arkana-approved-unit-art/frames/05_shadow_assassin_05/base/attack.png",
+              "frameCount": 6,
+              "frameW": 72,
+              "frameH": 65,
+              "anchorX": 34,
+              "anchorY": 63
+            },
+            "hit": {
+              "src": "/assets/arkana-approved-unit-art/frames/05_shadow_assassin_05/base/hit.png",
+              "frameCount": 4,
+              "frameW": 63,
+              "frameH": 57,
+              "anchorX": 31,
+              "anchorY": 55
+            },
+            "defeat": {
+              "src": "/assets/arkana-approved-unit-art/frames/05_shadow_assassin_05/base/defeat.png",
+              "frameCount": 5,
+              "frameW": 100,
+              "frameH": 69,
+              "anchorX": 56,
+              "anchorY": 67
+            }
+          }
+        },
+        "upgrade_1": {
+          "panelPath": "/assets/arkana-approved-unit-art/forms/upgrade-1/05_shadow_assassin_05.png",
+          "animations": {
+            "idle": {
+              "src": "/assets/arkana-approved-unit-art/frames/05_shadow_assassin_05/upgrade_1/idle.png",
+              "frameCount": 5,
+              "frameW": 62,
+              "frameH": 70,
+              "anchorX": 31,
+              "anchorY": 68
+            },
+            "walk": {
+              "src": "/assets/arkana-approved-unit-art/frames/05_shadow_assassin_05/upgrade_1/walk.png",
+              "frameCount": 8,
+              "frameW": 51,
+              "frameH": 58,
+              "anchorX": 26,
+              "anchorY": 56
+            },
+            "run": {
+              "src": "/assets/arkana-approved-unit-art/frames/05_shadow_assassin_05/upgrade_1/run.png",
+              "frameCount": 7,
+              "frameW": 71,
+              "frameH": 64,
+              "anchorX": 33,
+              "anchorY": 62
+            },
+            "attack": {
+              "src": "/assets/arkana-approved-unit-art/frames/05_shadow_assassin_05/upgrade_1/attack.png",
+              "frameCount": 6,
+              "frameW": 74,
+              "frameH": 70,
+              "anchorX": 36,
+              "anchorY": 68
+            },
+            "hit": {
+              "src": "/assets/arkana-approved-unit-art/frames/05_shadow_assassin_05/upgrade_1/hit.png",
+              "frameCount": 4,
+              "frameW": 63,
+              "frameH": 57,
+              "anchorX": 31,
+              "anchorY": 55
+            },
+            "defeat": {
+              "src": "/assets/arkana-approved-unit-art/frames/05_shadow_assassin_05/upgrade_1/defeat.png",
+              "frameCount": 5,
+              "frameW": 108,
+              "frameH": 66,
+              "anchorX": 62,
+              "anchorY": 64
+            }
+          }
+        },
+        "upgrade_2": {
+          "panelPath": "/assets/arkana-approved-unit-art/forms/upgrade-2/05_shadow_assassin_05.png",
+          "animations": {
+            "idle": {
+              "src": "/assets/arkana-approved-unit-art/frames/05_shadow_assassin_05/upgrade_2/idle.png",
+              "frameCount": 5,
+              "frameW": 67,
+              "frameH": 75,
+              "anchorX": 32,
+              "anchorY": 73
+            },
+            "walk": {
+              "src": "/assets/arkana-approved-unit-art/frames/05_shadow_assassin_05/upgrade_2/walk.png",
+              "frameCount": 8,
+              "frameW": 51,
+              "frameH": 60,
+              "anchorX": 25,
+              "anchorY": 58
+            },
+            "run": {
+              "src": "/assets/arkana-approved-unit-art/frames/05_shadow_assassin_05/upgrade_2/run.png",
+              "frameCount": 7,
+              "frameW": 105,
+              "frameH": 67,
+              "anchorX": 36,
+              "anchorY": 65
+            },
+            "attack": {
+              "src": "/assets/arkana-approved-unit-art/frames/05_shadow_assassin_05/upgrade_2/attack.png",
+              "frameCount": 6,
+              "frameW": 73,
+              "frameH": 72,
+              "anchorX": 33,
+              "anchorY": 70
+            },
+            "hit": {
+              "src": "/assets/arkana-approved-unit-art/frames/05_shadow_assassin_05/upgrade_2/hit.png",
+              "frameCount": 4,
+              "frameW": 66,
+              "frameH": 57,
+              "anchorX": 32,
+              "anchorY": 55
+            },
+            "defeat": {
+              "src": "/assets/arkana-approved-unit-art/frames/05_shadow_assassin_05/upgrade_2/defeat.png",
+              "frameCount": 5,
+              "frameW": 108,
+              "frameH": 71,
+              "anchorX": 59,
+              "anchorY": 69
+            }
+          }
+        }
+      },
+      "mappedDisplayName": "Shadow Assassin"
+    },
+    {
+      "number": "06",
+      "slug": "storm_mage",
+      "unitKey": "06_storm_mage",
+      "name": "Storm Mage",
+      "formCount": 3,
+      "mappedRosterId": "blazeling",
+      "sourceSheet": "/assets/arkana-approved-unit-art/source-sheets/06_storm_mage.jpg",
+      "forms": {
+        "base": {
+          "panelPath": "/assets/arkana-approved-unit-art/forms/base/06_storm_mage.png",
+          "animations": {
+            "idle": {
+              "src": "/assets/arkana-approved-unit-art/frames/06_storm_mage/base/idle.png",
+              "frameCount": 5,
+              "frameW": 65,
+              "frameH": 67,
+              "anchorX": 32,
+              "anchorY": 65
+            },
+            "walk": {
+              "src": "/assets/arkana-approved-unit-art/frames/06_storm_mage/base/walk.png",
+              "frameCount": 8,
+              "frameW": 48,
+              "frameH": 59,
+              "anchorX": 24,
+              "anchorY": 57
+            },
+            "run": {
+              "src": "/assets/arkana-approved-unit-art/frames/06_storm_mage/base/run.png",
+              "frameCount": 7,
+              "frameW": 102,
+              "frameH": 65,
+              "anchorX": 33,
+              "anchorY": 63
+            },
+            "attack": {
+              "src": "/assets/arkana-approved-unit-art/frames/06_storm_mage/base/attack.png",
+              "frameCount": 6,
+              "frameW": 75,
+              "frameH": 62,
+              "anchorX": 38,
+              "anchorY": 60
+            },
+            "hit": {
+              "src": "/assets/arkana-approved-unit-art/frames/06_storm_mage/base/hit.png",
+              "frameCount": 3,
+              "frameW": 87,
+              "frameH": 62,
+              "anchorX": 33,
+              "anchorY": 60
+            },
+            "defeat": {
+              "src": "/assets/arkana-approved-unit-art/frames/06_storm_mage/base/defeat.png",
+              "frameCount": 5,
+              "frameW": 94,
+              "frameH": 65,
+              "anchorX": 50,
+              "anchorY": 63
+            }
+          }
+        },
+        "upgrade_1": {
+          "panelPath": "/assets/arkana-approved-unit-art/forms/upgrade-1/06_storm_mage.png",
+          "animations": {
+            "idle": {
+              "src": "/assets/arkana-approved-unit-art/frames/06_storm_mage/upgrade_1/idle.png",
+              "frameCount": 5,
+              "frameW": 67,
+              "frameH": 67,
+              "anchorX": 33,
+              "anchorY": 65
+            },
+            "walk": {
+              "src": "/assets/arkana-approved-unit-art/frames/06_storm_mage/upgrade_1/walk.png",
+              "frameCount": 8,
+              "frameW": 52,
+              "frameH": 59,
+              "anchorX": 26,
+              "anchorY": 57
+            },
+            "run": {
+              "src": "/assets/arkana-approved-unit-art/frames/06_storm_mage/upgrade_1/run.png",
+              "frameCount": 7,
+              "frameW": 102,
+              "frameH": 65,
+              "anchorX": 35,
+              "anchorY": 63
+            },
+            "attack": {
+              "src": "/assets/arkana-approved-unit-art/frames/06_storm_mage/upgrade_1/attack.png",
+              "frameCount": 6,
+              "frameW": 74,
+              "frameH": 71,
+              "anchorX": 35,
+              "anchorY": 69
+            },
+            "hit": {
+              "src": "/assets/arkana-approved-unit-art/frames/06_storm_mage/upgrade_1/hit.png",
+              "frameCount": 4,
+              "frameW": 59,
+              "frameH": 56,
+              "anchorX": 29,
+              "anchorY": 54
+            },
+            "defeat": {
+              "src": "/assets/arkana-approved-unit-art/frames/06_storm_mage/upgrade_1/defeat.png",
+              "frameCount": 5,
+              "frameW": 106,
+              "frameH": 62,
+              "anchorX": 57,
+              "anchorY": 60
+            }
+          }
+        },
+        "upgrade_2": {
+          "panelPath": "/assets/arkana-approved-unit-art/forms/upgrade-2/06_storm_mage.png",
+          "animations": {
+            "idle": {
+              "src": "/assets/arkana-approved-unit-art/frames/06_storm_mage/upgrade_2/idle.png",
+              "frameCount": 5,
+              "frameW": 75,
+              "frameH": 74,
+              "anchorX": 35,
+              "anchorY": 72
+            },
+            "walk": {
+              "src": "/assets/arkana-approved-unit-art/frames/06_storm_mage/upgrade_2/walk.png",
+              "frameCount": 8,
+              "frameW": 53,
+              "frameH": 63,
+              "anchorX": 25,
+              "anchorY": 61
+            },
+            "run": {
+              "src": "/assets/arkana-approved-unit-art/frames/06_storm_mage/upgrade_2/run.png",
+              "frameCount": 7,
+              "frameW": 108,
+              "frameH": 66,
+              "anchorX": 37,
+              "anchorY": 64
+            },
+            "attack": {
+              "src": "/assets/arkana-approved-unit-art/frames/06_storm_mage/upgrade_2/attack.png",
+              "frameCount": 6,
+              "frameW": 68,
+              "frameH": 73,
+              "anchorX": 34,
+              "anchorY": 71
+            },
+            "hit": {
+              "src": "/assets/arkana-approved-unit-art/frames/06_storm_mage/upgrade_2/hit.png",
+              "frameCount": 3,
+              "frameW": 79,
+              "frameH": 65,
+              "anchorX": 37,
+              "anchorY": 63
+            },
+            "defeat": {
+              "src": "/assets/arkana-approved-unit-art/frames/06_storm_mage/upgrade_2/defeat.png",
+              "frameCount": 5,
+              "frameW": 111,
+              "frameH": 63,
+              "anchorX": 56,
+              "anchorY": 61
+            }
+          }
+        }
+      },
+      "mappedDisplayName": "Storm Mage"
+    },
+    {
+      "number": "07",
+      "slug": "dire_wolf",
+      "unitKey": "07_dire_wolf",
+      "name": "Dire Wolf",
+      "formCount": 3,
+      "mappedRosterId": "gel_hopper",
+      "sourceSheet": "/assets/arkana-approved-unit-art/source-sheets/07_dire_wolf.jpg",
+      "forms": {
+        "base": {
+          "panelPath": "/assets/arkana-approved-unit-art/forms/base/07_dire_wolf.png",
+          "animations": {
+            "idle": {
+              "src": "/assets/arkana-approved-unit-art/frames/07_dire_wolf/base/idle.png",
+              "frameCount": 5,
+              "frameW": 80,
+              "frameH": 64,
+              "anchorX": 40,
+              "anchorY": 62
+            },
+            "walk": {
+              "src": "/assets/arkana-approved-unit-art/frames/07_dire_wolf/base/walk.png",
+              "frameCount": 8,
+              "frameW": 59,
+              "frameH": 54,
+              "anchorX": 28,
+              "anchorY": 52
+            },
+            "run": {
+              "src": "/assets/arkana-approved-unit-art/frames/07_dire_wolf/base/run.png",
+              "frameCount": 7,
+              "frameW": 70,
+              "frameH": 61,
+              "anchorX": 33,
+              "anchorY": 59
+            },
+            "attack": {
+              "src": "/assets/arkana-approved-unit-art/frames/07_dire_wolf/base/attack.png",
+              "frameCount": 6,
+              "frameW": 68,
+              "frameH": 59,
+              "anchorX": 34,
+              "anchorY": 57
+            },
+            "hit": {
+              "src": "/assets/arkana-approved-unit-art/frames/07_dire_wolf/base/hit.png",
+              "frameCount": 4,
+              "frameW": 77,
+              "frameH": 55,
+              "anchorX": 38,
+              "anchorY": 53
+            },
+            "defeat": {
+              "src": "/assets/arkana-approved-unit-art/frames/07_dire_wolf/base/defeat.png",
+              "frameCount": 5,
+              "frameW": 96,
+              "frameH": 58,
+              "anchorX": 56,
+              "anchorY": 56
+            }
+          }
+        },
+        "upgrade_1": {
+          "panelPath": "/assets/arkana-approved-unit-art/forms/upgrade-1/07_dire_wolf.png",
+          "animations": {
+            "idle": {
+              "src": "/assets/arkana-approved-unit-art/frames/07_dire_wolf/upgrade_1/idle.png",
+              "frameCount": 5,
+              "frameW": 80,
+              "frameH": 63,
+              "anchorX": 40,
+              "anchorY": 61
+            },
+            "walk": {
+              "src": "/assets/arkana-approved-unit-art/frames/07_dire_wolf/upgrade_1/walk.png",
+              "frameCount": 8,
+              "frameW": 60,
+              "frameH": 55,
+              "anchorX": 29,
+              "anchorY": 53
+            },
+            "run": {
+              "src": "/assets/arkana-approved-unit-art/frames/07_dire_wolf/upgrade_1/run.png",
+              "frameCount": 7,
+              "frameW": 69,
+              "frameH": 63,
+              "anchorX": 34,
+              "anchorY": 61
+            },
+            "attack": {
+              "src": "/assets/arkana-approved-unit-art/frames/07_dire_wolf/upgrade_1/attack.png",
+              "frameCount": 6,
+              "frameW": 69,
+              "frameH": 59,
+              "anchorX": 34,
+              "anchorY": 57
+            },
+            "hit": {
+              "src": "/assets/arkana-approved-unit-art/frames/07_dire_wolf/upgrade_1/hit.png",
+              "frameCount": 4,
+              "frameW": 77,
+              "frameH": 55,
+              "anchorX": 38,
+              "anchorY": 53
+            },
+            "defeat": {
+              "src": "/assets/arkana-approved-unit-art/frames/07_dire_wolf/upgrade_1/defeat.png",
+              "frameCount": 5,
+              "frameW": 97,
+              "frameH": 59,
+              "anchorX": 56,
+              "anchorY": 57
+            }
+          }
+        },
+        "upgrade_2": {
+          "panelPath": "/assets/arkana-approved-unit-art/forms/upgrade-2/07_dire_wolf.png",
+          "animations": {
+            "idle": {
+              "src": "/assets/arkana-approved-unit-art/frames/07_dire_wolf/upgrade_2/idle.png",
+              "frameCount": 5,
+              "frameW": 81,
+              "frameH": 66,
+              "anchorX": 40,
+              "anchorY": 64
+            },
+            "walk": {
+              "src": "/assets/arkana-approved-unit-art/frames/07_dire_wolf/upgrade_2/walk.png",
+              "frameCount": 8,
+              "frameW": 60,
+              "frameH": 56,
+              "anchorX": 29,
+              "anchorY": 54
+            },
+            "run": {
+              "src": "/assets/arkana-approved-unit-art/frames/07_dire_wolf/upgrade_2/run.png",
+              "frameCount": 7,
+              "frameW": 68,
+              "frameH": 62,
+              "anchorX": 34,
+              "anchorY": 60
+            },
+            "attack": {
+              "src": "/assets/arkana-approved-unit-art/frames/07_dire_wolf/upgrade_2/attack.png",
+              "frameCount": 6,
+              "frameW": 70,
+              "frameH": 59,
+              "anchorX": 35,
+              "anchorY": 57
+            },
+            "hit": {
+              "src": "/assets/arkana-approved-unit-art/frames/07_dire_wolf/upgrade_2/hit.png",
+              "frameCount": 4,
+              "frameW": 81,
+              "frameH": 58,
+              "anchorX": 40,
+              "anchorY": 56
+            },
+            "defeat": {
+              "src": "/assets/arkana-approved-unit-art/frames/07_dire_wolf/upgrade_2/defeat.png",
+              "frameCount": 5,
+              "frameW": 102,
+              "frameH": 60,
+              "anchorX": 59,
+              "anchorY": 58
+            }
+          }
+        }
+      },
+      "mappedDisplayName": "Dire Wolf"
+    },
+    {
+      "number": "08",
+      "slug": "frost_giant",
+      "unitKey": "08_frost_giant",
+      "name": "Frost Giant",
+      "formCount": 3,
+      "mappedRosterId": "ember_drake",
+      "sourceSheet": "/assets/arkana-approved-unit-art/source-sheets/08_frost_giant.jpg",
+      "forms": {
+        "base": {
+          "panelPath": "/assets/arkana-approved-unit-art/forms/base/08_frost_giant.png",
+          "animations": {
+            "idle": {
+              "src": "/assets/arkana-approved-unit-art/frames/08_frost_giant/base/idle.png",
+              "frameCount": 5,
+              "frameW": 65,
+              "frameH": 72,
+              "anchorX": 32,
+              "anchorY": 70
+            },
+            "walk": {
+              "src": "/assets/arkana-approved-unit-art/frames/08_frost_giant/base/walk.png",
+              "frameCount": 8,
+              "frameW": 48,
+              "frameH": 63,
+              "anchorX": 25,
+              "anchorY": 61
+            },
+            "run": {
+              "src": "/assets/arkana-approved-unit-art/frames/08_frost_giant/base/run.png",
+              "frameCount": 7,
+              "frameW": 95,
+              "frameH": 71,
+              "anchorX": 35,
+              "anchorY": 69
+            },
+            "attack": {
+              "src": "/assets/arkana-approved-unit-art/frames/08_frost_giant/base/attack.png",
+              "frameCount": 7,
+              "frameW": 121,
+              "frameH": 60,
+              "anchorX": 54,
+              "anchorY": 58
+            },
+            "hit": {
+              "src": "/assets/arkana-approved-unit-art/frames/08_frost_giant/base/hit.png",
+              "frameCount": 4,
+              "frameW": 64,
+              "frameH": 60,
+              "anchorX": 32,
+              "anchorY": 58
+            },
+            "defeat": {
+              "src": "/assets/arkana-approved-unit-art/frames/08_frost_giant/base/defeat.png",
+              "frameCount": 5,
+              "frameW": 94,
+              "frameH": 63,
+              "anchorX": 52,
+              "anchorY": 61
+            }
+          }
+        },
+        "upgrade_1": {
+          "panelPath": "/assets/arkana-approved-unit-art/forms/upgrade-1/08_frost_giant.png",
+          "animations": {
+            "idle": {
+              "src": "/assets/arkana-approved-unit-art/frames/08_frost_giant/upgrade_1/idle.png",
+              "frameCount": 5,
+              "frameW": 66,
+              "frameH": 75,
+              "anchorX": 33,
+              "anchorY": 73
+            },
+            "walk": {
+              "src": "/assets/arkana-approved-unit-art/frames/08_frost_giant/upgrade_1/walk.png",
+              "frameCount": 8,
+              "frameW": 49,
+              "frameH": 64,
+              "anchorX": 25,
+              "anchorY": 62
+            },
+            "run": {
+              "src": "/assets/arkana-approved-unit-art/frames/08_frost_giant/upgrade_1/run.png",
+              "frameCount": 7,
+              "frameW": 93,
+              "frameH": 71,
+              "anchorX": 35,
+              "anchorY": 69
+            },
+            "attack": {
+              "src": "/assets/arkana-approved-unit-art/frames/08_frost_giant/upgrade_1/attack.png",
+              "frameCount": 8,
+              "frameW": 74,
+              "frameH": 62,
+              "anchorX": 34,
+              "anchorY": 60
+            },
+            "hit": {
+              "src": "/assets/arkana-approved-unit-art/frames/08_frost_giant/upgrade_1/hit.png",
+              "frameCount": 4,
+              "frameW": 62,
+              "frameH": 61,
+              "anchorX": 31,
+              "anchorY": 59
+            },
+            "defeat": {
+              "src": "/assets/arkana-approved-unit-art/frames/08_frost_giant/upgrade_1/defeat.png",
+              "frameCount": 5,
+              "frameW": 95,
+              "frameH": 62,
+              "anchorX": 53,
+              "anchorY": 60
+            }
+          }
+        },
+        "upgrade_2": {
+          "panelPath": "/assets/arkana-approved-unit-art/forms/upgrade-2/08_frost_giant.png",
+          "animations": {
+            "idle": {
+              "src": "/assets/arkana-approved-unit-art/frames/08_frost_giant/upgrade_2/idle.png",
+              "frameCount": 5,
+              "frameW": 70,
+              "frameH": 76,
+              "anchorX": 35,
+              "anchorY": 74
+            },
+            "walk": {
+              "src": "/assets/arkana-approved-unit-art/frames/08_frost_giant/upgrade_2/walk.png",
+              "frameCount": 8,
+              "frameW": 56,
+              "frameH": 65,
+              "anchorX": 26,
+              "anchorY": 63
+            },
+            "run": {
+              "src": "/assets/arkana-approved-unit-art/frames/08_frost_giant/upgrade_2/run.png",
+              "frameCount": 7,
+              "frameW": 95,
+              "frameH": 71,
+              "anchorX": 35,
+              "anchorY": 69
+            },
+            "attack": {
+              "src": "/assets/arkana-approved-unit-art/frames/08_frost_giant/upgrade_2/attack.png",
+              "frameCount": 8,
+              "frameW": 74,
+              "frameH": 62,
+              "anchorX": 34,
+              "anchorY": 60
+            },
+            "hit": {
+              "src": "/assets/arkana-approved-unit-art/frames/08_frost_giant/upgrade_2/hit.png",
+              "frameCount": 4,
+              "frameW": 63,
+              "frameH": 61,
+              "anchorX": 32,
+              "anchorY": 59
+            },
+            "defeat": {
+              "src": "/assets/arkana-approved-unit-art/frames/08_frost_giant/upgrade_2/defeat.png",
+              "frameCount": 5,
+              "frameW": 97,
+              "frameH": 62,
+              "anchorX": 53,
+              "anchorY": 60
+            }
+          }
+        }
+      },
+      "mappedDisplayName": "Frost Giant"
+    },
+    {
+      "number": "09",
+      "slug": "bone_reaver",
+      "unitKey": "09_bone_reaver",
+      "name": "Bone Reaver",
+      "formCount": 3,
+      "mappedRosterId": "dread_reaver",
+      "sourceSheet": "/assets/arkana-approved-unit-art/source-sheets/09_bone_reaver.jpg",
+      "forms": {
+        "base": {
+          "panelPath": "/assets/arkana-approved-unit-art/forms/base/09_bone_reaver.png",
+          "animations": {
+            "idle": {
+              "src": "/assets/arkana-approved-unit-art/frames/09_bone_reaver/base/idle.png",
+              "frameCount": 5,
+              "frameW": 67,
+              "frameH": 67,
+              "anchorX": 32,
+              "anchorY": 65
+            },
+            "walk": {
+              "src": "/assets/arkana-approved-unit-art/frames/09_bone_reaver/base/walk.png",
+              "frameCount": 8,
+              "frameW": 58,
+              "frameH": 58,
+              "anchorX": 29,
+              "anchorY": 56
+            },
+            "run": {
+              "src": "/assets/arkana-approved-unit-art/frames/09_bone_reaver/base/run.png",
+              "frameCount": 7,
+              "frameW": 67,
+              "frameH": 63,
+              "anchorX": 33,
+              "anchorY": 61
+            },
+            "attack": {
+              "src": "/assets/arkana-approved-unit-art/frames/09_bone_reaver/base/attack.png",
+              "frameCount": 7,
+              "frameW": 104,
+              "frameH": 66,
+              "anchorX": 42,
+              "anchorY": 64
+            },
+            "hit": {
+              "src": "/assets/arkana-approved-unit-art/frames/09_bone_reaver/base/hit.png",
+              "frameCount": 4,
+              "frameW": 65,
+              "frameH": 58,
+              "anchorX": 32,
+              "anchorY": 56
+            },
+            "defeat": {
+              "src": "/assets/arkana-approved-unit-art/frames/09_bone_reaver/base/defeat.png",
+              "frameCount": 5,
+              "frameW": 101,
+              "frameH": 59,
+              "anchorX": 55,
+              "anchorY": 57
+            }
+          }
+        },
+        "upgrade_1": {
+          "panelPath": "/assets/arkana-approved-unit-art/forms/upgrade-1/09_bone_reaver.png",
+          "animations": {
+            "idle": {
+              "src": "/assets/arkana-approved-unit-art/frames/09_bone_reaver/upgrade_1/idle.png",
+              "frameCount": 5,
+              "frameW": 71,
+              "frameH": 66,
+              "anchorX": 35,
+              "anchorY": 64
+            },
+            "walk": {
+              "src": "/assets/arkana-approved-unit-art/frames/09_bone_reaver/upgrade_1/walk.png",
+              "frameCount": 8,
+              "frameW": 62,
+              "frameH": 58,
+              "anchorX": 31,
+              "anchorY": 56
+            },
+            "run": {
+              "src": "/assets/arkana-approved-unit-art/frames/09_bone_reaver/upgrade_1/run.png",
+              "frameCount": 7,
+              "frameW": 72,
+              "frameH": 63,
+              "anchorX": 36,
+              "anchorY": 61
+            },
+            "attack": {
+              "src": "/assets/arkana-approved-unit-art/frames/09_bone_reaver/upgrade_1/attack.png",
+              "frameCount": 7,
+              "frameW": 105,
+              "frameH": 65,
+              "anchorX": 43,
+              "anchorY": 63
+            },
+            "hit": {
+              "src": "/assets/arkana-approved-unit-art/frames/09_bone_reaver/upgrade_1/hit.png",
+              "frameCount": 4,
+              "frameW": 65,
+              "frameH": 58,
+              "anchorX": 32,
+              "anchorY": 56
+            },
+            "defeat": {
+              "src": "/assets/arkana-approved-unit-art/frames/09_bone_reaver/upgrade_1/defeat.png",
+              "frameCount": 5,
+              "frameW": 102,
+              "frameH": 59,
+              "anchorX": 56,
+              "anchorY": 57
+            }
+          }
+        },
+        "upgrade_2": {
+          "panelPath": "/assets/arkana-approved-unit-art/forms/upgrade-2/09_bone_reaver.png",
+          "animations": {
+            "idle": {
+              "src": "/assets/arkana-approved-unit-art/frames/09_bone_reaver/upgrade_2/idle.png",
+              "frameCount": 5,
+              "frameW": 71,
+              "frameH": 66,
+              "anchorX": 35,
+              "anchorY": 64
+            },
+            "walk": {
+              "src": "/assets/arkana-approved-unit-art/frames/09_bone_reaver/upgrade_2/walk.png",
+              "frameCount": 8,
+              "frameW": 63,
+              "frameH": 58,
+              "anchorX": 31,
+              "anchorY": 56
+            },
+            "run": {
+              "src": "/assets/arkana-approved-unit-art/frames/09_bone_reaver/upgrade_2/run.png",
+              "frameCount": 7,
+              "frameW": 70,
+              "frameH": 63,
+              "anchorX": 34,
+              "anchorY": 61
+            },
+            "attack": {
+              "src": "/assets/arkana-approved-unit-art/frames/09_bone_reaver/upgrade_2/attack.png",
+              "frameCount": 7,
+              "frameW": 101,
+              "frameH": 64,
+              "anchorX": 41,
+              "anchorY": 62
+            },
+            "hit": {
+              "src": "/assets/arkana-approved-unit-art/frames/09_bone_reaver/upgrade_2/hit.png",
+              "frameCount": 4,
+              "frameW": 65,
+              "frameH": 58,
+              "anchorX": 32,
+              "anchorY": 56
+            },
+            "defeat": {
+              "src": "/assets/arkana-approved-unit-art/frames/09_bone_reaver/upgrade_2/defeat.png",
+              "frameCount": 5,
+              "frameW": 102,
+              "frameH": 59,
+              "anchorX": 57,
+              "anchorY": 57
+            }
+          }
+        }
+      },
+      "mappedDisplayName": "Bone Reaver"
+    },
+    {
+      "number": "10",
+      "slug": "shadow_assassin_10",
+      "unitKey": "10_shadow_assassin_10",
+      "name": "Shadow Assassin (Unit 10)",
+      "formCount": 3,
+      "mappedRosterId": "pulse_drone",
+      "sourceSheet": "/assets/arkana-approved-unit-art/source-sheets/10_shadow_assassin_10.jpg",
+      "forms": {
+        "base": {
+          "panelPath": "/assets/arkana-approved-unit-art/forms/base/10_shadow_assassin_10.png",
+          "animations": {
+            "idle": {
+              "src": "/assets/arkana-approved-unit-art/frames/10_shadow_assassin_10/base/idle.png",
+              "frameCount": 5,
+              "frameW": 64,
+              "frameH": 68,
+              "anchorX": 33,
+              "anchorY": 66
+            },
+            "walk": {
+              "src": "/assets/arkana-approved-unit-art/frames/10_shadow_assassin_10/base/walk.png",
+              "frameCount": 8,
+              "frameW": 54,
+              "frameH": 58,
+              "anchorX": 28,
+              "anchorY": 56
+            },
+            "run": {
+              "src": "/assets/arkana-approved-unit-art/frames/10_shadow_assassin_10/base/run.png",
+              "frameCount": 7,
+              "frameW": 91,
+              "frameH": 63,
+              "anchorX": 34,
+              "anchorY": 61
+            },
+            "attack": {
+              "src": "/assets/arkana-approved-unit-art/frames/10_shadow_assassin_10/base/attack.png",
+              "frameCount": 6,
+              "frameW": 114,
+              "frameH": 55,
+              "anchorX": 39,
+              "anchorY": 53
+            },
+            "hit": {
+              "src": "/assets/arkana-approved-unit-art/frames/10_shadow_assassin_10/base/hit.png",
+              "frameCount": 4,
+              "frameW": 64,
+              "frameH": 57,
+              "anchorX": 33,
+              "anchorY": 55
+            },
+            "defeat": {
+              "src": "/assets/arkana-approved-unit-art/frames/10_shadow_assassin_10/base/defeat.png",
+              "frameCount": 5,
+              "frameW": 95,
+              "frameH": 59,
+              "anchorX": 51,
+              "anchorY": 57
+            }
+          }
+        },
+        "upgrade_1": {
+          "panelPath": "/assets/arkana-approved-unit-art/forms/upgrade-1/10_shadow_assassin_10.png",
+          "animations": {
+            "idle": {
+              "src": "/assets/arkana-approved-unit-art/frames/10_shadow_assassin_10/upgrade_1/idle.png",
+              "frameCount": 5,
+              "frameW": 65,
+              "frameH": 68,
+              "anchorX": 34,
+              "anchorY": 66
+            },
+            "walk": {
+              "src": "/assets/arkana-approved-unit-art/frames/10_shadow_assassin_10/upgrade_1/walk.png",
+              "frameCount": 8,
+              "frameW": 54,
+              "frameH": 58,
+              "anchorX": 28,
+              "anchorY": 56
+            },
+            "run": {
+              "src": "/assets/arkana-approved-unit-art/frames/10_shadow_assassin_10/upgrade_1/run.png",
+              "frameCount": 7,
+              "frameW": 69,
+              "frameH": 63,
+              "anchorX": 33,
+              "anchorY": 61
+            },
+            "attack": {
+              "src": "/assets/arkana-approved-unit-art/frames/10_shadow_assassin_10/upgrade_1/attack.png",
+              "frameCount": 6,
+              "frameW": 112,
+              "frameH": 55,
+              "anchorX": 40,
+              "anchorY": 53
+            },
+            "hit": {
+              "src": "/assets/arkana-approved-unit-art/frames/10_shadow_assassin_10/upgrade_1/hit.png",
+              "frameCount": 4,
+              "frameW": 63,
+              "frameH": 57,
+              "anchorX": 32,
+              "anchorY": 55
+            },
+            "defeat": {
+              "src": "/assets/arkana-approved-unit-art/frames/10_shadow_assassin_10/upgrade_1/defeat.png",
+              "frameCount": 5,
+              "frameW": 97,
+              "frameH": 59,
+              "anchorX": 52,
+              "anchorY": 57
+            }
+          }
+        },
+        "upgrade_2": {
+          "panelPath": "/assets/arkana-approved-unit-art/forms/upgrade-2/10_shadow_assassin_10.png",
+          "animations": {
+            "idle": {
+              "src": "/assets/arkana-approved-unit-art/frames/10_shadow_assassin_10/upgrade_2/idle.png",
+              "frameCount": 5,
+              "frameW": 64,
+              "frameH": 69,
+              "anchorX": 33,
+              "anchorY": 67
+            },
+            "walk": {
+              "src": "/assets/arkana-approved-unit-art/frames/10_shadow_assassin_10/upgrade_2/walk.png",
+              "frameCount": 8,
+              "frameW": 55,
+              "frameH": 58,
+              "anchorX": 28,
+              "anchorY": 56
+            },
+            "run": {
+              "src": "/assets/arkana-approved-unit-art/frames/10_shadow_assassin_10/upgrade_2/run.png",
+              "frameCount": 7,
+              "frameW": 67,
+              "frameH": 63,
+              "anchorX": 32,
+              "anchorY": 61
+            },
+            "attack": {
+              "src": "/assets/arkana-approved-unit-art/frames/10_shadow_assassin_10/upgrade_2/attack.png",
+              "frameCount": 6,
+              "frameW": 91,
+              "frameH": 60,
+              "anchorX": 42,
+              "anchorY": 58
+            },
+            "hit": {
+              "src": "/assets/arkana-approved-unit-art/frames/10_shadow_assassin_10/upgrade_2/hit.png",
+              "frameCount": 4,
+              "frameW": 64,
+              "frameH": 58,
+              "anchorX": 33,
+              "anchorY": 56
+            },
+            "defeat": {
+              "src": "/assets/arkana-approved-unit-art/frames/10_shadow_assassin_10/upgrade_2/defeat.png",
+              "frameCount": 5,
+              "frameW": 99,
+              "frameH": 59,
+              "anchorX": 54,
+              "anchorY": 57
+            }
+          }
+        }
+      },
+      "mappedDisplayName": "Nightblade Assassin"
+    },
+    {
+      "number": "11",
+      "slug": "orc_warrior",
+      "unitKey": "11_orc_warrior",
+      "name": "Orc Warrior",
+      "formCount": 3,
+      "mappedRosterId": "stoneguard",
+      "sourceSheet": "/assets/arkana-approved-unit-art/source-sheets/11_orc_warrior.jpg",
+      "forms": {
+        "base": {
+          "panelPath": "/assets/arkana-approved-unit-art/forms/base/11_orc_warrior.png",
+          "animations": {
+            "idle": {
+              "src": "/assets/arkana-approved-unit-art/frames/11_orc_warrior/base/idle.png",
+              "frameCount": 5,
+              "frameW": 65,
+              "frameH": 70,
+              "anchorX": 35,
+              "anchorY": 68
+            },
+            "walk": {
+              "src": "/assets/arkana-approved-unit-art/frames/11_orc_warrior/base/walk.png",
+              "frameCount": 8,
+              "frameW": 54,
+              "frameH": 57,
+              "anchorX": 28,
+              "anchorY": 55
+            },
+            "run": {
+              "src": "/assets/arkana-approved-unit-art/frames/11_orc_warrior/base/run.png",
+              "frameCount": 7,
+              "frameW": 93,
+              "frameH": 65,
+              "anchorX": 35,
+              "anchorY": 63
+            },
+            "attack": {
+              "src": "/assets/arkana-approved-unit-art/frames/11_orc_warrior/base/attack.png",
+              "frameCount": 7,
+              "frameW": 90,
+              "frameH": 65,
+              "anchorX": 38,
+              "anchorY": 63
+            },
+            "hit": {
+              "src": "/assets/arkana-approved-unit-art/frames/11_orc_warrior/base/hit.png",
+              "frameCount": 4,
+              "frameW": 64,
+              "frameH": 58,
+              "anchorX": 33,
+              "anchorY": 56
+            },
+            "defeat": {
+              "src": "/assets/arkana-approved-unit-art/frames/11_orc_warrior/base/defeat.png",
+              "frameCount": 5,
+              "frameW": 99,
+              "frameH": 57,
+              "anchorX": 56,
+              "anchorY": 55
+            }
+          }
+        },
+        "upgrade_1": {
+          "panelPath": "/assets/arkana-approved-unit-art/forms/upgrade-1/11_orc_warrior.png",
+          "animations": {
+            "idle": {
+              "src": "/assets/arkana-approved-unit-art/frames/11_orc_warrior/upgrade_1/idle.png",
+              "frameCount": 5,
+              "frameW": 66,
+              "frameH": 70,
+              "anchorX": 35,
+              "anchorY": 68
+            },
+            "walk": {
+              "src": "/assets/arkana-approved-unit-art/frames/11_orc_warrior/upgrade_1/walk.png",
+              "frameCount": 8,
+              "frameW": 55,
+              "frameH": 57,
+              "anchorX": 29,
+              "anchorY": 55
+            },
+            "run": {
+              "src": "/assets/arkana-approved-unit-art/frames/11_orc_warrior/upgrade_1/run.png",
+              "frameCount": 7,
+              "frameW": 98,
+              "frameH": 65,
+              "anchorX": 36,
+              "anchorY": 63
+            },
+            "attack": {
+              "src": "/assets/arkana-approved-unit-art/frames/11_orc_warrior/upgrade_1/attack.png",
+              "frameCount": 7,
+              "frameW": 88,
+              "frameH": 65,
+              "anchorX": 37,
+              "anchorY": 63
+            },
+            "hit": {
+              "src": "/assets/arkana-approved-unit-art/frames/11_orc_warrior/upgrade_1/hit.png",
+              "frameCount": 4,
+              "frameW": 64,
+              "frameH": 58,
+              "anchorX": 33,
+              "anchorY": 56
+            },
+            "defeat": {
+              "src": "/assets/arkana-approved-unit-art/frames/11_orc_warrior/upgrade_1/defeat.png",
+              "frameCount": 5,
+              "frameW": 101,
+              "frameH": 58,
+              "anchorX": 56,
+              "anchorY": 56
+            }
+          }
+        },
+        "upgrade_2": {
+          "panelPath": "/assets/arkana-approved-unit-art/forms/upgrade-2/11_orc_warrior.png",
+          "animations": {
+            "idle": {
+              "src": "/assets/arkana-approved-unit-art/frames/11_orc_warrior/upgrade_2/idle.png",
+              "frameCount": 5,
+              "frameW": 71,
+              "frameH": 71,
+              "anchorX": 37,
+              "anchorY": 69
+            },
+            "walk": {
+              "src": "/assets/arkana-approved-unit-art/frames/11_orc_warrior/upgrade_2/walk.png",
+              "frameCount": 8,
+              "frameW": 56,
+              "frameH": 57,
+              "anchorX": 29,
+              "anchorY": 55
+            },
+            "run": {
+              "src": "/assets/arkana-approved-unit-art/frames/11_orc_warrior/upgrade_2/run.png",
+              "frameCount": 7,
+              "frameW": 94,
+              "frameH": 65,
+              "anchorX": 35,
+              "anchorY": 63
+            },
+            "attack": {
+              "src": "/assets/arkana-approved-unit-art/frames/11_orc_warrior/upgrade_2/attack.png",
+              "frameCount": 7,
+              "frameW": 95,
+              "frameH": 66,
+              "anchorX": 45,
+              "anchorY": 64
+            },
+            "hit": {
+              "src": "/assets/arkana-approved-unit-art/frames/11_orc_warrior/upgrade_2/hit.png",
+              "frameCount": 4,
+              "frameW": 66,
+              "frameH": 58,
+              "anchorX": 34,
+              "anchorY": 56
+            },
+            "defeat": {
+              "src": "/assets/arkana-approved-unit-art/frames/11_orc_warrior/upgrade_2/defeat.png",
+              "frameCount": 5,
+              "frameW": 103,
+              "frameH": 59,
+              "anchorX": 58,
+              "anchorY": 57
+            }
+          }
+        }
+      },
+      "mappedDisplayName": "Orc Warrior"
+    },
+    {
+      "number": "12",
+      "slug": "ogre_brute",
+      "unitKey": "12_ogre_brute",
+      "name": "Ogre Brute",
+      "formCount": 3,
+      "mappedRosterId": "obsidian_brute",
+      "sourceSheet": "/assets/arkana-approved-unit-art/source-sheets/12_ogre_brute.jpg",
+      "forms": {
+        "base": {
+          "panelPath": "/assets/arkana-approved-unit-art/forms/base/12_ogre_brute.png",
+          "animations": {
+            "idle": {
+              "src": "/assets/arkana-approved-unit-art/frames/12_ogre_brute/base/idle.png",
+              "frameCount": 5,
+              "frameW": 68,
+              "frameH": 71,
+              "anchorX": 34,
+              "anchorY": 69
+            },
+            "walk": {
+              "src": "/assets/arkana-approved-unit-art/frames/12_ogre_brute/base/walk.png",
+              "frameCount": 8,
+              "frameW": 52,
+              "frameH": 60,
+              "anchorX": 27,
+              "anchorY": 58
+            },
+            "run": {
+              "src": "/assets/arkana-approved-unit-art/frames/12_ogre_brute/base/run.png",
+              "frameCount": 7,
+              "frameW": 93,
+              "frameH": 67,
+              "anchorX": 35,
+              "anchorY": 65
+            },
+            "attack": {
+              "src": "/assets/arkana-approved-unit-art/frames/12_ogre_brute/base/attack.png",
+              "frameCount": 6,
+              "frameW": 149,
+              "frameH": 75,
+              "anchorX": 70,
+              "anchorY": 73
+            },
+            "hit": {
+              "src": "/assets/arkana-approved-unit-art/frames/12_ogre_brute/base/hit.png",
+              "frameCount": 4,
+              "frameW": 65,
+              "frameH": 59,
+              "anchorX": 32,
+              "anchorY": 57
+            },
+            "defeat": {
+              "src": "/assets/arkana-approved-unit-art/frames/12_ogre_brute/base/defeat.png",
+              "frameCount": 5,
+              "frameW": 101,
+              "frameH": 62,
+              "anchorX": 54,
+              "anchorY": 60
+            }
+          }
+        },
+        "upgrade_1": {
+          "panelPath": "/assets/arkana-approved-unit-art/forms/upgrade-1/12_ogre_brute.png",
+          "animations": {
+            "idle": {
+              "src": "/assets/arkana-approved-unit-art/frames/12_ogre_brute/upgrade_1/idle.png",
+              "frameCount": 5,
+              "frameW": 70,
+              "frameH": 72,
+              "anchorX": 36,
+              "anchorY": 70
+            },
+            "walk": {
+              "src": "/assets/arkana-approved-unit-art/frames/12_ogre_brute/upgrade_1/walk.png",
+              "frameCount": 8,
+              "frameW": 56,
+              "frameH": 60,
+              "anchorX": 29,
+              "anchorY": 58
+            },
+            "run": {
+              "src": "/assets/arkana-approved-unit-art/frames/12_ogre_brute/upgrade_1/run.png",
+              "frameCount": 7,
+              "frameW": 93,
+              "frameH": 66,
+              "anchorX": 35,
+              "anchorY": 64
+            },
+            "attack": {
+              "src": "/assets/arkana-approved-unit-art/frames/12_ogre_brute/upgrade_1/attack.png",
+              "frameCount": 6,
+              "frameW": 148,
+              "frameH": 75,
+              "anchorX": 70,
+              "anchorY": 73
+            },
+            "hit": {
+              "src": "/assets/arkana-approved-unit-art/frames/12_ogre_brute/upgrade_1/hit.png",
+              "frameCount": 3,
+              "frameW": 81,
+              "frameH": 66,
+              "anchorX": 45,
+              "anchorY": 64
+            },
+            "defeat": {
+              "src": "/assets/arkana-approved-unit-art/frames/12_ogre_brute/upgrade_1/defeat.png",
+              "frameCount": 5,
+              "frameW": 102,
+              "frameH": 61,
+              "anchorX": 55,
+              "anchorY": 59
+            }
+          }
+        },
+        "upgrade_2": {
+          "panelPath": "/assets/arkana-approved-unit-art/forms/upgrade-2/12_ogre_brute.png",
+          "animations": {
+            "idle": {
+              "src": "/assets/arkana-approved-unit-art/frames/12_ogre_brute/upgrade_2/idle.png",
+              "frameCount": 5,
+              "frameW": 72,
+              "frameH": 72,
+              "anchorX": 36,
+              "anchorY": 70
+            },
+            "walk": {
+              "src": "/assets/arkana-approved-unit-art/frames/12_ogre_brute/upgrade_2/walk.png",
+              "frameCount": 8,
+              "frameW": 58,
+              "frameH": 61,
+              "anchorX": 30,
+              "anchorY": 59
+            },
+            "run": {
+              "src": "/assets/arkana-approved-unit-art/frames/12_ogre_brute/upgrade_2/run.png",
+              "frameCount": 7,
+              "frameW": 96,
+              "frameH": 67,
+              "anchorX": 36,
+              "anchorY": 65
+            },
+            "attack": {
+              "src": "/assets/arkana-approved-unit-art/frames/12_ogre_brute/upgrade_2/attack.png",
+              "frameCount": 6,
+              "frameW": 149,
+              "frameH": 75,
+              "anchorX": 70,
+              "anchorY": 73
+            },
+            "hit": {
+              "src": "/assets/arkana-approved-unit-art/frames/12_ogre_brute/upgrade_2/hit.png",
+              "frameCount": 4,
+              "frameW": 68,
+              "frameH": 60,
+              "anchorX": 34,
+              "anchorY": 58
+            },
+            "defeat": {
+              "src": "/assets/arkana-approved-unit-art/frames/12_ogre_brute/upgrade_2/defeat.png",
+              "frameCount": 5,
+              "frameW": 103,
+              "frameH": 63,
+              "anchorX": 56,
+              "anchorY": 61
+            }
+          }
+        }
+      },
+      "mappedDisplayName": "Ogre Brute"
+    },
+    {
+      "number": "13",
+      "slug": "ice_mage",
+      "unitKey": "13_ice_mage",
+      "name": "Ice Mage",
+      "formCount": 3,
+      "mappedRosterId": "rail_vanguard",
+      "sourceSheet": "/assets/arkana-approved-unit-art/source-sheets/13_ice_mage.jpg",
+      "forms": {
+        "base": {
+          "panelPath": "/assets/arkana-approved-unit-art/forms/base/13_ice_mage.png",
+          "animations": {
+            "idle": {
+              "src": "/assets/arkana-approved-unit-art/frames/13_ice_mage/base/idle.png",
+              "frameCount": 5,
+              "frameW": 62,
+              "frameH": 66,
+              "anchorX": 32,
+              "anchorY": 64
+            },
+            "walk": {
+              "src": "/assets/arkana-approved-unit-art/frames/13_ice_mage/base/walk.png",
+              "frameCount": 8,
+              "frameW": 50,
+              "frameH": 59,
+              "anchorX": 28,
+              "anchorY": 57
+            },
+            "run": {
+              "src": "/assets/arkana-approved-unit-art/frames/13_ice_mage/base/run.png",
+              "frameCount": 7,
+              "frameW": 71,
+              "frameH": 66,
+              "anchorX": 34,
+              "anchorY": 64
+            },
+            "attack": {
+              "src": "/assets/arkana-approved-unit-art/frames/13_ice_mage/base/attack.png",
+              "frameCount": 7,
+              "frameW": 65,
+              "frameH": 61,
+              "anchorX": 33,
+              "anchorY": 59
+            },
+            "hit": {
+              "src": "/assets/arkana-approved-unit-art/frames/13_ice_mage/base/hit.png",
+              "frameCount": 4,
+              "frameW": 62,
+              "frameH": 57,
+              "anchorX": 33,
+              "anchorY": 55
+            },
+            "defeat": {
+              "src": "/assets/arkana-approved-unit-art/frames/13_ice_mage/base/defeat.png",
+              "frameCount": 5,
+              "frameW": 92,
+              "frameH": 58,
+              "anchorX": 46,
+              "anchorY": 56
+            }
+          }
+        },
+        "upgrade_1": {
+          "panelPath": "/assets/arkana-approved-unit-art/forms/upgrade-1/13_ice_mage.png",
+          "animations": {
+            "idle": {
+              "src": "/assets/arkana-approved-unit-art/frames/13_ice_mage/upgrade_1/idle.png",
+              "frameCount": 5,
+              "frameW": 63,
+              "frameH": 65,
+              "anchorX": 32,
+              "anchorY": 63
+            },
+            "walk": {
+              "src": "/assets/arkana-approved-unit-art/frames/13_ice_mage/upgrade_1/walk.png",
+              "frameCount": 8,
+              "frameW": 51,
+              "frameH": 59,
+              "anchorX": 28,
+              "anchorY": 57
+            },
+            "run": {
+              "src": "/assets/arkana-approved-unit-art/frames/13_ice_mage/upgrade_1/run.png",
+              "frameCount": 7,
+              "frameW": 74,
+              "frameH": 66,
+              "anchorX": 34,
+              "anchorY": 64
+            },
+            "attack": {
+              "src": "/assets/arkana-approved-unit-art/frames/13_ice_mage/upgrade_1/attack.png",
+              "frameCount": 7,
+              "frameW": 60,
+              "frameH": 62,
+              "anchorX": 31,
+              "anchorY": 60
+            },
+            "hit": {
+              "src": "/assets/arkana-approved-unit-art/frames/13_ice_mage/upgrade_1/hit.png",
+              "frameCount": 4,
+              "frameW": 61,
+              "frameH": 56,
+              "anchorX": 33,
+              "anchorY": 54
+            },
+            "defeat": {
+              "src": "/assets/arkana-approved-unit-art/frames/13_ice_mage/upgrade_1/defeat.png",
+              "frameCount": 5,
+              "frameW": 97,
+              "frameH": 57,
+              "anchorX": 51,
+              "anchorY": 55
+            }
+          }
+        },
+        "upgrade_2": {
+          "panelPath": "/assets/arkana-approved-unit-art/forms/upgrade-2/13_ice_mage.png",
+          "animations": {
+            "idle": {
+              "src": "/assets/arkana-approved-unit-art/frames/13_ice_mage/upgrade_2/idle.png",
+              "frameCount": 5,
+              "frameW": 64,
+              "frameH": 67,
+              "anchorX": 33,
+              "anchorY": 65
+            },
+            "walk": {
+              "src": "/assets/arkana-approved-unit-art/frames/13_ice_mage/upgrade_2/walk.png",
+              "frameCount": 8,
+              "frameW": 52,
+              "frameH": 60,
+              "anchorX": 29,
+              "anchorY": 58
+            },
+            "run": {
+              "src": "/assets/arkana-approved-unit-art/frames/13_ice_mage/upgrade_2/run.png",
+              "frameCount": 7,
+              "frameW": 71,
+              "frameH": 67,
+              "anchorX": 35,
+              "anchorY": 65
+            },
+            "attack": {
+              "src": "/assets/arkana-approved-unit-art/frames/13_ice_mage/upgrade_2/attack.png",
+              "frameCount": 7,
+              "frameW": 61,
+              "frameH": 64,
+              "anchorX": 32,
+              "anchorY": 62
+            },
+            "hit": {
+              "src": "/assets/arkana-approved-unit-art/frames/13_ice_mage/upgrade_2/hit.png",
+              "frameCount": 4,
+              "frameW": 61,
+              "frameH": 57,
+              "anchorX": 32,
+              "anchorY": 55
+            },
+            "defeat": {
+              "src": "/assets/arkana-approved-unit-art/frames/13_ice_mage/upgrade_2/defeat.png",
+              "frameCount": 5,
+              "frameW": 99,
+              "frameH": 57,
+              "anchorX": 52,
+              "anchorY": 55
+            }
+          }
+        }
+      },
+      "mappedDisplayName": "Ice Mage"
+    },
+    {
+      "number": "14",
+      "slug": "frost_wolf",
+      "unitKey": "14_frost_wolf",
+      "name": "Frost Wolf",
+      "formCount": 3,
+      "mappedRosterId": "frost_wolf",
+      "sourceSheet": "/assets/arkana-approved-unit-art/source-sheets/14_frost_wolf.jpg",
+      "forms": {
+        "base": {
+          "panelPath": "/assets/arkana-approved-unit-art/forms/base/14_frost_wolf.png",
+          "animations": {
+            "idle": {
+              "src": "/assets/arkana-approved-unit-art/frames/14_frost_wolf/base/idle.png",
+              "frameCount": 5,
+              "frameW": 79,
+              "frameH": 57,
+              "anchorX": 42,
+              "anchorY": 55
+            },
+            "walk": {
+              "src": "/assets/arkana-approved-unit-art/frames/14_frost_wolf/base/walk.png",
+              "frameCount": 8,
+              "frameW": 58,
+              "frameH": 51,
+              "anchorX": 30,
+              "anchorY": 49
+            },
+            "run": {
+              "src": "/assets/arkana-approved-unit-art/frames/14_frost_wolf/base/run.png",
+              "frameCount": 7,
+              "frameW": 96,
+              "frameH": 63,
+              "anchorX": 36,
+              "anchorY": 61
+            },
+            "attack": {
+              "src": "/assets/arkana-approved-unit-art/frames/14_frost_wolf/base/attack.png",
+              "frameCount": 7,
+              "frameW": 83,
+              "frameH": 69,
+              "anchorX": 36,
+              "anchorY": 67
+            },
+            "hit": {
+              "src": "/assets/arkana-approved-unit-art/frames/14_frost_wolf/base/hit.png",
+              "frameCount": 4,
+              "frameW": 74,
+              "frameH": 53,
+              "anchorX": 37,
+              "anchorY": 51
+            },
+            "defeat": {
+              "src": "/assets/arkana-approved-unit-art/frames/14_frost_wolf/base/defeat.png",
+              "frameCount": 5,
+              "frameW": 90,
+              "frameH": 52,
+              "anchorX": 47,
+              "anchorY": 50
+            }
+          }
+        },
+        "upgrade_1": {
+          "panelPath": "/assets/arkana-approved-unit-art/forms/upgrade-1/14_frost_wolf.png",
+          "animations": {
+            "idle": {
+              "src": "/assets/arkana-approved-unit-art/frames/14_frost_wolf/upgrade_1/idle.png",
+              "frameCount": 5,
+              "frameW": 79,
+              "frameH": 59,
+              "anchorX": 42,
+              "anchorY": 57
+            },
+            "walk": {
+              "src": "/assets/arkana-approved-unit-art/frames/14_frost_wolf/upgrade_1/walk.png",
+              "frameCount": 8,
+              "frameW": 60,
+              "frameH": 53,
+              "anchorX": 31,
+              "anchorY": 51
+            },
+            "run": {
+              "src": "/assets/arkana-approved-unit-art/frames/14_frost_wolf/upgrade_1/run.png",
+              "frameCount": 7,
+              "frameW": 98,
+              "frameH": 64,
+              "anchorX": 35,
+              "anchorY": 62
+            },
+            "attack": {
+              "src": "/assets/arkana-approved-unit-art/frames/14_frost_wolf/upgrade_1/attack.png",
+              "frameCount": 7,
+              "frameW": 81,
+              "frameH": 69,
+              "anchorX": 35,
+              "anchorY": 67
+            },
+            "hit": {
+              "src": "/assets/arkana-approved-unit-art/frames/14_frost_wolf/upgrade_1/hit.png",
+              "frameCount": 3,
+              "frameW": 85,
+              "frameH": 61,
+              "anchorX": 43,
+              "anchorY": 59
+            },
+            "defeat": {
+              "src": "/assets/arkana-approved-unit-art/frames/14_frost_wolf/upgrade_1/defeat.png",
+              "frameCount": 5,
+              "frameW": 93,
+              "frameH": 53,
+              "anchorX": 49,
+              "anchorY": 51
+            }
+          }
+        },
+        "upgrade_2": {
+          "panelPath": "/assets/arkana-approved-unit-art/forms/upgrade-2/14_frost_wolf.png",
+          "animations": {
+            "idle": {
+              "src": "/assets/arkana-approved-unit-art/frames/14_frost_wolf/upgrade_2/idle.png",
+              "frameCount": 5,
+              "frameW": 80,
+              "frameH": 62,
+              "anchorX": 42,
+              "anchorY": 60
+            },
+            "walk": {
+              "src": "/assets/arkana-approved-unit-art/frames/14_frost_wolf/upgrade_2/walk.png",
+              "frameCount": 8,
+              "frameW": 60,
+              "frameH": 55,
+              "anchorX": 31,
+              "anchorY": 53
+            },
+            "run": {
+              "src": "/assets/arkana-approved-unit-art/frames/14_frost_wolf/upgrade_2/run.png",
+              "frameCount": 7,
+              "frameW": 96,
+              "frameH": 65,
+              "anchorX": 35,
+              "anchorY": 63
+            },
+            "attack": {
+              "src": "/assets/arkana-approved-unit-art/frames/14_frost_wolf/upgrade_2/attack.png",
+              "frameCount": 7,
+              "frameW": 77,
+              "frameH": 68,
+              "anchorX": 37,
+              "anchorY": 66
+            },
+            "hit": {
+              "src": "/assets/arkana-approved-unit-art/frames/14_frost_wolf/upgrade_2/hit.png",
+              "frameCount": 3,
+              "frameW": 86,
+              "frameH": 63,
+              "anchorX": 44,
+              "anchorY": 61
+            },
+            "defeat": {
+              "src": "/assets/arkana-approved-unit-art/frames/14_frost_wolf/upgrade_2/defeat.png",
+              "frameCount": 5,
+              "frameW": 98,
+              "frameH": 58,
+              "anchorX": 53,
+              "anchorY": 56
+            }
+          }
+        }
+      },
+      "mappedDisplayName": "Frost Wolf"
+    },
+    {
+      "number": "15",
+      "slug": "dark_paladin",
+      "unitKey": "15_dark_paladin",
+      "name": "Dark Paladin",
+      "formCount": 3,
+      "mappedRosterId": "sunblade",
+      "sourceSheet": "/assets/arkana-approved-unit-art/source-sheets/15_dark_paladin.jpg",
+      "forms": {
+        "base": {
+          "panelPath": "/assets/arkana-approved-unit-art/forms/base/15_dark_paladin.png",
+          "animations": {
+            "idle": {
+              "src": "/assets/arkana-approved-unit-art/frames/15_dark_paladin/base/idle.png",
+              "frameCount": 5,
+              "frameW": 65,
+              "frameH": 66,
+              "anchorX": 34,
+              "anchorY": 64
+            },
+            "walk": {
+              "src": "/assets/arkana-approved-unit-art/frames/15_dark_paladin/base/walk.png",
+              "frameCount": 8,
+              "frameW": 52,
+              "frameH": 58,
+              "anchorX": 29,
+              "anchorY": 56
+            },
+            "run": {
+              "src": "/assets/arkana-approved-unit-art/frames/15_dark_paladin/base/run.png",
+              "frameCount": 7,
+              "frameW": 87,
+              "frameH": 62,
+              "anchorX": 35,
+              "anchorY": 60
+            },
+            "attack": {
+              "src": "/assets/arkana-approved-unit-art/frames/15_dark_paladin/base/attack.png",
+              "frameCount": 6,
+              "frameW": 100,
+              "frameH": 65,
+              "anchorX": 49,
+              "anchorY": 63
+            },
+            "special": {
+              "src": "/assets/arkana-approved-unit-art/frames/15_dark_paladin/base/special.png",
+              "frameCount": 4,
+              "frameW": 84,
+              "frameH": 82,
+              "anchorX": 42,
+              "anchorY": 80
+            },
+            "hit": {
+              "src": "/assets/arkana-approved-unit-art/frames/15_dark_paladin/base/hit.png",
+              "frameCount": 4,
+              "frameW": 59,
+              "frameH": 53,
+              "anchorX": 32,
+              "anchorY": 51
+            },
+            "defeat": {
+              "src": "/assets/arkana-approved-unit-art/frames/15_dark_paladin/base/defeat.png",
+              "frameCount": 5,
+              "frameW": 110,
+              "frameH": 62,
+              "anchorX": 56,
+              "anchorY": 60
+            }
+          }
+        },
+        "upgrade_1": {
+          "panelPath": "/assets/arkana-approved-unit-art/forms/upgrade-1/15_dark_paladin.png",
+          "animations": {
+            "idle": {
+              "src": "/assets/arkana-approved-unit-art/frames/15_dark_paladin/upgrade_1/idle.png",
+              "frameCount": 5,
+              "frameW": 69,
+              "frameH": 70,
+              "anchorX": 35,
+              "anchorY": 68
+            },
+            "walk": {
+              "src": "/assets/arkana-approved-unit-art/frames/15_dark_paladin/upgrade_1/walk.png",
+              "frameCount": 8,
+              "frameW": 57,
+              "frameH": 58,
+              "anchorX": 31,
+              "anchorY": 56
+            },
+            "run": {
+              "src": "/assets/arkana-approved-unit-art/frames/15_dark_paladin/upgrade_1/run.png",
+              "frameCount": 7,
+              "frameW": 91,
+              "frameH": 64,
+              "anchorX": 36,
+              "anchorY": 62
+            },
+            "attack": {
+              "src": "/assets/arkana-approved-unit-art/frames/15_dark_paladin/upgrade_1/attack.png",
+              "frameCount": 7,
+              "frameW": 60,
+              "frameH": 70,
+              "anchorX": 31,
+              "anchorY": 68
+            },
+            "special": {
+              "src": "/assets/arkana-approved-unit-art/frames/15_dark_paladin/upgrade_1/special.png",
+              "frameCount": 7,
+              "frameW": 74,
+              "frameH": 96,
+              "anchorX": 37,
+              "anchorY": 94
+            },
+            "hit": {
+              "src": "/assets/arkana-approved-unit-art/frames/15_dark_paladin/upgrade_1/hit.png",
+              "frameCount": 4,
+              "frameW": 63,
+              "frameH": 56,
+              "anchorX": 34,
+              "anchorY": 54
+            },
+            "defeat": {
+              "src": "/assets/arkana-approved-unit-art/frames/15_dark_paladin/upgrade_1/defeat.png",
+              "frameCount": 5,
+              "frameW": 113,
+              "frameH": 63,
+              "anchorX": 55,
+              "anchorY": 61
+            }
+          }
+        },
+        "upgrade_2": {
+          "panelPath": "/assets/arkana-approved-unit-art/forms/upgrade-2/15_dark_paladin.png",
+          "animations": {
+            "idle": {
+              "src": "/assets/arkana-approved-unit-art/frames/15_dark_paladin/upgrade_2/idle.png",
+              "frameCount": 5,
+              "frameW": 74,
+              "frameH": 78,
+              "anchorX": 38,
+              "anchorY": 76
+            },
+            "walk": {
+              "src": "/assets/arkana-approved-unit-art/frames/15_dark_paladin/upgrade_2/walk.png",
+              "frameCount": 8,
+              "frameW": 56,
+              "frameH": 63,
+              "anchorX": 31,
+              "anchorY": 61
+            },
+            "run": {
+              "src": "/assets/arkana-approved-unit-art/frames/15_dark_paladin/upgrade_2/run.png",
+              "frameCount": 7,
+              "frameW": 94,
+              "frameH": 64,
+              "anchorX": 38,
+              "anchorY": 62
+            },
+            "attack": {
+              "src": "/assets/arkana-approved-unit-art/frames/15_dark_paladin/upgrade_2/attack.png",
+              "frameCount": 7,
+              "frameW": 76,
+              "frameH": 68,
+              "anchorX": 46,
+              "anchorY": 66
+            },
+            "special": {
+              "src": "/assets/arkana-approved-unit-art/frames/15_dark_paladin/upgrade_2/special.png",
+              "frameCount": 4,
+              "frameW": 84,
+              "frameH": 82,
+              "anchorX": 39,
+              "anchorY": 80
+            },
+            "hit": {
+              "src": "/assets/arkana-approved-unit-art/frames/15_dark_paladin/upgrade_2/hit.png",
+              "frameCount": 3,
+              "frameW": 79,
+              "frameH": 64,
+              "anchorX": 41,
+              "anchorY": 62
+            },
+            "defeat": {
+              "src": "/assets/arkana-approved-unit-art/frames/15_dark_paladin/upgrade_2/defeat.png",
+              "frameCount": 6,
+              "frameW": 85,
+              "frameH": 68,
+              "anchorX": 39,
+              "anchorY": 66
+            }
+          }
+        }
+      },
+      "mappedDisplayName": "Dark Paladin"
+    },
+    {
+      "number": "16",
+      "slug": "goblin_bomber",
+      "unitKey": "16_goblin_bomber",
+      "name": "Goblin Bomber",
+      "formCount": 3,
+      "mappedRosterId": "plague_thrower",
+      "sourceSheet": "/assets/arkana-approved-unit-art/source-sheets/16_goblin_bomber.jpg",
+      "forms": {
+        "base": {
+          "panelPath": "/assets/arkana-approved-unit-art/forms/base/16_goblin_bomber.png",
+          "animations": {
+            "idle": {
+              "src": "/assets/arkana-approved-unit-art/frames/16_goblin_bomber/base/idle.png",
+              "frameCount": 5,
+              "frameW": 68,
+              "frameH": 68,
+              "anchorX": 33,
+              "anchorY": 66
+            },
+            "walk": {
+              "src": "/assets/arkana-approved-unit-art/frames/16_goblin_bomber/base/walk.png",
+              "frameCount": 8,
+              "frameW": 61,
+              "frameH": 63,
+              "anchorX": 30,
+              "anchorY": 61
+            },
+            "run": {
+              "src": "/assets/arkana-approved-unit-art/frames/16_goblin_bomber/base/run.png",
+              "frameCount": 8,
+              "frameW": 82,
+              "frameH": 64,
+              "anchorX": 37,
+              "anchorY": 62
+            },
+            "attack": {
+              "src": "/assets/arkana-approved-unit-art/frames/16_goblin_bomber/base/attack.png",
+              "frameCount": 6,
+              "frameW": 77,
+              "frameH": 60,
+              "anchorX": 41,
+              "anchorY": 58
+            },
+            "special": {
+              "src": "/assets/arkana-approved-unit-art/frames/16_goblin_bomber/base/special.png",
+              "frameCount": 7,
+              "frameW": 67,
+              "frameH": 75,
+              "anchorX": 34,
+              "anchorY": 73
+            },
+            "hit": {
+              "src": "/assets/arkana-approved-unit-art/frames/16_goblin_bomber/base/hit.png",
+              "frameCount": 3,
+              "frameW": 90,
+              "frameH": 63,
+              "anchorX": 35,
+              "anchorY": 61
+            },
+            "defeat": {
+              "src": "/assets/arkana-approved-unit-art/frames/16_goblin_bomber/base/defeat.png",
+              "frameCount": 5,
+              "frameW": 88,
+              "frameH": 66,
+              "anchorX": 46,
+              "anchorY": 64
+            }
+          }
+        },
+        "upgrade_1": {
+          "panelPath": "/assets/arkana-approved-unit-art/forms/upgrade-1/16_goblin_bomber.png",
+          "animations": {
+            "idle": {
+              "src": "/assets/arkana-approved-unit-art/frames/16_goblin_bomber/upgrade_1/idle.png",
+              "frameCount": 5,
+              "frameW": 79,
+              "frameH": 68,
+              "anchorX": 43,
+              "anchorY": 66
+            },
+            "walk": {
+              "src": "/assets/arkana-approved-unit-art/frames/16_goblin_bomber/upgrade_1/walk.png",
+              "frameCount": 8,
+              "frameW": 70,
+              "frameH": 63,
+              "anchorX": 39,
+              "anchorY": 61
+            },
+            "run": {
+              "src": "/assets/arkana-approved-unit-art/frames/16_goblin_bomber/upgrade_1/run.png",
+              "frameCount": 7,
+              "frameW": 113,
+              "frameH": 64,
+              "anchorX": 49,
+              "anchorY": 62
+            },
+            "attack": {
+              "src": "/assets/arkana-approved-unit-art/frames/16_goblin_bomber/upgrade_1/attack.png",
+              "frameCount": 6,
+              "frameW": 78,
+              "frameH": 61,
+              "anchorX": 42,
+              "anchorY": 59
+            },
+            "special": {
+              "src": "/assets/arkana-approved-unit-art/frames/16_goblin_bomber/upgrade_1/special.png",
+              "frameCount": 7,
+              "frameW": 69,
+              "frameH": 76,
+              "anchorX": 35,
+              "anchorY": 74
+            },
+            "hit": {
+              "src": "/assets/arkana-approved-unit-art/frames/16_goblin_bomber/upgrade_1/hit.png",
+              "frameCount": 3,
+              "frameW": 90,
+              "frameH": 63,
+              "anchorX": 35,
+              "anchorY": 61
+            },
+            "defeat": {
+              "src": "/assets/arkana-approved-unit-art/frames/16_goblin_bomber/upgrade_1/defeat.png",
+              "frameCount": 5,
+              "frameW": 91,
+              "frameH": 66,
+              "anchorX": 46,
+              "anchorY": 64
+            }
+          }
+        },
+        "upgrade_2": {
+          "panelPath": "/assets/arkana-approved-unit-art/forms/upgrade-2/16_goblin_bomber.png",
+          "animations": {
+            "idle": {
+              "src": "/assets/arkana-approved-unit-art/frames/16_goblin_bomber/upgrade_2/idle.png",
+              "frameCount": 5,
+              "frameW": 78,
+              "frameH": 72,
+              "anchorX": 42,
+              "anchorY": 70
+            },
+            "walk": {
+              "src": "/assets/arkana-approved-unit-art/frames/16_goblin_bomber/upgrade_2/walk.png",
+              "frameCount": 8,
+              "frameW": 68,
+              "frameH": 65,
+              "anchorX": 37,
+              "anchorY": 63
+            },
+            "run": {
+              "src": "/assets/arkana-approved-unit-art/frames/16_goblin_bomber/upgrade_2/run.png",
+              "frameCount": 8,
+              "frameW": 88,
+              "frameH": 66,
+              "anchorX": 40,
+              "anchorY": 64
+            },
+            "attack": {
+              "src": "/assets/arkana-approved-unit-art/frames/16_goblin_bomber/upgrade_2/attack.png",
+              "frameCount": 6,
+              "frameW": 74,
+              "frameH": 62,
+              "anchorX": 39,
+              "anchorY": 60
+            },
+            "special": {
+              "src": "/assets/arkana-approved-unit-art/frames/16_goblin_bomber/upgrade_2/special.png",
+              "frameCount": 7,
+              "frameW": 66,
+              "frameH": 75,
+              "anchorX": 34,
+              "anchorY": 73
+            },
+            "hit": {
+              "src": "/assets/arkana-approved-unit-art/frames/16_goblin_bomber/upgrade_2/hit.png",
+              "frameCount": 3,
+              "frameW": 91,
+              "frameH": 64,
+              "anchorX": 36,
+              "anchorY": 62
+            },
+            "defeat": {
+              "src": "/assets/arkana-approved-unit-art/frames/16_goblin_bomber/upgrade_2/defeat.png",
+              "frameCount": 5,
+              "frameW": 93,
+              "frameH": 70,
+              "anchorX": 47,
+              "anchorY": 68
+            }
+          }
+        }
+      },
+      "mappedDisplayName": "Goblin Bomber"
+    },
+    {
+      "number": "17",
+      "slug": "forest_druid",
+      "unitKey": "17_forest_druid",
+      "name": "Forest Druid",
+      "formCount": 3,
+      "mappedRosterId": "thorn_weaver",
+      "sourceSheet": "/assets/arkana-approved-unit-art/source-sheets/17_forest_druid.jpg",
+      "forms": {
+        "base": {
+          "panelPath": "/assets/arkana-approved-unit-art/forms/base/17_forest_druid.png",
+          "animations": {
+            "idle": {
+              "src": "/assets/arkana-approved-unit-art/frames/17_forest_druid/base/idle.png",
+              "frameCount": 5,
+              "frameW": 101,
+              "frameH": 67,
+              "anchorX": 33,
+              "anchorY": 65
+            },
+            "walk": {
+              "src": "/assets/arkana-approved-unit-art/frames/17_forest_druid/base/walk.png",
+              "frameCount": 8,
+              "frameW": 51,
+              "frameH": 59,
+              "anchorX": 27,
+              "anchorY": 57
+            },
+            "run": {
+              "src": "/assets/arkana-approved-unit-art/frames/17_forest_druid/base/run.png",
+              "frameCount": 6,
+              "frameW": 84,
+              "frameH": 66,
+              "anchorX": 40,
+              "anchorY": 64
+            },
+            "attack": {
+              "src": "/assets/arkana-approved-unit-art/frames/17_forest_druid/base/attack.png",
+              "frameCount": 5,
+              "frameW": 82,
+              "frameH": 60,
+              "anchorX": 30,
+              "anchorY": 58
+            },
+            "special": {
+              "src": "/assets/arkana-approved-unit-art/frames/17_forest_druid/base/special.png",
+              "frameCount": 4,
+              "frameW": 72,
+              "frameH": 79,
+              "anchorX": 39,
+              "anchorY": 77
+            },
+            "hit": {
+              "src": "/assets/arkana-approved-unit-art/frames/17_forest_druid/base/hit.png",
+              "frameCount": 3,
+              "frameW": 83,
+              "frameH": 67,
+              "anchorX": 40,
+              "anchorY": 65
+            },
+            "defeat": {
+              "src": "/assets/arkana-approved-unit-art/frames/17_forest_druid/base/defeat.png",
+              "frameCount": 5,
+              "frameW": 111,
+              "frameH": 60,
+              "anchorX": 49,
+              "anchorY": 58
+            }
+          },
+          "vfxAttack": {
+            "src": "/assets/arkana-approved-unit-art/frames/17_forest_druid/base/vfx_attack.png",
+            "frameW": 76,
+            "frameH": 70,
+            "anchorX": 40,
+            "anchorY": 68
+          },
+          "vfxSpecial": {
+            "src": "/assets/arkana-approved-unit-art/frames/17_forest_druid/base/vfx_special.png",
+            "frameW": 90,
+            "frameH": 74,
+            "anchorX": 46,
+            "anchorY": 72
+          }
+        },
+        "upgrade_1": {
+          "panelPath": "/assets/arkana-approved-unit-art/forms/upgrade-1/17_forest_druid.png",
+          "animations": {
+            "idle": {
+              "src": "/assets/arkana-approved-unit-art/frames/17_forest_druid/upgrade_1/idle.png",
+              "frameCount": 5,
+              "frameW": 68,
+              "frameH": 67,
+              "anchorX": 33,
+              "anchorY": 65
+            },
+            "walk": {
+              "src": "/assets/arkana-approved-unit-art/frames/17_forest_druid/upgrade_1/walk.png",
+              "frameCount": 8,
+              "frameW": 52,
+              "frameH": 59,
+              "anchorX": 27,
+              "anchorY": 57
+            },
+            "run": {
+              "src": "/assets/arkana-approved-unit-art/frames/17_forest_druid/upgrade_1/run.png",
+              "frameCount": 6,
+              "frameW": 83,
+              "frameH": 66,
+              "anchorX": 40,
+              "anchorY": 64
+            },
+            "attack": {
+              "src": "/assets/arkana-approved-unit-art/frames/17_forest_druid/upgrade_1/attack.png",
+              "frameCount": 5,
+              "frameW": 88,
+              "frameH": 64,
+              "anchorX": 31,
+              "anchorY": 62
+            },
+            "special": {
+              "src": "/assets/arkana-approved-unit-art/frames/17_forest_druid/upgrade_1/special.png",
+              "frameCount": 4,
+              "frameW": 72,
+              "frameH": 79,
+              "anchorX": 38,
+              "anchorY": 77
+            },
+            "hit": {
+              "src": "/assets/arkana-approved-unit-art/frames/17_forest_druid/upgrade_1/hit.png",
+              "frameCount": 3,
+              "frameW": 89,
+              "frameH": 68,
+              "anchorX": 35,
+              "anchorY": 66
+            },
+            "defeat": {
+              "src": "/assets/arkana-approved-unit-art/frames/17_forest_druid/upgrade_1/defeat.png",
+              "frameCount": 5,
+              "frameW": 92,
+              "frameH": 60,
+              "anchorX": 47,
+              "anchorY": 58
+            }
+          },
+          "vfxAttack": {
+            "src": "/assets/arkana-approved-unit-art/frames/17_forest_druid/upgrade_1/vfx_attack.png",
+            "frameW": 76,
+            "frameH": 68,
+            "anchorX": 37,
+            "anchorY": 66
+          },
+          "vfxSpecial": {
+            "src": "/assets/arkana-approved-unit-art/frames/17_forest_druid/upgrade_1/vfx_special.png",
+            "frameW": 92,
+            "frameH": 74,
+            "anchorX": 48,
+            "anchorY": 72
+          }
+        },
+        "upgrade_2": {
+          "panelPath": "/assets/arkana-approved-unit-art/forms/upgrade-2/17_forest_druid.png",
+          "animations": {
+            "idle": {
+              "src": "/assets/arkana-approved-unit-art/frames/17_forest_druid/upgrade_2/idle.png",
+              "frameCount": 5,
+              "frameW": 69,
+              "frameH": 71,
+              "anchorX": 33,
+              "anchorY": 69
+            },
+            "walk": {
+              "src": "/assets/arkana-approved-unit-art/frames/17_forest_druid/upgrade_2/walk.png",
+              "frameCount": 8,
+              "frameW": 50,
+              "frameH": 60,
+              "anchorX": 26,
+              "anchorY": 58
+            },
+            "run": {
+              "src": "/assets/arkana-approved-unit-art/frames/17_forest_druid/upgrade_2/run.png",
+              "frameCount": 6,
+              "frameW": 69,
+              "frameH": 67,
+              "anchorX": 37,
+              "anchorY": 65
+            },
+            "attack": {
+              "src": "/assets/arkana-approved-unit-art/frames/17_forest_druid/upgrade_2/attack.png",
+              "frameCount": 5,
+              "frameW": 64,
+              "frameH": 60,
+              "anchorX": 28,
+              "anchorY": 58
+            },
+            "special": {
+              "src": "/assets/arkana-approved-unit-art/frames/17_forest_druid/upgrade_2/special.png",
+              "frameCount": 4,
+              "frameW": 73,
+              "frameH": 80,
+              "anchorX": 39,
+              "anchorY": 78
+            },
+            "hit": {
+              "src": "/assets/arkana-approved-unit-art/frames/17_forest_druid/upgrade_2/hit.png",
+              "frameCount": 3,
+              "frameW": 82,
+              "frameH": 68,
+              "anchorX": 40,
+              "anchorY": 66
+            },
+            "defeat": {
+              "src": "/assets/arkana-approved-unit-art/frames/17_forest_druid/upgrade_2/defeat.png",
+              "frameCount": 5,
+              "frameW": 92,
+              "frameH": 61,
+              "anchorX": 47,
+              "anchorY": 59
+            }
+          },
+          "vfxAttack": {
+            "src": "/assets/arkana-approved-unit-art/frames/17_forest_druid/upgrade_2/vfx_attack.png",
+            "frameW": 89,
+            "frameH": 70,
+            "anchorX": 47,
+            "anchorY": 68
+          },
+          "vfxSpecial": {
+            "src": "/assets/arkana-approved-unit-art/frames/17_forest_druid/upgrade_2/vfx_special.png",
+            "frameW": 95,
+            "frameH": 75,
+            "anchorX": 49,
+            "anchorY": 73
+          }
+        }
+      },
+      "mappedDisplayName": "Forest Druid"
+    },
+    {
+      "number": "18",
+      "slug": "ice_golem",
+      "unitKey": "18_ice_golem",
+      "name": "Ice Golem",
+      "formCount": 3,
+      "mappedRosterId": "aegis_bot",
+      "sourceSheet": "/assets/arkana-approved-unit-art/source-sheets/18_ice_golem.jpg",
+      "forms": {
+        "base": {
+          "panelPath": "/assets/arkana-approved-unit-art/forms/base/18_ice_golem.png",
+          "animations": {
+            "idle": {
+              "src": "/assets/arkana-approved-unit-art/frames/18_ice_golem/base/idle.png",
+              "frameCount": 5,
+              "frameW": 73,
+              "frameH": 66,
+              "anchorX": 36,
+              "anchorY": 64
+            },
+            "walk": {
+              "src": "/assets/arkana-approved-unit-art/frames/18_ice_golem/base/walk.png",
+              "frameCount": 8,
+              "frameW": 60,
+              "frameH": 61,
+              "anchorX": 31,
+              "anchorY": 59
+            },
+            "run": {
+              "src": "/assets/arkana-approved-unit-art/frames/18_ice_golem/base/run.png",
+              "frameCount": 7,
+              "frameW": 83,
+              "frameH": 64,
+              "anchorX": 35,
+              "anchorY": 62
+            },
+            "attack": {
+              "src": "/assets/arkana-approved-unit-art/frames/18_ice_golem/base/attack.png",
+              "frameCount": 6,
+              "frameW": 88,
+              "frameH": 66,
+              "anchorX": 44,
+              "anchorY": 64
+            },
+            "special": {
+              "src": "/assets/arkana-approved-unit-art/frames/18_ice_golem/base/special.png",
+              "frameCount": 5,
+              "frameW": 72,
+              "frameH": 64,
+              "anchorX": 32,
+              "anchorY": 62
+            },
+            "hit": {
+              "src": "/assets/arkana-approved-unit-art/frames/18_ice_golem/base/hit.png",
+              "frameCount": 3,
+              "frameW": 74,
+              "frameH": 60,
+              "anchorX": 39,
+              "anchorY": 58
+            },
+            "defeat": {
+              "src": "/assets/arkana-approved-unit-art/frames/18_ice_golem/base/defeat.png",
+              "frameCount": 5,
+              "frameW": 109,
+              "frameH": 58,
+              "anchorX": 55,
+              "anchorY": 56
+            }
+          }
+        },
+        "upgrade_1": {
+          "panelPath": "/assets/arkana-approved-unit-art/forms/upgrade-1/18_ice_golem.png",
+          "animations": {
+            "idle": {
+              "src": "/assets/arkana-approved-unit-art/frames/18_ice_golem/upgrade_1/idle.png",
+              "frameCount": 5,
+              "frameW": 77,
+              "frameH": 68,
+              "anchorX": 38,
+              "anchorY": 66
+            },
+            "walk": {
+              "src": "/assets/arkana-approved-unit-art/frames/18_ice_golem/upgrade_1/walk.png",
+              "frameCount": 8,
+              "frameW": 64,
+              "frameH": 62,
+              "anchorX": 33,
+              "anchorY": 60
+            },
+            "run": {
+              "src": "/assets/arkana-approved-unit-art/frames/18_ice_golem/upgrade_1/run.png",
+              "frameCount": 7,
+              "frameW": 86,
+              "frameH": 65,
+              "anchorX": 36,
+              "anchorY": 63
+            },
+            "attack": {
+              "src": "/assets/arkana-approved-unit-art/frames/18_ice_golem/upgrade_1/attack.png",
+              "frameCount": 6,
+              "frameW": 90,
+              "frameH": 67,
+              "anchorX": 44,
+              "anchorY": 65
+            },
+            "special": {
+              "src": "/assets/arkana-approved-unit-art/frames/18_ice_golem/upgrade_1/special.png",
+              "frameCount": 5,
+              "frameW": 72,
+              "frameH": 64,
+              "anchorX": 31,
+              "anchorY": 62
+            },
+            "hit": {
+              "src": "/assets/arkana-approved-unit-art/frames/18_ice_golem/upgrade_1/hit.png",
+              "frameCount": 3,
+              "frameW": 74,
+              "frameH": 61,
+              "anchorX": 38,
+              "anchorY": 59
+            },
+            "defeat": {
+              "src": "/assets/arkana-approved-unit-art/frames/18_ice_golem/upgrade_1/defeat.png",
+              "frameCount": 5,
+              "frameW": 112,
+              "frameH": 60,
+              "anchorX": 57,
+              "anchorY": 58
+            }
+          }
+        },
+        "upgrade_2": {
+          "panelPath": "/assets/arkana-approved-unit-art/forms/upgrade-2/18_ice_golem.png",
+          "animations": {
+            "idle": {
+              "src": "/assets/arkana-approved-unit-art/frames/18_ice_golem/upgrade_2/idle.png",
+              "frameCount": 5,
+              "frameW": 79,
+              "frameH": 68,
+              "anchorX": 38,
+              "anchorY": 66
+            },
+            "walk": {
+              "src": "/assets/arkana-approved-unit-art/frames/18_ice_golem/upgrade_2/walk.png",
+              "frameCount": 8,
+              "frameW": 67,
+              "frameH": 67,
+              "anchorX": 33,
+              "anchorY": 65
+            },
+            "run": {
+              "src": "/assets/arkana-approved-unit-art/frames/18_ice_golem/upgrade_2/run.png",
+              "frameCount": 7,
+              "frameW": 91,
+              "frameH": 68,
+              "anchorX": 37,
+              "anchorY": 66
+            },
+            "attack": {
+              "src": "/assets/arkana-approved-unit-art/frames/18_ice_golem/upgrade_2/attack.png",
+              "frameCount": 6,
+              "frameW": 98,
+              "frameH": 70,
+              "anchorX": 49,
+              "anchorY": 68
+            },
+            "special": {
+              "src": "/assets/arkana-approved-unit-art/frames/18_ice_golem/upgrade_2/special.png",
+              "frameCount": 5,
+              "frameW": 59,
+              "frameH": 62,
+              "anchorX": 31,
+              "anchorY": 60
+            },
+            "hit": {
+              "src": "/assets/arkana-approved-unit-art/frames/18_ice_golem/upgrade_2/hit.png",
+              "frameCount": 3,
+              "frameW": 74,
+              "frameH": 61,
+              "anchorX": 38,
+              "anchorY": 59
+            },
+            "defeat": {
+              "src": "/assets/arkana-approved-unit-art/frames/18_ice_golem/upgrade_2/defeat.png",
+              "frameCount": 5,
+              "frameW": 114,
+              "frameH": 52,
+              "anchorX": 58,
+              "anchorY": 50
+            }
+          },
+          "vfxSpecial": {
+            "src": "/assets/arkana-approved-unit-art/frames/18_ice_golem/upgrade_2/vfx_special.png",
+            "frameW": 126,
+            "frameH": 65,
+            "anchorX": 63,
+            "anchorY": 63
+          }
+        }
+      },
+      "mappedDisplayName": "Ice Golem"
+    },
+    {
+      "number": "19",
+      "slug": "sky_harpy",
+      "unitKey": "19_sky_harpy",
+      "name": "Sky Harpy",
+      "formCount": 3,
+      "mappedRosterId": "valkyr_lancer",
+      "sourceSheet": "/assets/arkana-approved-unit-art/source-sheets/19_sky_harpy.jpg",
+      "forms": {
+        "base": {
+          "panelPath": "/assets/arkana-approved-unit-art/forms/base/19_sky_harpy.png",
+          "animations": {
+            "idle": {
+              "src": "/assets/arkana-approved-unit-art/frames/19_sky_harpy/base/idle.png",
+              "frameCount": 5,
+              "frameW": 108,
+              "frameH": 72,
+              "anchorX": 33,
+              "anchorY": 70
+            },
+            "walk": {
+              "src": "/assets/arkana-approved-unit-art/frames/19_sky_harpy/base/walk.png",
+              "frameCount": 8,
+              "frameW": 57,
+              "frameH": 63,
+              "anchorX": 29,
+              "anchorY": 61
+            },
+            "run": {
+              "src": "/assets/arkana-approved-unit-art/frames/19_sky_harpy/base/run.png",
+              "frameCount": 7,
+              "frameW": 76,
+              "frameH": 61,
+              "anchorX": 38,
+              "anchorY": 59
+            },
+            "attack": {
+              "src": "/assets/arkana-approved-unit-art/frames/19_sky_harpy/base/attack.png",
+              "frameCount": 7,
+              "frameW": 58,
+              "frameH": 65,
+              "anchorX": 29,
+              "anchorY": 63
+            },
+            "special": {
+              "src": "/assets/arkana-approved-unit-art/frames/19_sky_harpy/base/special.png",
+              "frameCount": 5,
+              "frameW": 79,
+              "frameH": 79,
+              "anchorX": 38,
+              "anchorY": 77
+            },
+            "hit": {
+              "src": "/assets/arkana-approved-unit-art/frames/19_sky_harpy/base/hit.png",
+              "frameCount": 3,
+              "frameW": 74,
+              "frameH": 63,
+              "anchorX": 40,
+              "anchorY": 61
+            },
+            "defeat": {
+              "src": "/assets/arkana-approved-unit-art/frames/19_sky_harpy/base/defeat.png",
+              "frameCount": 5,
+              "frameW": 109,
+              "frameH": 65,
+              "anchorX": 49,
+              "anchorY": 63
+            }
+          },
+          "vfxSpecial": {
+            "src": "/assets/arkana-approved-unit-art/frames/19_sky_harpy/base/vfx_special.png",
+            "frameW": 88,
+            "frameH": 80,
+            "anchorX": 51,
+            "anchorY": 78
+          }
+        },
+        "upgrade_1": {
+          "panelPath": "/assets/arkana-approved-unit-art/forms/upgrade-1/19_sky_harpy.png",
+          "animations": {
+            "idle": {
+              "src": "/assets/arkana-approved-unit-art/frames/19_sky_harpy/upgrade_1/idle.png",
+              "frameCount": 5,
+              "frameW": 68,
+              "frameH": 74,
+              "anchorX": 34,
+              "anchorY": 72
+            },
+            "walk": {
+              "src": "/assets/arkana-approved-unit-art/frames/19_sky_harpy/upgrade_1/walk.png",
+              "frameCount": 8,
+              "frameW": 61,
+              "frameH": 64,
+              "anchorX": 31,
+              "anchorY": 62
+            },
+            "run": {
+              "src": "/assets/arkana-approved-unit-art/frames/19_sky_harpy/upgrade_1/run.png",
+              "frameCount": 7,
+              "frameW": 73,
+              "frameH": 60,
+              "anchorX": 38,
+              "anchorY": 58
+            },
+            "attack": {
+              "src": "/assets/arkana-approved-unit-art/frames/19_sky_harpy/upgrade_1/attack.png",
+              "frameCount": 7,
+              "frameW": 68,
+              "frameH": 70,
+              "anchorX": 39,
+              "anchorY": 68
+            },
+            "special": {
+              "src": "/assets/arkana-approved-unit-art/frames/19_sky_harpy/upgrade_1/special.png",
+              "frameCount": 5,
+              "frameW": 81,
+              "frameH": 79,
+              "anchorX": 39,
+              "anchorY": 77
+            },
+            "hit": {
+              "src": "/assets/arkana-approved-unit-art/frames/19_sky_harpy/upgrade_1/hit.png",
+              "frameCount": 3,
+              "frameW": 74,
+              "frameH": 65,
+              "anchorX": 40,
+              "anchorY": 63
+            },
+            "defeat": {
+              "src": "/assets/arkana-approved-unit-art/frames/19_sky_harpy/upgrade_1/defeat.png",
+              "frameCount": 5,
+              "frameW": 96,
+              "frameH": 62,
+              "anchorX": 49,
+              "anchorY": 60
+            }
+          },
+          "vfxSpecial": {
+            "src": "/assets/arkana-approved-unit-art/frames/19_sky_harpy/upgrade_1/vfx_special.png",
+            "frameW": 94,
+            "frameH": 80,
+            "anchorX": 52,
+            "anchorY": 78
+          }
+        },
+        "upgrade_2": {
+          "panelPath": "/assets/arkana-approved-unit-art/forms/upgrade-2/19_sky_harpy.png",
+          "animations": {
+            "idle": {
+              "src": "/assets/arkana-approved-unit-art/frames/19_sky_harpy/upgrade_2/idle.png",
+              "frameCount": 5,
+              "frameW": 68,
+              "frameH": 77,
+              "anchorX": 35,
+              "anchorY": 75
+            },
+            "walk": {
+              "src": "/assets/arkana-approved-unit-art/frames/19_sky_harpy/upgrade_2/walk.png",
+              "frameCount": 8,
+              "frameW": 62,
+              "frameH": 64,
+              "anchorX": 32,
+              "anchorY": 62
+            },
+            "run": {
+              "src": "/assets/arkana-approved-unit-art/frames/19_sky_harpy/upgrade_2/run.png",
+              "frameCount": 7,
+              "frameW": 81,
+              "frameH": 61,
+              "anchorX": 37,
+              "anchorY": 59
+            },
+            "attack": {
+              "src": "/assets/arkana-approved-unit-art/frames/19_sky_harpy/upgrade_2/attack.png",
+              "frameCount": 7,
+              "frameW": 72,
+              "frameH": 69,
+              "anchorX": 41,
+              "anchorY": 67
+            },
+            "special": {
+              "src": "/assets/arkana-approved-unit-art/frames/19_sky_harpy/upgrade_2/special.png",
+              "frameCount": 5,
+              "frameW": 91,
+              "frameH": 80,
+              "anchorX": 44,
+              "anchorY": 78
+            },
+            "hit": {
+              "src": "/assets/arkana-approved-unit-art/frames/19_sky_harpy/upgrade_2/hit.png",
+              "frameCount": 3,
+              "frameW": 76,
+              "frameH": 65,
+              "anchorX": 40,
+              "anchorY": 63
+            },
+            "defeat": {
+              "src": "/assets/arkana-approved-unit-art/frames/19_sky_harpy/upgrade_2/defeat.png",
+              "frameCount": 5,
+              "frameW": 94,
+              "frameH": 63,
+              "anchorX": 49,
+              "anchorY": 61
+            }
+          },
+          "vfxSpecial": {
+            "src": "/assets/arkana-approved-unit-art/frames/19_sky_harpy/upgrade_2/vfx_special.png",
+            "frameW": 89,
+            "frameH": 81,
+            "anchorX": 48,
+            "anchorY": 79
+          }
+        }
+      },
+      "mappedDisplayName": "Sky Harpy"
+    },
+    {
+      "number": "20",
+      "slug": "necromancer",
+      "unitKey": "20_necromancer",
+      "name": "Necromancer",
+      "formCount": 3,
+      "mappedRosterId": "hex_caller",
+      "sourceSheet": "/assets/arkana-approved-unit-art/source-sheets/20_necromancer.jpg",
+      "forms": {
+        "base": {
+          "panelPath": "/assets/arkana-approved-unit-art/forms/base/20_necromancer.png",
+          "animations": {
+            "idle": {
+              "src": "/assets/arkana-approved-unit-art/frames/20_necromancer/base/idle.png",
+              "frameCount": 5,
+              "frameW": 65,
+              "frameH": 66,
+              "anchorX": 32,
+              "anchorY": 64
+            },
+            "walk": {
+              "src": "/assets/arkana-approved-unit-art/frames/20_necromancer/base/walk.png",
+              "frameCount": 8,
+              "frameW": 51,
+              "frameH": 61,
+              "anchorX": 27,
+              "anchorY": 59
+            },
+            "run": {
+              "src": "/assets/arkana-approved-unit-art/frames/20_necromancer/base/run.png",
+              "frameCount": 6,
+              "frameW": 81,
+              "frameH": 67,
+              "anchorX": 39,
+              "anchorY": 65
+            },
+            "attack": {
+              "src": "/assets/arkana-approved-unit-art/frames/20_necromancer/base/attack.png",
+              "frameCount": 6,
+              "frameW": 63,
+              "frameH": 58,
+              "anchorX": 30,
+              "anchorY": 56
+            },
+            "special": {
+              "src": "/assets/arkana-approved-unit-art/frames/20_necromancer/base/special.png",
+              "frameCount": 4,
+              "frameW": 57,
+              "frameH": 59,
+              "anchorX": 29,
+              "anchorY": 57
+            },
+            "hit": {
+              "src": "/assets/arkana-approved-unit-art/frames/20_necromancer/base/hit.png",
+              "frameCount": 4,
+              "frameW": 59,
+              "frameH": 59,
+              "anchorX": 30,
+              "anchorY": 57
+            },
+            "defeat": {
+              "src": "/assets/arkana-approved-unit-art/frames/20_necromancer/base/defeat.png",
+              "frameCount": 5,
+              "frameW": 96,
+              "frameH": 70,
+              "anchorX": 52,
+              "anchorY": 68
+            }
+          },
+          "vfxSpecial": {
+            "src": "/assets/arkana-approved-unit-art/frames/20_necromancer/base/vfx_special.png",
+            "frameW": 169,
+            "frameH": 74,
+            "anchorX": 86,
+            "anchorY": 72
+          },
+          "vfxAttack": {
+            "src": "/assets/arkana-approved-unit-art/frames/20_necromancer/base/vfx_attack.png",
+            "frameW": 74,
+            "frameH": 54,
+            "anchorX": 41,
+            "anchorY": 52
+          }
+        },
+        "upgrade_1": {
+          "panelPath": "/assets/arkana-approved-unit-art/forms/upgrade-1/20_necromancer.png",
+          "animations": {
+            "idle": {
+              "src": "/assets/arkana-approved-unit-art/frames/20_necromancer/upgrade_1/idle.png",
+              "frameCount": 5,
+              "frameW": 88,
+              "frameH": 68,
+              "anchorX": 56,
+              "anchorY": 66
+            },
+            "walk": {
+              "src": "/assets/arkana-approved-unit-art/frames/20_necromancer/upgrade_1/walk.png",
+              "frameCount": 8,
+              "frameW": 52,
+              "frameH": 61,
+              "anchorX": 27,
+              "anchorY": 59
+            },
+            "run": {
+              "src": "/assets/arkana-approved-unit-art/frames/20_necromancer/upgrade_1/run.png",
+              "frameCount": 6,
+              "frameW": 82,
+              "frameH": 67,
+              "anchorX": 39,
+              "anchorY": 65
+            },
+            "attack": {
+              "src": "/assets/arkana-approved-unit-art/frames/20_necromancer/upgrade_1/attack.png",
+              "frameCount": 6,
+              "frameW": 70,
+              "frameH": 59,
+              "anchorX": 31,
+              "anchorY": 57
+            },
+            "special": {
+              "src": "/assets/arkana-approved-unit-art/frames/20_necromancer/upgrade_1/special.png",
+              "frameCount": 4,
+              "frameW": 58,
+              "frameH": 58,
+              "anchorX": 30,
+              "anchorY": 56
+            },
+            "hit": {
+              "src": "/assets/arkana-approved-unit-art/frames/20_necromancer/upgrade_1/hit.png",
+              "frameCount": 3,
+              "frameW": 92,
+              "frameH": 66,
+              "anchorX": 37,
+              "anchorY": 64
+            },
+            "defeat": {
+              "src": "/assets/arkana-approved-unit-art/frames/20_necromancer/upgrade_1/defeat.png",
+              "frameCount": 5,
+              "frameW": 96,
+              "frameH": 69,
+              "anchorX": 51,
+              "anchorY": 67
+            }
+          },
+          "vfxSpecial": {
+            "src": "/assets/arkana-approved-unit-art/frames/20_necromancer/upgrade_1/vfx_special.png",
+            "frameW": 168,
+            "frameH": 75,
+            "anchorX": 85,
+            "anchorY": 73
+          },
+          "vfxAttack": {
+            "src": "/assets/arkana-approved-unit-art/frames/20_necromancer/upgrade_1/vfx_attack.png",
+            "frameW": 70,
+            "frameH": 56,
+            "anchorX": 37,
+            "anchorY": 54
+          }
+        },
+        "upgrade_2": {
+          "panelPath": "/assets/arkana-approved-unit-art/forms/upgrade-2/20_necromancer.png",
+          "animations": {
+            "idle": {
+              "src": "/assets/arkana-approved-unit-art/frames/20_necromancer/upgrade_2/idle.png",
+              "frameCount": 5,
+              "frameW": 90,
+              "frameH": 71,
+              "anchorX": 57,
+              "anchorY": 69
+            },
+            "walk": {
+              "src": "/assets/arkana-approved-unit-art/frames/20_necromancer/upgrade_2/walk.png",
+              "frameCount": 8,
+              "frameW": 63,
+              "frameH": 63,
+              "anchorX": 38,
+              "anchorY": 61
+            },
+            "run": {
+              "src": "/assets/arkana-approved-unit-art/frames/20_necromancer/upgrade_2/run.png",
+              "frameCount": 6,
+              "frameW": 89,
+              "frameH": 68,
+              "anchorX": 47,
+              "anchorY": 66
+            },
+            "attack": {
+              "src": "/assets/arkana-approved-unit-art/frames/20_necromancer/upgrade_2/attack.png",
+              "frameCount": 6,
+              "frameW": 73,
+              "frameH": 60,
+              "anchorX": 32,
+              "anchorY": 58
+            },
+            "special": {
+              "src": "/assets/arkana-approved-unit-art/frames/20_necromancer/upgrade_2/special.png",
+              "frameCount": 4,
+              "frameW": 71,
+              "frameH": 60,
+              "anchorX": 43,
+              "anchorY": 58
+            },
+            "hit": {
+              "src": "/assets/arkana-approved-unit-art/frames/20_necromancer/upgrade_2/hit.png",
+              "frameCount": 4,
+              "frameW": 73,
+              "frameH": 61,
+              "anchorX": 43,
+              "anchorY": 59
+            },
+            "defeat": {
+              "src": "/assets/arkana-approved-unit-art/frames/20_necromancer/upgrade_2/defeat.png",
+              "frameCount": 5,
+              "frameW": 98,
+              "frameH": 73,
+              "anchorX": 51,
+              "anchorY": 71
+            }
+          },
+          "vfxSpecial": {
+            "src": "/assets/arkana-approved-unit-art/frames/20_necromancer/upgrade_2/vfx_special.png",
+            "frameW": 173,
+            "frameH": 75,
+            "anchorX": 88,
+            "anchorY": 73
+          },
+          "vfxAttack": {
+            "src": "/assets/arkana-approved-unit-art/frames/20_necromancer/upgrade_2/vfx_attack.png",
+            "frameW": 68,
+            "frameH": 63,
+            "anchorX": 34,
+            "anchorY": 61
+          }
+        }
+      },
+      "mappedDisplayName": "Necromancer"
+    },
+    {
+      "number": "21",
+      "slug": "cloudstrike",
+      "unitKey": "21_cloudstrike",
+      "name": "Cloudstrike",
+      "formCount": 1,
+      "mappedRosterId": "cinder_fiend",
+      "sourceSheet": "/assets/arkana-approved-unit-art/source-sheets/21_cloudstrike.jpg",
+      "forms": {
+        "single_form": {
+          "panelPath": "/assets/arkana-approved-unit-art/forms/single-form/21_cloudstrike.png",
+          "animations": {
+            "idle": {
+              "src": "/assets/arkana-approved-unit-art/frames/21_cloudstrike/single_form/idle.png",
+              "frameCount": 6,
+              "frameW": 109,
+              "frameH": 128,
+              "anchorX": 51,
+              "anchorY": 126
+            },
+            "walk": {
+              "src": "/assets/arkana-approved-unit-art/frames/21_cloudstrike/single_form/walk.png",
+              "frameCount": 8,
+              "frameW": 92,
+              "frameH": 99,
+              "anchorX": 43,
+              "anchorY": 97
+            },
+            "run": {
+              "src": "/assets/arkana-approved-unit-art/frames/21_cloudstrike/single_form/run.png",
+              "frameCount": 8,
+              "frameW": 116,
+              "frameH": 94,
+              "anchorX": 50,
+              "anchorY": 92
+            },
+            "attack": {
+              "src": "/assets/arkana-approved-unit-art/frames/21_cloudstrike/single_form/attack.png",
+              "frameCount": 7,
+              "frameW": 110,
+              "frameH": 115,
+              "anchorX": 55,
+              "anchorY": 113
+            },
+            "hit": {
+              "src": "/assets/arkana-approved-unit-art/frames/21_cloudstrike/single_form/hit.png",
+              "frameCount": 4,
+              "frameW": 122,
+              "frameH": 108,
+              "anchorX": 66,
+              "anchorY": 106
+            },
+            "defeat": {
+              "src": "/assets/arkana-approved-unit-art/frames/21_cloudstrike/single_form/defeat.png",
+              "frameCount": 6,
+              "frameW": 125,
+              "frameH": 99,
+              "anchorX": 63,
+              "anchorY": 97
+            },
+            "special": {
+              "src": "/assets/arkana-approved-unit-art/frames/21_cloudstrike/single_form/special.png",
+              "frameCount": 8,
+              "frameW": 92,
+              "frameH": 121,
+              "anchorX": 44,
+              "anchorY": 119
+            }
+          }
+        }
+      },
+      "mappedDisplayName": "Cloudstrike"
+    },
+    {
+      "number": "22",
+      "slug": "bombardier_legacy",
+      "unitKey": "22_bombardier_legacy",
+      "name": "Bombardier Legacy (Unit 22)",
+      "formCount": 1,
+      "mappedRosterId": "mech_striker",
+      "sourceSheet": "/assets/arkana-approved-unit-art/source-sheets/22_bombardier_legacy.jpg",
+      "forms": {
+        "single_form": {
+          "panelPath": "/assets/arkana-approved-unit-art/forms/single-form/22_bombardier_legacy.png",
+          "animations": {
+            "idle": {
+              "src": "/assets/arkana-approved-unit-art/frames/22_bombardier_legacy/single_form/idle.png",
+              "frameCount": 6,
+              "frameW": 107,
+              "frameH": 108,
+              "anchorX": 52,
+              "anchorY": 106
+            },
+            "walk": {
+              "src": "/assets/arkana-approved-unit-art/frames/22_bombardier_legacy/single_form/walk.png",
+              "frameCount": 8,
+              "frameW": 83,
+              "frameH": 97,
+              "anchorX": 43,
+              "anchorY": 95
+            },
+            "run": {
+              "src": "/assets/arkana-approved-unit-art/frames/22_bombardier_legacy/single_form/run.png",
+              "frameCount": 8,
+              "frameW": 181,
+              "frameH": 101,
+              "anchorX": 62,
+              "anchorY": 99
+            },
+            "attack": {
+              "src": "/assets/arkana-approved-unit-art/frames/22_bombardier_legacy/single_form/attack.png",
+              "frameCount": 6,
+              "frameW": 119,
+              "frameH": 97,
+              "anchorX": 53,
+              "anchorY": 95
+            },
+            "hit": {
+              "src": "/assets/arkana-approved-unit-art/frames/22_bombardier_legacy/single_form/hit.png",
+              "frameCount": 3,
+              "frameW": 193,
+              "frameH": 105,
+              "anchorX": 71,
+              "anchorY": 103
+            },
+            "defeat": {
+              "src": "/assets/arkana-approved-unit-art/frames/22_bombardier_legacy/single_form/defeat.png",
+              "frameCount": 6,
+              "frameW": 120,
+              "frameH": 88,
+              "anchorX": 56,
+              "anchorY": 86
+            },
+            "special": {
+              "src": "/assets/arkana-approved-unit-art/frames/22_bombardier_legacy/single_form/special.png",
+              "frameCount": 7,
+              "frameW": 125,
+              "frameH": 124,
+              "anchorX": 47,
+              "anchorY": 122
+            }
+          }
+        }
+      },
+      "mappedDisplayName": "Master Bombardier"
+    },
+    {
+      "number": "23",
+      "slug": "mushroom_shaman",
+      "unitKey": "23_mushroom_shaman",
+      "name": "Mushroom Shaman",
+      "formCount": 1,
+      "mappedRosterId": "sylph_mender",
+      "sourceSheet": "/assets/arkana-approved-unit-art/source-sheets/23_mushroom_shaman.jpg",
+      "forms": {
+        "single_form": {
+          "panelPath": "/assets/arkana-approved-unit-art/forms/single-form/23_mushroom_shaman.png",
+          "animations": {
+            "idle": {
+              "src": "/assets/arkana-approved-unit-art/frames/23_mushroom_shaman/single_form/idle.png",
+              "frameCount": 6,
+              "frameW": 120,
+              "frameH": 112,
+              "anchorX": 57,
+              "anchorY": 110
+            },
+            "walk": {
+              "src": "/assets/arkana-approved-unit-art/frames/23_mushroom_shaman/single_form/walk.png",
+              "frameCount": 8,
+              "frameW": 90,
+              "frameH": 99,
+              "anchorX": 45,
+              "anchorY": 97
+            },
+            "run": {
+              "src": "/assets/arkana-approved-unit-art/frames/23_mushroom_shaman/single_form/run.png",
+              "frameCount": 8,
+              "frameW": 100,
+              "frameH": 95,
+              "anchorX": 50,
+              "anchorY": 93
+            },
+            "attack": {
+              "src": "/assets/arkana-approved-unit-art/frames/23_mushroom_shaman/single_form/attack.png",
+              "frameCount": 7,
+              "frameW": 159,
+              "frameH": 101,
+              "anchorX": 57,
+              "anchorY": 99
+            },
+            "hit": {
+              "src": "/assets/arkana-approved-unit-art/frames/23_mushroom_shaman/single_form/hit.png",
+              "frameCount": 3,
+              "frameW": 125,
+              "frameH": 107,
+              "anchorX": 56,
+              "anchorY": 105
+            },
+            "defeat": {
+              "src": "/assets/arkana-approved-unit-art/frames/23_mushroom_shaman/single_form/defeat.png",
+              "frameCount": 6,
+              "frameW": 118,
+              "frameH": 87,
+              "anchorX": 57,
+              "anchorY": 85
+            },
+            "special": {
+              "src": "/assets/arkana-approved-unit-art/frames/23_mushroom_shaman/single_form/special.png",
+              "frameCount": 7,
+              "frameW": 134,
+              "frameH": 123,
+              "anchorX": 66,
+              "anchorY": 121
+            }
+          }
+        }
+      },
+      "mappedDisplayName": "Mushroom Shaman"
+    },
+    {
+      "number": "24",
+      "slug": "soul_archer",
+      "unitKey": "24_soul_archer",
+      "name": "Soul Archer",
+      "formCount": 1,
+      "mappedRosterId": "storm_wasp",
+      "sourceSheet": "/assets/arkana-approved-unit-art/source-sheets/24_soul_archer.jpg",
+      "forms": {
+        "single_form": {
+          "panelPath": "/assets/arkana-approved-unit-art/forms/single-form/24_soul_archer.png",
+          "animations": {
+            "idle": {
+              "src": "/assets/arkana-approved-unit-art/frames/24_soul_archer/single_form/idle.png",
+              "frameCount": 6,
+              "frameW": 110,
+              "frameH": 126,
+              "anchorX": 54,
+              "anchorY": 124
+            },
+            "walk": {
+              "src": "/assets/arkana-approved-unit-art/frames/24_soul_archer/single_form/walk.png",
+              "frameCount": 8,
+              "frameW": 91,
+              "frameH": 105,
+              "anchorX": 46,
+              "anchorY": 103
+            },
+            "run": {
+              "src": "/assets/arkana-approved-unit-art/frames/24_soul_archer/single_form/run.png",
+              "frameCount": 8,
+              "frameW": 98,
+              "frameH": 98,
+              "anchorX": 50,
+              "anchorY": 96
+            },
+            "attack": {
+              "src": "/assets/arkana-approved-unit-art/frames/24_soul_archer/single_form/attack.png",
+              "frameCount": 7,
+              "frameW": 101,
+              "frameH": 106,
+              "anchorX": 47,
+              "anchorY": 104
+            },
+            "hit": {
+              "src": "/assets/arkana-approved-unit-art/frames/24_soul_archer/single_form/hit.png",
+              "frameCount": 4,
+              "frameW": 107,
+              "frameH": 97,
+              "anchorX": 46,
+              "anchorY": 95
+            },
+            "defeat": {
+              "src": "/assets/arkana-approved-unit-art/frames/24_soul_archer/single_form/defeat.png",
+              "frameCount": 6,
+              "frameW": 128,
+              "frameH": 97,
+              "anchorX": 69,
+              "anchorY": 95
+            },
+            "special": {
+              "src": "/assets/arkana-approved-unit-art/frames/24_soul_archer/single_form/special.png",
+              "frameCount": 7,
+              "frameW": 119,
+              "frameH": 118,
+              "anchorX": 58,
+              "anchorY": 116
+            }
+          }
+        }
+      },
+      "mappedDisplayName": "Soul Archer"
+    }
+  ]
+}

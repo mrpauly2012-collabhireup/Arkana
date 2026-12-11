@@ -1,0 +1,3924 @@
+{
+  "project": "ARKANA: SHATTERED REALMS",
+  "pack": "First-Pass Animated Sprite Test Pack",
+  "purpose": "Prototype/test asset integration only; refine characters and animations individually after in-game testing.",
+  "important_notes": [
+    "Character folders are numbered by reference crop order, not guaranteed to match live in-game unit IDs.",
+    "Use character names and current roster records to map assets; do not blindly assign folder number to game unit ID.",
+    "Assets are first-pass motion-test frames, not fully articulated or polished animation.",
+    "Preserve existing gameplay, combat logic, card UI, roster and battlefield positioning. Integrate assets only into current rendering/animation system.",
+    "If an animation asset fails to load, fall back to current character rendering."
+  ],
+  "animation_types": [
+    "Idle",
+    "Walk",
+    "Run",
+    "Attack",
+    "Hit",
+    "Defeat",
+    "Special"
+  ],
+  "characters": [
+    {
+      "folder": "Character_01",
+      "source_reference": "Character_01/Source_Reference_Crop.png",
+      "animations": {
+        "Idle": {
+          "spritesheet": "Character_01/Idle/Idle_SpriteSheet.png",
+          "frame_files": [
+            "Character_01/Idle/Idle_Frame_001.png",
+            "Character_01/Idle/Idle_Frame_002.png",
+            "Character_01/Idle/Idle_Frame_003.png",
+            "Character_01/Idle/Idle_Frame_004.png"
+          ],
+          "metadata": "Character_01/Idle/Idle.json",
+          "frame_count": 4
+        },
+        "Walk": {
+          "spritesheet": "Character_01/Walk/Walk_SpriteSheet.png",
+          "frame_files": [
+            "Character_01/Walk/Walk_Frame_001.png",
+            "Character_01/Walk/Walk_Frame_002.png",
+            "Character_01/Walk/Walk_Frame_003.png",
+            "Character_01/Walk/Walk_Frame_004.png"
+          ],
+          "metadata": "Character_01/Walk/Walk.json",
+          "frame_count": 4
+        },
+        "Run": {
+          "spritesheet": "Character_01/Run/Run_SpriteSheet.png",
+          "frame_files": [
+            "Character_01/Run/Run_Frame_001.png",
+            "Character_01/Run/Run_Frame_002.png",
+            "Character_01/Run/Run_Frame_003.png",
+            "Character_01/Run/Run_Frame_004.png"
+          ],
+          "metadata": "Character_01/Run/Run.json",
+          "frame_count": 4
+        },
+        "Attack": {
+          "spritesheet": "Character_01/Attack/Attack_SpriteSheet.png",
+          "frame_files": [
+            "Character_01/Attack/Attack_Frame_001.png",
+            "Character_01/Attack/Attack_Frame_002.png",
+            "Character_01/Attack/Attack_Frame_003.png",
+            "Character_01/Attack/Attack_Frame_004.png"
+          ],
+          "metadata": "Character_01/Attack/Attack.json",
+          "frame_count": 4
+        },
+        "Hit": {
+          "spritesheet": "Character_01/Hit/Hit_SpriteSheet.png",
+          "frame_files": [
+            "Character_01/Hit/Hit_Frame_001.png",
+            "Character_01/Hit/Hit_Frame_002.png",
+            "Character_01/Hit/Hit_Frame_003.png",
+            "Character_01/Hit/Hit_Frame_004.png"
+          ],
+          "metadata": "Character_01/Hit/Hit.json",
+          "frame_count": 4
+        },
+        "Defeat": {
+          "spritesheet": "Character_01/Defeat/Defeat_SpriteSheet.png",
+          "frame_files": [
+            "Character_01/Defeat/Defeat_Frame_001.png",
+            "Character_01/Defeat/Defeat_Frame_002.png",
+            "Character_01/Defeat/Defeat_Frame_003.png",
+            "Character_01/Defeat/Defeat_Frame_004.png"
+          ],
+          "metadata": "Character_01/Defeat/Defeat.json",
+          "frame_count": 4
+        },
+        "Special": {
+          "spritesheet": "Character_01/Special/Special_SpriteSheet.png",
+          "frame_files": [
+            "Character_01/Special/Special_Frame_001.png",
+            "Character_01/Special/Special_Frame_002.png",
+            "Character_01/Special/Special_Frame_003.png",
+            "Character_01/Special/Special_Frame_004.png"
+          ],
+          "metadata": "Character_01/Special/Special.json",
+          "frame_count": 4
+        }
+      }
+    },
+    {
+      "folder": "Character_02",
+      "source_reference": "Character_02/Source_Reference_Crop.png",
+      "animations": {
+        "Idle": {
+          "spritesheet": "Character_02/Idle/Idle_SpriteSheet.png",
+          "frame_files": [
+            "Character_02/Idle/Idle_Frame_001.png",
+            "Character_02/Idle/Idle_Frame_002.png",
+            "Character_02/Idle/Idle_Frame_003.png",
+            "Character_02/Idle/Idle_Frame_004.png"
+          ],
+          "metadata": "Character_02/Idle/Idle.json",
+          "frame_count": 4
+        },
+        "Walk": {
+          "spritesheet": "Character_02/Walk/Walk_SpriteSheet.png",
+          "frame_files": [
+            "Character_02/Walk/Walk_Frame_001.png",
+            "Character_02/Walk/Walk_Frame_002.png",
+            "Character_02/Walk/Walk_Frame_003.png",
+            "Character_02/Walk/Walk_Frame_004.png"
+          ],
+          "metadata": "Character_02/Walk/Walk.json",
+          "frame_count": 4
+        },
+        "Run": {
+          "spritesheet": "Character_02/Run/Run_SpriteSheet.png",
+          "frame_files": [
+            "Character_02/Run/Run_Frame_001.png",
+            "Character_02/Run/Run_Frame_002.png",
+            "Character_02/Run/Run_Frame_003.png",
+            "Character_02/Run/Run_Frame_004.png"
+          ],
+          "metadata": "Character_02/Run/Run.json",
+          "frame_count": 4
+        },
+        "Attack": {
+          "spritesheet": "Character_02/Attack/Attack_SpriteSheet.png",
+          "frame_files": [
+            "Character_02/Attack/Attack_Frame_001.png",
+            "Character_02/Attack/Attack_Frame_002.png",
+            "Character_02/Attack/Attack_Frame_003.png",
+            "Character_02/Attack/Attack_Frame_004.png"
+          ],
+          "metadata": "Character_02/Attack/Attack.json",
+          "frame_count": 4
+        },
+        "Hit": {
+          "spritesheet": "Character_02/Hit/Hit_SpriteSheet.png",
+          "frame_files": [
+            "Character_02/Hit/Hit_Frame_001.png",
+            "Character_02/Hit/Hit_Frame_002.png",
+            "Character_02/Hit/Hit_Frame_003.png",
+            "Character_02/Hit/Hit_Frame_004.png"
+          ],
+          "metadata": "Character_02/Hit/Hit.json",
+          "frame_count": 4
+        },
+        "Defeat": {
+          "spritesheet": "Character_02/Defeat/Defeat_SpriteSheet.png",
+          "frame_files": [
+            "Character_02/Defeat/Defeat_Frame_001.png",
+            "Character_02/Defeat/Defeat_Frame_002.png",
+            "Character_02/Defeat/Defeat_Frame_003.png",
+            "Character_02/Defeat/Defeat_Frame_004.png"
+          ],
+          "metadata": "Character_02/Defeat/Defeat.json",
+          "frame_count": 4
+        },
+        "Special": {
+          "spritesheet": "Character_02/Special/Special_SpriteSheet.png",
+          "frame_files": [
+            "Character_02/Special/Special_Frame_001.png",
+            "Character_02/Special/Special_Frame_002.png",
+            "Character_02/Special/Special_Frame_003.png",
+            "Character_02/Special/Special_Frame_004.png"
+          ],
+          "metadata": "Character_02/Special/Special.json",
+          "frame_count": 4
+        }
+      }
+    },
+    {
+      "folder": "Character_03",
+      "source_reference": "Character_03/Source_Reference_Crop.png",
+      "animations": {
+        "Idle": {
+          "spritesheet": "Character_03/Idle/Idle_SpriteSheet.png",
+          "frame_files": [
+            "Character_03/Idle/Idle_Frame_001.png",
+            "Character_03/Idle/Idle_Frame_002.png",
+            "Character_03/Idle/Idle_Frame_003.png",
+            "Character_03/Idle/Idle_Frame_004.png"
+          ],
+          "metadata": "Character_03/Idle/Idle.json",
+          "frame_count": 4
+        },
+        "Walk": {
+          "spritesheet": "Character_03/Walk/Walk_SpriteSheet.png",
+          "frame_files": [
+            "Character_03/Walk/Walk_Frame_001.png",
+            "Character_03/Walk/Walk_Frame_002.png",
+            "Character_03/Walk/Walk_Frame_003.png",
+            "Character_03/Walk/Walk_Frame_004.png"
+          ],
+          "metadata": "Character_03/Walk/Walk.json",
+          "frame_count": 4
+        },
+        "Run": {
+          "spritesheet": "Character_03/Run/Run_SpriteSheet.png",
+          "frame_files": [
+            "Character_03/Run/Run_Frame_001.png",
+            "Character_03/Run/Run_Frame_002.png",
+            "Character_03/Run/Run_Frame_003.png",
+            "Character_03/Run/Run_Frame_004.png"
+          ],
+          "metadata": "Character_03/Run/Run.json",
+          "frame_count": 4
+        },
+        "Attack": {
+          "spritesheet": "Character_03/Attack/Attack_SpriteSheet.png",
+          "frame_files": [
+            "Character_03/Attack/Attack_Frame_001.png",
+            "Character_03/Attack/Attack_Frame_002.png",
+            "Character_03/Attack/Attack_Frame_003.png",
+            "Character_03/Attack/Attack_Frame_004.png"
+          ],
+          "metadata": "Character_03/Attack/Attack.json",
+          "frame_count": 4
+        },
+        "Hit": {
+          "spritesheet": "Character_03/Hit/Hit_SpriteSheet.png",
+          "frame_files": [
+            "Character_03/Hit/Hit_Frame_001.png",
+            "Character_03/Hit/Hit_Frame_002.png",
+            "Character_03/Hit/Hit_Frame_003.png",
+            "Character_03/Hit/Hit_Frame_004.png"
+          ],
+          "metadata": "Character_03/Hit/Hit.json",
+          "frame_count": 4
+        },
+        "Defeat": {
+          "spritesheet": "Character_03/Defeat/Defeat_SpriteSheet.png",
+          "frame_files": [
+            "Character_03/Defeat/Defeat_Frame_001.png",
+            "Character_03/Defeat/Defeat_Frame_002.png",
+            "Character_03/Defeat/Defeat_Frame_003.png",
+            "Character_03/Defeat/Defeat_Frame_004.png"
+          ],
+          "metadata": "Character_03/Defeat/Defeat.json",
+          "frame_count": 4
+        },
+        "Special": {
+          "spritesheet": "Character_03/Special/Special_SpriteSheet.png",
+          "frame_files": [
+            "Character_03/Special/Special_Frame_001.png",
+            "Character_03/Special/Special_Frame_002.png",
+            "Character_03/Special/Special_Frame_003.png",
+            "Character_03/Special/Special_Frame_004.png"
+          ],
+          "metadata": "Character_03/Special/Special.json",
+          "frame_count": 4
+        }
+      }
+    },
+    {
+      "folder": "Character_04",
+      "source_reference": "Character_04/Source_Reference_Crop.png",
+      "animations": {
+        "Idle": {
+          "spritesheet": "Character_04/Idle/Idle_SpriteSheet.png",
+          "frame_files": [
+            "Character_04/Idle/Idle_Frame_001.png",
+            "Character_04/Idle/Idle_Frame_002.png",
+            "Character_04/Idle/Idle_Frame_003.png",
+            "Character_04/Idle/Idle_Frame_004.png"
+          ],
+          "metadata": "Character_04/Idle/Idle.json",
+          "frame_count": 4
+        },
+        "Walk": {
+          "spritesheet": "Character_04/Walk/Walk_SpriteSheet.png",
+          "frame_files": [
+            "Character_04/Walk/Walk_Frame_001.png",
+            "Character_04/Walk/Walk_Frame_002.png",
+            "Character_04/Walk/Walk_Frame_003.png",
+            "Character_04/Walk/Walk_Frame_004.png"
+          ],
+          "metadata": "Character_04/Walk/Walk.json",
+          "frame_count": 4
+        },
+        "Run": {
+          "spritesheet": "Character_04/Run/Run_SpriteSheet.png",
+          "frame_files": [
+            "Character_04/Run/Run_Frame_001.png",
+            "Character_04/Run/Run_Frame_002.png",
+            "Character_04/Run/Run_Frame_003.png",
+            "Character_04/Run/Run_Frame_004.png"
+          ],
+          "metadata": "Character_04/Run/Run.json",
+          "frame_count": 4
+        },
+        "Attack": {
+          "spritesheet": "Character_04/Attack/Attack_SpriteSheet.png",
+          "frame_files": [
+            "Character_04/Attack/Attack_Frame_001.png",
+            "Character_04/Attack/Attack_Frame_002.png",
+            "Character_04/Attack/Attack_Frame_003.png",
+            "Character_04/Attack/Attack_Frame_004.png"
+          ],
+          "metadata": "Character_04/Attack/Attack.json",
+          "frame_count": 4
+        },
+        "Hit": {
+          "spritesheet": "Character_04/Hit/Hit_SpriteSheet.png",
+          "frame_files": [
+            "Character_04/Hit/Hit_Frame_001.png",
+            "Character_04/Hit/Hit_Frame_002.png",
+            "Character_04/Hit/Hit_Frame_003.png",
+            "Character_04/Hit/Hit_Frame_004.png"
+          ],
+          "metadata": "Character_04/Hit/Hit.json",
+          "frame_count": 4
+        },
+        "Defeat": {
+          "spritesheet": "Character_04/Defeat/Defeat_SpriteSheet.png",
+          "frame_files": [
+            "Character_04/Defeat/Defeat_Frame_001.png",
+            "Character_04/Defeat/Defeat_Frame_002.png",
+            "Character_04/Defeat/Defeat_Frame_003.png",
+            "Character_04/Defeat/Defeat_Frame_004.png"
+          ],
+          "metadata": "Character_04/Defeat/Defeat.json",
+          "frame_count": 4
+        },
+        "Special": {
+          "spritesheet": "Character_04/Special/Special_SpriteSheet.png",
+          "frame_files": [
+            "Character_04/Special/Special_Frame_001.png",
+            "Character_04/Special/Special_Frame_002.png",
+            "Character_04/Special/Special_Frame_003.png",
+            "Character_04/Special/Special_Frame_004.png"
+          ],
+          "metadata": "Character_04/Special/Special.json",
+          "frame_count": 4
+        }
+      }
+    },
+    {
+      "folder": "Character_05",
+      "source_reference": "Character_05/Source_Reference_Crop.png",
+      "animations": {
+        "Idle": {
+          "spritesheet": "Character_05/Idle/Idle_SpriteSheet.png",
+          "frame_files": [
+            "Character_05/Idle/Idle_Frame_001.png",
+            "Character_05/Idle/Idle_Frame_002.png",
+            "Character_05/Idle/Idle_Frame_003.png",
+            "Character_05/Idle/Idle_Frame_004.png"
+          ],
+          "metadata": "Character_05/Idle/Idle.json",
+          "frame_count": 4
+        },
+        "Walk": {
+          "spritesheet": "Character_05/Walk/Walk_SpriteSheet.png",
+          "frame_files": [
+            "Character_05/Walk/Walk_Frame_001.png",
+            "Character_05/Walk/Walk_Frame_002.png",
+            "Character_05/Walk/Walk_Frame_003.png",
+            "Character_05/Walk/Walk_Frame_004.png"
+          ],
+          "metadata": "Character_05/Walk/Walk.json",
+          "frame_count": 4
+        },
+        "Run": {
+          "spritesheet": "Character_05/Run/Run_SpriteSheet.png",
+          "frame_files": [
+            "Character_05/Run/Run_Frame_001.png",
+            "Character_05/Run/Run_Frame_002.png",
+            "Character_05/Run/Run_Frame_003.png",
+            "Character_05/Run/Run_Frame_004.png"
+          ],
+          "metadata": "Character_05/Run/Run.json",
+          "frame_count": 4
+        },
+        "Attack": {
+          "spritesheet": "Character_05/Attack/Attack_SpriteSheet.png",
+          "frame_files": [
+            "Character_05/Attack/Attack_Frame_001.png",
+            "Character_05/Attack/Attack_Frame_002.png",
+            "Character_05/Attack/Attack_Frame_003.png",
+            "Character_05/Attack/Attack_Frame_004.png"
+          ],
+          "metadata": "Character_05/Attack/Attack.json",
+          "frame_count": 4
+        },
+        "Hit": {
+          "spritesheet": "Character_05/Hit/Hit_SpriteSheet.png",
+          "frame_files": [
+            "Character_05/Hit/Hit_Frame_001.png",
+            "Character_05/Hit/Hit_Frame_002.png",
+            "Character_05/Hit/Hit_Frame_003.png",
+            "Character_05/Hit/Hit_Frame_004.png"
+          ],
+          "metadata": "Character_05/Hit/Hit.json",
+          "frame_count": 4
+        },
+        "Defeat": {
+          "spritesheet": "Character_05/Defeat/Defeat_SpriteSheet.png",
+          "frame_files": [
+            "Character_05/Defeat/Defeat_Frame_001.png",
+            "Character_05/Defeat/Defeat_Frame_002.png",
+            "Character_05/Defeat/Defeat_Frame_003.png",
+            "Character_05/Defeat/Defeat_Frame_004.png"
+          ],
+          "metadata": "Character_05/Defeat/Defeat.json",
+          "frame_count": 4
+        },
+        "Special": {
+          "spritesheet": "Character_05/Special/Special_SpriteSheet.png",
+          "frame_files": [
+            "Character_05/Special/Special_Frame_001.png",
+            "Character_05/Special/Special_Frame_002.png",
+            "Character_05/Special/Special_Frame_003.png",
+            "Character_05/Special/Special_Frame_004.png"
+          ],
+          "metadata": "Character_05/Special/Special.json",
+          "frame_count": 4
+        }
+      }
+    },
+    {
+      "folder": "Character_06",
+      "source_reference": "Character_06/Source_Reference_Crop.png",
+      "animations": {
+        "Idle": {
+          "spritesheet": "Character_06/Idle/Idle_SpriteSheet.png",
+          "frame_files": [
+            "Character_06/Idle/Idle_Frame_001.png",
+            "Character_06/Idle/Idle_Frame_002.png",
+            "Character_06/Idle/Idle_Frame_003.png",
+            "Character_06/Idle/Idle_Frame_004.png"
+          ],
+          "metadata": "Character_06/Idle/Idle.json",
+          "frame_count": 4
+        },
+        "Walk": {
+          "spritesheet": "Character_06/Walk/Walk_SpriteSheet.png",
+          "frame_files": [
+            "Character_06/Walk/Walk_Frame_001.png",
+            "Character_06/Walk/Walk_Frame_002.png",
+            "Character_06/Walk/Walk_Frame_003.png",
+            "Character_06/Walk/Walk_Frame_004.png"
+          ],
+          "metadata": "Character_06/Walk/Walk.json",
+          "frame_count": 4
+        },
+        "Run": {
+          "spritesheet": "Character_06/Run/Run_SpriteSheet.png",
+          "frame_files": [
+            "Character_06/Run/Run_Frame_001.png",
+            "Character_06/Run/Run_Frame_002.png",
+            "Character_06/Run/Run_Frame_003.png",
+            "Character_06/Run/Run_Frame_004.png"
+          ],
+          "metadata": "Character_06/Run/Run.json",
+          "frame_count": 4
+        },
+        "Attack": {
+          "spritesheet": "Character_06/Attack/Attack_SpriteSheet.png",
+          "frame_files": [
+            "Character_06/Attack/Attack_Frame_001.png",
+            "Character_06/Attack/Attack_Frame_002.png",
+            "Character_06/Attack/Attack_Frame_003.png",
+            "Character_06/Attack/Attack_Frame_004.png"
+          ],
+          "metadata": "Character_06/Attack/Attack.json",
+          "frame_count": 4
+        },
+        "Hit": {
+          "spritesheet": "Character_06/Hit/Hit_SpriteSheet.png",
+          "frame_files": [
+            "Character_06/Hit/Hit_Frame_001.png",
+            "Character_06/Hit/Hit_Frame_002.png",
+            "Character_06/Hit/Hit_Frame_003.png",
+            "Character_06/Hit/Hit_Frame_004.png"
+          ],
+          "metadata": "Character_06/Hit/Hit.json",
+          "frame_count": 4
+        },
+        "Defeat": {
+          "spritesheet": "Character_06/Defeat/Defeat_SpriteSheet.png",
+          "frame_files": [
+            "Character_06/Defeat/Defeat_Frame_001.png",
+            "Character_06/Defeat/Defeat_Frame_002.png",
+            "Character_06/Defeat/Defeat_Frame_003.png",
+            "Character_06/Defeat/Defeat_Frame_004.png"
+          ],
+          "metadata": "Character_06/Defeat/Defeat.json",
+          "frame_count": 4
+        },
+        "Special": {
+          "spritesheet": "Character_06/Special/Special_SpriteSheet.png",
+          "frame_files": [
+            "Character_06/Special/Special_Frame_001.png",
+            "Character_06/Special/Special_Frame_002.png",
+            "Character_06/Special/Special_Frame_003.png",
+            "Character_06/Special/Special_Frame_004.png"
+          ],
+          "metadata": "Character_06/Special/Special.json",
+          "frame_count": 4
+        }
+      }
+    },
+    {
+      "folder": "Character_07",
+      "source_reference": "Character_07/Source_Reference_Crop.png",
+      "animations": {
+        "Idle": {
+          "spritesheet": "Character_07/Idle/Idle_SpriteSheet.png",
+          "frame_files": [
+            "Character_07/Idle/Idle_Frame_001.png",
+            "Character_07/Idle/Idle_Frame_002.png",
+            "Character_07/Idle/Idle_Frame_003.png",
+            "Character_07/Idle/Idle_Frame_004.png"
+          ],
+          "metadata": "Character_07/Idle/Idle.json",
+          "frame_count": 4
+        },
+        "Walk": {
+          "spritesheet": "Character_07/Walk/Walk_SpriteSheet.png",
+          "frame_files": [
+            "Character_07/Walk/Walk_Frame_001.png",
+            "Character_07/Walk/Walk_Frame_002.png",
+            "Character_07/Walk/Walk_Frame_003.png",
+            "Character_07/Walk/Walk_Frame_004.png"
+          ],
+          "metadata": "Character_07/Walk/Walk.json",
+          "frame_count": 4
+        },
+        "Run": {
+          "spritesheet": "Character_07/Run/Run_SpriteSheet.png",
+          "frame_files": [
+            "Character_07/Run/Run_Frame_001.png",
+            "Character_07/Run/Run_Frame_002.png",
+            "Character_07/Run/Run_Frame_003.png",
+            "Character_07/Run/Run_Frame_004.png"
+          ],
+          "metadata": "Character_07/Run/Run.json",
+          "frame_count": 4
+        },
+        "Attack": {
+          "spritesheet": "Character_07/Attack/Attack_SpriteSheet.png",
+          "frame_files": [
+            "Character_07/Attack/Attack_Frame_001.png",
+            "Character_07/Attack/Attack_Frame_002.png",
+            "Character_07/Attack/Attack_Frame_003.png",
+            "Character_07/Attack/Attack_Frame_004.png"
+          ],
+          "metadata": "Character_07/Attack/Attack.json",
+          "frame_count": 4
+        },
+        "Hit": {
+          "spritesheet": "Character_07/Hit/Hit_SpriteSheet.png",
+          "frame_files": [
+            "Character_07/Hit/Hit_Frame_001.png",
+            "Character_07/Hit/Hit_Frame_002.png",
+            "Character_07/Hit/Hit_Frame_003.png",
+            "Character_07/Hit/Hit_Frame_004.png"
+          ],
+          "metadata": "Character_07/Hit/Hit.json",
+          "frame_count": 4
+        },
+        "Defeat": {
+          "spritesheet": "Character_07/Defeat/Defeat_SpriteSheet.png",
+          "frame_files": [
+            "Character_07/Defeat/Defeat_Frame_001.png",
+            "Character_07/Defeat/Defeat_Frame_002.png",
+            "Character_07/Defeat/Defeat_Frame_003.png",
+            "Character_07/Defeat/Defeat_Frame_004.png"
+          ],
+          "metadata": "Character_07/Defeat/Defeat.json",
+          "frame_count": 4
+        },
+        "Special": {
+          "spritesheet": "Character_07/Special/Special_SpriteSheet.png",
+          "frame_files": [
+            "Character_07/Special/Special_Frame_001.png",
+            "Character_07/Special/Special_Frame_002.png",
+            "Character_07/Special/Special_Frame_003.png",
+            "Character_07/Special/Special_Frame_004.png"
+          ],
+          "metadata": "Character_07/Special/Special.json",
+          "frame_count": 4
+        }
+      }
+    },
+    {
+      "folder": "Character_08",
+      "source_reference": "Character_08/Source_Reference_Crop.png",
+      "animations": {
+        "Idle": {
+          "spritesheet": "Character_08/Idle/Idle_SpriteSheet.png",
+          "frame_files": [
+            "Character_08/Idle/Idle_Frame_001.png",
+            "Character_08/Idle/Idle_Frame_002.png",
+            "Character_08/Idle/Idle_Frame_003.png",
+            "Character_08/Idle/Idle_Frame_004.png"
+          ],
+          "metadata": "Character_08/Idle/Idle.json",
+          "frame_count": 4
+        },
+        "Walk": {
+          "spritesheet": "Character_08/Walk/Walk_SpriteSheet.png",
+          "frame_files": [
+            "Character_08/Walk/Walk_Frame_001.png",
+            "Character_08/Walk/Walk_Frame_002.png",
+            "Character_08/Walk/Walk_Frame_003.png",
+            "Character_08/Walk/Walk_Frame_004.png"
+          ],
+          "metadata": "Character_08/Walk/Walk.json",
+          "frame_count": 4
+        },
+        "Run": {
+          "spritesheet": "Character_08/Run/Run_SpriteSheet.png",
+          "frame_files": [
+            "Character_08/Run/Run_Frame_001.png",
+            "Character_08/Run/Run_Frame_002.png",
+            "Character_08/Run/Run_Frame_003.png",
+            "Character_08/Run/Run_Frame_004.png"
+          ],
+          "metadata": "Character_08/Run/Run.json",
+          "frame_count": 4
+        },
+        "Attack": {
+          "spritesheet": "Character_08/Attack/Attack_SpriteSheet.png",
+          "frame_files": [
+            "Character_08/Attack/Attack_Frame_001.png",
+            "Character_08/Attack/Attack_Frame_002.png",
+            "Character_08/Attack/Attack_Frame_003.png",
+            "Character_08/Attack/Attack_Frame_004.png"
+          ],
+          "metadata": "Character_08/Attack/Attack.json",
+          "frame_count": 4
+        },
+        "Hit": {
+          "spritesheet": "Character_08/Hit/Hit_SpriteSheet.png",
+          "frame_files": [
+            "Character_08/Hit/Hit_Frame_001.png",
+            "Character_08/Hit/Hit_Frame_002.png",
+            "Character_08/Hit/Hit_Frame_003.png",
+            "Character_08/Hit/Hit_Frame_004.png"
+          ],
+          "metadata": "Character_08/Hit/Hit.json",
+          "frame_count": 4
+        },
+        "Defeat": {
+          "spritesheet": "Character_08/Defeat/Defeat_SpriteSheet.png",
+          "frame_files": [
+            "Character_08/Defeat/Defeat_Frame_001.png",
+            "Character_08/Defeat/Defeat_Frame_002.png",
+            "Character_08/Defeat/Defeat_Frame_003.png",
+            "Character_08/Defeat/Defeat_Frame_004.png"
+          ],
+          "metadata": "Character_08/Defeat/Defeat.json",
+          "frame_count": 4
+        },
+        "Special": {
+          "spritesheet": "Character_08/Special/Special_SpriteSheet.png",
+          "frame_files": [
+            "Character_08/Special/Special_Frame_001.png",
+            "Character_08/Special/Special_Frame_002.png",
+            "Character_08/Special/Special_Frame_003.png",
+            "Character_08/Special/Special_Frame_004.png"
+          ],
+          "metadata": "Character_08/Special/Special.json",
+          "frame_count": 4
+        }
+      }
+    },
+    {
+      "folder": "Character_09",
+      "source_reference": "Character_09/Source_Reference_Crop.png",
+      "animations": {
+        "Idle": {
+          "spritesheet": "Character_09/Idle/Idle_SpriteSheet.png",
+          "frame_files": [
+            "Character_09/Idle/Idle_Frame_001.png",
+            "Character_09/Idle/Idle_Frame_002.png",
+            "Character_09/Idle/Idle_Frame_003.png",
+            "Character_09/Idle/Idle_Frame_004.png"
+          ],
+          "metadata": "Character_09/Idle/Idle.json",
+          "frame_count": 4
+        },
+        "Walk": {
+          "spritesheet": "Character_09/Walk/Walk_SpriteSheet.png",
+          "frame_files": [
+            "Character_09/Walk/Walk_Frame_001.png",
+            "Character_09/Walk/Walk_Frame_002.png",
+            "Character_09/Walk/Walk_Frame_003.png",
+            "Character_09/Walk/Walk_Frame_004.png"
+          ],
+          "metadata": "Character_09/Walk/Walk.json",
+          "frame_count": 4
+        },
+        "Run": {
+          "spritesheet": "Character_09/Run/Run_SpriteSheet.png",
+          "frame_files": [
+            "Character_09/Run/Run_Frame_001.png",
+            "Character_09/Run/Run_Frame_002.png",
+            "Character_09/Run/Run_Frame_003.png",
+            "Character_09/Run/Run_Frame_004.png"
+          ],
+          "metadata": "Character_09/Run/Run.json",
+          "frame_count": 4
+        },
+        "Attack": {
+          "spritesheet": "Character_09/Attack/Attack_SpriteSheet.png",
+          "frame_files": [
+            "Character_09/Attack/Attack_Frame_001.png",
+            "Character_09/Attack/Attack_Frame_002.png",
+            "Character_09/Attack/Attack_Frame_003.png",
+            "Character_09/Attack/Attack_Frame_004.png"
+          ],
+          "metadata": "Character_09/Attack/Attack.json",
+          "frame_count": 4
+        },
+        "Hit": {
+          "spritesheet": "Character_09/Hit/Hit_SpriteSheet.png",
+          "frame_files": [
+            "Character_09/Hit/Hit_Frame_001.png",
+            "Character_09/Hit/Hit_Frame_002.png",
+            "Character_09/Hit/Hit_Frame_003.png",
+            "Character_09/Hit/Hit_Frame_004.png"
+          ],
+          "metadata": "Character_09/Hit/Hit.json",
+          "frame_count": 4
+        },
+        "Defeat": {
+          "spritesheet": "Character_09/Defeat/Defeat_SpriteSheet.png",
+          "frame_files": [
+            "Character_09/Defeat/Defeat_Frame_001.png",
+            "Character_09/Defeat/Defeat_Frame_002.png",
+            "Character_09/Defeat/Defeat_Frame_003.png",
+            "Character_09/Defeat/Defeat_Frame_004.png"
+          ],
+          "metadata": "Character_09/Defeat/Defeat.json",
+          "frame_count": 4
+        },
+        "Special": {
+          "spritesheet": "Character_09/Special/Special_SpriteSheet.png",
+          "frame_files": [
+            "Character_09/Special/Special_Frame_001.png",
+            "Character_09/Special/Special_Frame_002.png",
+            "Character_09/Special/Special_Frame_003.png",
+            "Character_09/Special/Special_Frame_004.png"
+          ],
+          "metadata": "Character_09/Special/Special.json",
+          "frame_count": 4
+        }
+      }
+    },
+    {
+      "folder": "Character_10",
+      "source_reference": "Character_10/Source_Reference_Crop.png",
+      "animations": {
+        "Idle": {
+          "spritesheet": "Character_10/Idle/Idle_SpriteSheet.png",
+          "frame_files": [
+            "Character_10/Idle/Idle_Frame_001.png",
+            "Character_10/Idle/Idle_Frame_002.png",
+            "Character_10/Idle/Idle_Frame_003.png",
+            "Character_10/Idle/Idle_Frame_004.png"
+          ],
+          "metadata": "Character_10/Idle/Idle.json",
+          "frame_count": 4
+        },
+        "Walk": {
+          "spritesheet": "Character_10/Walk/Walk_SpriteSheet.png",
+          "frame_files": [
+            "Character_10/Walk/Walk_Frame_001.png",
+            "Character_10/Walk/Walk_Frame_002.png",
+            "Character_10/Walk/Walk_Frame_003.png",
+            "Character_10/Walk/Walk_Frame_004.png"
+          ],
+          "metadata": "Character_10/Walk/Walk.json",
+          "frame_count": 4
+        },
+        "Run": {
+          "spritesheet": "Character_10/Run/Run_SpriteSheet.png",
+          "frame_files": [
+            "Character_10/Run/Run_Frame_001.png",
+            "Character_10/Run/Run_Frame_002.png",
+            "Character_10/Run/Run_Frame_003.png",
+            "Character_10/Run/Run_Frame_004.png"
+          ],
+          "metadata": "Character_10/Run/Run.json",
+          "frame_count": 4
+        },
+        "Attack": {
+          "spritesheet": "Character_10/Attack/Attack_SpriteSheet.png",
+          "frame_files": [
+            "Character_10/Attack/Attack_Frame_001.png",
+            "Character_10/Attack/Attack_Frame_002.png",
+            "Character_10/Attack/Attack_Frame_003.png",
+            "Character_10/Attack/Attack_Frame_004.png"
+          ],
+          "metadata": "Character_10/Attack/Attack.json",
+          "frame_count": 4
+        },
+        "Hit": {
+          "spritesheet": "Character_10/Hit/Hit_SpriteSheet.png",
+          "frame_files": [
+            "Character_10/Hit/Hit_Frame_001.png",
+            "Character_10/Hit/Hit_Frame_002.png",
+            "Character_10/Hit/Hit_Frame_003.png",
+            "Character_10/Hit/Hit_Frame_004.png"
+          ],
+          "metadata": "Character_10/Hit/Hit.json",
+          "frame_count": 4
+        },
+        "Defeat": {
+          "spritesheet": "Character_10/Defeat/Defeat_SpriteSheet.png",
+          "frame_files": [
+            "Character_10/Defeat/Defeat_Frame_001.png",
+            "Character_10/Defeat/Defeat_Frame_002.png",
+            "Character_10/Defeat/Defeat_Frame_003.png",
+            "Character_10/Defeat/Defeat_Frame_004.png"
+          ],
+          "metadata": "Character_10/Defeat/Defeat.json",
+          "frame_count": 4
+        },
+        "Special": {
+          "spritesheet": "Character_10/Special/Special_SpriteSheet.png",
+          "frame_files": [
+            "Character_10/Special/Special_Frame_001.png",
+            "Character_10/Special/Special_Frame_002.png",
+            "Character_10/Special/Special_Frame_003.png",
+            "Character_10/Special/Special_Frame_004.png"
+          ],
+          "metadata": "Character_10/Special/Special.json",
+          "frame_count": 4
+        }
+      }
+    },
+    {
+      "folder": "Character_11",
+      "source_reference": "Character_11/Source_Reference_Crop.png",
+      "animations": {
+        "Idle": {
+          "spritesheet": "Character_11/Idle/Idle_SpriteSheet.png",
+          "frame_files": [
+            "Character_11/Idle/Idle_Frame_001.png",
+            "Character_11/Idle/Idle_Frame_002.png",
+            "Character_11/Idle/Idle_Frame_003.png",
+            "Character_11/Idle/Idle_Frame_004.png"
+          ],
+          "metadata": "Character_11/Idle/Idle.json",
+          "frame_count": 4
+        },
+        "Walk": {
+          "spritesheet": "Character_11/Walk/Walk_SpriteSheet.png",
+          "frame_files": [
+            "Character_11/Walk/Walk_Frame_001.png",
+            "Character_11/Walk/Walk_Frame_002.png",
+            "Character_11/Walk/Walk_Frame_003.png",
+            "Character_11/Walk/Walk_Frame_004.png"
+          ],
+          "metadata": "Character_11/Walk/Walk.json",
+          "frame_count": 4
+        },
+        "Run": {
+          "spritesheet": "Character_11/Run/Run_SpriteSheet.png",
+          "frame_files": [
+            "Character_11/Run/Run_Frame_001.png",
+            "Character_11/Run/Run_Frame_002.png",
+            "Character_11/Run/Run_Frame_003.png",
+            "Character_11/Run/Run_Frame_004.png"
+          ],
+          "metadata": "Character_11/Run/Run.json",
+          "frame_count": 4
+        },
+        "Attack": {
+          "spritesheet": "Character_11/Attack/Attack_SpriteSheet.png",
+          "frame_files": [
+            "Character_11/Attack/Attack_Frame_001.png",
+            "Character_11/Attack/Attack_Frame_002.png",
+            "Character_11/Attack/Attack_Frame_003.png",
+            "Character_11/Attack/Attack_Frame_004.png"
+          ],
+          "metadata": "Character_11/Attack/Attack.json",
+          "frame_count": 4
+        },
+        "Hit": {
+          "spritesheet": "Character_11/Hit/Hit_SpriteSheet.png",
+          "frame_files": [
+            "Character_11/Hit/Hit_Frame_001.png",
+            "Character_11/Hit/Hit_Frame_002.png",
+            "Character_11/Hit/Hit_Frame_003.png",
+            "Character_11/Hit/Hit_Frame_004.png"
+          ],
+          "metadata": "Character_11/Hit/Hit.json",
+          "frame_count": 4
+        },
+        "Defeat": {
+          "spritesheet": "Character_11/Defeat/Defeat_SpriteSheet.png",
+          "frame_files": [
+            "Character_11/Defeat/Defeat_Frame_001.png",
+            "Character_11/Defeat/Defeat_Frame_002.png",
+            "Character_11/Defeat/Defeat_Frame_003.png",
+            "Character_11/Defeat/Defeat_Frame_004.png"
+          ],
+          "metadata": "Character_11/Defeat/Defeat.json",
+          "frame_count": 4
+        },
+        "Special": {
+          "spritesheet": "Character_11/Special/Special_SpriteSheet.png",
+          "frame_files": [
+            "Character_11/Special/Special_Frame_001.png",
+            "Character_11/Special/Special_Frame_002.png",
+            "Character_11/Special/Special_Frame_003.png",
+            "Character_11/Special/Special_Frame_004.png"
+          ],
+          "metadata": "Character_11/Special/Special.json",
+          "frame_count": 4
+        }
+      }
+    },
+    {
+      "folder": "Character_12",
+      "source_reference": "Character_12/Source_Reference_Crop.png",
+      "animations": {
+        "Idle": {
+          "spritesheet": "Character_12/Idle/Idle_SpriteSheet.png",
+          "frame_files": [
+            "Character_12/Idle/Idle_Frame_001.png",
+            "Character_12/Idle/Idle_Frame_002.png",
+            "Character_12/Idle/Idle_Frame_003.png",
+            "Character_12/Idle/Idle_Frame_004.png"
+          ],
+          "metadata": "Character_12/Idle/Idle.json",
+          "frame_count": 4
+        },
+        "Walk": {
+          "spritesheet": "Character_12/Walk/Walk_SpriteSheet.png",
+          "frame_files": [
+            "Character_12/Walk/Walk_Frame_001.png",
+            "Character_12/Walk/Walk_Frame_002.png",
+            "Character_12/Walk/Walk_Frame_003.png",
+            "Character_12/Walk/Walk_Frame_004.png"
+          ],
+          "metadata": "Character_12/Walk/Walk.json",
+          "frame_count": 4
+        },
+        "Run": {
+          "spritesheet": "Character_12/Run/Run_SpriteSheet.png",
+          "frame_files": [
+            "Character_12/Run/Run_Frame_001.png",
+            "Character_12/Run/Run_Frame_002.png",
+            "Character_12/Run/Run_Frame_003.png",
+            "Character_12/Run/Run_Frame_004.png"
+          ],
+          "metadata": "Character_12/Run/Run.json",
+          "frame_count": 4
+        },
+        "Attack": {
+          "spritesheet": "Character_12/Attack/Attack_SpriteSheet.png",
+          "frame_files": [
+            "Character_12/Attack/Attack_Frame_001.png",
+            "Character_12/Attack/Attack_Frame_002.png",
+            "Character_12/Attack/Attack_Frame_003.png",
+            "Character_12/Attack/Attack_Frame_004.png"
+          ],
+          "metadata": "Character_12/Attack/Attack.json",
+          "frame_count": 4
+        },
+        "Hit": {
+          "spritesheet": "Character_12/Hit/Hit_SpriteSheet.png",
+          "frame_files": [
+            "Character_12/Hit/Hit_Frame_001.png",
+            "Character_12/Hit/Hit_Frame_002.png",
+            "Character_12/Hit/Hit_Frame_003.png",
+            "Character_12/Hit/Hit_Frame_004.png"
+          ],
+          "metadata": "Character_12/Hit/Hit.json",
+          "frame_count": 4
+        },
+        "Defeat": {
+          "spritesheet": "Character_12/Defeat/Defeat_SpriteSheet.png",
+          "frame_files": [
+            "Character_12/Defeat/Defeat_Frame_001.png",
+            "Character_12/Defeat/Defeat_Frame_002.png",
+            "Character_12/Defeat/Defeat_Frame_003.png",
+            "Character_12/Defeat/Defeat_Frame_004.png"
+          ],
+          "metadata": "Character_12/Defeat/Defeat.json",
+          "frame_count": 4
+        },
+        "Special": {
+          "spritesheet": "Character_12/Special/Special_SpriteSheet.png",
+          "frame_files": [
+            "Character_12/Special/Special_Frame_001.png",
+            "Character_12/Special/Special_Frame_002.png",
+            "Character_12/Special/Special_Frame_003.png",
+            "Character_12/Special/Special_Frame_004.png"
+          ],
+          "metadata": "Character_12/Special/Special.json",
+          "frame_count": 4
+        }
+      }
+    },
+    {
+      "folder": "Character_13",
+      "source_reference": "Character_13/Source_Reference_Crop.png",
+      "animations": {
+        "Idle": {
+          "spritesheet": "Character_13/Idle/Idle_SpriteSheet.png",
+          "frame_files": [
+            "Character_13/Idle/Idle_Frame_001.png",
+            "Character_13/Idle/Idle_Frame_002.png",
+            "Character_13/Idle/Idle_Frame_003.png",
+            "Character_13/Idle/Idle_Frame_004.png"
+          ],
+          "metadata": "Character_13/Idle/Idle.json",
+          "frame_count": 4
+        },
+        "Walk": {
+          "spritesheet": "Character_13/Walk/Walk_SpriteSheet.png",
+          "frame_files": [
+            "Character_13/Walk/Walk_Frame_001.png",
+            "Character_13/Walk/Walk_Frame_002.png",
+            "Character_13/Walk/Walk_Frame_003.png",
+            "Character_13/Walk/Walk_Frame_004.png"
+          ],
+          "metadata": "Character_13/Walk/Walk.json",
+          "frame_count": 4
+        },
+        "Run": {
+          "spritesheet": "Character_13/Run/Run_SpriteSheet.png",
+          "frame_files": [
+            "Character_13/Run/Run_Frame_001.png",
+            "Character_13/Run/Run_Frame_002.png",
+            "Character_13/Run/Run_Frame_003.png",
+            "Character_13/Run/Run_Frame_004.png"
+          ],
+          "metadata": "Character_13/Run/Run.json",
+          "frame_count": 4
+        },
+        "Attack": {
+          "spritesheet": "Character_13/Attack/Attack_SpriteSheet.png",
+          "frame_files": [
+            "Character_13/Attack/Attack_Frame_001.png",
+            "Character_13/Attack/Attack_Frame_002.png",
+            "Character_13/Attack/Attack_Frame_003.png",
+            "Character_13/Attack/Attack_Frame_004.png"
+          ],
+          "metadata": "Character_13/Attack/Attack.json",
+          "frame_count": 4
+        },
+        "Hit": {
+          "spritesheet": "Character_13/Hit/Hit_SpriteSheet.png",
+          "frame_files": [
+            "Character_13/Hit/Hit_Frame_001.png",
+            "Character_13/Hit/Hit_Frame_002.png",
+            "Character_13/Hit/Hit_Frame_003.png",
+            "Character_13/Hit/Hit_Frame_004.png"
+          ],
+          "metadata": "Character_13/Hit/Hit.json",
+          "frame_count": 4
+        },
+        "Defeat": {
+          "spritesheet": "Character_13/Defeat/Defeat_SpriteSheet.png",
+          "frame_files": [
+            "Character_13/Defeat/Defeat_Frame_001.png",
+            "Character_13/Defeat/Defeat_Frame_002.png",
+            "Character_13/Defeat/Defeat_Frame_003.png",
+            "Character_13/Defeat/Defeat_Frame_004.png"
+          ],
+          "metadata": "Character_13/Defeat/Defeat.json",
+          "frame_count": 4
+        },
+        "Special": {
+          "spritesheet": "Character_13/Special/Special_SpriteSheet.png",
+          "frame_files": [
+            "Character_13/Special/Special_Frame_001.png",
+            "Character_13/Special/Special_Frame_002.png",
+            "Character_13/Special/Special_Frame_003.png",
+            "Character_13/Special/Special_Frame_004.png"
+          ],
+          "metadata": "Character_13/Special/Special.json",
+          "frame_count": 4
+        }
+      }
+    },
+    {
+      "folder": "Character_14",
+      "source_reference": "Character_14/Source_Reference_Crop.png",
+      "animations": {
+        "Idle": {
+          "spritesheet": "Character_14/Idle/Idle_SpriteSheet.png",
+          "frame_files": [
+            "Character_14/Idle/Idle_Frame_001.png",
+            "Character_14/Idle/Idle_Frame_002.png",
+            "Character_14/Idle/Idle_Frame_003.png",
+            "Character_14/Idle/Idle_Frame_004.png"
+          ],
+          "metadata": "Character_14/Idle/Idle.json",
+          "frame_count": 4
+        },
+        "Walk": {
+          "spritesheet": "Character_14/Walk/Walk_SpriteSheet.png",
+          "frame_files": [
+            "Character_14/Walk/Walk_Frame_001.png",
+            "Character_14/Walk/Walk_Frame_002.png",
+            "Character_14/Walk/Walk_Frame_003.png",
+            "Character_14/Walk/Walk_Frame_004.png"
+          ],
+          "metadata": "Character_14/Walk/Walk.json",
+          "frame_count": 4
+        },
+        "Run": {
+          "spritesheet": "Character_14/Run/Run_SpriteSheet.png",
+          "frame_files": [
+            "Character_14/Run/Run_Frame_001.png",
+            "Character_14/Run/Run_Frame_002.png",
+            "Character_14/Run/Run_Frame_003.png",
+            "Character_14/Run/Run_Frame_004.png"
+          ],
+          "metadata": "Character_14/Run/Run.json",
+          "frame_count": 4
+        },
+        "Attack": {
+          "spritesheet": "Character_14/Attack/Attack_SpriteSheet.png",
+          "frame_files": [
+            "Character_14/Attack/Attack_Frame_001.png",
+            "Character_14/Attack/Attack_Frame_002.png",
+            "Character_14/Attack/Attack_Frame_003.png",
+            "Character_14/Attack/Attack_Frame_004.png"
+          ],
+          "metadata": "Character_14/Attack/Attack.json",
+          "frame_count": 4
+        },
+        "Hit": {
+          "spritesheet": "Character_14/Hit/Hit_SpriteSheet.png",
+          "frame_files": [
+            "Character_14/Hit/Hit_Frame_001.png",
+            "Character_14/Hit/Hit_Frame_002.png",
+            "Character_14/Hit/Hit_Frame_003.png",
+            "Character_14/Hit/Hit_Frame_004.png"
+          ],
+          "metadata": "Character_14/Hit/Hit.json",
+          "frame_count": 4
+        },
+        "Defeat": {
+          "spritesheet": "Character_14/Defeat/Defeat_SpriteSheet.png",
+          "frame_files": [
+            "Character_14/Defeat/Defeat_Frame_001.png",
+            "Character_14/Defeat/Defeat_Frame_002.png",
+            "Character_14/Defeat/Defeat_Frame_003.png",
+            "Character_14/Defeat/Defeat_Frame_004.png"
+          ],
+          "metadata": "Character_14/Defeat/Defeat.json",
+          "frame_count": 4
+        },
+        "Special": {
+          "spritesheet": "Character_14/Special/Special_SpriteSheet.png",
+          "frame_files": [
+            "Character_14/Special/Special_Frame_001.png",
+            "Character_14/Special/Special_Frame_002.png",
+            "Character_14/Special/Special_Frame_003.png",
+            "Character_14/Special/Special_Frame_004.png"
+          ],
+          "metadata": "Character_14/Special/Special.json",
+          "frame_count": 4
+        }
+      }
+    },
+    {
+      "folder": "Character_15",
+      "source_reference": "Character_15/Source_Reference_Crop.png",
+      "animations": {
+        "Idle": {
+          "spritesheet": "Character_15/Idle/Idle_SpriteSheet.png",
+          "frame_files": [
+            "Character_15/Idle/Idle_Frame_001.png",
+            "Character_15/Idle/Idle_Frame_002.png",
+            "Character_15/Idle/Idle_Frame_003.png",
+            "Character_15/Idle/Idle_Frame_004.png"
+          ],
+          "metadata": "Character_15/Idle/Idle.json",
+          "frame_count": 4
+        },
+        "Walk": {
+          "spritesheet": "Character_15/Walk/Walk_SpriteSheet.png",
+          "frame_files": [
+            "Character_15/Walk/Walk_Frame_001.png",
+            "Character_15/Walk/Walk_Frame_002.png",
+            "Character_15/Walk/Walk_Frame_003.png",
+            "Character_15/Walk/Walk_Frame_004.png"
+          ],
+          "metadata": "Character_15/Walk/Walk.json",
+          "frame_count": 4
+        },
+        "Run": {
+          "spritesheet": "Character_15/Run/Run_SpriteSheet.png",
+          "frame_files": [
+            "Character_15/Run/Run_Frame_001.png",
+            "Character_15/Run/Run_Frame_002.png",
+            "Character_15/Run/Run_Frame_003.png",
+            "Character_15/Run/Run_Frame_004.png"
+          ],
+          "metadata": "Character_15/Run/Run.json",
+          "frame_count": 4
+        },
+        "Attack": {
+          "spritesheet": "Character_15/Attack/Attack_SpriteSheet.png",
+          "frame_files": [
+            "Character_15/Attack/Attack_Frame_001.png",
+            "Character_15/Attack/Attack_Frame_002.png",
+            "Character_15/Attack/Attack_Frame_003.png",
+            "Character_15/Attack/Attack_Frame_004.png"
+          ],
+          "metadata": "Character_15/Attack/Attack.json",
+          "frame_count": 4
+        },
+        "Hit": {
+          "spritesheet": "Character_15/Hit/Hit_SpriteSheet.png",
+          "frame_files": [
+            "Character_15/Hit/Hit_Frame_001.png",
+            "Character_15/Hit/Hit_Frame_002.png",
+            "Character_15/Hit/Hit_Frame_003.png",
+            "Character_15/Hit/Hit_Frame_004.png"
+          ],
+          "metadata": "Character_15/Hit/Hit.json",
+          "frame_count": 4
+        },
+        "Defeat": {
+          "spritesheet": "Character_15/Defeat/Defeat_SpriteSheet.png",
+          "frame_files": [
+            "Character_15/Defeat/Defeat_Frame_001.png",
+            "Character_15/Defeat/Defeat_Frame_002.png",
+            "Character_15/Defeat/Defeat_Frame_003.png",
+            "Character_15/Defeat/Defeat_Frame_004.png"
+          ],
+          "metadata": "Character_15/Defeat/Defeat.json",
+          "frame_count": 4
+        },
+        "Special": {
+          "spritesheet": "Character_15/Special/Special_SpriteSheet.png",
+          "frame_files": [
+            "Character_15/Special/Special_Frame_001.png",
+            "Character_15/Special/Special_Frame_002.png",
+            "Character_15/Special/Special_Frame_003.png",
+            "Character_15/Special/Special_Frame_004.png"
+          ],
+          "metadata": "Character_15/Special/Special.json",
+          "frame_count": 4
+        }
+      }
+    },
+    {
+      "folder": "Character_16",
+      "source_reference": "Character_16/Source_Reference_Crop.png",
+      "animations": {
+        "Idle": {
+          "spritesheet": "Character_16/Idle/Idle_SpriteSheet.png",
+          "frame_files": [
+            "Character_16/Idle/Idle_Frame_001.png",
+            "Character_16/Idle/Idle_Frame_002.png",
+            "Character_16/Idle/Idle_Frame_003.png",
+            "Character_16/Idle/Idle_Frame_004.png"
+          ],
+          "metadata": "Character_16/Idle/Idle.json",
+          "frame_count": 4
+        },
+        "Walk": {
+          "spritesheet": "Character_16/Walk/Walk_SpriteSheet.png",
+          "frame_files": [
+            "Character_16/Walk/Walk_Frame_001.png",
+            "Character_16/Walk/Walk_Frame_002.png",
+            "Character_16/Walk/Walk_Frame_003.png",
+            "Character_16/Walk/Walk_Frame_004.png"
+          ],
+          "metadata": "Character_16/Walk/Walk.json",
+          "frame_count": 4
+        },
+        "Run": {
+          "spritesheet": "Character_16/Run/Run_SpriteSheet.png",
+          "frame_files": [
+            "Character_16/Run/Run_Frame_001.png",
+            "Character_16/Run/Run_Frame_002.png",
+            "Character_16/Run/Run_Frame_003.png",
+            "Character_16/Run/Run_Frame_004.png"
+          ],
+          "metadata": "Character_16/Run/Run.json",
+          "frame_count": 4
+        },
+        "Attack": {
+          "spritesheet": "Character_16/Attack/Attack_SpriteSheet.png",
+          "frame_files": [
+            "Character_16/Attack/Attack_Frame_001.png",
+            "Character_16/Attack/Attack_Frame_002.png",
+            "Character_16/Attack/Attack_Frame_003.png",
+            "Character_16/Attack/Attack_Frame_004.png"
+          ],
+          "metadata": "Character_16/Attack/Attack.json",
+          "frame_count": 4
+        },
+        "Hit": {
+          "spritesheet": "Character_16/Hit/Hit_SpriteSheet.png",
+          "frame_files": [
+            "Character_16/Hit/Hit_Frame_001.png",
+            "Character_16/Hit/Hit_Frame_002.png",
+            "Character_16/Hit/Hit_Frame_003.png",
+            "Character_16/Hit/Hit_Frame_004.png"
+          ],
+          "metadata": "Character_16/Hit/Hit.json",
+          "frame_count": 4
+        },
+        "Defeat": {
+          "spritesheet": "Character_16/Defeat/Defeat_SpriteSheet.png",
+          "frame_files": [
+            "Character_16/Defeat/Defeat_Frame_001.png",
+            "Character_16/Defeat/Defeat_Frame_002.png",
+            "Character_16/Defeat/Defeat_Frame_003.png",
+            "Character_16/Defeat/Defeat_Frame_004.png"
+          ],
+          "metadata": "Character_16/Defeat/Defeat.json",
+          "frame_count": 4
+        },
+        "Special": {
+          "spritesheet": "Character_16/Special/Special_SpriteSheet.png",
+          "frame_files": [
+            "Character_16/Special/Special_Frame_001.png",
+            "Character_16/Special/Special_Frame_002.png",
+            "Character_16/Special/Special_Frame_003.png",
+            "Character_16/Special/Special_Frame_004.png"
+          ],
+          "metadata": "Character_16/Special/Special.json",
+          "frame_count": 4
+        }
+      }
+    },
+    {
+      "folder": "Character_17",
+      "source_reference": "Character_17/Source_Reference_Crop.png",
+      "animations": {
+        "Idle": {
+          "spritesheet": "Character_17/Idle/Idle_SpriteSheet.png",
+          "frame_files": [
+            "Character_17/Idle/Idle_Frame_001.png",
+            "Character_17/Idle/Idle_Frame_002.png",
+            "Character_17/Idle/Idle_Frame_003.png",
+            "Character_17/Idle/Idle_Frame_004.png"
+          ],
+          "metadata": "Character_17/Idle/Idle.json",
+          "frame_count": 4
+        },
+        "Walk": {
+          "spritesheet": "Character_17/Walk/Walk_SpriteSheet.png",
+          "frame_files": [
+            "Character_17/Walk/Walk_Frame_001.png",
+            "Character_17/Walk/Walk_Frame_002.png",
+            "Character_17/Walk/Walk_Frame_003.png",
+            "Character_17/Walk/Walk_Frame_004.png"
+          ],
+          "metadata": "Character_17/Walk/Walk.json",
+          "frame_count": 4
+        },
+        "Run": {
+          "spritesheet": "Character_17/Run/Run_SpriteSheet.png",
+          "frame_files": [
+            "Character_17/Run/Run_Frame_001.png",
+            "Character_17/Run/Run_Frame_002.png",
+            "Character_17/Run/Run_Frame_003.png",
+            "Character_17/Run/Run_Frame_004.png"
+          ],
+          "metadata": "Character_17/Run/Run.json",
+          "frame_count": 4
+        },
+        "Attack": {
+          "spritesheet": "Character_17/Attack/Attack_SpriteSheet.png",
+          "frame_files": [
+            "Character_17/Attack/Attack_Frame_001.png",
+            "Character_17/Attack/Attack_Frame_002.png",
+            "Character_17/Attack/Attack_Frame_003.png",
+            "Character_17/Attack/Attack_Frame_004.png"
+          ],
+          "metadata": "Character_17/Attack/Attack.json",
+          "frame_count": 4
+        },
+        "Hit": {
+          "spritesheet": "Character_17/Hit/Hit_SpriteSheet.png",
+          "frame_files": [
+            "Character_17/Hit/Hit_Frame_001.png",
+            "Character_17/Hit/Hit_Frame_002.png",
+            "Character_17/Hit/Hit_Frame_003.png",
+            "Character_17/Hit/Hit_Frame_004.png"
+          ],
+          "metadata": "Character_17/Hit/Hit.json",
+          "frame_count": 4
+        },
+        "Defeat": {
+          "spritesheet": "Character_17/Defeat/Defeat_SpriteSheet.png",
+          "frame_files": [
+            "Character_17/Defeat/Defeat_Frame_001.png",
+            "Character_17/Defeat/Defeat_Frame_002.png",
+            "Character_17/Defeat/Defeat_Frame_003.png",
+            "Character_17/Defeat/Defeat_Frame_004.png"
+          ],
+          "metadata": "Character_17/Defeat/Defeat.json",
+          "frame_count": 4
+        },
+        "Special": {
+          "spritesheet": "Character_17/Special/Special_SpriteSheet.png",
+          "frame_files": [
+            "Character_17/Special/Special_Frame_001.png",
+            "Character_17/Special/Special_Frame_002.png",
+            "Character_17/Special/Special_Frame_003.png",
+            "Character_17/Special/Special_Frame_004.png"
+          ],
+          "metadata": "Character_17/Special/Special.json",
+          "frame_count": 4
+        }
+      }
+    },
+    {
+      "folder": "Character_18",
+      "source_reference": "Character_18/Source_Reference_Crop.png",
+      "animations": {
+        "Idle": {
+          "spritesheet": "Character_18/Idle/Idle_SpriteSheet.png",
+          "frame_files": [
+            "Character_18/Idle/Idle_Frame_001.png",
+            "Character_18/Idle/Idle_Frame_002.png",
+            "Character_18/Idle/Idle_Frame_003.png",
+            "Character_18/Idle/Idle_Frame_004.png"
+          ],
+          "metadata": "Character_18/Idle/Idle.json",
+          "frame_count": 4
+        },
+        "Walk": {
+          "spritesheet": "Character_18/Walk/Walk_SpriteSheet.png",
+          "frame_files": [
+            "Character_18/Walk/Walk_Frame_001.png",
+            "Character_18/Walk/Walk_Frame_002.png",
+            "Character_18/Walk/Walk_Frame_003.png",
+            "Character_18/Walk/Walk_Frame_004.png"
+          ],
+          "metadata": "Character_18/Walk/Walk.json",
+          "frame_count": 4
+        },
+        "Run": {
+          "spritesheet": "Character_18/Run/Run_SpriteSheet.png",
+          "frame_files": [
+            "Character_18/Run/Run_Frame_001.png",
+            "Character_18/Run/Run_Frame_002.png",
+            "Character_18/Run/Run_Frame_003.png",
+            "Character_18/Run/Run_Frame_004.png"
+          ],
+          "metadata": "Character_18/Run/Run.json",
+          "frame_count": 4
+        },
+        "Attack": {
+          "spritesheet": "Character_18/Attack/Attack_SpriteSheet.png",
+          "frame_files": [
+            "Character_18/Attack/Attack_Frame_001.png",
+            "Character_18/Attack/Attack_Frame_002.png",
+            "Character_18/Attack/Attack_Frame_003.png",
+            "Character_18/Attack/Attack_Frame_004.png"
+          ],
+          "metadata": "Character_18/Attack/Attack.json",
+          "frame_count": 4
+        },
+        "Hit": {
+          "spritesheet": "Character_18/Hit/Hit_SpriteSheet.png",
+          "frame_files": [
+            "Character_18/Hit/Hit_Frame_001.png",
+            "Character_18/Hit/Hit_Frame_002.png",
+            "Character_18/Hit/Hit_Frame_003.png",
+            "Character_18/Hit/Hit_Frame_004.png"
+          ],
+          "metadata": "Character_18/Hit/Hit.json",
+          "frame_count": 4
+        },
+        "Defeat": {
+          "spritesheet": "Character_18/Defeat/Defeat_SpriteSheet.png",
+          "frame_files": [
+            "Character_18/Defeat/Defeat_Frame_001.png",
+            "Character_18/Defeat/Defeat_Frame_002.png",
+            "Character_18/Defeat/Defeat_Frame_003.png",
+            "Character_18/Defeat/Defeat_Frame_004.png"
+          ],
+          "metadata": "Character_18/Defeat/Defeat.json",
+          "frame_count": 4
+        },
+        "Special": {
+          "spritesheet": "Character_18/Special/Special_SpriteSheet.png",
+          "frame_files": [
+            "Character_18/Special/Special_Frame_001.png",
+            "Character_18/Special/Special_Frame_002.png",
+            "Character_18/Special/Special_Frame_003.png",
+            "Character_18/Special/Special_Frame_004.png"
+          ],
+          "metadata": "Character_18/Special/Special.json",
+          "frame_count": 4
+        }
+      }
+    },
+    {
+      "folder": "Character_19",
+      "source_reference": "Character_19/Source_Reference_Crop.png",
+      "animations": {
+        "Idle": {
+          "spritesheet": "Character_19/Idle/Idle_SpriteSheet.png",
+          "frame_files": [
+            "Character_19/Idle/Idle_Frame_001.png",
+            "Character_19/Idle/Idle_Frame_002.png",
+            "Character_19/Idle/Idle_Frame_003.png",
+            "Character_19/Idle/Idle_Frame_004.png"
+          ],
+          "metadata": "Character_19/Idle/Idle.json",
+          "frame_count": 4
+        },
+        "Walk": {
+          "spritesheet": "Character_19/Walk/Walk_SpriteSheet.png",
+          "frame_files": [
+            "Character_19/Walk/Walk_Frame_001.png",
+            "Character_19/Walk/Walk_Frame_002.png",
+            "Character_19/Walk/Walk_Frame_003.png",
+            "Character_19/Walk/Walk_Frame_004.png"
+          ],
+          "metadata": "Character_19/Walk/Walk.json",
+          "frame_count": 4
+        },
+        "Run": {
+          "spritesheet": "Character_19/Run/Run_SpriteSheet.png",
+          "frame_files": [
+            "Character_19/Run/Run_Frame_001.png",
+            "Character_19/Run/Run_Frame_002.png",
+            "Character_19/Run/Run_Frame_003.png",
+            "Character_19/Run/Run_Frame_004.png"
+          ],
+          "metadata": "Character_19/Run/Run.json",
+          "frame_count": 4
+        },
+        "Attack": {
+          "spritesheet": "Character_19/Attack/Attack_SpriteSheet.png",
+          "frame_files": [
+            "Character_19/Attack/Attack_Frame_001.png",
+            "Character_19/Attack/Attack_Frame_002.png",
+            "Character_19/Attack/Attack_Frame_003.png",
+            "Character_19/Attack/Attack_Frame_004.png"
+          ],
+          "metadata": "Character_19/Attack/Attack.json",
+          "frame_count": 4
+        },
+        "Hit": {
+          "spritesheet": "Character_19/Hit/Hit_SpriteSheet.png",
+          "frame_files": [
+            "Character_19/Hit/Hit_Frame_001.png",
+            "Character_19/Hit/Hit_Frame_002.png",
+            "Character_19/Hit/Hit_Frame_003.png",
+            "Character_19/Hit/Hit_Frame_004.png"
+          ],
+          "metadata": "Character_19/Hit/Hit.json",
+          "frame_count": 4
+        },
+        "Defeat": {
+          "spritesheet": "Character_19/Defeat/Defeat_SpriteSheet.png",
+          "frame_files": [
+            "Character_19/Defeat/Defeat_Frame_001.png",
+            "Character_19/Defeat/Defeat_Frame_002.png",
+            "Character_19/Defeat/Defeat_Frame_003.png",
+            "Character_19/Defeat/Defeat_Frame_004.png"
+          ],
+          "metadata": "Character_19/Defeat/Defeat.json",
+          "frame_count": 4
+        },
+        "Special": {
+          "spritesheet": "Character_19/Special/Special_SpriteSheet.png",
+          "frame_files": [
+            "Character_19/Special/Special_Frame_001.png",
+            "Character_19/Special/Special_Frame_002.png",
+            "Character_19/Special/Special_Frame_003.png",
+            "Character_19/Special/Special_Frame_004.png"
+          ],
+          "metadata": "Character_19/Special/Special.json",
+          "frame_count": 4
+        }
+      }
+    },
+    {
+      "folder": "Character_20",
+      "source_reference": "Character_20/Source_Reference_Crop.png",
+      "animations": {
+        "Idle": {
+          "spritesheet": "Character_20/Idle/Idle_SpriteSheet.png",
+          "frame_files": [
+            "Character_20/Idle/Idle_Frame_001.png",
+            "Character_20/Idle/Idle_Frame_002.png",
+            "Character_20/Idle/Idle_Frame_003.png",
+            "Character_20/Idle/Idle_Frame_004.png"
+          ],
+          "metadata": "Character_20/Idle/Idle.json",
+          "frame_count": 4
+        },
+        "Walk": {
+          "spritesheet": "Character_20/Walk/Walk_SpriteSheet.png",
+          "frame_files": [
+            "Character_20/Walk/Walk_Frame_001.png",
+            "Character_20/Walk/Walk_Frame_002.png",
+            "Character_20/Walk/Walk_Frame_003.png",
+            "Character_20/Walk/Walk_Frame_004.png"
+          ],
+          "metadata": "Character_20/Walk/Walk.json",
+          "frame_count": 4
+        },
+        "Run": {
+          "spritesheet": "Character_20/Run/Run_SpriteSheet.png",
+          "frame_files": [
+            "Character_20/Run/Run_Frame_001.png",
+            "Character_20/Run/Run_Frame_002.png",
+            "Character_20/Run/Run_Frame_003.png",
+            "Character_20/Run/Run_Frame_004.png"
+          ],
+          "metadata": "Character_20/Run/Run.json",
+          "frame_count": 4
+        },
+        "Attack": {
+          "spritesheet": "Character_20/Attack/Attack_SpriteSheet.png",
+          "frame_files": [
+            "Character_20/Attack/Attack_Frame_001.png",
+            "Character_20/Attack/Attack_Frame_002.png",
+            "Character_20/Attack/Attack_Frame_003.png",
+            "Character_20/Attack/Attack_Frame_004.png"
+          ],
+          "metadata": "Character_20/Attack/Attack.json",
+          "frame_count": 4
+        },
+        "Hit": {
+          "spritesheet": "Character_20/Hit/Hit_SpriteSheet.png",
+          "frame_files": [
+            "Character_20/Hit/Hit_Frame_001.png",
+            "Character_20/Hit/Hit_Frame_002.png",
+            "Character_20/Hit/Hit_Frame_003.png",
+            "Character_20/Hit/Hit_Frame_004.png"
+          ],
+          "metadata": "Character_20/Hit/Hit.json",
+          "frame_count": 4
+        },
+        "Defeat": {
+          "spritesheet": "Character_20/Defeat/Defeat_SpriteSheet.png",
+          "frame_files": [
+            "Character_20/Defeat/Defeat_Frame_001.png",
+            "Character_20/Defeat/Defeat_Frame_002.png",
+            "Character_20/Defeat/Defeat_Frame_003.png",
+            "Character_20/Defeat/Defeat_Frame_004.png"
+          ],
+          "metadata": "Character_20/Defeat/Defeat.json",
+          "frame_count": 4
+        },
+        "Special": {
+          "spritesheet": "Character_20/Special/Special_SpriteSheet.png",
+          "frame_files": [
+            "Character_20/Special/Special_Frame_001.png",
+            "Character_20/Special/Special_Frame_002.png",
+            "Character_20/Special/Special_Frame_003.png",
+            "Character_20/Special/Special_Frame_004.png"
+          ],
+          "metadata": "Character_20/Special/Special.json",
+          "frame_count": 4
+        }
+      }
+    },
+    {
+      "folder": "Character_21",
+      "source_reference": "Character_21/Source_Reference_Crop.png",
+      "animations": {
+        "Idle": {
+          "spritesheet": "Character_21/Idle/Idle_SpriteSheet.png",
+          "frame_files": [
+            "Character_21/Idle/Idle_Frame_001.png",
+            "Character_21/Idle/Idle_Frame_002.png",
+            "Character_21/Idle/Idle_Frame_003.png",
+            "Character_21/Idle/Idle_Frame_004.png"
+          ],
+          "metadata": "Character_21/Idle/Idle.json",
+          "frame_count": 4
+        },
+        "Walk": {
+          "spritesheet": "Character_21/Walk/Walk_SpriteSheet.png",
+          "frame_files": [
+            "Character_21/Walk/Walk_Frame_001.png",
+            "Character_21/Walk/Walk_Frame_002.png",
+            "Character_21/Walk/Walk_Frame_003.png",
+            "Character_21/Walk/Walk_Frame_004.png"
+          ],
+          "metadata": "Character_21/Walk/Walk.json",
+          "frame_count": 4
+        },
+        "Run": {
+          "spritesheet": "Character_21/Run/Run_SpriteSheet.png",
+          "frame_files": [
+            "Character_21/Run/Run_Frame_001.png",
+            "Character_21/Run/Run_Frame_002.png",
+            "Character_21/Run/Run_Frame_003.png",
+            "Character_21/Run/Run_Frame_004.png"
+          ],
+          "metadata": "Character_21/Run/Run.json",
+          "frame_count": 4
+        },
+        "Attack": {
+          "spritesheet": "Character_21/Attack/Attack_SpriteSheet.png",
+          "frame_files": [
+            "Character_21/Attack/Attack_Frame_001.png",
+            "Character_21/Attack/Attack_Frame_002.png",
+            "Character_21/Attack/Attack_Frame_003.png",
+            "Character_21/Attack/Attack_Frame_004.png"
+          ],
+          "metadata": "Character_21/Attack/Attack.json",
+          "frame_count": 4
+        },
+        "Hit": {
+          "spritesheet": "Character_21/Hit/Hit_SpriteSheet.png",
+          "frame_files": [
+            "Character_21/Hit/Hit_Frame_001.png",
+            "Character_21/Hit/Hit_Frame_002.png",
+            "Character_21/Hit/Hit_Frame_003.png",
+            "Character_21/Hit/Hit_Frame_004.png"
+          ],
+          "metadata": "Character_21/Hit/Hit.json",
+          "frame_count": 4
+        },
+        "Defeat": {
+          "spritesheet": "Character_21/Defeat/Defeat_SpriteSheet.png",
+          "frame_files": [
+            "Character_21/Defeat/Defeat_Frame_001.png",
+            "Character_21/Defeat/Defeat_Frame_002.png",
+            "Character_21/Defeat/Defeat_Frame_003.png",
+            "Character_21/Defeat/Defeat_Frame_004.png"
+          ],
+          "metadata": "Character_21/Defeat/Defeat.json",
+          "frame_count": 4
+        },
+        "Special": {
+          "spritesheet": "Character_21/Special/Special_SpriteSheet.png",
+          "frame_files": [
+            "Character_21/Special/Special_Frame_001.png",
+            "Character_21/Special/Special_Frame_002.png",
+            "Character_21/Special/Special_Frame_003.png",
+            "Character_21/Special/Special_Frame_004.png"
+          ],
+          "metadata": "Character_21/Special/Special.json",
+          "frame_count": 4
+        }
+      }
+    },
+    {
+      "folder": "Character_22",
+      "source_reference": "Character_22/Source_Reference_Crop.png",
+      "animations": {
+        "Idle": {
+          "spritesheet": "Character_22/Idle/Idle_SpriteSheet.png",
+          "frame_files": [
+            "Character_22/Idle/Idle_Frame_001.png",
+            "Character_22/Idle/Idle_Frame_002.png",
+            "Character_22/Idle/Idle_Frame_003.png",
+            "Character_22/Idle/Idle_Frame_004.png"
+          ],
+          "metadata": "Character_22/Idle/Idle.json",
+          "frame_count": 4
+        },
+        "Walk": {
+          "spritesheet": "Character_22/Walk/Walk_SpriteSheet.png",
+          "frame_files": [
+            "Character_22/Walk/Walk_Frame_001.png",
+            "Character_22/Walk/Walk_Frame_002.png",
+            "Character_22/Walk/Walk_Frame_003.png",
+            "Character_22/Walk/Walk_Frame_004.png"
+          ],
+          "metadata": "Character_22/Walk/Walk.json",
+          "frame_count": 4
+        },
+        "Run": {
+          "spritesheet": "Character_22/Run/Run_SpriteSheet.png",
+          "frame_files": [
+            "Character_22/Run/Run_Frame_001.png",
+            "Character_22/Run/Run_Frame_002.png",
+            "Character_22/Run/Run_Frame_003.png",
+            "Character_22/Run/Run_Frame_004.png"
+          ],
+          "metadata": "Character_22/Run/Run.json",
+          "frame_count": 4
+        },
+        "Attack": {
+          "spritesheet": "Character_22/Attack/Attack_SpriteSheet.png",
+          "frame_files": [
+            "Character_22/Attack/Attack_Frame_001.png",
+            "Character_22/Attack/Attack_Frame_002.png",
+            "Character_22/Attack/Attack_Frame_003.png",
+            "Character_22/Attack/Attack_Frame_004.png"
+          ],
+          "metadata": "Character_22/Attack/Attack.json",
+          "frame_count": 4
+        },
+        "Hit": {
+          "spritesheet": "Character_22/Hit/Hit_SpriteSheet.png",
+          "frame_files": [
+            "Character_22/Hit/Hit_Frame_001.png",
+            "Character_22/Hit/Hit_Frame_002.png",
+            "Character_22/Hit/Hit_Frame_003.png",
+            "Character_22/Hit/Hit_Frame_004.png"
+          ],
+          "metadata": "Character_22/Hit/Hit.json",
+          "frame_count": 4
+        },
+        "Defeat": {
+          "spritesheet": "Character_22/Defeat/Defeat_SpriteSheet.png",
+          "frame_files": [
+            "Character_22/Defeat/Defeat_Frame_001.png",
+            "Character_22/Defeat/Defeat_Frame_002.png",
+            "Character_22/Defeat/Defeat_Frame_003.png",
+            "Character_22/Defeat/Defeat_Frame_004.png"
+          ],
+          "metadata": "Character_22/Defeat/Defeat.json",
+          "frame_count": 4
+        },
+        "Special": {
+          "spritesheet": "Character_22/Special/Special_SpriteSheet.png",
+          "frame_files": [
+            "Character_22/Special/Special_Frame_001.png",
+            "Character_22/Special/Special_Frame_002.png",
+            "Character_22/Special/Special_Frame_003.png",
+            "Character_22/Special/Special_Frame_004.png"
+          ],
+          "metadata": "Character_22/Special/Special.json",
+          "frame_count": 4
+        }
+      }
+    },
+    {
+      "folder": "Character_23",
+      "source_reference": "Character_23/Source_Reference_Crop.png",
+      "animations": {
+        "Idle": {
+          "spritesheet": "Character_23/Idle/Idle_SpriteSheet.png",
+          "frame_files": [
+            "Character_23/Idle/Idle_Frame_001.png",
+            "Character_23/Idle/Idle_Frame_002.png",
+            "Character_23/Idle/Idle_Frame_003.png",
+            "Character_23/Idle/Idle_Frame_004.png"
+          ],
+          "metadata": "Character_23/Idle/Idle.json",
+          "frame_count": 4
+        },
+        "Walk": {
+          "spritesheet": "Character_23/Walk/Walk_SpriteSheet.png",
+          "frame_files": [
+            "Character_23/Walk/Walk_Frame_001.png",
+            "Character_23/Walk/Walk_Frame_002.png",
+            "Character_23/Walk/Walk_Frame_003.png",
+            "Character_23/Walk/Walk_Frame_004.png"
+          ],
+          "metadata": "Character_23/Walk/Walk.json",
+          "frame_count": 4
+        },
+        "Run": {
+          "spritesheet": "Character_23/Run/Run_SpriteSheet.png",
+          "frame_files": [
+            "Character_23/Run/Run_Frame_001.png",
+            "Character_23/Run/Run_Frame_002.png",
+            "Character_23/Run/Run_Frame_003.png",
+            "Character_23/Run/Run_Frame_004.png"
+          ],
+          "metadata": "Character_23/Run/Run.json",
+          "frame_count": 4
+        },
+        "Attack": {
+          "spritesheet": "Character_23/Attack/Attack_SpriteSheet.png",
+          "frame_files": [
+            "Character_23/Attack/Attack_Frame_001.png",
+            "Character_23/Attack/Attack_Frame_002.png",
+            "Character_23/Attack/Attack_Frame_003.png",
+            "Character_23/Attack/Attack_Frame_004.png"
+          ],
+          "metadata": "Character_23/Attack/Attack.json",
+          "frame_count": 4
+        },
+        "Hit": {
+          "spritesheet": "Character_23/Hit/Hit_SpriteSheet.png",
+          "frame_files": [
+            "Character_23/Hit/Hit_Frame_001.png",
+            "Character_23/Hit/Hit_Frame_002.png",
+            "Character_23/Hit/Hit_Frame_003.png",
+            "Character_23/Hit/Hit_Frame_004.png"
+          ],
+          "metadata": "Character_23/Hit/Hit.json",
+          "frame_count": 4
+        },
+        "Defeat": {
+          "spritesheet": "Character_23/Defeat/Defeat_SpriteSheet.png",
+          "frame_files": [
+            "Character_23/Defeat/Defeat_Frame_001.png",
+            "Character_23/Defeat/Defeat_Frame_002.png",
+            "Character_23/Defeat/Defeat_Frame_003.png",
+            "Character_23/Defeat/Defeat_Frame_004.png"
+          ],
+          "metadata": "Character_23/Defeat/Defeat.json",
+          "frame_count": 4
+        },
+        "Special": {
+          "spritesheet": "Character_23/Special/Special_SpriteSheet.png",
+          "frame_files": [
+            "Character_23/Special/Special_Frame_001.png",
+            "Character_23/Special/Special_Frame_002.png",
+            "Character_23/Special/Special_Frame_003.png",
+            "Character_23/Special/Special_Frame_004.png"
+          ],
+          "metadata": "Character_23/Special/Special.json",
+          "frame_count": 4
+        }
+      }
+    },
+    {
+      "folder": "Character_24",
+      "source_reference": "Character_24/Source_Reference_Crop.png",
+      "animations": {
+        "Idle": {
+          "spritesheet": "Character_24/Idle/Idle_SpriteSheet.png",
+          "frame_files": [
+            "Character_24/Idle/Idle_Frame_001.png",
+            "Character_24/Idle/Idle_Frame_002.png",
+            "Character_24/Idle/Idle_Frame_003.png",
+            "Character_24/Idle/Idle_Frame_004.png"
+          ],
+          "metadata": "Character_24/Idle/Idle.json",
+          "frame_count": 4
+        },
+        "Walk": {
+          "spritesheet": "Character_24/Walk/Walk_SpriteSheet.png",
+          "frame_files": [
+            "Character_24/Walk/Walk_Frame_001.png",
+            "Character_24/Walk/Walk_Frame_002.png",
+            "Character_24/Walk/Walk_Frame_003.png",
+            "Character_24/Walk/Walk_Frame_004.png"
+          ],
+          "metadata": "Character_24/Walk/Walk.json",
+          "frame_count": 4
+        },
+        "Run": {
+          "spritesheet": "Character_24/Run/Run_SpriteSheet.png",
+          "frame_files": [
+            "Character_24/Run/Run_Frame_001.png",
+            "Character_24/Run/Run_Frame_002.png",
+            "Character_24/Run/Run_Frame_003.png",
+            "Character_24/Run/Run_Frame_004.png"
+          ],
+          "metadata": "Character_24/Run/Run.json",
+          "frame_count": 4
+        },
+        "Attack": {
+          "spritesheet": "Character_24/Attack/Attack_SpriteSheet.png",
+          "frame_files": [
+            "Character_24/Attack/Attack_Frame_001.png",
+            "Character_24/Attack/Attack_Frame_002.png",
+            "Character_24/Attack/Attack_Frame_003.png",
+            "Character_24/Attack/Attack_Frame_004.png"
+          ],
+          "metadata": "Character_24/Attack/Attack.json",
+          "frame_count": 4
+        },
+        "Hit": {
+          "spritesheet": "Character_24/Hit/Hit_SpriteSheet.png",
+          "frame_files": [
+            "Character_24/Hit/Hit_Frame_001.png",
+            "Character_24/Hit/Hit_Frame_002.png",
+            "Character_24/Hit/Hit_Frame_003.png",
+            "Character_24/Hit/Hit_Frame_004.png"
+          ],
+          "metadata": "Character_24/Hit/Hit.json",
+          "frame_count": 4
+        },
+        "Defeat": {
+          "spritesheet": "Character_24/Defeat/Defeat_SpriteSheet.png",
+          "frame_files": [
+            "Character_24/Defeat/Defeat_Frame_001.png",
+            "Character_24/Defeat/Defeat_Frame_002.png",
+            "Character_24/Defeat/Defeat_Frame_003.png",
+            "Character_24/Defeat/Defeat_Frame_004.png"
+          ],
+          "metadata": "Character_24/Defeat/Defeat.json",
+          "frame_count": 4
+        },
+        "Special": {
+          "spritesheet": "Character_24/Special/Special_SpriteSheet.png",
+          "frame_files": [
+            "Character_24/Special/Special_Frame_001.png",
+            "Character_24/Special/Special_Frame_002.png",
+            "Character_24/Special/Special_Frame_003.png",
+            "Character_24/Special/Special_Frame_004.png"
+          ],
+          "metadata": "Character_24/Special/Special.json",
+          "frame_count": 4
+        }
+      }
+    },
+    {
+      "folder": "Character_25",
+      "source_reference": "Character_25/Source_Reference_Crop.png",
+      "animations": {
+        "Idle": {
+          "spritesheet": "Character_25/Idle/Idle_SpriteSheet.png",
+          "frame_files": [
+            "Character_25/Idle/Idle_Frame_001.png",
+            "Character_25/Idle/Idle_Frame_002.png",
+            "Character_25/Idle/Idle_Frame_003.png",
+            "Character_25/Idle/Idle_Frame_004.png"
+          ],
+          "metadata": "Character_25/Idle/Idle.json",
+          "frame_count": 4
+        },
+        "Walk": {
+          "spritesheet": "Character_25/Walk/Walk_SpriteSheet.png",
+          "frame_files": [
+            "Character_25/Walk/Walk_Frame_001.png",
+            "Character_25/Walk/Walk_Frame_002.png",
+            "Character_25/Walk/Walk_Frame_003.png",
+            "Character_25/Walk/Walk_Frame_004.png"
+          ],
+          "metadata": "Character_25/Walk/Walk.json",
+          "frame_count": 4
+        },
+        "Run": {
+          "spritesheet": "Character_25/Run/Run_SpriteSheet.png",
+          "frame_files": [
+            "Character_25/Run/Run_Frame_001.png",
+            "Character_25/Run/Run_Frame_002.png",
+            "Character_25/Run/Run_Frame_003.png",
+            "Character_25/Run/Run_Frame_004.png"
+          ],
+          "metadata": "Character_25/Run/Run.json",
+          "frame_count": 4
+        },
+        "Attack": {
+          "spritesheet": "Character_25/Attack/Attack_SpriteSheet.png",
+          "frame_files": [
+            "Character_25/Attack/Attack_Frame_001.png",
+            "Character_25/Attack/Attack_Frame_002.png",
+            "Character_25/Attack/Attack_Frame_003.png",
+            "Character_25/Attack/Attack_Frame_004.png"
+          ],
+          "metadata": "Character_25/Attack/Attack.json",
+          "frame_count": 4
+        },
+        "Hit": {
+          "spritesheet": "Character_25/Hit/Hit_SpriteSheet.png",
+          "frame_files": [
+            "Character_25/Hit/Hit_Frame_001.png",
+            "Character_25/Hit/Hit_Frame_002.png",
+            "Character_25/Hit/Hit_Frame_003.png",
+            "Character_25/Hit/Hit_Frame_004.png"
+          ],
+          "metadata": "Character_25/Hit/Hit.json",
+          "frame_count": 4
+        },
+        "Defeat": {
+          "spritesheet": "Character_25/Defeat/Defeat_SpriteSheet.png",
+          "frame_files": [
+            "Character_25/Defeat/Defeat_Frame_001.png",
+            "Character_25/Defeat/Defeat_Frame_002.png",
+            "Character_25/Defeat/Defeat_Frame_003.png",
+            "Character_25/Defeat/Defeat_Frame_004.png"
+          ],
+          "metadata": "Character_25/Defeat/Defeat.json",
+          "frame_count": 4
+        },
+        "Special": {
+          "spritesheet": "Character_25/Special/Special_SpriteSheet.png",
+          "frame_files": [
+            "Character_25/Special/Special_Frame_001.png",
+            "Character_25/Special/Special_Frame_002.png",
+            "Character_25/Special/Special_Frame_003.png",
+            "Character_25/Special/Special_Frame_004.png"
+          ],
+          "metadata": "Character_25/Special/Special.json",
+          "frame_count": 4
+        }
+      }
+    },
+    {
+      "folder": "Character_26",
+      "source_reference": "Character_26/Source_Reference_Crop.png",
+      "animations": {
+        "Idle": {
+          "spritesheet": "Character_26/Idle/Idle_SpriteSheet.png",
+          "frame_files": [
+            "Character_26/Idle/Idle_Frame_001.png",
+            "Character_26/Idle/Idle_Frame_002.png",
+            "Character_26/Idle/Idle_Frame_003.png",
+            "Character_26/Idle/Idle_Frame_004.png"
+          ],
+          "metadata": "Character_26/Idle/Idle.json",
+          "frame_count": 4
+        },
+        "Walk": {
+          "spritesheet": "Character_26/Walk/Walk_SpriteSheet.png",
+          "frame_files": [
+            "Character_26/Walk/Walk_Frame_001.png",
+            "Character_26/Walk/Walk_Frame_002.png",
+            "Character_26/Walk/Walk_Frame_003.png",
+            "Character_26/Walk/Walk_Frame_004.png"
+          ],
+          "metadata": "Character_26/Walk/Walk.json",
+          "frame_count": 4
+        },
+        "Run": {
+          "spritesheet": "Character_26/Run/Run_SpriteSheet.png",
+          "frame_files": [
+            "Character_26/Run/Run_Frame_001.png",
+            "Character_26/Run/Run_Frame_002.png",
+            "Character_26/Run/Run_Frame_003.png",
+            "Character_26/Run/Run_Frame_004.png"
+          ],
+          "metadata": "Character_26/Run/Run.json",
+          "frame_count": 4
+        },
+        "Attack": {
+          "spritesheet": "Character_26/Attack/Attack_SpriteSheet.png",
+          "frame_files": [
+            "Character_26/Attack/Attack_Frame_001.png",
+            "Character_26/Attack/Attack_Frame_002.png",
+            "Character_26/Attack/Attack_Frame_003.png",
+            "Character_26/Attack/Attack_Frame_004.png"
+          ],
+          "metadata": "Character_26/Attack/Attack.json",
+          "frame_count": 4
+        },
+        "Hit": {
+          "spritesheet": "Character_26/Hit/Hit_SpriteSheet.png",
+          "frame_files": [
+            "Character_26/Hit/Hit_Frame_001.png",
+            "Character_26/Hit/Hit_Frame_002.png",
+            "Character_26/Hit/Hit_Frame_003.png",
+            "Character_26/Hit/Hit_Frame_004.png"
+          ],
+          "metadata": "Character_26/Hit/Hit.json",
+          "frame_count": 4
+        },
+        "Defeat": {
+          "spritesheet": "Character_26/Defeat/Defeat_SpriteSheet.png",
+          "frame_files": [
+            "Character_26/Defeat/Defeat_Frame_001.png",
+            "Character_26/Defeat/Defeat_Frame_002.png",
+            "Character_26/Defeat/Defeat_Frame_003.png",
+            "Character_26/Defeat/Defeat_Frame_004.png"
+          ],
+          "metadata": "Character_26/Defeat/Defeat.json",
+          "frame_count": 4
+        },
+        "Special": {
+          "spritesheet": "Character_26/Special/Special_SpriteSheet.png",
+          "frame_files": [
+            "Character_26/Special/Special_Frame_001.png",
+            "Character_26/Special/Special_Frame_002.png",
+            "Character_26/Special/Special_Frame_003.png",
+            "Character_26/Special/Special_Frame_004.png"
+          ],
+          "metadata": "Character_26/Special/Special.json",
+          "frame_count": 4
+        }
+      }
+    },
+    {
+      "folder": "Character_27",
+      "source_reference": "Character_27/Source_Reference_Crop.png",
+      "animations": {
+        "Idle": {
+          "spritesheet": "Character_27/Idle/Idle_SpriteSheet.png",
+          "frame_files": [
+            "Character_27/Idle/Idle_Frame_001.png",
+            "Character_27/Idle/Idle_Frame_002.png",
+            "Character_27/Idle/Idle_Frame_003.png",
+            "Character_27/Idle/Idle_Frame_004.png"
+          ],
+          "metadata": "Character_27/Idle/Idle.json",
+          "frame_count": 4
+        },
+        "Walk": {
+          "spritesheet": "Character_27/Walk/Walk_SpriteSheet.png",
+          "frame_files": [
+            "Character_27/Walk/Walk_Frame_001.png",
+            "Character_27/Walk/Walk_Frame_002.png",
+            "Character_27/Walk/Walk_Frame_003.png",
+            "Character_27/Walk/Walk_Frame_004.png"
+          ],
+          "metadata": "Character_27/Walk/Walk.json",
+          "frame_count": 4
+        },
+        "Run": {
+          "spritesheet": "Character_27/Run/Run_SpriteSheet.png",
+          "frame_files": [
+            "Character_27/Run/Run_Frame_001.png",
+            "Character_27/Run/Run_Frame_002.png",
+            "Character_27/Run/Run_Frame_003.png",
+            "Character_27/Run/Run_Frame_004.png"
+          ],
+          "metadata": "Character_27/Run/Run.json",
+          "frame_count": 4
+        },
+        "Attack": {
+          "spritesheet": "Character_27/Attack/Attack_SpriteSheet.png",
+          "frame_files": [
+            "Character_27/Attack/Attack_Frame_001.png",
+            "Character_27/Attack/Attack_Frame_002.png",
+            "Character_27/Attack/Attack_Frame_003.png",
+            "Character_27/Attack/Attack_Frame_004.png"
+          ],
+          "metadata": "Character_27/Attack/Attack.json",
+          "frame_count": 4
+        },
+        "Hit": {
+          "spritesheet": "Character_27/Hit/Hit_SpriteSheet.png",
+          "frame_files": [
+            "Character_27/Hit/Hit_Frame_001.png",
+            "Character_27/Hit/Hit_Frame_002.png",
+            "Character_27/Hit/Hit_Frame_003.png",
+            "Character_27/Hit/Hit_Frame_004.png"
+          ],
+          "metadata": "Character_27/Hit/Hit.json",
+          "frame_count": 4
+        },
+        "Defeat": {
+          "spritesheet": "Character_27/Defeat/Defeat_SpriteSheet.png",
+          "frame_files": [
+            "Character_27/Defeat/Defeat_Frame_001.png",
+            "Character_27/Defeat/Defeat_Frame_002.png",
+            "Character_27/Defeat/Defeat_Frame_003.png",
+            "Character_27/Defeat/Defeat_Frame_004.png"
+          ],
+          "metadata": "Character_27/Defeat/Defeat.json",
+          "frame_count": 4
+        },
+        "Special": {
+          "spritesheet": "Character_27/Special/Special_SpriteSheet.png",
+          "frame_files": [
+            "Character_27/Special/Special_Frame_001.png",
+            "Character_27/Special/Special_Frame_002.png",
+            "Character_27/Special/Special_Frame_003.png",
+            "Character_27/Special/Special_Frame_004.png"
+          ],
+          "metadata": "Character_27/Special/Special.json",
+          "frame_count": 4
+        }
+      }
+    },
+    {
+      "folder": "Character_28",
+      "source_reference": "Character_28/Source_Reference_Crop.png",
+      "animations": {
+        "Idle": {
+          "spritesheet": "Character_28/Idle/Idle_SpriteSheet.png",
+          "frame_files": [
+            "Character_28/Idle/Idle_Frame_001.png",
+            "Character_28/Idle/Idle_Frame_002.png",
+            "Character_28/Idle/Idle_Frame_003.png",
+            "Character_28/Idle/Idle_Frame_004.png"
+          ],
+          "metadata": "Character_28/Idle/Idle.json",
+          "frame_count": 4
+        },
+        "Walk": {
+          "spritesheet": "Character_28/Walk/Walk_SpriteSheet.png",
+          "frame_files": [
+            "Character_28/Walk/Walk_Frame_001.png",
+            "Character_28/Walk/Walk_Frame_002.png",
+            "Character_28/Walk/Walk_Frame_003.png",
+            "Character_28/Walk/Walk_Frame_004.png"
+          ],
+          "metadata": "Character_28/Walk/Walk.json",
+          "frame_count": 4
+        },
+        "Run": {
+          "spritesheet": "Character_28/Run/Run_SpriteSheet.png",
+          "frame_files": [
+            "Character_28/Run/Run_Frame_001.png",
+            "Character_28/Run/Run_Frame_002.png",
+            "Character_28/Run/Run_Frame_003.png",
+            "Character_28/Run/Run_Frame_004.png"
+          ],
+          "metadata": "Character_28/Run/Run.json",
+          "frame_count": 4
+        },
+        "Attack": {
+          "spritesheet": "Character_28/Attack/Attack_SpriteSheet.png",
+          "frame_files": [
+            "Character_28/Attack/Attack_Frame_001.png",
+            "Character_28/Attack/Attack_Frame_002.png",
+            "Character_28/Attack/Attack_Frame_003.png",
+            "Character_28/Attack/Attack_Frame_004.png"
+          ],
+          "metadata": "Character_28/Attack/Attack.json",
+          "frame_count": 4
+        },
+        "Hit": {
+          "spritesheet": "Character_28/Hit/Hit_SpriteSheet.png",
+          "frame_files": [
+            "Character_28/Hit/Hit_Frame_001.png",
+            "Character_28/Hit/Hit_Frame_002.png",
+            "Character_28/Hit/Hit_Frame_003.png",
+            "Character_28/Hit/Hit_Frame_004.png"
+          ],
+          "metadata": "Character_28/Hit/Hit.json",
+          "frame_count": 4
+        },
+        "Defeat": {
+          "spritesheet": "Character_28/Defeat/Defeat_SpriteSheet.png",
+          "frame_files": [
+            "Character_28/Defeat/Defeat_Frame_001.png",
+            "Character_28/Defeat/Defeat_Frame_002.png",
+            "Character_28/Defeat/Defeat_Frame_003.png",
+            "Character_28/Defeat/Defeat_Frame_004.png"
+          ],
+          "metadata": "Character_28/Defeat/Defeat.json",
+          "frame_count": 4
+        },
+        "Special": {
+          "spritesheet": "Character_28/Special/Special_SpriteSheet.png",
+          "frame_files": [
+            "Character_28/Special/Special_Frame_001.png",
+            "Character_28/Special/Special_Frame_002.png",
+            "Character_28/Special/Special_Frame_003.png",
+            "Character_28/Special/Special_Frame_004.png"
+          ],
+          "metadata": "Character_28/Special/Special.json",
+          "frame_count": 4
+        }
+      }
+    },
+    {
+      "folder": "Character_29",
+      "source_reference": "Character_29/Source_Reference_Crop.png",
+      "animations": {
+        "Idle": {
+          "spritesheet": "Character_29/Idle/Idle_SpriteSheet.png",
+          "frame_files": [
+            "Character_29/Idle/Idle_Frame_001.png",
+            "Character_29/Idle/Idle_Frame_002.png",
+            "Character_29/Idle/Idle_Frame_003.png",
+            "Character_29/Idle/Idle_Frame_004.png"
+          ],
+          "metadata": "Character_29/Idle/Idle.json",
+          "frame_count": 4
+        },
+        "Walk": {
+          "spritesheet": "Character_29/Walk/Walk_SpriteSheet.png",
+          "frame_files": [
+            "Character_29/Walk/Walk_Frame_001.png",
+            "Character_29/Walk/Walk_Frame_002.png",
+            "Character_29/Walk/Walk_Frame_003.png",
+            "Character_29/Walk/Walk_Frame_004.png"
+          ],
+          "metadata": "Character_29/Walk/Walk.json",
+          "frame_count": 4
+        },
+        "Run": {
+          "spritesheet": "Character_29/Run/Run_SpriteSheet.png",
+          "frame_files": [
+            "Character_29/Run/Run_Frame_001.png",
+            "Character_29/Run/Run_Frame_002.png",
+            "Character_29/Run/Run_Frame_003.png",
+            "Character_29/Run/Run_Frame_004.png"
+          ],
+          "metadata": "Character_29/Run/Run.json",
+          "frame_count": 4
+        },
+        "Attack": {
+          "spritesheet": "Character_29/Attack/Attack_SpriteSheet.png",
+          "frame_files": [
+            "Character_29/Attack/Attack_Frame_001.png",
+            "Character_29/Attack/Attack_Frame_002.png",
+            "Character_29/Attack/Attack_Frame_003.png",
+            "Character_29/Attack/Attack_Frame_004.png"
+          ],
+          "metadata": "Character_29/Attack/Attack.json",
+          "frame_count": 4
+        },
+        "Hit": {
+          "spritesheet": "Character_29/Hit/Hit_SpriteSheet.png",
+          "frame_files": [
+            "Character_29/Hit/Hit_Frame_001.png",
+            "Character_29/Hit/Hit_Frame_002.png",
+            "Character_29/Hit/Hit_Frame_003.png",
+            "Character_29/Hit/Hit_Frame_004.png"
+          ],
+          "metadata": "Character_29/Hit/Hit.json",
+          "frame_count": 4
+        },
+        "Defeat": {
+          "spritesheet": "Character_29/Defeat/Defeat_SpriteSheet.png",
+          "frame_files": [
+            "Character_29/Defeat/Defeat_Frame_001.png",
+            "Character_29/Defeat/Defeat_Frame_002.png",
+            "Character_29/Defeat/Defeat_Frame_003.png",
+            "Character_29/Defeat/Defeat_Frame_004.png"
+          ],
+          "metadata": "Character_29/Defeat/Defeat.json",
+          "frame_count": 4
+        },
+        "Special": {
+          "spritesheet": "Character_29/Special/Special_SpriteSheet.png",
+          "frame_files": [
+            "Character_29/Special/Special_Frame_001.png",
+            "Character_29/Special/Special_Frame_002.png",
+            "Character_29/Special/Special_Frame_003.png",
+            "Character_29/Special/Special_Frame_004.png"
+          ],
+          "metadata": "Character_29/Special/Special.json",
+          "frame_count": 4
+        }
+      }
+    },
+    {
+      "folder": "Character_30",
+      "source_reference": "Character_30/Source_Reference_Crop.png",
+      "animations": {
+        "Idle": {
+          "spritesheet": "Character_30/Idle/Idle_SpriteSheet.png",
+          "frame_files": [
+            "Character_30/Idle/Idle_Frame_001.png",
+            "Character_30/Idle/Idle_Frame_002.png",
+            "Character_30/Idle/Idle_Frame_003.png",
+            "Character_30/Idle/Idle_Frame_004.png"
+          ],
+          "metadata": "Character_30/Idle/Idle.json",
+          "frame_count": 4
+        },
+        "Walk": {
+          "spritesheet": "Character_30/Walk/Walk_SpriteSheet.png",
+          "frame_files": [
+            "Character_30/Walk/Walk_Frame_001.png",
+            "Character_30/Walk/Walk_Frame_002.png",
+            "Character_30/Walk/Walk_Frame_003.png",
+            "Character_30/Walk/Walk_Frame_004.png"
+          ],
+          "metadata": "Character_30/Walk/Walk.json",
+          "frame_count": 4
+        },
+        "Run": {
+          "spritesheet": "Character_30/Run/Run_SpriteSheet.png",
+          "frame_files": [
+            "Character_30/Run/Run_Frame_001.png",
+            "Character_30/Run/Run_Frame_002.png",
+            "Character_30/Run/Run_Frame_003.png",
+            "Character_30/Run/Run_Frame_004.png"
+          ],
+          "metadata": "Character_30/Run/Run.json",
+          "frame_count": 4
+        },
+        "Attack": {
+          "spritesheet": "Character_30/Attack/Attack_SpriteSheet.png",
+          "frame_files": [
+            "Character_30/Attack/Attack_Frame_001.png",
+            "Character_30/Attack/Attack_Frame_002.png",
+            "Character_30/Attack/Attack_Frame_003.png",
+            "Character_30/Attack/Attack_Frame_004.png"
+          ],
+          "metadata": "Character_30/Attack/Attack.json",
+          "frame_count": 4
+        },
+        "Hit": {
+          "spritesheet": "Character_30/Hit/Hit_SpriteSheet.png",
+          "frame_files": [
+            "Character_30/Hit/Hit_Frame_001.png",
+            "Character_30/Hit/Hit_Frame_002.png",
+            "Character_30/Hit/Hit_Frame_003.png",
+            "Character_30/Hit/Hit_Frame_004.png"
+          ],
+          "metadata": "Character_30/Hit/Hit.json",
+          "frame_count": 4
+        },
+        "Defeat": {
+          "spritesheet": "Character_30/Defeat/Defeat_SpriteSheet.png",
+          "frame_files": [
+            "Character_30/Defeat/Defeat_Frame_001.png",
+            "Character_30/Defeat/Defeat_Frame_002.png",
+            "Character_30/Defeat/Defeat_Frame_003.png",
+            "Character_30/Defeat/Defeat_Frame_004.png"
+          ],
+          "metadata": "Character_30/Defeat/Defeat.json",
+          "frame_count": 4
+        },
+        "Special": {
+          "spritesheet": "Character_30/Special/Special_SpriteSheet.png",
+          "frame_files": [
+            "Character_30/Special/Special_Frame_001.png",
+            "Character_30/Special/Special_Frame_002.png",
+            "Character_30/Special/Special_Frame_003.png",
+            "Character_30/Special/Special_Frame_004.png"
+          ],
+          "metadata": "Character_30/Special/Special.json",
+          "frame_count": 4
+        }
+      }
+    },
+    {
+      "folder": "Character_31",
+      "source_reference": "Character_31/Source_Reference_Crop.png",
+      "animations": {
+        "Idle": {
+          "spritesheet": "Character_31/Idle/Idle_SpriteSheet.png",
+          "frame_files": [
+            "Character_31/Idle/Idle_Frame_001.png",
+            "Character_31/Idle/Idle_Frame_002.png",
+            "Character_31/Idle/Idle_Frame_003.png",
+            "Character_31/Idle/Idle_Frame_004.png"
+          ],
+          "metadata": "Character_31/Idle/Idle.json",
+          "frame_count": 4
+        },
+        "Walk": {
+          "spritesheet": "Character_31/Walk/Walk_SpriteSheet.png",
+          "frame_files": [
+            "Character_31/Walk/Walk_Frame_001.png",
+            "Character_31/Walk/Walk_Frame_002.png",
+            "Character_31/Walk/Walk_Frame_003.png",
+            "Character_31/Walk/Walk_Frame_004.png"
+          ],
+          "metadata": "Character_31/Walk/Walk.json",
+          "frame_count": 4
+        },
+        "Run": {
+          "spritesheet": "Character_31/Run/Run_SpriteSheet.png",
+          "frame_files": [
+            "Character_31/Run/Run_Frame_001.png",
+            "Character_31/Run/Run_Frame_002.png",
+            "Character_31/Run/Run_Frame_003.png",
+            "Character_31/Run/Run_Frame_004.png"
+          ],
+          "metadata": "Character_31/Run/Run.json",
+          "frame_count": 4
+        },
+        "Attack": {
+          "spritesheet": "Character_31/Attack/Attack_SpriteSheet.png",
+          "frame_files": [
+            "Character_31/Attack/Attack_Frame_001.png",
+            "Character_31/Attack/Attack_Frame_002.png",
+            "Character_31/Attack/Attack_Frame_003.png",
+            "Character_31/Attack/Attack_Frame_004.png"
+          ],
+          "metadata": "Character_31/Attack/Attack.json",
+          "frame_count": 4
+        },
+        "Hit": {
+          "spritesheet": "Character_31/Hit/Hit_SpriteSheet.png",
+          "frame_files": [
+            "Character_31/Hit/Hit_Frame_001.png",
+            "Character_31/Hit/Hit_Frame_002.png",
+            "Character_31/Hit/Hit_Frame_003.png",
+            "Character_31/Hit/Hit_Frame_004.png"
+          ],
+          "metadata": "Character_31/Hit/Hit.json",
+          "frame_count": 4
+        },
+        "Defeat": {
+          "spritesheet": "Character_31/Defeat/Defeat_SpriteSheet.png",
+          "frame_files": [
+            "Character_31/Defeat/Defeat_Frame_001.png",
+            "Character_31/Defeat/Defeat_Frame_002.png",
+            "Character_31/Defeat/Defeat_Frame_003.png",
+            "Character_31/Defeat/Defeat_Frame_004.png"
+          ],
+          "metadata": "Character_31/Defeat/Defeat.json",
+          "frame_count": 4
+        },
+        "Special": {
+          "spritesheet": "Character_31/Special/Special_SpriteSheet.png",
+          "frame_files": [
+            "Character_31/Special/Special_Frame_001.png",
+            "Character_31/Special/Special_Frame_002.png",
+            "Character_31/Special/Special_Frame_003.png",
+            "Character_31/Special/Special_Frame_004.png"
+          ],
+          "metadata": "Character_31/Special/Special.json",
+          "frame_count": 4
+        }
+      }
+    },
+    {
+      "folder": "Character_32",
+      "source_reference": "Character_32/Source_Reference_Crop.png",
+      "animations": {
+        "Idle": {
+          "spritesheet": "Character_32/Idle/Idle_SpriteSheet.png",
+          "frame_files": [
+            "Character_32/Idle/Idle_Frame_001.png",
+            "Character_32/Idle/Idle_Frame_002.png",
+            "Character_32/Idle/Idle_Frame_003.png",
+            "Character_32/Idle/Idle_Frame_004.png"
+          ],
+          "metadata": "Character_32/Idle/Idle.json",
+          "frame_count": 4
+        },
+        "Walk": {
+          "spritesheet": "Character_32/Walk/Walk_SpriteSheet.png",
+          "frame_files": [
+            "Character_32/Walk/Walk_Frame_001.png",
+            "Character_32/Walk/Walk_Frame_002.png",
+            "Character_32/Walk/Walk_Frame_003.png",
+            "Character_32/Walk/Walk_Frame_004.png"
+          ],
+          "metadata": "Character_32/Walk/Walk.json",
+          "frame_count": 4
+        },
+        "Run": {
+          "spritesheet": "Character_32/Run/Run_SpriteSheet.png",
+          "frame_files": [
+            "Character_32/Run/Run_Frame_001.png",
+            "Character_32/Run/Run_Frame_002.png",
+            "Character_32/Run/Run_Frame_003.png",
+            "Character_32/Run/Run_Frame_004.png"
+          ],
+          "metadata": "Character_32/Run/Run.json",
+          "frame_count": 4
+        },
+        "Attack": {
+          "spritesheet": "Character_32/Attack/Attack_SpriteSheet.png",
+          "frame_files": [
+            "Character_32/Attack/Attack_Frame_001.png",
+            "Character_32/Attack/Attack_Frame_002.png",
+            "Character_32/Attack/Attack_Frame_003.png",
+            "Character_32/Attack/Attack_Frame_004.png"
+          ],
+          "metadata": "Character_32/Attack/Attack.json",
+          "frame_count": 4
+        },
+        "Hit": {
+          "spritesheet": "Character_32/Hit/Hit_SpriteSheet.png",
+          "frame_files": [
+            "Character_32/Hit/Hit_Frame_001.png",
+            "Character_32/Hit/Hit_Frame_002.png",
+            "Character_32/Hit/Hit_Frame_003.png",
+            "Character_32/Hit/Hit_Frame_004.png"
+          ],
+          "metadata": "Character_32/Hit/Hit.json",
+          "frame_count": 4
+        },
+        "Defeat": {
+          "spritesheet": "Character_32/Defeat/Defeat_SpriteSheet.png",
+          "frame_files": [
+            "Character_32/Defeat/Defeat_Frame_001.png",
+            "Character_32/Defeat/Defeat_Frame_002.png",
+            "Character_32/Defeat/Defeat_Frame_003.png",
+            "Character_32/Defeat/Defeat_Frame_004.png"
+          ],
+          "metadata": "Character_32/Defeat/Defeat.json",
+          "frame_count": 4
+        },
+        "Special": {
+          "spritesheet": "Character_32/Special/Special_SpriteSheet.png",
+          "frame_files": [
+            "Character_32/Special/Special_Frame_001.png",
+            "Character_32/Special/Special_Frame_002.png",
+            "Character_32/Special/Special_Frame_003.png",
+            "Character_32/Special/Special_Frame_004.png"
+          ],
+          "metadata": "Character_32/Special/Special.json",
+          "frame_count": 4
+        }
+      }
+    },
+    {
+      "folder": "Character_33",
+      "source_reference": "Character_33/Source_Reference_Crop.png",
+      "animations": {
+        "Idle": {
+          "spritesheet": "Character_33/Idle/Idle_SpriteSheet.png",
+          "frame_files": [
+            "Character_33/Idle/Idle_Frame_001.png",
+            "Character_33/Idle/Idle_Frame_002.png",
+            "Character_33/Idle/Idle_Frame_003.png",
+            "Character_33/Idle/Idle_Frame_004.png"
+          ],
+          "metadata": "Character_33/Idle/Idle.json",
+          "frame_count": 4
+        },
+        "Walk": {
+          "spritesheet": "Character_33/Walk/Walk_SpriteSheet.png",
+          "frame_files": [
+            "Character_33/Walk/Walk_Frame_001.png",
+            "Character_33/Walk/Walk_Frame_002.png",
+            "Character_33/Walk/Walk_Frame_003.png",
+            "Character_33/Walk/Walk_Frame_004.png"
+          ],
+          "metadata": "Character_33/Walk/Walk.json",
+          "frame_count": 4
+        },
+        "Run": {
+          "spritesheet": "Character_33/Run/Run_SpriteSheet.png",
+          "frame_files": [
+            "Character_33/Run/Run_Frame_001.png",
+            "Character_33/Run/Run_Frame_002.png",
+            "Character_33/Run/Run_Frame_003.png",
+            "Character_33/Run/Run_Frame_004.png"
+          ],
+          "metadata": "Character_33/Run/Run.json",
+          "frame_count": 4
+        },
+        "Attack": {
+          "spritesheet": "Character_33/Attack/Attack_SpriteSheet.png",
+          "frame_files": [
+            "Character_33/Attack/Attack_Frame_001.png",
+            "Character_33/Attack/Attack_Frame_002.png",
+            "Character_33/Attack/Attack_Frame_003.png",
+            "Character_33/Attack/Attack_Frame_004.png"
+          ],
+          "metadata": "Character_33/Attack/Attack.json",
+          "frame_count": 4
+        },
+        "Hit": {
+          "spritesheet": "Character_33/Hit/Hit_SpriteSheet.png",
+          "frame_files": [
+            "Character_33/Hit/Hit_Frame_001.png",
+            "Character_33/Hit/Hit_Frame_002.png",
+            "Character_33/Hit/Hit_Frame_003.png",
+            "Character_33/Hit/Hit_Frame_004.png"
+          ],
+          "metadata": "Character_33/Hit/Hit.json",
+          "frame_count": 4
+        },
+        "Defeat": {
+          "spritesheet": "Character_33/Defeat/Defeat_SpriteSheet.png",
+          "frame_files": [
+            "Character_33/Defeat/Defeat_Frame_001.png",
+            "Character_33/Defeat/Defeat_Frame_002.png",
+            "Character_33/Defeat/Defeat_Frame_003.png",
+            "Character_33/Defeat/Defeat_Frame_004.png"
+          ],
+          "metadata": "Character_33/Defeat/Defeat.json",
+          "frame_count": 4
+        },
+        "Special": {
+          "spritesheet": "Character_33/Special/Special_SpriteSheet.png",
+          "frame_files": [
+            "Character_33/Special/Special_Frame_001.png",
+            "Character_33/Special/Special_Frame_002.png",
+            "Character_33/Special/Special_Frame_003.png",
+            "Character_33/Special/Special_Frame_004.png"
+          ],
+          "metadata": "Character_33/Special/Special.json",
+          "frame_count": 4
+        }
+      }
+    },
+    {
+      "folder": "Character_34",
+      "source_reference": "Character_34/Source_Reference_Crop.png",
+      "animations": {
+        "Idle": {
+          "spritesheet": "Character_34/Idle/Idle_SpriteSheet.png",
+          "frame_files": [
+            "Character_34/Idle/Idle_Frame_001.png",
+            "Character_34/Idle/Idle_Frame_002.png",
+            "Character_34/Idle/Idle_Frame_003.png",
+            "Character_34/Idle/Idle_Frame_004.png"
+          ],
+          "metadata": "Character_34/Idle/Idle.json",
+          "frame_count": 4
+        },
+        "Walk": {
+          "spritesheet": "Character_34/Walk/Walk_SpriteSheet.png",
+          "frame_files": [
+            "Character_34/Walk/Walk_Frame_001.png",
+            "Character_34/Walk/Walk_Frame_002.png",
+            "Character_34/Walk/Walk_Frame_003.png",
+            "Character_34/Walk/Walk_Frame_004.png"
+          ],
+          "metadata": "Character_34/Walk/Walk.json",
+          "frame_count": 4
+        },
+        "Run": {
+          "spritesheet": "Character_34/Run/Run_SpriteSheet.png",
+          "frame_files": [
+            "Character_34/Run/Run_Frame_001.png",
+            "Character_34/Run/Run_Frame_002.png",
+            "Character_34/Run/Run_Frame_003.png",
+            "Character_34/Run/Run_Frame_004.png"
+          ],
+          "metadata": "Character_34/Run/Run.json",
+          "frame_count": 4
+        },
+        "Attack": {
+          "spritesheet": "Character_34/Attack/Attack_SpriteSheet.png",
+          "frame_files": [
+            "Character_34/Attack/Attack_Frame_001.png",
+            "Character_34/Attack/Attack_Frame_002.png",
+            "Character_34/Attack/Attack_Frame_003.png",
+            "Character_34/Attack/Attack_Frame_004.png"
+          ],
+          "metadata": "Character_34/Attack/Attack.json",
+          "frame_count": 4
+        },
+        "Hit": {
+          "spritesheet": "Character_34/Hit/Hit_SpriteSheet.png",
+          "frame_files": [
+            "Character_34/Hit/Hit_Frame_001.png",
+            "Character_34/Hit/Hit_Frame_002.png",
+            "Character_34/Hit/Hit_Frame_003.png",
+            "Character_34/Hit/Hit_Frame_004.png"
+          ],
+          "metadata": "Character_34/Hit/Hit.json",
+          "frame_count": 4
+        },
+        "Defeat": {
+          "spritesheet": "Character_34/Defeat/Defeat_SpriteSheet.png",
+          "frame_files": [
+            "Character_34/Defeat/Defeat_Frame_001.png",
+            "Character_34/Defeat/Defeat_Frame_002.png",
+            "Character_34/Defeat/Defeat_Frame_003.png",
+            "Character_34/Defeat/Defeat_Frame_004.png"
+          ],
+          "metadata": "Character_34/Defeat/Defeat.json",
+          "frame_count": 4
+        },
+        "Special": {
+          "spritesheet": "Character_34/Special/Special_SpriteSheet.png",
+          "frame_files": [
+            "Character_34/Special/Special_Frame_001.png",
+            "Character_34/Special/Special_Frame_002.png",
+            "Character_34/Special/Special_Frame_003.png",
+            "Character_34/Special/Special_Frame_004.png"
+          ],
+          "metadata": "Character_34/Special/Special.json",
+          "frame_count": 4
+        }
+      }
+    },
+    {
+      "folder": "Character_35",
+      "source_reference": "Character_35/Source_Reference_Crop.png",
+      "animations": {
+        "Idle": {
+          "spritesheet": "Character_35/Idle/Idle_SpriteSheet.png",
+          "frame_files": [
+            "Character_35/Idle/Idle_Frame_001.png",
+            "Character_35/Idle/Idle_Frame_002.png",
+            "Character_35/Idle/Idle_Frame_003.png",
+            "Character_35/Idle/Idle_Frame_004.png"
+          ],
+          "metadata": "Character_35/Idle/Idle.json",
+          "frame_count": 4
+        },
+        "Walk": {
+          "spritesheet": "Character_35/Walk/Walk_SpriteSheet.png",
+          "frame_files": [
+            "Character_35/Walk/Walk_Frame_001.png",
+            "Character_35/Walk/Walk_Frame_002.png",
+            "Character_35/Walk/Walk_Frame_003.png",
+            "Character_35/Walk/Walk_Frame_004.png"
+          ],
+          "metadata": "Character_35/Walk/Walk.json",
+          "frame_count": 4
+        },
+        "Run": {
+          "spritesheet": "Character_35/Run/Run_SpriteSheet.png",
+          "frame_files": [
+            "Character_35/Run/Run_Frame_001.png",
+            "Character_35/Run/Run_Frame_002.png",
+            "Character_35/Run/Run_Frame_003.png",
+            "Character_35/Run/Run_Frame_004.png"
+          ],
+          "metadata": "Character_35/Run/Run.json",
+          "frame_count": 4
+        },
+        "Attack": {
+          "spritesheet": "Character_35/Attack/Attack_SpriteSheet.png",
+          "frame_files": [
+            "Character_35/Attack/Attack_Frame_001.png",
+            "Character_35/Attack/Attack_Frame_002.png",
+            "Character_35/Attack/Attack_Frame_003.png",
+            "Character_35/Attack/Attack_Frame_004.png"
+          ],
+          "metadata": "Character_35/Attack/Attack.json",
+          "frame_count": 4
+        },
+        "Hit": {
+          "spritesheet": "Character_35/Hit/Hit_SpriteSheet.png",
+          "frame_files": [
+            "Character_35/Hit/Hit_Frame_001.png",
+            "Character_35/Hit/Hit_Frame_002.png",
+            "Character_35/Hit/Hit_Frame_003.png",
+            "Character_35/Hit/Hit_Frame_004.png"
+          ],
+          "metadata": "Character_35/Hit/Hit.json",
+          "frame_count": 4
+        },
+        "Defeat": {
+          "spritesheet": "Character_35/Defeat/Defeat_SpriteSheet.png",
+          "frame_files": [
+            "Character_35/Defeat/Defeat_Frame_001.png",
+            "Character_35/Defeat/Defeat_Frame_002.png",
+            "Character_35/Defeat/Defeat_Frame_003.png",
+            "Character_35/Defeat/Defeat_Frame_004.png"
+          ],
+          "metadata": "Character_35/Defeat/Defeat.json",
+          "frame_count": 4
+        },
+        "Special": {
+          "spritesheet": "Character_35/Special/Special_SpriteSheet.png",
+          "frame_files": [
+            "Character_35/Special/Special_Frame_001.png",
+            "Character_35/Special/Special_Frame_002.png",
+            "Character_35/Special/Special_Frame_003.png",
+            "Character_35/Special/Special_Frame_004.png"
+          ],
+          "metadata": "Character_35/Special/Special.json",
+          "frame_count": 4
+        }
+      }
+    },
+    {
+      "folder": "Character_36",
+      "source_reference": "Character_36/Source_Reference_Crop.png",
+      "animations": {
+        "Idle": {
+          "spritesheet": "Character_36/Idle/Idle_SpriteSheet.png",
+          "frame_files": [
+            "Character_36/Idle/Idle_Frame_001.png",
+            "Character_36/Idle/Idle_Frame_002.png",
+            "Character_36/Idle/Idle_Frame_003.png",
+            "Character_36/Idle/Idle_Frame_004.png"
+          ],
+          "metadata": "Character_36/Idle/Idle.json",
+          "frame_count": 4
+        },
+        "Walk": {
+          "spritesheet": "Character_36/Walk/Walk_SpriteSheet.png",
+          "frame_files": [
+            "Character_36/Walk/Walk_Frame_001.png",
+            "Character_36/Walk/Walk_Frame_002.png",
+            "Character_36/Walk/Walk_Frame_003.png",
+            "Character_36/Walk/Walk_Frame_004.png"
+          ],
+          "metadata": "Character_36/Walk/Walk.json",
+          "frame_count": 4
+        },
+        "Run": {
+          "spritesheet": "Character_36/Run/Run_SpriteSheet.png",
+          "frame_files": [
+            "Character_36/Run/Run_Frame_001.png",
+            "Character_36/Run/Run_Frame_002.png",
+            "Character_36/Run/Run_Frame_003.png",
+            "Character_36/Run/Run_Frame_004.png"
+          ],
+          "metadata": "Character_36/Run/Run.json",
+          "frame_count": 4
+        },
+        "Attack": {
+          "spritesheet": "Character_36/Attack/Attack_SpriteSheet.png",
+          "frame_files": [
+            "Character_36/Attack/Attack_Frame_001.png",
+            "Character_36/Attack/Attack_Frame_002.png",
+            "Character_36/Attack/Attack_Frame_003.png",
+            "Character_36/Attack/Attack_Frame_004.png"
+          ],
+          "metadata": "Character_36/Attack/Attack.json",
+          "frame_count": 4
+        },
+        "Hit": {
+          "spritesheet": "Character_36/Hit/Hit_SpriteSheet.png",
+          "frame_files": [
+            "Character_36/Hit/Hit_Frame_001.png",
+            "Character_36/Hit/Hit_Frame_002.png",
+            "Character_36/Hit/Hit_Frame_003.png",
+            "Character_36/Hit/Hit_Frame_004.png"
+          ],
+          "metadata": "Character_36/Hit/Hit.json",
+          "frame_count": 4
+        },
+        "Defeat": {
+          "spritesheet": "Character_36/Defeat/Defeat_SpriteSheet.png",
+          "frame_files": [
+            "Character_36/Defeat/Defeat_Frame_001.png",
+            "Character_36/Defeat/Defeat_Frame_002.png",
+            "Character_36/Defeat/Defeat_Frame_003.png",
+            "Character_36/Defeat/Defeat_Frame_004.png"
+          ],
+          "metadata": "Character_36/Defeat/Defeat.json",
+          "frame_count": 4
+        },
+        "Special": {
+          "spritesheet": "Character_36/Special/Special_SpriteSheet.png",
+          "frame_files": [
+            "Character_36/Special/Special_Frame_001.png",
+            "Character_36/Special/Special_Frame_002.png",
+            "Character_36/Special/Special_Frame_003.png",
+            "Character_36/Special/Special_Frame_004.png"
+          ],
+          "metadata": "Character_36/Special/Special.json",
+          "frame_count": 4
+        }
+      }
+    },
+    {
+      "folder": "Character_37",
+      "source_reference": "Character_37/Source_Reference_Crop.png",
+      "animations": {
+        "Idle": {
+          "spritesheet": "Character_37/Idle/Idle_SpriteSheet.png",
+          "frame_files": [
+            "Character_37/Idle/Idle_Frame_001.png",
+            "Character_37/Idle/Idle_Frame_002.png",
+            "Character_37/Idle/Idle_Frame_003.png",
+            "Character_37/Idle/Idle_Frame_004.png"
+          ],
+          "metadata": "Character_37/Idle/Idle.json",
+          "frame_count": 4
+        },
+        "Walk": {
+          "spritesheet": "Character_37/Walk/Walk_SpriteSheet.png",
+          "frame_files": [
+            "Character_37/Walk/Walk_Frame_001.png",
+            "Character_37/Walk/Walk_Frame_002.png",
+            "Character_37/Walk/Walk_Frame_003.png",
+            "Character_37/Walk/Walk_Frame_004.png"
+          ],
+          "metadata": "Character_37/Walk/Walk.json",
+          "frame_count": 4
+        },
+        "Run": {
+          "spritesheet": "Character_37/Run/Run_SpriteSheet.png",
+          "frame_files": [
+            "Character_37/Run/Run_Frame_001.png",
+            "Character_37/Run/Run_Frame_002.png",
+            "Character_37/Run/Run_Frame_003.png",
+            "Character_37/Run/Run_Frame_004.png"
+          ],
+          "metadata": "Character_37/Run/Run.json",
+          "frame_count": 4
+        },
+        "Attack": {
+          "spritesheet": "Character_37/Attack/Attack_SpriteSheet.png",
+          "frame_files": [
+            "Character_37/Attack/Attack_Frame_001.png",
+            "Character_37/Attack/Attack_Frame_002.png",
+            "Character_37/Attack/Attack_Frame_003.png",
+            "Character_37/Attack/Attack_Frame_004.png"
+          ],
+          "metadata": "Character_37/Attack/Attack.json",
+          "frame_count": 4
+        },
+        "Hit": {
+          "spritesheet": "Character_37/Hit/Hit_SpriteSheet.png",
+          "frame_files": [
+            "Character_37/Hit/Hit_Frame_001.png",
+            "Character_37/Hit/Hit_Frame_002.png",
+            "Character_37/Hit/Hit_Frame_003.png",
+            "Character_37/Hit/Hit_Frame_004.png"
+          ],
+          "metadata": "Character_37/Hit/Hit.json",
+          "frame_count": 4
+        },
+        "Defeat": {
+          "spritesheet": "Character_37/Defeat/Defeat_SpriteSheet.png",
+          "frame_files": [
+            "Character_37/Defeat/Defeat_Frame_001.png",
+            "Character_37/Defeat/Defeat_Frame_002.png",
+            "Character_37/Defeat/Defeat_Frame_003.png",
+            "Character_37/Defeat/Defeat_Frame_004.png"
+          ],
+          "metadata": "Character_37/Defeat/Defeat.json",
+          "frame_count": 4
+        },
+        "Special": {
+          "spritesheet": "Character_37/Special/Special_SpriteSheet.png",
+          "frame_files": [
+            "Character_37/Special/Special_Frame_001.png",
+            "Character_37/Special/Special_Frame_002.png",
+            "Character_37/Special/Special_Frame_003.png",
+            "Character_37/Special/Special_Frame_004.png"
+          ],
+          "metadata": "Character_37/Special/Special.json",
+          "frame_count": 4
+        }
+      }
+    },
+    {
+      "folder": "Character_38",
+      "source_reference": "Character_38/Source_Reference_Crop.png",
+      "animations": {
+        "Idle": {
+          "spritesheet": "Character_38/Idle/Idle_SpriteSheet.png",
+          "frame_files": [
+            "Character_38/Idle/Idle_Frame_001.png",
+            "Character_38/Idle/Idle_Frame_002.png",
+            "Character_38/Idle/Idle_Frame_003.png",
+            "Character_38/Idle/Idle_Frame_004.png"
+          ],
+          "metadata": "Character_38/Idle/Idle.json",
+          "frame_count": 4
+        },
+        "Walk": {
+          "spritesheet": "Character_38/Walk/Walk_SpriteSheet.png",
+          "frame_files": [
+            "Character_38/Walk/Walk_Frame_001.png",
+            "Character_38/Walk/Walk_Frame_002.png",
+            "Character_38/Walk/Walk_Frame_003.png",
+            "Character_38/Walk/Walk_Frame_004.png"
+          ],
+          "metadata": "Character_38/Walk/Walk.json",
+          "frame_count": 4
+        },
+        "Run": {
+          "spritesheet": "Character_38/Run/Run_SpriteSheet.png",
+          "frame_files": [
+            "Character_38/Run/Run_Frame_001.png",
+            "Character_38/Run/Run_Frame_002.png",
+            "Character_38/Run/Run_Frame_003.png",
+            "Character_38/Run/Run_Frame_004.png"
+          ],
+          "metadata": "Character_38/Run/Run.json",
+          "frame_count": 4
+        },
+        "Attack": {
+          "spritesheet": "Character_38/Attack/Attack_SpriteSheet.png",
+          "frame_files": [
+            "Character_38/Attack/Attack_Frame_001.png",
+            "Character_38/Attack/Attack_Frame_002.png",
+            "Character_38/Attack/Attack_Frame_003.png",
+            "Character_38/Attack/Attack_Frame_004.png"
+          ],
+          "metadata": "Character_38/Attack/Attack.json",
+          "frame_count": 4
+        },
+        "Hit": {
+          "spritesheet": "Character_38/Hit/Hit_SpriteSheet.png",
+          "frame_files": [
+            "Character_38/Hit/Hit_Frame_001.png",
+            "Character_38/Hit/Hit_Frame_002.png",
+            "Character_38/Hit/Hit_Frame_003.png",
+            "Character_38/Hit/Hit_Frame_004.png"
+          ],
+          "metadata": "Character_38/Hit/Hit.json",
+          "frame_count": 4
+        },
+        "Defeat": {
+          "spritesheet": "Character_38/Defeat/Defeat_SpriteSheet.png",
+          "frame_files": [
+            "Character_38/Defeat/Defeat_Frame_001.png",
+            "Character_38/Defeat/Defeat_Frame_002.png",
+            "Character_38/Defeat/Defeat_Frame_003.png",
+            "Character_38/Defeat/Defeat_Frame_004.png"
+          ],
+          "metadata": "Character_38/Defeat/Defeat.json",
+          "frame_count": 4
+        },
+        "Special": {
+          "spritesheet": "Character_38/Special/Special_SpriteSheet.png",
+          "frame_files": [
+            "Character_38/Special/Special_Frame_001.png",
+            "Character_38/Special/Special_Frame_002.png",
+            "Character_38/Special/Special_Frame_003.png",
+            "Character_38/Special/Special_Frame_004.png"
+          ],
+          "metadata": "Character_38/Special/Special.json",
+          "frame_count": 4
+        }
+      }
+    },
+    {
+      "folder": "Character_39",
+      "source_reference": "Character_39/Source_Reference_Crop.png",
+      "animations": {
+        "Idle": {
+          "spritesheet": "Character_39/Idle/Idle_SpriteSheet.png",
+          "frame_files": [
+            "Character_39/Idle/Idle_Frame_001.png",
+            "Character_39/Idle/Idle_Frame_002.png",
+            "Character_39/Idle/Idle_Frame_003.png",
+            "Character_39/Idle/Idle_Frame_004.png"
+          ],
+          "metadata": "Character_39/Idle/Idle.json",
+          "frame_count": 4
+        },
+        "Walk": {
+          "spritesheet": "Character_39/Walk/Walk_SpriteSheet.png",
+          "frame_files": [
+            "Character_39/Walk/Walk_Frame_001.png",
+            "Character_39/Walk/Walk_Frame_002.png",
+            "Character_39/Walk/Walk_Frame_003.png",
+            "Character_39/Walk/Walk_Frame_004.png"
+          ],
+          "metadata": "Character_39/Walk/Walk.json",
+          "frame_count": 4
+        },
+        "Run": {
+          "spritesheet": "Character_39/Run/Run_SpriteSheet.png",
+          "frame_files": [
+            "Character_39/Run/Run_Frame_001.png",
+            "Character_39/Run/Run_Frame_002.png",
+            "Character_39/Run/Run_Frame_003.png",
+            "Character_39/Run/Run_Frame_004.png"
+          ],
+          "metadata": "Character_39/Run/Run.json",
+          "frame_count": 4
+        },
+        "Attack": {
+          "spritesheet": "Character_39/Attack/Attack_SpriteSheet.png",
+          "frame_files": [
+            "Character_39/Attack/Attack_Frame_001.png",
+            "Character_39/Attack/Attack_Frame_002.png",
+            "Character_39/Attack/Attack_Frame_003.png",
+            "Character_39/Attack/Attack_Frame_004.png"
+          ],
+          "metadata": "Character_39/Attack/Attack.json",
+          "frame_count": 4
+        },
+        "Hit": {
+          "spritesheet": "Character_39/Hit/Hit_SpriteSheet.png",
+          "frame_files": [
+            "Character_39/Hit/Hit_Frame_001.png",
+            "Character_39/Hit/Hit_Frame_002.png",
+            "Character_39/Hit/Hit_Frame_003.png",
+            "Character_39/Hit/Hit_Frame_004.png"
+          ],
+          "metadata": "Character_39/Hit/Hit.json",
+          "frame_count": 4
+        },
+        "Defeat": {
+          "spritesheet": "Character_39/Defeat/Defeat_SpriteSheet.png",
+          "frame_files": [
+            "Character_39/Defeat/Defeat_Frame_001.png",
+            "Character_39/Defeat/Defeat_Frame_002.png",
+            "Character_39/Defeat/Defeat_Frame_003.png",
+            "Character_39/Defeat/Defeat_Frame_004.png"
+          ],
+          "metadata": "Character_39/Defeat/Defeat.json",
+          "frame_count": 4
+        },
+        "Special": {
+          "spritesheet": "Character_39/Special/Special_SpriteSheet.png",
+          "frame_files": [
+            "Character_39/Special/Special_Frame_001.png",
+            "Character_39/Special/Special_Frame_002.png",
+            "Character_39/Special/Special_Frame_003.png",
+            "Character_39/Special/Special_Frame_004.png"
+          ],
+          "metadata": "Character_39/Special/Special.json",
+          "frame_count": 4
+        }
+      }
+    },
+    {
+      "folder": "Character_40",
+      "source_reference": "Character_40/Source_Reference_Crop.png",
+      "animations": {
+        "Idle": {
+          "spritesheet": "Character_40/Idle/Idle_SpriteSheet.png",
+          "frame_files": [
+            "Character_40/Idle/Idle_Frame_001.png",
+            "Character_40/Idle/Idle_Frame_002.png",
+            "Character_40/Idle/Idle_Frame_003.png",
+            "Character_40/Idle/Idle_Frame_004.png"
+          ],
+          "metadata": "Character_40/Idle/Idle.json",
+          "frame_count": 4
+        },
+        "Walk": {
+          "spritesheet": "Character_40/Walk/Walk_SpriteSheet.png",
+          "frame_files": [
+            "Character_40/Walk/Walk_Frame_001.png",
+            "Character_40/Walk/Walk_Frame_002.png",
+            "Character_40/Walk/Walk_Frame_003.png",
+            "Character_40/Walk/Walk_Frame_004.png"
+          ],
+          "metadata": "Character_40/Walk/Walk.json",
+          "frame_count": 4
+        },
+        "Run": {
+          "spritesheet": "Character_40/Run/Run_SpriteSheet.png",
+          "frame_files": [
+            "Character_40/Run/Run_Frame_001.png",
+            "Character_40/Run/Run_Frame_002.png",
+            "Character_40/Run/Run_Frame_003.png",
+            "Character_40/Run/Run_Frame_004.png"
+          ],
+          "metadata": "Character_40/Run/Run.json",
+          "frame_count": 4
+        },
+        "Attack": {
+          "spritesheet": "Character_40/Attack/Attack_SpriteSheet.png",
+          "frame_files": [
+            "Character_40/Attack/Attack_Frame_001.png",
+            "Character_40/Attack/Attack_Frame_002.png",
+            "Character_40/Attack/Attack_Frame_003.png",
+            "Character_40/Attack/Attack_Frame_004.png"
+          ],
+          "metadata": "Character_40/Attack/Attack.json",
+          "frame_count": 4
+        },
+        "Hit": {
+          "spritesheet": "Character_40/Hit/Hit_SpriteSheet.png",
+          "frame_files": [
+            "Character_40/Hit/Hit_Frame_001.png",
+            "Character_40/Hit/Hit_Frame_002.png",
+            "Character_40/Hit/Hit_Frame_003.png",
+            "Character_40/Hit/Hit_Frame_004.png"
+          ],
+          "metadata": "Character_40/Hit/Hit.json",
+          "frame_count": 4
+        },
+        "Defeat": {
+          "spritesheet": "Character_40/Defeat/Defeat_SpriteSheet.png",
+          "frame_files": [
+            "Character_40/Defeat/Defeat_Frame_001.png",
+            "Character_40/Defeat/Defeat_Frame_002.png",
+            "Character_40/Defeat/Defeat_Frame_003.png",
+            "Character_40/Defeat/Defeat_Frame_004.png"
+          ],
+          "metadata": "Character_40/Defeat/Defeat.json",
+          "frame_count": 4
+        },
+        "Special": {
+          "spritesheet": "Character_40/Special/Special_SpriteSheet.png",
+          "frame_files": [
+            "Character_40/Special/Special_Frame_001.png",
+            "Character_40/Special/Special_Frame_002.png",
+            "Character_40/Special/Special_Frame_003.png",
+            "Character_40/Special/Special_Frame_004.png"
+          ],
+          "metadata": "Character_40/Special/Special.json",
+          "frame_count": 4
+        }
+      }
+    },
+    {
+      "folder": "Character_41",
+      "source_reference": "Character_41/Source_Reference_Crop.png",
+      "animations": {
+        "Idle": {
+          "spritesheet": "Character_41/Idle/Idle_SpriteSheet.png",
+          "frame_files": [
+            "Character_41/Idle/Idle_Frame_001.png",
+            "Character_41/Idle/Idle_Frame_002.png",
+            "Character_41/Idle/Idle_Frame_003.png",
+            "Character_41/Idle/Idle_Frame_004.png"
+          ],
+          "metadata": "Character_41/Idle/Idle.json",
+          "frame_count": 4
+        },
+        "Walk": {
+          "spritesheet": "Character_41/Walk/Walk_SpriteSheet.png",
+          "frame_files": [
+            "Character_41/Walk/Walk_Frame_001.png",
+            "Character_41/Walk/Walk_Frame_002.png",
+            "Character_41/Walk/Walk_Frame_003.png",
+            "Character_41/Walk/Walk_Frame_004.png"
+          ],
+          "metadata": "Character_41/Walk/Walk.json",
+          "frame_count": 4
+        },
+        "Run": {
+          "spritesheet": "Character_41/Run/Run_SpriteSheet.png",
+          "frame_files": [
+            "Character_41/Run/Run_Frame_001.png",
+            "Character_41/Run/Run_Frame_002.png",
+            "Character_41/Run/Run_Frame_003.png",
+            "Character_41/Run/Run_Frame_004.png"
+          ],
+          "metadata": "Character_41/Run/Run.json",
+          "frame_count": 4
+        },
+        "Attack": {
+          "spritesheet": "Character_41/Attack/Attack_SpriteSheet.png",
+          "frame_files": [
+            "Character_41/Attack/Attack_Frame_001.png",
+            "Character_41/Attack/Attack_Frame_002.png",
+            "Character_41/Attack/Attack_Frame_003.png",
+            "Character_41/Attack/Attack_Frame_004.png"
+          ],
+          "metadata": "Character_41/Attack/Attack.json",
+          "frame_count": 4
+        },
+        "Hit": {
+          "spritesheet": "Character_41/Hit/Hit_SpriteSheet.png",
+          "frame_files": [
+            "Character_41/Hit/Hit_Frame_001.png",
+            "Character_41/Hit/Hit_Frame_002.png",
+            "Character_41/Hit/Hit_Frame_003.png",
+            "Character_41/Hit/Hit_Frame_004.png"
+          ],
+          "metadata": "Character_41/Hit/Hit.json",
+          "frame_count": 4
+        },
+        "Defeat": {
+          "spritesheet": "Character_41/Defeat/Defeat_SpriteSheet.png",
+          "frame_files": [
+            "Character_41/Defeat/Defeat_Frame_001.png",
+            "Character_41/Defeat/Defeat_Frame_002.png",
+            "Character_41/Defeat/Defeat_Frame_003.png",
+            "Character_41/Defeat/Defeat_Frame_004.png"
+          ],
+          "metadata": "Character_41/Defeat/Defeat.json",
+          "frame_count": 4
+        },
+        "Special": {
+          "spritesheet": "Character_41/Special/Special_SpriteSheet.png",
+          "frame_files": [
+            "Character_41/Special/Special_Frame_001.png",
+            "Character_41/Special/Special_Frame_002.png",
+            "Character_41/Special/Special_Frame_003.png",
+            "Character_41/Special/Special_Frame_004.png"
+          ],
+          "metadata": "Character_41/Special/Special.json",
+          "frame_count": 4
+        }
+      }
+    },
+    {
+      "folder": "Character_42",
+      "source_reference": "Character_42/Source_Reference_Crop.png",
+      "animations": {
+        "Idle": {
+          "spritesheet": "Character_42/Idle/Idle_SpriteSheet.png",
+          "frame_files": [
+            "Character_42/Idle/Idle_Frame_001.png",
+            "Character_42/Idle/Idle_Frame_002.png",
+            "Character_42/Idle/Idle_Frame_003.png",
+            "Character_42/Idle/Idle_Frame_004.png"
+          ],
+          "metadata": "Character_42/Idle/Idle.json",
+          "frame_count": 4
+        },
+        "Walk": {
+          "spritesheet": "Character_42/Walk/Walk_SpriteSheet.png",
+          "frame_files": [
+            "Character_42/Walk/Walk_Frame_001.png",
+            "Character_42/Walk/Walk_Frame_002.png",
+            "Character_42/Walk/Walk_Frame_003.png",
+            "Character_42/Walk/Walk_Frame_004.png"
+          ],
+          "metadata": "Character_42/Walk/Walk.json",
+          "frame_count": 4
+        },
+        "Run": {
+          "spritesheet": "Character_42/Run/Run_SpriteSheet.png",
+          "frame_files": [
+            "Character_42/Run/Run_Frame_001.png",
+            "Character_42/Run/Run_Frame_002.png",
+            "Character_42/Run/Run_Frame_003.png",
+            "Character_42/Run/Run_Frame_004.png"
+          ],
+          "metadata": "Character_42/Run/Run.json",
+          "frame_count": 4
+        },
+        "Attack": {
+          "spritesheet": "Character_42/Attack/Attack_SpriteSheet.png",
+          "frame_files": [
+            "Character_42/Attack/Attack_Frame_001.png",
+            "Character_42/Attack/Attack_Frame_002.png",
+            "Character_42/Attack/Attack_Frame_003.png",
+            "Character_42/Attack/Attack_Frame_004.png"
+          ],
+          "metadata": "Character_42/Attack/Attack.json",
+          "frame_count": 4
+        },
+        "Hit": {
+          "spritesheet": "Character_42/Hit/Hit_SpriteSheet.png",
+          "frame_files": [
+            "Character_42/Hit/Hit_Frame_001.png",
+            "Character_42/Hit/Hit_Frame_002.png",
+            "Character_42/Hit/Hit_Frame_003.png",
+            "Character_42/Hit/Hit_Frame_004.png"
+          ],
+          "metadata": "Character_42/Hit/Hit.json",
+          "frame_count": 4
+        },
+        "Defeat": {
+          "spritesheet": "Character_42/Defeat/Defeat_SpriteSheet.png",
+          "frame_files": [
+            "Character_42/Defeat/Defeat_Frame_001.png",
+            "Character_42/Defeat/Defeat_Frame_002.png",
+            "Character_42/Defeat/Defeat_Frame_003.png",
+            "Character_42/Defeat/Defeat_Frame_004.png"
+          ],
+          "metadata": "Character_42/Defeat/Defeat.json",
+          "frame_count": 4
+        },
+        "Special": {
+          "spritesheet": "Character_42/Special/Special_SpriteSheet.png",
+          "frame_files": [
+            "Character_42/Special/Special_Frame_001.png",
+            "Character_42/Special/Special_Frame_002.png",
+            "Character_42/Special/Special_Frame_003.png",
+            "Character_42/Special/Special_Frame_004.png"
+          ],
+          "metadata": "Character_42/Special/Special.json",
+          "frame_count": 4
+        }
+      }
+    },
+    {
+      "folder": "Character_43",
+      "source_reference": "Character_43/Source_Reference_Crop.png",
+      "animations": {
+        "Idle": {
+          "spritesheet": "Character_43/Idle/Idle_SpriteSheet.png",
+          "frame_files": [
+            "Character_43/Idle/Idle_Frame_001.png",
+            "Character_43/Idle/Idle_Frame_002.png",
+            "Character_43/Idle/Idle_Frame_003.png",
+            "Character_43/Idle/Idle_Frame_004.png"
+          ],
+          "metadata": "Character_43/Idle/Idle.json",
+          "frame_count": 4
+        },
+        "Walk": {
+          "spritesheet": "Character_43/Walk/Walk_SpriteSheet.png",
+          "frame_files": [
+            "Character_43/Walk/Walk_Frame_001.png",
+            "Character_43/Walk/Walk_Frame_002.png",
+            "Character_43/Walk/Walk_Frame_003.png",
+            "Character_43/Walk/Walk_Frame_004.png"
+          ],
+          "metadata": "Character_43/Walk/Walk.json",
+          "frame_count": 4
+        },
+        "Run": {
+          "spritesheet": "Character_43/Run/Run_SpriteSheet.png",
+          "frame_files": [
+            "Character_43/Run/Run_Frame_001.png",
+            "Character_43/Run/Run_Frame_002.png",
+            "Character_43/Run/Run_Frame_003.png",
+            "Character_43/Run/Run_Frame_004.png"
+          ],
+          "metadata": "Character_43/Run/Run.json",
+          "frame_count": 4
+        },
+        "Attack": {
+          "spritesheet": "Character_43/Attack/Attack_SpriteSheet.png",
+          "frame_files": [
+            "Character_43/Attack/Attack_Frame_001.png",
+            "Character_43/Attack/Attack_Frame_002.png",
+            "Character_43/Attack/Attack_Frame_003.png",
+            "Character_43/Attack/Attack_Frame_004.png"
+          ],
+          "metadata": "Character_43/Attack/Attack.json",
+          "frame_count": 4
+        },
+        "Hit": {
+          "spritesheet": "Character_43/Hit/Hit_SpriteSheet.png",
+          "frame_files": [
+            "Character_43/Hit/Hit_Frame_001.png",
+            "Character_43/Hit/Hit_Frame_002.png",
+            "Character_43/Hit/Hit_Frame_003.png",
+            "Character_43/Hit/Hit_Frame_004.png"
+          ],
+          "metadata": "Character_43/Hit/Hit.json",
+          "frame_count": 4
+        },
+        "Defeat": {
+          "spritesheet": "Character_43/Defeat/Defeat_SpriteSheet.png",
+          "frame_files": [
+            "Character_43/Defeat/Defeat_Frame_001.png",
+            "Character_43/Defeat/Defeat_Frame_002.png",
+            "Character_43/Defeat/Defeat_Frame_003.png",
+            "Character_43/Defeat/Defeat_Frame_004.png"
+          ],
+          "metadata": "Character_43/Defeat/Defeat.json",
+          "frame_count": 4
+        },
+        "Special": {
+          "spritesheet": "Character_43/Special/Special_SpriteSheet.png",
+          "frame_files": [
+            "Character_43/Special/Special_Frame_001.png",
+            "Character_43/Special/Special_Frame_002.png",
+            "Character_43/Special/Special_Frame_003.png",
+            "Character_43/Special/Special_Frame_004.png"
+          ],
+          "metadata": "Character_43/Special/Special.json",
+          "frame_count": 4
+        }
+      }
+    },
+    {
+      "folder": "Character_44",
+      "source_reference": "Character_44/Source_Reference_Crop.png",
+      "animations": {
+        "Idle": {
+          "spritesheet": "Character_44/Idle/Idle_SpriteSheet.png",
+          "frame_files": [
+            "Character_44/Idle/Idle_Frame_001.png",
+            "Character_44/Idle/Idle_Frame_002.png",
+            "Character_44/Idle/Idle_Frame_003.png",
+            "Character_44/Idle/Idle_Frame_004.png"
+          ],
+          "metadata": "Character_44/Idle/Idle.json",
+          "frame_count": 4
+        },
+        "Walk": {
+          "spritesheet": "Character_44/Walk/Walk_SpriteSheet.png",
+          "frame_files": [
+            "Character_44/Walk/Walk_Frame_001.png",
+            "Character_44/Walk/Walk_Frame_002.png",
+            "Character_44/Walk/Walk_Frame_003.png",
+            "Character_44/Walk/Walk_Frame_004.png"
+          ],
+          "metadata": "Character_44/Walk/Walk.json",
+          "frame_count": 4
+        },
+        "Run": {
+          "spritesheet": "Character_44/Run/Run_SpriteSheet.png",
+          "frame_files": [
+            "Character_44/Run/Run_Frame_001.png",
+            "Character_44/Run/Run_Frame_002.png",
+            "Character_44/Run/Run_Frame_003.png",
+            "Character_44/Run/Run_Frame_004.png"
+          ],
+          "metadata": "Character_44/Run/Run.json",
+          "frame_count": 4
+        },
+        "Attack": {
+          "spritesheet": "Character_44/Attack/Attack_SpriteSheet.png",
+          "frame_files": [
+            "Character_44/Attack/Attack_Frame_001.png",
+            "Character_44/Attack/Attack_Frame_002.png",
+            "Character_44/Attack/Attack_Frame_003.png",
+            "Character_44/Attack/Attack_Frame_004.png"
+          ],
+          "metadata": "Character_44/Attack/Attack.json",
+          "frame_count": 4
+        },
+        "Hit": {
+          "spritesheet": "Character_44/Hit/Hit_SpriteSheet.png",
+          "frame_files": [
+            "Character_44/Hit/Hit_Frame_001.png",
+            "Character_44/Hit/Hit_Frame_002.png",
+            "Character_44/Hit/Hit_Frame_003.png",
+            "Character_44/Hit/Hit_Frame_004.png"
+          ],
+          "metadata": "Character_44/Hit/Hit.json",
+          "frame_count": 4
+        },
+        "Defeat": {
+          "spritesheet": "Character_44/Defeat/Defeat_SpriteSheet.png",
+          "frame_files": [
+            "Character_44/Defeat/Defeat_Frame_001.png",
+            "Character_44/Defeat/Defeat_Frame_002.png",
+            "Character_44/Defeat/Defeat_Frame_003.png",
+            "Character_44/Defeat/Defeat_Frame_004.png"
+          ],
+          "metadata": "Character_44/Defeat/Defeat.json",
+          "frame_count": 4
+        },
+        "Special": {
+          "spritesheet": "Character_44/Special/Special_SpriteSheet.png",
+          "frame_files": [
+            "Character_44/Special/Special_Frame_001.png",
+            "Character_44/Special/Special_Frame_002.png",
+            "Character_44/Special/Special_Frame_003.png",
+            "Character_44/Special/Special_Frame_004.png"
+          ],
+          "metadata": "Character_44/Special/Special.json",
+          "frame_count": 4
+        }
+      }
+    },
+    {
+      "folder": "Character_45",
+      "source_reference": "Character_45/Source_Reference_Crop.png",
+      "animations": {
+        "Idle": {
+          "spritesheet": "Character_45/Idle/Idle_SpriteSheet.png",
+          "frame_files": [
+            "Character_45/Idle/Idle_Frame_001.png",
+            "Character_45/Idle/Idle_Frame_002.png",
+            "Character_45/Idle/Idle_Frame_003.png",
+            "Character_45/Idle/Idle_Frame_004.png"
+          ],
+          "metadata": "Character_45/Idle/Idle.json",
+          "frame_count": 4
+        },
+        "Walk": {
+          "spritesheet": "Character_45/Walk/Walk_SpriteSheet.png",
+          "frame_files": [
+            "Character_45/Walk/Walk_Frame_001.png",
+            "Character_45/Walk/Walk_Frame_002.png",
+            "Character_45/Walk/Walk_Frame_003.png",
+            "Character_45/Walk/Walk_Frame_004.png"
+          ],
+          "metadata": "Character_45/Walk/Walk.json",
+          "frame_count": 4
+        },
+        "Run": {
+          "spritesheet": "Character_45/Run/Run_SpriteSheet.png",
+          "frame_files": [
+            "Character_45/Run/Run_Frame_001.png",
+            "Character_45/Run/Run_Frame_002.png",
+            "Character_45/Run/Run_Frame_003.png",
+            "Character_45/Run/Run_Frame_004.png"
+          ],
+          "metadata": "Character_45/Run/Run.json",
+          "frame_count": 4
+        },
+        "Attack": {
+          "spritesheet": "Character_45/Attack/Attack_SpriteSheet.png",
+          "frame_files": [
+            "Character_45/Attack/Attack_Frame_001.png",
+            "Character_45/Attack/Attack_Frame_002.png",
+            "Character_45/Attack/Attack_Frame_003.png",
+            "Character_45/Attack/Attack_Frame_004.png"
+          ],
+          "metadata": "Character_45/Attack/Attack.json",
+          "frame_count": 4
+        },
+        "Hit": {
+          "spritesheet": "Character_45/Hit/Hit_SpriteSheet.png",
+          "frame_files": [
+            "Character_45/Hit/Hit_Frame_001.png",
+            "Character_45/Hit/Hit_Frame_002.png",
+            "Character_45/Hit/Hit_Frame_003.png",
+            "Character_45/Hit/Hit_Frame_004.png"
+          ],
+          "metadata": "Character_45/Hit/Hit.json",
+          "frame_count": 4
+        },
+        "Defeat": {
+          "spritesheet": "Character_45/Defeat/Defeat_SpriteSheet.png",
+          "frame_files": [
+            "Character_45/Defeat/Defeat_Frame_001.png",
+            "Character_45/Defeat/Defeat_Frame_002.png",
+            "Character_45/Defeat/Defeat_Frame_003.png",
+            "Character_45/Defeat/Defeat_Frame_004.png"
+          ],
+          "metadata": "Character_45/Defeat/Defeat.json",
+          "frame_count": 4
+        },
+        "Special": {
+          "spritesheet": "Character_45/Special/Special_SpriteSheet.png",
+          "frame_files": [
+            "Character_45/Special/Special_Frame_001.png",
+            "Character_45/Special/Special_Frame_002.png",
+            "Character_45/Special/Special_Frame_003.png",
+            "Character_45/Special/Special_Frame_004.png"
+          ],
+          "metadata": "Character_45/Special/Special.json",
+          "frame_count": 4
+        }
+      }
+    },
+    {
+      "folder": "Character_46",
+      "source_reference": "Character_46/Source_Reference_Crop.png",
+      "animations": {
+        "Idle": {
+          "spritesheet": "Character_46/Idle/Idle_SpriteSheet.png",
+          "frame_files": [
+            "Character_46/Idle/Idle_Frame_001.png",
+            "Character_46/Idle/Idle_Frame_002.png",
+            "Character_46/Idle/Idle_Frame_003.png",
+            "Character_46/Idle/Idle_Frame_004.png"
+          ],
+          "metadata": "Character_46/Idle/Idle.json",
+          "frame_count": 4
+        },
+        "Walk": {
+          "spritesheet": "Character_46/Walk/Walk_SpriteSheet.png",
+          "frame_files": [
+            "Character_46/Walk/Walk_Frame_001.png",
+            "Character_46/Walk/Walk_Frame_002.png",
+            "Character_46/Walk/Walk_Frame_003.png",
+            "Character_46/Walk/Walk_Frame_004.png"
+          ],
+          "metadata": "Character_46/Walk/Walk.json",
+          "frame_count": 4
+        },
+        "Run": {
+          "spritesheet": "Character_46/Run/Run_SpriteSheet.png",
+          "frame_files": [
+            "Character_46/Run/Run_Frame_001.png",
+            "Character_46/Run/Run_Frame_002.png",
+            "Character_46/Run/Run_Frame_003.png",
+            "Character_46/Run/Run_Frame_004.png"
+          ],
+          "metadata": "Character_46/Run/Run.json",
+          "frame_count": 4
+        },
+        "Attack": {
+          "spritesheet": "Character_46/Attack/Attack_SpriteSheet.png",
+          "frame_files": [
+            "Character_46/Attack/Attack_Frame_001.png",
+            "Character_46/Attack/Attack_Frame_002.png",
+            "Character_46/Attack/Attack_Frame_003.png",
+            "Character_46/Attack/Attack_Frame_004.png"
+          ],
+          "metadata": "Character_46/Attack/Attack.json",
+          "frame_count": 4
+        },
+        "Hit": {
+          "spritesheet": "Character_46/Hit/Hit_SpriteSheet.png",
+          "frame_files": [
+            "Character_46/Hit/Hit_Frame_001.png",
+            "Character_46/Hit/Hit_Frame_002.png",
+            "Character_46/Hit/Hit_Frame_003.png",
+            "Character_46/Hit/Hit_Frame_004.png"
+          ],
+          "metadata": "Character_46/Hit/Hit.json",
+          "frame_count": 4
+        },
+        "Defeat": {
+          "spritesheet": "Character_46/Defeat/Defeat_SpriteSheet.png",
+          "frame_files": [
+            "Character_46/Defeat/Defeat_Frame_001.png",
+            "Character_46/Defeat/Defeat_Frame_002.png",
+            "Character_46/Defeat/Defeat_Frame_003.png",
+            "Character_46/Defeat/Defeat_Frame_004.png"
+          ],
+          "metadata": "Character_46/Defeat/Defeat.json",
+          "frame_count": 4
+        },
+        "Special": {
+          "spritesheet": "Character_46/Special/Special_SpriteSheet.png",
+          "frame_files": [
+            "Character_46/Special/Special_Frame_001.png",
+            "Character_46/Special/Special_Frame_002.png",
+            "Character_46/Special/Special_Frame_003.png",
+            "Character_46/Special/Special_Frame_004.png"
+          ],
+          "metadata": "Character_46/Special/Special.json",
+          "frame_count": 4
+        }
+      }
+    },
+    {
+      "folder": "Character_47",
+      "source_reference": "Character_47/Source_Reference_Crop.png",
+      "animations": {
+        "Idle": {
+          "spritesheet": "Character_47/Idle/Idle_SpriteSheet.png",
+          "frame_files": [
+            "Character_47/Idle/Idle_Frame_001.png",
+            "Character_47/Idle/Idle_Frame_002.png",
+            "Character_47/Idle/Idle_Frame_003.png",
+            "Character_47/Idle/Idle_Frame_004.png"
+          ],
+          "metadata": "Character_47/Idle/Idle.json",
+          "frame_count": 4
+        },
+        "Walk": {
+          "spritesheet": "Character_47/Walk/Walk_SpriteSheet.png",
+          "frame_files": [
+            "Character_47/Walk/Walk_Frame_001.png",
+            "Character_47/Walk/Walk_Frame_002.png",
+            "Character_47/Walk/Walk_Frame_003.png",
+            "Character_47/Walk/Walk_Frame_004.png"
+          ],
+          "metadata": "Character_47/Walk/Walk.json",
+          "frame_count": 4
+        },
+        "Run": {
+          "spritesheet": "Character_47/Run/Run_SpriteSheet.png",
+          "frame_files": [
+            "Character_47/Run/Run_Frame_001.png",
+            "Character_47/Run/Run_Frame_002.png",
+            "Character_47/Run/Run_Frame_003.png",
+            "Character_47/Run/Run_Frame_004.png"
+          ],
+          "metadata": "Character_47/Run/Run.json",
+          "frame_count": 4
+        },
+        "Attack": {
+          "spritesheet": "Character_47/Attack/Attack_SpriteSheet.png",
+          "frame_files": [
+            "Character_47/Attack/Attack_Frame_001.png",
+            "Character_47/Attack/Attack_Frame_002.png",
+            "Character_47/Attack/Attack_Frame_003.png",
+            "Character_47/Attack/Attack_Frame_004.png"
+          ],
+          "metadata": "Character_47/Attack/Attack.json",
+          "frame_count": 4
+        },
+        "Hit": {
+          "spritesheet": "Character_47/Hit/Hit_SpriteSheet.png",
+          "frame_files": [
+            "Character_47/Hit/Hit_Frame_001.png",
+            "Character_47/Hit/Hit_Frame_002.png",
+            "Character_47/Hit/Hit_Frame_003.png",
+            "Character_47/Hit/Hit_Frame_004.png"
+          ],
+          "metadata": "Character_47/Hit/Hit.json",
+          "frame_count": 4
+        },
+        "Defeat": {
+          "spritesheet": "Character_47/Defeat/Defeat_SpriteSheet.png",
+          "frame_files": [
+            "Character_47/Defeat/Defeat_Frame_001.png",
+            "Character_47/Defeat/Defeat_Frame_002.png",
+            "Character_47/Defeat/Defeat_Frame_003.png",
+            "Character_47/Defeat/Defeat_Frame_004.png"
+          ],
+          "metadata": "Character_47/Defeat/Defeat.json",
+          "frame_count": 4
+        },
+        "Special": {
+          "spritesheet": "Character_47/Special/Special_SpriteSheet.png",
+          "frame_files": [
+            "Character_47/Special/Special_Frame_001.png",
+            "Character_47/Special/Special_Frame_002.png",
+            "Character_47/Special/Special_Frame_003.png",
+            "Character_47/Special/Special_Frame_004.png"
+          ],
+          "metadata": "Character_47/Special/Special.json",
+          "frame_count": 4
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>ARKANA: Shattered Realms</title>
+    <meta name="description" content="A mobile-first cartoon fantasy squad auto-battler with random drafting, individual real-time unit combat, 5-tier evolutions, and a floating island arena." />
+    <meta property="og:title" content="ARKANA: Shattered Realms" />
+    <meta property="og:description" content="Draft your 4-unit fantasy army, evolve squads across 5 visual forms, and battle on a floating sky island." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0ea5e9" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="ARKANA" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body class="bg-sky-400 text-slate-900 antialiased select-none overflow-x-hidden">
+    <div id="root"></div>
+    <script>
+      (function () {
+        var isDev = !!document.querySelector('script[src*="/@vite/client"]');
+        if (isDev) {
+          try {
+            if ('serviceWorker' in navigator && navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
+              navigator.serviceWorker.getRegistrations().then(function (regs) {
+                if (regs && regs.length) {
+                  Promise.all(regs.map(function (r) { return r.unregister(); })).then(function () {
+                    try {
+                      if (!sessionStorage.getItem('arkana_sw_cleared')) {
+                        sessionStorage.setItem('arkana_sw_cleared', '1');
+                        location.reload();
+                      }
+                    } catch (e) {}
+                  });
+                }
+              }).catch(function () {});
+            }
+          } catch (e) {}
+        }
+        function showBootRecovery(reason) {
+          if (window.__ARKANA_MOUNTED__) return;
+          var root = document.getElementById('root');
+          if (!root || root.childNodes.length > 0) return;
+          try {
+            if (!sessionStorage.getItem('arkana_boot_retry')) {
+              sessionStorage.setItem('arkana_boot_retry', '1');
+              location.reload();
+              return;
+            }
+          } catch (e) {}
+          var wrap = document.createElement('div');
+          wrap.style.cssText = 'min-height:100vh;width:100%;background:#38bdf8;display:flex;align-items:center;justify-content:center;padding:20px;font-family:system-ui,sans-serif;box-sizing:border-box;';
+          var card = document.createElement('div');
+          card.style.cssText = 'max-width:360px;width:100%;background:#fff;border:3px solid #0f172a;border-radius:24px;padding:24px;text-align:center;box-shadow:0 20px 40px rgba(15,23,42,0.25);';
+          var title = document.createElement('h1');
+          title.style.cssText = 'margin:0 0 8px;font-size:22px;font-weight:800;color:#0f172a;';
+          title.textContent = 'ARKANA: Shattered Realms';
+          var desc = document.createElement('p');
+          desc.style.cssText = 'margin:0 0 16px;font-size:13px;font-weight:600;color:#475569;';
+          desc.textContent = 'The preview did not finish loading. Tap below to reload cleanly.';
+          card.appendChild(title);
+          card.appendChild(desc);
+          if (reason) {
+            var detail = document.createElement('p');
+            detail.style.cssText = 'margin:0 0 16px;font-size:11px;color:#64748b;word-break:break-word;';
+            detail.textContent = String(reason).slice(0, 180);
+            card.appendChild(detail);
+          }
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.style.cssText = 'width:100%;padding:12px 16px;border-radius:16px;border:3px solid #6b2d00;background:linear-gradient(180deg,#ffe45e,#f48c06);font-weight:800;font-size:15px;color:#0f172a;cursor:pointer;';
+          btn.textContent = 'Reload Preview';
+          btn.onclick = function () {
+            try { sessionStorage.removeItem('arkana_boot_retry'); } catch (e) {}
+            location.reload();
+          };
+          card.appendChild(btn);
+          wrap.appendChild(card);
+          root.appendChild(wrap);
+        }
+        window.addEventListener('error', function (ev) {
+          if (!window.__ARKANA_MOUNTED__) {
+            var msg = (ev && ev.message) || (ev && ev.target && ev.target.src) || '';
+            if (msg && msg.indexOf('WebSocket') === -1) showBootRecovery(msg);
+          }
+        }, true);
+        window.addEventListener('unhandledrejection', function (ev) {
+          if (!window.__ARKANA_MOUNTED__) {
+            var msg = ev && ev.reason ? (ev.reason.message || String(ev.reason)) : '';
+            if (msg && msg.indexOf('WebSocket') === -1) showBootRecovery(msg);
+          }
+        });
+      })();
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

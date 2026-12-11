@@ -1,0 +1,6 @@
+{
+  "name": "ARKANA: Shattered Realms",
+  "description": "A mobile-first cartoon fantasy squad auto-battler with random drafting, individual real-time unit combat, 5-tier evolutions, and a floating island arena.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,882 @@
+import {
+  ArenaModeId,
+  ArenaProgress,
+  ArmyState,
+  CosmeticId,
+  MAX_EVOLUTION_LEVEL,
+  PlayerProgress,
+  RareCampaignCardId,
+  StoryBattleNode,
+  StoryRegion,
+  StoryRegionId,
+  UnitBattleContribution,
+  UnitExpGainSummary,
+  UnitProgressionState,
+} from './types';
+import { computeDiscoveredSecretIds, computeUnlockedRegionIds } from './storyCampaign';
+import {
+  CHARACTER_MAP,
+  CHARACTERS,
+  getActiveMasteriesForUnit,
+  getExpRequiredForNextLevel,
+  getMilestoneMasteryForLevel,
+  getUnitMasteriesForCharacter,
+} from './roster';
+
+const STORAGE_KEY = 'arkana_shattered_realms_save_v1';
+
+/** Maps legacy 6-region IDs cleanly onto the expanded 8-region map without losing any player progress */
+const LEGACY_REGION_MAP: Record<string, StoryRegionId> = {
+  kingdoms_realm: 'kingdoms_realm',
+  monsters_realm: 'forest_realm',
+  forest_realm: 'forest_realm',
+  swamp_realm: 'swamp_realm',
+  desert_realm: 'desert_realm',
+  chaos_realm: 'volcano_realm',
+  volcano_realm: 'volcano_realm',
+  frozen_realm: 'frozen_realm',
+  scifi_realm: 'arcane_realm',
+  arcane_realm: 'arcane_realm',
+  citadel_realm: 'citadel_realm',
+};
+
+export const DEFAULT_ARENA_PROGRESS: ArenaProgress = {
+  bestEndlessWave: 0,
+  bestEndlessScore: 0,
+  bestBossRushCleared: 0,
+  bestEliteGauntletCleared: 0,
+  bestMutatorWave: 0,
+  totalWavesCleared: 0,
+  totalArenaBossesDefeated: 0,
+  arenaRunsPlayed: 0,
+  lastDailyCompletedDate: null,
+  bestDailyScore: 0,
+  claimedWaveMilestones: [],
+};
+
+export const DEFAULT_PROGRESS: PlayerProgress = {
+  playerName: 'Commander',
+  level: 1,
+  xp: 0,
+  gold: 500,
+  gems: 120,
+  wins: 0,
+  matchesPlayed: 0,
+  highestRound: 1,
+  discoveredUnits: ['stoneguard', 'skybow', 'blazeling', 'frost_wolf', 'aegis_bot', 'scrap_imp'],
+  discoveredEvolutions: {
+    stoneguard: 1,
+    skybow: 1,
+    blazeling: 1,
+    frost_wolf: 1,
+    aegis_bot: 1,
+    scrap_imp: 1,
+  },
+  unitProgression: {},
+  unallocatedUnitExp: 0,
+  story: {
+    completedBattleIds: [],
+    completedRegionIds: [],
+    unlockedRegionIds: ['kingdoms_realm'],
+    bossesDefeated: [],
+    discoveredSecretIds: [],
+    unlockedAbilities: [],
+    unlockedCosmetics: ['none'],
+    equippedCosmeticId: 'none',
+    unlockedRareCards: [],
+    claimedBossTrophies: [],
+    introSeen: false,
+  },
+  arena: { ...DEFAULT_ARENA_PROGRESS },
+  offline: {
+    installedOffline: false,
+    lastCachedAt: null,
+  },
+  settings: {
+    soundEnabled: true,
+    battleSpeed: 1,
+    showDamageNumbers: true,
+  },
+};
+
+export function loadProgress(): PlayerProgress {
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEY);
+    if (!raw) return DEFAULT_PROGRESS;
+    const parsed = JSON.parse(raw) as Partial<PlayerProgress>;
+    const discoveredUnits = Array.isArray(parsed.discoveredUnits)
+      ? parsed.discoveredUnits
+      : DEFAULT_PROGRESS.discoveredUnits;
+
+    const rawEvos: Record<string, number> = {
+      ...DEFAULT_PROGRESS.discoveredEvolutions,
+      ...(parsed.discoveredEvolutions ?? {}),
+    };
+    const mergedEvos: Record<string, number> = {};
+    for (const [k, v] of Object.entries(rawEvos)) {
+      mergedEvos[k] = Math.max(1, Math.min(MAX_EVOLUTION_LEVEL, Math.round(Number(v) || 1)));
+    }
+    for (const uid of discoveredUnits) {
+      if (!mergedEvos[uid]) mergedEvos[uid] = 1;
+    }
+
+    const completedBattleIds = Array.isArray(parsed.story?.completedBattleIds)
+      ? parsed.story.completedBattleIds
+      : [];
+
+    const migratedRegions = Array.isArray(parsed.story?.completedRegionIds)
+      ? Array.from(
+          new Set(
+            parsed.story.completedRegionIds
+              .map((rid) => LEGACY_REGION_MAP[String(rid)])
+              .filter(Boolean)
+          )
+        )
+      : [];
+
+    const migratedUnlockedRegions = Array.isArray(parsed.story?.unlockedRegionIds)
+      ? parsed.story.unlockedRegionIds
+          .map((rid) => LEGACY_REGION_MAP[String(rid)])
+          .filter(Boolean)
+      : [];
+
+    const unlockedRegionIds = Array.from(
+      new Set<StoryRegionId>([
+        ...computeUnlockedRegionIds(completedBattleIds),
+        ...migratedUnlockedRegions,
+      ])
+    );
+    const discoveredSecretIds = Array.from(
+      new Set([
+        ...(Array.isArray(parsed.story?.discoveredSecretIds) ? parsed.story.discoveredSecretIds : []),
+        ...computeDiscoveredSecretIds(completedBattleIds),
+      ])
+    );
+
+    const unlockedCosmetics: CosmeticId[] = Array.from(
+      new Set<CosmeticId>([
+        'none',
+        ...(Array.isArray(parsed.story?.unlockedCosmetics) ? parsed.story.unlockedCosmetics : []),
+      ])
+    );
+
+    const equippedCosmeticId: CosmeticId =
+      parsed.story?.equippedCosmeticId && unlockedCosmetics.includes(parsed.story.equippedCosmeticId)
+        ? parsed.story.equippedCosmeticId
+        : 'none';
+
+    const rawProgression = parsed.unitProgression ?? {};
+    const mergedUnitProgression: Record<string, UnitProgressionState> = {};
+    for (const c of CHARACTERS) {
+      const existing = rawProgression[c.id];
+      if (existing) {
+        const lvl = Math.max(1, Math.min(MAX_EVOLUTION_LEVEL, Math.round(Number(existing.level) || 1)));
+        mergedUnitProgression[c.id] = {
+          characterId: c.id,
+          level: lvl,
+          exp: Math.max(0, Math.round(Number(existing.exp) || 0)),
+          totalExp: Math.max(0, Math.round(Number(existing.totalExp) || 0)),
+          battlesParticipated: Math.max(0, Math.round(Number(existing.battlesParticipated) || 0)),
+          kills: Math.max(0, Math.round(Number(existing.kills) || 0)),
+          selectedMasteries: Array.isArray(existing.selectedMasteries)
+            ? existing.selectedMasteries
+            : [],
+          upgradeHistory: Array.isArray(existing.upgradeHistory)
+            ? existing.upgradeHistory.slice(-20)
+            : [],
+        };
+      }
+    }
+
+    const safeNum = (val: unknown, fallback: number, min = 0) => {
+      const n = Number(val);
+      return Number.isFinite(n) && val !== null && val !== '' ? Math.max(min, Math.round(n)) : fallback;
+    };
+
+    return {
+      ...DEFAULT_PROGRESS,
+      ...parsed,
+      playerName:
+        typeof parsed.playerName === 'string' && parsed.playerName.trim().length > 0
+          ? parsed.playerName
+          : DEFAULT_PROGRESS.playerName,
+      level: safeNum(parsed.level, DEFAULT_PROGRESS.level, 1),
+      xp: safeNum(parsed.xp, DEFAULT_PROGRESS.xp, 0),
+      gold: safeNum(parsed.gold, DEFAULT_PROGRESS.gold, 0),
+      gems: safeNum(parsed.gems, DEFAULT_PROGRESS.gems, 0),
+      wins: safeNum(parsed.wins, DEFAULT_PROGRESS.wins, 0),
+      matchesPlayed: safeNum(parsed.matchesPlayed, DEFAULT_PROGRESS.matchesPlayed, 0),
+      highestRound: safeNum(parsed.highestRound, DEFAULT_PROGRESS.highestRound, 1),
+      discoveredUnits,
+      discoveredEvolutions: mergedEvos,
+      unitProgression: mergedUnitProgression,
+      unallocatedUnitExp: Math.max(0, Math.round(Number(parsed.unallocatedUnitExp) || 0)),
+      story: {
+        ...DEFAULT_PROGRESS.story,
+        ...(parsed.story ?? {}),
+        completedBattleIds,
+        completedRegionIds: migratedRegions,
+        unlockedRegionIds,
+        bossesDefeated: Array.isArray(parsed.story?.bossesDefeated)
+          ? parsed.story.bossesDefeated
+          : [],
+        discoveredSecretIds,
+        unlockedAbilities: Array.isArray(parsed.story?.unlockedAbilities)
+          ? parsed.story.unlockedAbilities
+          : [],
+        unlockedCosmetics,
+        equippedCosmeticId,
+        unlockedRareCards: Array.isArray(parsed.story?.unlockedRareCards)
+          ? parsed.story.unlockedRareCards
+          : [],
+        claimedBossTrophies: Array.isArray(parsed.story?.claimedBossTrophies)
+          ? parsed.story.claimedBossTrophies
+          : [],
+      },
+      arena: {
+        ...DEFAULT_ARENA_PROGRESS,
+        ...(parsed.arena ?? {}),
+        claimedWaveMilestones: Array.isArray(parsed.arena?.claimedWaveMilestones)
+          ? parsed.arena.claimedWaveMilestones
+          : [],
+      },
+      offline: {
+        ...DEFAULT_PROGRESS.offline,
+        ...(parsed.offline ?? {}),
+      },
+      settings: {
+        ...DEFAULT_PROGRESS.settings,
+        ...(parsed.settings ?? {}),
+        battleSpeed:
+          parsed.settings?.battleSpeed === 1 ||
+          parsed.settings?.battleSpeed === 2 ||
+          parsed.settings?.battleSpeed === 3
+            ? parsed.settings.battleSpeed
+            : 1,
+      },
+    };
+  } catch {
+    return DEFAULT_PROGRESS;
+  }
+}
+
+export function saveProgress(progress: PlayerProgress): void {
+  try {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+  } catch {
+    // Ignore storage quota errors safely
+  }
+}
+
+export function clearLocalSave(): PlayerProgress {
+  try {
+    window.localStorage.removeItem(STORAGE_KEY);
+  } catch {
+    // Ignore storage removal errors
+  }
+  saveProgress(DEFAULT_PROGRESS);
+  return DEFAULT_PROGRESS;
+}
+
+/**
+ * Merges any newly achieved squad evolution levels from an active ArmyState
+ * into the player's persistent discoveredEvolutions map.
+ */
+export function mergeEvolutionDiscoveries(
+  current: Record<string, number>,
+  army: ArmyState
+): Record<string, number> {
+  const next = { ...current };
+  for (const sq of army.squads) {
+    const topEvo = Math.max(1, Math.min(MAX_EVOLUTION_LEVEL, Math.max(1, ...sq.unitLevels)));
+    if ((next[sq.characterId] ?? 0) < topEvo) {
+      next[sq.characterId] = topEvo;
+    }
+  }
+  return next;
+}
+
+export function awardMatchProgress(
+  prev: PlayerProgress,
+  won: boolean,
+  roundReached: number,
+  playerArmy: ArmyState
+): { next: PlayerProgress; goldEarned: number; xpEarned: number; gemsEarned: number; leveledUp: boolean } {
+  const goldEarned = won ? 250 + roundReached * 40 : 90 + roundReached * 25;
+  const xpEarned = won ? 120 + roundReached * 20 : 50 + roundReached * 15;
+  const gemsEarned = won ? 15 : 5;
+
+  let xp = prev.xp + xpEarned;
+  let level = prev.level;
+  let leveledUp = false;
+  while (xp >= level * 150) {
+    xp -= level * 150;
+    level += 1;
+    leveledUp = true;
+  }
+
+  const draftedIds = playerArmy.squads.map((s) => s.characterId);
+  const discoveredSet = new Set([...prev.discoveredUnits, ...draftedIds]);
+  const discoveredEvolutions = mergeEvolutionDiscoveries(prev.discoveredEvolutions, playerArmy);
+
+  const next: PlayerProgress = {
+    ...prev,
+    level,
+    xp,
+    gold: prev.gold + goldEarned,
+    gems: prev.gems + gemsEarned,
+    wins: prev.wins + (won ? 1 : 0),
+    matchesPlayed: prev.matchesPlayed + 1,
+    highestRound: Math.max(prev.highestRound, roundReached),
+    discoveredUnits: Array.from(discoveredSet),
+    discoveredEvolutions,
+  };
+
+  saveProgress(next);
+  return { next, goldEarned, xpEarned, gemsEarned, leveledUp };
+}
+
+export interface StoryAwardResult {
+  next: PlayerProgress;
+  goldEarned: number;
+  gemsEarned: number;
+  xpEarned: number;
+  leveledUp: boolean;
+  isFirstClear: boolean;
+  regionJustCompleted: boolean;
+  unlockedUnitId?: string;
+  unlockedAbilityCharacterId?: string;
+  unlockedCosmeticId?: CosmeticId;
+  unlockedRareCardId?: RareCampaignCardId;
+  newlyDiscoveredSecrets: string[];
+  bossTrophyClaimed?: string;
+  discoveredEvolution?: { characterId: string; level: number };
+}
+
+/**
+ * Records a Story Mode battle result cleanly and persistently.
+ * Only winning unlocks the battle, region, bosses defeated, secret trails,
+ * abilities, cosmetics, and rare campaign cards.
+ */
+export function awardStoryBattleProgress(
+  prev: PlayerProgress,
+  battle: StoryBattleNode,
+  region: StoryRegion,
+  won: boolean,
+  roundReached: number,
+  playerArmy: ArmyState
+): StoryAwardResult {
+  const alreadyCompleted = prev.story.completedBattleIds.includes(battle.id);
+  const isFirstClear = won && !alreadyCompleted;
+
+  let goldEarned = won
+    ? isFirstClear
+      ? battle.rewards.gold
+      : Math.round(battle.rewards.gold * 0.45)
+    : 65 + roundReached * 15;
+  let gemsEarned = won ? (isFirstClear ? battle.rewards.gems : 6) : 0;
+  let xpEarned = won
+    ? isFirstClear
+      ? battle.rewards.xp
+      : Math.round(battle.rewards.xp * 0.5)
+    : 45 + roundReached * 12;
+
+  const completedBattleIds =
+    won && !alreadyCompleted
+      ? [...prev.story.completedBattleIds, battle.id]
+      : prev.story.completedBattleIds;
+
+  const bossesDefeated =
+    won && battle.isBoss && !prev.story.bossesDefeated.includes(battle.id)
+      ? [...prev.story.bossesDefeated, battle.id]
+      : prev.story.bossesDefeated;
+
+  const isMainRegionBoss = battle.id === region.bossStageId;
+  const regionJustCompleted =
+    won && isMainRegionBoss && !prev.story.completedRegionIds.includes(region.id);
+
+  const completedRegionIds = regionJustCompleted
+    ? [...prev.story.completedRegionIds, region.id]
+    : prev.story.completedRegionIds;
+
+  if (regionJustCompleted) {
+    goldEarned += region.completionBonus.gold;
+    gemsEarned += region.completionBonus.gems;
+    xpEarned += region.completionBonus.xp;
+  }
+
+  // Recompute newly unlocked regions & newly revealed secret paths
+  const unlockedRegionIds = computeUnlockedRegionIds(completedBattleIds);
+  const updatedSecrets = computeDiscoveredSecretIds(completedBattleIds);
+  const prevSecretSet = new Set(prev.story.discoveredSecretIds);
+  const newlyDiscoveredSecrets = won
+    ? updatedSecrets.filter((sid) => !prevSecretSet.has(sid))
+    : [];
+  const discoveredSecretIds = Array.from(new Set([...prev.story.discoveredSecretIds, ...updatedSecrets]));
+
+  let xp = prev.xp + xpEarned;
+  let level = prev.level;
+  let leveledUp = false;
+  while (xp >= level * 150) {
+    xp -= level * 150;
+    level += 1;
+    leveledUp = true;
+  }
+
+  const draftedIds = playerArmy.squads.map((s) => s.characterId);
+  const discoveredSet = new Set([...prev.discoveredUnits, ...draftedIds]);
+  let unlockedUnitId: string | undefined;
+  if (won && battle.rewards.unlockUnitId) {
+    if (!discoveredSet.has(battle.rewards.unlockUnitId)) {
+      unlockedUnitId = battle.rewards.unlockUnitId;
+    }
+    discoveredSet.add(battle.rewards.unlockUnitId);
+  }
+
+  // Ability unlock (permanently unlocks that hero's secondary trait in future battles)
+  const abilitiesSet = new Set(prev.story.unlockedAbilities);
+  let unlockedAbilityCharacterId: string | undefined;
+  if (won && battle.rewards.unlockAbilityCharacterId) {
+    if (!abilitiesSet.has(battle.rewards.unlockAbilityCharacterId)) {
+      unlockedAbilityCharacterId = battle.rewards.unlockAbilityCharacterId;
+    }
+    abilitiesSet.add(battle.rewards.unlockAbilityCharacterId);
+  }
+
+  // Cosmetic unlock
+  const cosmeticsSet = new Set<CosmeticId>(prev.story.unlockedCosmetics);
+  let unlockedCosmeticId: CosmeticId | undefined;
+  let equippedCosmeticId = prev.story.equippedCosmeticId;
+  if (won && battle.rewards.unlockCosmeticId) {
+    if (!cosmeticsSet.has(battle.rewards.unlockCosmeticId)) {
+      unlockedCosmeticId = battle.rewards.unlockCosmeticId;
+      // Auto-equip newly won cosmetic if player still on default
+      if (equippedCosmeticId === 'none') {
+        equippedCosmeticId = battle.rewards.unlockCosmeticId;
+      }
+    }
+    cosmeticsSet.add(battle.rewards.unlockCosmeticId);
+  }
+
+  // Rare campaign card unlock (non-synergy universal combat card)
+  const rareCardsSet = new Set<RareCampaignCardId>(prev.story.unlockedRareCards);
+  let unlockedRareCardId: RareCampaignCardId | undefined;
+  if (won && battle.rewards.unlockRareCardId) {
+    if (!rareCardsSet.has(battle.rewards.unlockRareCardId)) {
+      unlockedRareCardId = battle.rewards.unlockRareCardId;
+    }
+    rareCardsSet.add(battle.rewards.unlockRareCardId);
+  }
+
+  // Boss trophy
+  const trophiesSet = new Set(prev.story.claimedBossTrophies);
+  let bossTrophyClaimed: string | undefined;
+  if (won && battle.rewards.bossTrophyName) {
+    if (!trophiesSet.has(battle.rewards.bossTrophyName)) {
+      bossTrophyClaimed = battle.rewards.bossTrophyName;
+    }
+    trophiesSet.add(battle.rewards.bossTrophyName);
+  }
+
+  const discoveredEvolutions = mergeEvolutionDiscoveries(prev.discoveredEvolutions, playerArmy);
+  let discoveredEvolution: { characterId: string; level: number } | undefined;
+  if (won && battle.rewards.evolutionDiscovery) {
+    const { characterId, level } = battle.rewards.evolutionDiscovery;
+    const evoLv = Math.max(1, Math.min(MAX_EVOLUTION_LEVEL, level));
+    discoveredSet.add(characterId);
+    if ((discoveredEvolutions[characterId] ?? 0) < evoLv) {
+      discoveredEvolutions[characterId] = evoLv;
+      discoveredEvolution = { characterId, level: evoLv };
+    }
+  }
+
+  const next: PlayerProgress = {
+    ...prev,
+    level,
+    xp,
+    gold: prev.gold + goldEarned,
+    gems: prev.gems + gemsEarned,
+    wins: prev.wins + (won ? 1 : 0),
+    matchesPlayed: prev.matchesPlayed + 1,
+    highestRound: Math.max(prev.highestRound, roundReached),
+    discoveredUnits: Array.from(discoveredSet),
+    discoveredEvolutions,
+    story: {
+      ...prev.story,
+      completedBattleIds,
+      completedRegionIds,
+      unlockedRegionIds,
+      bossesDefeated,
+      discoveredSecretIds,
+      unlockedAbilities: Array.from(abilitiesSet),
+      unlockedCosmetics: Array.from(cosmeticsSet),
+      equippedCosmeticId,
+      unlockedRareCards: Array.from(rareCardsSet),
+      claimedBossTrophies: Array.from(trophiesSet),
+    },
+  };
+
+  saveProgress(next);
+  return {
+    next,
+    goldEarned,
+    gemsEarned,
+    xpEarned,
+    leveledUp,
+    isFirstClear,
+    regionJustCompleted,
+    unlockedUnitId,
+    unlockedAbilityCharacterId,
+    unlockedCosmeticId,
+    unlockedRareCardId,
+    newlyDiscoveredSecrets,
+    bossTrophyClaimed,
+    discoveredEvolution,
+  };
+}
+
+export interface ArenaRunRecordInput {
+  mode: ArenaModeId;
+  wavesCleared: number;
+  bossesSlain: number;
+  score: number;
+  goldEarned: number;
+  gemsEarned: number;
+  xpEarned: number;
+  newlyClaimedMilestones?: number[];
+  dailyDateKey?: string | null;
+  playerArmy: ArmyState;
+}
+
+export interface ArenaRunRecordResult {
+  next: PlayerProgress;
+  leveledUp: boolean;
+  isNewBestWave: boolean;
+  isNewBestScore: boolean;
+}
+
+/**
+ * Persists an Arena run's records, wave milestones, currency rewards, and evolution discoveries.
+ */
+export function recordArenaRunResult(
+  prev: PlayerProgress,
+  input: ArenaRunRecordInput
+): ArenaRunRecordResult {
+  let xp = prev.xp + input.xpEarned;
+  let level = prev.level;
+  let leveledUp = false;
+  while (xp >= level * 150) {
+    xp -= level * 150;
+    level += 1;
+    leveledUp = true;
+  }
+
+  const draftedIds = input.playerArmy.squads.map((s) => s.characterId);
+  const discoveredSet = new Set([...prev.discoveredUnits, ...draftedIds]);
+  const discoveredEvolutions = mergeEvolutionDiscoveries(prev.discoveredEvolutions, input.playerArmy);
+
+  const prevArena = prev.arena ?? DEFAULT_ARENA_PROGRESS;
+  const isNewBestWave =
+    (input.mode === 'endless_survival' && input.wavesCleared > prevArena.bestEndlessWave) ||
+    (input.mode === 'boss_rush' && input.wavesCleared > prevArena.bestBossRushCleared) ||
+    (input.mode === 'elite_gauntlet' && input.wavesCleared > prevArena.bestEliteGauntletCleared) ||
+    (input.mode === 'mutator_clash' && input.wavesCleared > prevArena.bestMutatorWave);
+
+  const isNewBestScore =
+    (input.mode === 'endless_survival' && input.score > prevArena.bestEndlessScore) ||
+    (input.mode === 'daily_challenge' && input.score > prevArena.bestDailyScore);
+
+  const mergedMilestones = Array.from(
+    new Set([...prevArena.claimedWaveMilestones, ...(input.newlyClaimedMilestones ?? [])])
+  ).sort((a, b) => a - b);
+
+  const nextArena: ArenaProgress = {
+    ...prevArena,
+    bestEndlessWave:
+      input.mode === 'endless_survival'
+        ? Math.max(prevArena.bestEndlessWave, input.wavesCleared)
+        : prevArena.bestEndlessWave,
+    bestEndlessScore:
+      input.mode === 'endless_survival'
+        ? Math.max(prevArena.bestEndlessScore, input.score)
+        : prevArena.bestEndlessScore,
+    bestBossRushCleared:
+      input.mode === 'boss_rush'
+        ? Math.max(prevArena.bestBossRushCleared, input.wavesCleared)
+        : prevArena.bestBossRushCleared,
+    bestEliteGauntletCleared:
+      input.mode === 'elite_gauntlet'
+        ? Math.max(prevArena.bestEliteGauntletCleared, input.wavesCleared)
+        : prevArena.bestEliteGauntletCleared,
+    bestMutatorWave:
+      input.mode === 'mutator_clash'
+        ? Math.max(prevArena.bestMutatorWave, input.wavesCleared)
+        : prevArena.bestMutatorWave,
+    totalWavesCleared: prevArena.totalWavesCleared + input.wavesCleared,
+    totalArenaBossesDefeated: prevArena.totalArenaBossesDefeated + input.bossesSlain,
+    arenaRunsPlayed: prevArena.arenaRunsPlayed + 1,
+    lastDailyCompletedDate:
+      input.mode === 'daily_challenge' && input.wavesCleared >= 4 && input.dailyDateKey
+        ? input.dailyDateKey
+        : prevArena.lastDailyCompletedDate,
+    bestDailyScore:
+      input.mode === 'daily_challenge'
+        ? Math.max(prevArena.bestDailyScore, input.score)
+        : prevArena.bestDailyScore,
+    claimedWaveMilestones: mergedMilestones,
+  };
+
+  const next: PlayerProgress = {
+    ...prev,
+    level,
+    xp,
+    gold: prev.gold + input.goldEarned,
+    gems: prev.gems + input.gemsEarned,
+    wins: prev.wins + (input.wavesCleared > 0 ? 1 : 0),
+    matchesPlayed: prev.matchesPlayed + 1,
+    highestRound: Math.max(prev.highestRound, input.wavesCleared),
+    discoveredUnits: Array.from(discoveredSet),
+    discoveredEvolutions,
+    arena: nextArena,
+  };
+
+  saveProgress(next);
+  return { next, leveledUp, isNewBestWave, isNewBestScore };
+}
+
+/**
+ * Returns the persistent progression record for a unit, synthesizing a clean Lv.1 record if absent.
+ */
+export function getUnitProgression(
+  progress: PlayerProgress,
+  characterId: string
+): UnitProgressionState {
+  const existing = progress.unitProgression?.[characterId];
+  if (existing) return existing;
+  return {
+    characterId,
+    level: 1,
+    exp: 0,
+    totalExp: 0,
+    battlesParticipated: 0,
+    kills: 0,
+    selectedMasteries: [],
+    upgradeHistory: [],
+  };
+}
+
+function applyExpToUnitRecord(
+  record: UnitProgressionState,
+  expGain: number,
+  reason: string,
+  extraBattles = 0,
+  extraKills = 0
+): { updated: UnitProgressionState; summary: UnitExpGainSummary } {
+  const def = CHARACTER_MAP[record.characterId];
+  const fromLevel = Math.max(1, Math.min(MAX_EVOLUTION_LEVEL, record.level));
+  let level = fromLevel;
+  let exp = record.exp + Math.max(0, Math.round(expGain));
+  const totalExp = record.totalExp + Math.max(0, Math.round(expGain));
+  const unlockedMasteries: string[] = [];
+  const nextHistory = [...record.upgradeHistory];
+  const selectedMasteries = [...record.selectedMasteries];
+
+  while (level < MAX_EVOLUTION_LEVEL) {
+    const needed = getExpRequiredForNextLevel(level);
+    if (needed <= 0 || exp < needed) break;
+    exp -= needed;
+    level += 1;
+    if (def) {
+      const milestone = getMilestoneMasteryForLevel(def, level, selectedMasteries);
+      if (milestone) {
+        if (!selectedMasteries.includes(milestone.id)) {
+          selectedMasteries.push(milestone.id);
+        }
+        unlockedMasteries.push(milestone.name);
+        nextHistory.push({
+          timestamp: new Date().toISOString(),
+          note: `Reached Lv.${level} (${reason}) — Unlocked ${milestone.name}`,
+        });
+      }
+    }
+  }
+
+  if (level >= MAX_EVOLUTION_LEVEL) {
+    exp = 0;
+  }
+
+  const updated: UnitProgressionState = {
+    characterId: record.characterId,
+    level,
+    exp,
+    totalExp,
+    battlesParticipated: record.battlesParticipated + extraBattles,
+    kills: record.kills + extraKills,
+    selectedMasteries,
+    upgradeHistory: nextHistory.slice(-20),
+  };
+
+  return {
+    updated,
+    summary: {
+      characterId: record.characterId,
+      expGained: Math.max(0, Math.round(expGain)),
+      fromLevel,
+      toLevel: level,
+      leveledUp: level > fromLevel,
+      unlockedMasteries,
+    },
+  };
+}
+
+/**
+ * Awards combat EXP strictly to units that actually participated in combat (deployedCount > 0).
+ * Non-participating / benched units receive ZERO combat EXP.
+ */
+export function awardUnitBattleExp(
+  prev: PlayerProgress,
+  contributions: Record<string, UnitBattleContribution> | undefined,
+  won: boolean,
+  modeBonusMult = 1.0
+): { next: PlayerProgress; summaries: UnitExpGainSummary[] } {
+  if (!contributions) return { next: prev, summaries: [] };
+
+  const nextProgression: Record<string, UnitProgressionState> = {
+    ...(prev.unitProgression ?? {}),
+  };
+  const nextDiscoveredEvos = { ...prev.discoveredEvolutions };
+  const summaries: UnitExpGainSummary[] = [];
+
+  for (const contrib of Object.values(contributions)) {
+    if (!contrib || contrib.deployedCount <= 0 || !CHARACTER_MAP[contrib.characterId]) {
+      continue;
+    }
+    const baseParticipation = 35;
+    const victoryBonus = won ? 30 : 10;
+    const killBonus = Math.min(80, contrib.kills * 12);
+    const survivalBonus = contrib.survivorCount > 0 ? 20 : 0;
+    const totalGain = Math.round(
+      (baseParticipation + victoryBonus + killBonus + survivalBonus) * modeBonusMult
+    );
+
+    const existing = getUnitProgression(prev, contrib.characterId);
+    const { updated, summary } = applyExpToUnitRecord(
+      existing,
+      totalGain,
+      won ? 'Battle Victory' : 'Combat Participation',
+      1,
+      contrib.kills
+    );
+
+    nextProgression[contrib.characterId] = updated;
+    if ((nextDiscoveredEvos[contrib.characterId] ?? 1) < updated.level) {
+      nextDiscoveredEvos[contrib.characterId] = updated.level;
+    }
+    summaries.push(summary);
+  }
+
+  const next: PlayerProgress = {
+    ...prev,
+    discoveredEvolutions: nextDiscoveredEvos,
+    unitProgression: nextProgression,
+  };
+  saveProgress(next);
+  return { next, summaries };
+}
+
+/**
+ * Adds banked EXP (e.g. from EXP Tome rewards) that can be invested into any chosen unit.
+ */
+export function addUnallocatedUnitExp(prev: PlayerProgress, expAmount: number): PlayerProgress {
+  const safeAdd = Math.max(0, Math.round(expAmount));
+  if (safeAdd <= 0) return prev;
+  const next: PlayerProgress = {
+    ...prev,
+    unallocatedUnitExp: (prev.unallocatedUnitExp ?? 0) + safeAdd,
+  };
+  saveProgress(next);
+  return next;
+}
+
+/**
+ * Allocates EXP directly to a chosen unit (either from banked unallocatedUnitExp or direct card reward).
+ */
+export function allocateUnitExp(
+  prev: PlayerProgress,
+  characterId: string,
+  expAmount: number,
+  spendBankedPool = true,
+  reason = 'EXP Tome Allocation'
+): { next: PlayerProgress; summary: UnitExpGainSummary | null } {
+  if (!CHARACTER_MAP[characterId]) return { next: prev, summary: null };
+  const banked = prev.unallocatedUnitExp ?? 0;
+  const spend = spendBankedPool ? Math.min(banked, Math.max(0, Math.round(expAmount))) : Math.max(0, Math.round(expAmount));
+  if (spend <= 0) return { next: prev, summary: null };
+
+  const existing = getUnitProgression(prev, characterId);
+  if (existing.level >= MAX_EVOLUTION_LEVEL) {
+    return { next: prev, summary: null };
+  }
+
+  const { updated, summary } = applyExpToUnitRecord(existing, spend, reason);
+  const nextProgression: Record<string, UnitProgressionState> = {
+    ...(prev.unitProgression ?? {}),
+    [characterId]: updated,
+  };
+  const nextDiscoveredEvos = {
+    ...prev.discoveredEvolutions,
+    [characterId]: Math.max(prev.discoveredEvolutions[characterId] ?? 1, updated.level),
+  };
+
+  const next: PlayerProgress = {
+    ...prev,
+    discoveredUnits: Array.from(new Set([...prev.discoveredUnits, characterId])),
+    discoveredEvolutions: nextDiscoveredEvos,
+    unitProgression: nextProgression,
+    unallocatedUnitExp: spendBankedPool ? Math.max(0, banked - spend) : banked,
+  };
+  saveProgress(next);
+  return { next, summary };
+}
+
+/**
+ * Selects an unlocked Mastery branch (e.g. Offensive vs Defensive at Lv.2) for a specific unit.
+ */
+export function selectUnitMastery(
+  prev: PlayerProgress,
+  characterId: string,
+  masteryId: string
+): PlayerProgress {
+  const def = CHARACTER_MAP[characterId];
+  if (!def) return prev;
+  const existing = getUnitProgression(prev, characterId);
+  const all = getUnitMasteriesForCharacter(def);
+  const target = all.find((m) => m.id === masteryId);
+  if (!target || (target.unlockLevel > 2 && existing.level < target.unlockLevel)) return prev;
+
+  // Replace any other mastery at the same unlockLevel (e.g. Lv.2 Offensive vs Defensive choice)
+  const sameTierIds = new Set(all.filter((m) => m.unlockLevel === target.unlockLevel).map((m) => m.id));
+  const filtered = existing.selectedMasteries.filter((id) => !sameTierIds.has(id));
+  filtered.push(target.id);
+
+  // Preserve chosen preference plus any higher unlocked milestones
+  const active = getActiveMasteriesForUnit(def, existing.level, filtered).map((m) => m.id);
+  const updated: UnitProgressionState = {
+    ...existing,
+    selectedMasteries: Array.from(new Set([...filtered, ...active])),
+    upgradeHistory: [
+      ...existing.upgradeHistory,
+      { timestamp: new Date().toISOString(), note: `Selected Mastery: ${target.name}` },
+    ].slice(-20),
+  };
+
+  const next: PlayerProgress = {
+    ...prev,
+    unitProgression: {
+      ...(prev.unitProgression ?? {}),
+      [characterId]: updated,
+    },
+  };
+  saveProgress(next);
+  return next;
+}
