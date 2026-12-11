@@ -588,7 +588,7 @@ function buildValidRewardCandidates(
       });
     }
 
-    // 3. EVOLVE (evolve all current units by +1 up to Lv.5; clearly displays Lv.X → Lv.Y & unlocked Mastery!)
+    // 3. EVOLVE (evolve eligible units by +1 up to this mode's evolution cap; clearly displays Lv.X → Lv.Y & unlocked Mastery!)
     if (minEvo < maxEvolutionLevel) {
       const fromEvo = maxEvo < maxEvolutionLevel ? maxEvo : minEvo;
       const nextPreview = Math.min(maxEvolutionLevel, fromEvo + 1);
