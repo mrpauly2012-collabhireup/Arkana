@@ -16,6 +16,7 @@ import { APPROVED_MAPPED_SPRITES } from '../game/approvedSpritesManifest';
 import {
   CHARACTERS,
   FACTION_META,
+  getActiveMasteriesForUnit,
   getCombatLineLabel,
   getExpRequiredForNextLevel,
   getLevelVisualScale,
@@ -232,7 +233,7 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
               ? 100
               : Math.min(100, Math.round((prog.exp / Math.max(1, expReq)) * 100));
           const allMasteries = getUnitMasteriesForCharacter(selected);
-          const st = getUnitStatsForEvo(selected, previewEvo, prog.selectedMasteries);
+          const st = getUnitStatsForEvo(selected, previewEvo, prog.selectedMasteries, prog.level);
           const tier =
             selected.evolutions[
               Math.min(MAX_EVOLUTION_LEVEL - 1, Math.max(0, previewEvo - 1))
@@ -242,7 +243,8 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
 
           const lv2Options = allMasteries.filter((m) => m.unlockLevel === 2);
           const chosenLv2 =
-            lv2Options.find((m) => prog.selectedMasteries.includes(m.id)) ?? lv2Options[0];
+            lv2Options.find((m) => prog.selectedMasteries.includes(m.id)) ??
+            getActiveMasteriesForUnit(selected, 2, []).find((m) => m.unlockLevel === 2);
           const upperMasteries = allMasteries.filter((m) => m.unlockLevel >= 3);
 
           return (
@@ -503,19 +505,23 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                       {lv2Options.map((m) => {
                         const isSelected = chosenLv2?.id === m.id;
-                        const unlocked = previewEvo >= 2 || prog.level >= 2;
+                        const unlocked = prog.level >= 2;
                         return (
                           <button
                             key={m.id}
                             type="button"
+                            disabled={!unlocked}
                             onClick={() => {
+                              if (!unlocked) return;
                               sound.playDraftPick();
                               onSelectUnitMastery?.(selected.id, m.id);
                             }}
-                            className={`rounded-2xl border-[2.5px] p-2.5 text-left transition-all cursor-pointer ${
+                            className={`rounded-2xl border-[2.5px] p-2.5 text-left transition-all ${
                               isSelected
                                 ? 'bg-amber-50 border-[#181026] ring-2 ring-amber-400 shadow-[0_3px_0_#181026]'
-                                : 'bg-white border-slate-300 hover:border-[#181026]'
+                                : unlocked
+                                  ? 'bg-white border-slate-300 hover:border-[#181026] cursor-pointer'
+                                  : 'bg-slate-100 border-slate-300 opacity-75 cursor-not-allowed'
                             }`}
                           >
                             <div className="flex items-center justify-between gap-1">
@@ -554,7 +560,7 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
                     {/* Lv.3 Tactical, Lv.4 Special, Lv.5 Ultimate */}
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                       {upperMasteries.map((m) => {
-                        const activeAtPreview = previewEvo >= m.unlockLevel;
+                        const activeAtPreview = prog.level >= m.unlockLevel;
                         return (
                           <div
                             key={m.id}
