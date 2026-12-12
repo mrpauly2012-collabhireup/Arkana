@@ -761,6 +761,8 @@ export interface PlayerProgress {
 
 export type AppScreen =
   | 'home'
+  | 'arena_modes'
+  | 'commander_profile'
   | 'story_map'
   | 'roster_select'
   | 'draft'
