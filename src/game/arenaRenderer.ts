@@ -786,57 +786,118 @@ function drawStaticFloatingIslandGeometry(ctx: CanvasRenderingContext2D) {
   ctx.stroke();
   ctx.restore();
 
-  // --- CENTRAL WARM GOLDEN-TAN SANDY BATTLEGROUND ---
+  // --- CENTRAL CRACKED-STONE BATTLEFIELD WITH GRASS VERGES ---
+  // Visual-only surface pass matching the approved arena reference. Unit coordinates,
+  // collision, combat lanes, attack ranges and team deployment positions are unchanged.
   ctx.save();
-  ctx.fillStyle = '#a16207';
-  ctx.beginPath();
-  ctx.roundRect(12, 12, ARENA_W - 24, ARENA_H - 24, 34);
-  ctx.fill();
+  const arenaPath = new Path2D();
+  arenaPath.roundRect(12, 12, ARENA_W - 24, ARENA_H - 24, 34);
+  ctx.fillStyle = '#1e293b';
+  ctx.fill(arenaPath);
 
-  const sandGrad = ctx.createRadialGradient(
-    cx,
-    ARENA_H * 0.48,
-    40,
-    cx,
-    ARENA_H * 0.5,
-    Math.max(ARENA_W, ARENA_H) * 0.6
-  );
-  sandGrad.addColorStop(0, '#fde68a');
-  sandGrad.addColorStop(0.55, '#f6c978');
-  sandGrad.addColorStop(1, '#e4ae5c');
-  ctx.fillStyle = sandGrad;
-  ctx.strokeStyle = '#92400e';
+  const stoneGrad = ctx.createLinearGradient(0, 16, 0, ARENA_H - 16);
+  stoneGrad.addColorStop(0, '#94a3b8');
+  stoneGrad.addColorStop(0.42, '#64748b');
+  stoneGrad.addColorStop(1, '#475569');
+  ctx.fillStyle = stoneGrad;
+  ctx.strokeStyle = '#1e293b';
   ctx.lineWidth = 3;
   ctx.beginPath();
   ctx.roundRect(16, 16, ARENA_W - 32, ARENA_H - 32, 30);
   ctx.fill();
   ctx.stroke();
 
-  ctx.fillStyle = 'rgba(180, 118, 42, 0.22)';
-  const pebbles: Array<[number, number, number]> = [
-    [ARENA_W * 0.13, ARENA_H * 0.14, 5],
-    [ARENA_W * 0.85, ARENA_H * 0.18, 4.8],
-    [ARENA_W * 0.18, ARENA_H * 0.44, 4.5],
-    [ARENA_W * 0.84, ARENA_H * 0.52, 5.2],
-    [ARENA_W * 0.21, ARENA_H * 0.82, 5.5],
-    [ARENA_W * 0.81, ARENA_H * 0.85, 4.5],
-    [ARENA_W * 0.34, ARENA_H * 0.34, 4.2],
-    [ARENA_W * 0.68, ARENA_H * 0.66, 4.4],
+  // Individually inset stone slabs create a readable arena floor rather than a flat rectangle.
+  ctx.save();
+  ctx.beginPath();
+  ctx.roundRect(19, 19, ARENA_W - 38, ARENA_H - 38, 26);
+  ctx.clip();
+  for (let row = 0; row < 15; row++) {
+    const y = 24 + row * 59;
+    const offset = row % 2 === 0 ? 0 : 22;
+    for (let col = -1; col < 7; col++) {
+      const x = 18 + col * 94 + offset;
+      const shade = (row * 5 + col * 3) % 4;
+      const fills = ['#8493a5', '#748397', '#68798d', '#91a0ae'];
+      ctx.fillStyle = fills[Math.abs(shade)];
+      ctx.strokeStyle = 'rgba(30, 41, 59, 0.42)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(x + 2, y + 2, 90, 55, 7);
+      ctx.fill();
+      ctx.stroke();
+      ctx.strokeStyle = 'rgba(226, 232, 240, 0.16)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(x + 12, y + 9);
+      ctx.lineTo(x + 75, y + 9);
+      ctx.stroke();
+    }
+  }
+
+  // Grassy, mossy patches around the playable floor edges.
+  const mossPatches: Array<[number, number, number, number]> = [
+    [56, 112, 44, 23], [ARENA_W - 58, 146, 39, 24],
+    [42, 334, 30, 18], [ARENA_W - 44, 408, 36, 22],
+    [54, 584, 42, 24], [ARENA_W - 58, 680, 40, 25],
+    [155, 82, 28, 15], [ARENA_W - 150, ARENA_H - 88, 34, 18],
   ];
-  for (const [px, py, pr] of pebbles) {
+  for (const [mx, my, mw, mh] of mossPatches) {
+    const moss = ctx.createRadialGradient(mx, my, 2, mx, my, Math.max(mw, mh));
+    moss.addColorStop(0, 'rgba(163, 230, 53, 0.82)');
+    moss.addColorStop(0.72, 'rgba(101, 163, 13, 0.66)');
+    moss.addColorStop(1, 'rgba(77, 124, 15, 0)');
+    ctx.fillStyle = moss;
     ctx.beginPath();
-    ctx.ellipse(px, py, pr * 1.4, pr * 0.85, 0.3, 0, Math.PI * 2);
+    ctx.ellipse(mx, my, mw, mh, -0.18, 0, Math.PI * 2);
     ctx.fill();
   }
 
-  drawEmbossedSandCrest(ctx, cx, ARENA_H / 2);
+  // Hairline cracks and chipped edges on selected slabs.
+  ctx.strokeStyle = 'rgba(30, 41, 59, 0.48)';
+  ctx.lineWidth = 2;
+  const cracks: Array<[number, number, number, number, number, number]> = [
+    [122, 218, 111, 231, 124, 244],
+    [500, 270, 488, 285, 505, 301],
+    [214, 496, 201, 511, 217, 526],
+    [430, 626, 417, 642, 438, 657],
+    [94, 744, 108, 754, 96, 769],
+    [548, 526, 535, 539, 550, 553],
+  ];
+  for (const [x1, y1, x2, y2, x3, y3] of cracks) {
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x2, y2);
+    ctx.lineTo(x3, y3);
+    ctx.stroke();
+  }
 
-  // Subtle tactical staging zones (top AI crimson tint, bottom Player sapphire tint)
-  ctx.fillStyle = 'rgba(220, 38, 38, 0.065)';
+  // Subtle engraved centre crest visible beneath units.
+  ctx.strokeStyle = 'rgba(15, 23, 42, 0.28)';
+  ctx.lineWidth = 5;
+  ctx.beginPath();
+  ctx.ellipse(cx, ARENA_H * 0.5, 102, 68, 0, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.strokeStyle = 'rgba(226, 232, 240, 0.24)';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.ellipse(cx, ARENA_H * 0.5, 92, 59, 0, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(cx, ARENA_H * 0.5 - 48);
+  ctx.lineTo(cx + 28, ARENA_H * 0.5);
+  ctx.lineTo(cx, ARENA_H * 0.5 + 48);
+  ctx.lineTo(cx - 28, ARENA_H * 0.5);
+  ctx.closePath();
+  ctx.stroke();
+  ctx.restore();
+
+  // Tactical staging zones: enemy crimson at the top, player sapphire at the bottom.
+  ctx.fillStyle = 'rgba(220, 38, 38, 0.09)';
   ctx.beginPath();
   ctx.roundRect(44, 38, ARENA_W - 88, 178, 22);
   ctx.fill();
-  ctx.fillStyle = 'rgba(37, 99, 235, 0.065)';
+  ctx.fillStyle = 'rgba(37, 99, 235, 0.10)';
   ctx.beginPath();
   ctx.roundRect(44, ARENA_H - 216, ARENA_W - 88, 178, 22);
   ctx.fill();
