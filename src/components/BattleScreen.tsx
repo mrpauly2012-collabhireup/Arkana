@@ -407,7 +407,7 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
       const parent = canvas.parentElement;
       const w = parent ? parent.clientWidth : window.innerWidth;
       const h = parent ? parent.clientHeight : window.innerHeight;
-      const biomeTheme: ArenaBiomeTheme = storyBattleRef.current?.regionId ?? 'kingdoms_realm';
+      const biomeTheme: ArenaBiomeTheme = storyBattleRef.current?.regionId ?? 'colosseum';
 
       // Post-battle live dual-army staging, visible reward animations & Pre-Round Preview
       const stage = stageRef.current;
