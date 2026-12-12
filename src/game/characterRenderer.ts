@@ -1,4 +1,6 @@
 import { AnimationState, CharacterDef, CosmeticId, MAX_EVOLUTION_LEVEL } from './types';
+import { drawLayeredCharacter } from './articulatedSpriteRig';
+import { getLayeredCharacterRig } from './articulatedSpriteRigs';
 import { evaluateRigPose, LimbPose } from './characterRig';
 import {
   getApprovedAnimatedFrame,
@@ -1558,7 +1560,22 @@ export function drawCartoonUnit(
   ctx.translate(0, flyHover);
   ctx.scale(baseScale * facing, baseScale);
 
-  if (approvedFrame) {
+  const layeredRig = !opts.normalizePortraitScale ? getLayeredCharacterRig(def.id) : null;
+
+  if (layeredRig) {
+    // Reference-art rigs take priority only after a character has a complete, approved layered profile.
+    // Until then the existing renderer remains unchanged.
+    drawLayeredCharacter(ctx, layeredRig, {
+      x: 0,
+      y: 0,
+      scale: 1,
+      facing: 1,
+      state,
+      elapsed: t,
+      actionDuration: opts.actionAnimDuration ?? 0.42,
+      deathProgress: opts.deathProgress,
+    });
+  } else if (approvedFrame) {
     // Render real extracted transparent PNG frame from approved 24-unit artwork pack.
     // Preserve distinctive archetype silhouettes (sleek wolves/assassins vs towering golems/giants)
     // while maintaining strong, consistent mobile readability across every unit class.
