@@ -9,6 +9,7 @@ import {
 import { useOfflineManager } from './game/offlineManager';
 import { preloadCharacterSprites } from './game/characterSprites';
 import { sound } from './game/sound';
+import { CHARACTERS } from './game/roster';
 import {
   allocateUnitExp,
   ArenaRunRecordInput,
