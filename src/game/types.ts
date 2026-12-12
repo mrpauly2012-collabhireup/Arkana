@@ -144,17 +144,7 @@ export type BodyArchetype =
   | 'turret'
   | 'drone'
   | 'medic'
-  | 'mech'
-  | 'fox_spirit'
-  | 'crystal_crab'
-  | 'scarecrow'
-  | 'wraith'
-  | 'mimic'
-  | 'ram'
-  | 'hornet'
-  | 'chameleon'
-  | 'bee_hive_beast'
-  | 'blood_mosquito';
+  | 'mech';
 
 export type UnitRarity = 'common' | 'rare' | 'epic' | 'legendary';
 
