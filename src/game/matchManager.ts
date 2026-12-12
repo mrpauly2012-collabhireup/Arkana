@@ -44,6 +44,7 @@ export const UPGRADE_CARD_APPEARANCE_CHANCE = 0.42;
 export const MAX_UPGRADE_CARDS_PER_LINEUP = 1;
 export const X2_REWARD_APPEARANCE_CHANCE = 0.22;
 export const RARE_SPECIAL_APPEARANCE_CHANCE = 0;
+export const RANDOM_PICK_APPEARANCE_CHANCE = 0.22;
 export const RESERVE_RECRUIT_APPEARANCE_CHANCE = 0;
 export const DEFAULT_MAX_ACTIVE_SQUADS = 6;
 
@@ -66,6 +67,7 @@ const APPROVED_REWARD_TYPES: ReadonlySet<RewardType> = new Set([
   'reinforce',
   'double_squad',
   'evolve',
+  'random_pick',
 ]);
 
 /** Canonical display order so reward cards always appear in a logical, predictable sequence */
@@ -75,6 +77,7 @@ export const REWARD_CATEGORY_ORDER: Record<RewardType, number> = {
   evolve: 2,
   double_squad: 3,
   rare_special: 4,
+  random_pick: 5,
 };
 
 const AI_NAMES = [
@@ -454,6 +457,9 @@ function chooseBestAiDraftCard(offer: CharacterDef[], alreadyPicked: string[]): 
  * and across sequential post-battle sets are never duplicated.
  */
 export function getRewardCardSignature(card: RewardCard): string {
+  if (card.type === 'random_pick') {
+    return card.randomizedReward ? getRewardCardSignature(card.randomizedReward) : card.id;
+  }
   if (card.type === 'rare_special') {
     return `${card.type}:${card.title}:${card.bonusKind ?? ''}:${card.characterId ?? ''}`;
   }
@@ -491,6 +497,13 @@ export function isRewardCardValidForArmy(
   maxEvolutionLevel: number = MAX_EVOLUTION_LEVEL
 ): boolean {
   if (!APPROVED_REWARD_TYPES.has(card.type)) return false;
+  if (card.type === 'random_pick') {
+    return Boolean(
+      card.randomizedReward &&
+      card.randomizedReward.type !== 'random_pick' &&
+      isRewardCardValidForArmy(army, card.randomizedReward, _maxActiveSquads, maxEvolutionLevel)
+    );
+  }
   if (!card.characterId) return false;
   const sq = army.squads.find((s) => s.characterId === card.characterId);
   const def = CHARACTER_MAP[card.characterId];
@@ -771,6 +784,35 @@ function generateSingleRewardSet(
     }
   }
 
+  // Random Pick is a meta-choice: its hidden payload is selected from the entire valid pool,
+  // including eligible cards that did not make the three visible offers.
+  const recentRandomPick = recentSet.has('random_pick');
+  if (chosen.length > 0 && !recentRandomPick && Math.random() < RANDOM_PICK_APPEARANCE_CHANCE) {
+    const freshPool = allCandidates.filter((candidate) =>
+      !excludeSignatures?.has(getRewardCardSignature(candidate))
+    );
+    const unseenPool = (freshPool.length > 0 ? freshPool : allCandidates).filter((candidate) =>
+      !chosen.some((visible) => getRewardCardSignature(visible) === getRewardCardSignature(candidate))
+    );
+    const randomPool = unseenPool.length > 0 ? unseenPool : freshPool.length > 0 ? freshPool : allCandidates;
+    const randomizedReward = randomPool[Math.floor(Math.random() * randomPool.length)];
+    const randomCard: RewardCard = {
+      id: `random_pick_${setIdx}_${Math.random().toString(36).slice(2, 8)}`,
+      type: 'random_pick',
+      categoryLabel: 'Random Reward',
+      affectedName: 'Mystery Reward',
+      title: 'Random Pick',
+      subtitle: 'Mystery Reward',
+      description: 'Receive one random eligible reward from your current army’s full reward pool.',
+      rarity: 'epic',
+      beforeText: '?',
+      afterText: '?',
+      randomizedReward,
+    };
+    const replaceIndex = Math.floor(Math.random() * chosen.length);
+    chosen[replaceIndex] = randomCard;
+  }
+
   return sortRewardCards(chosen, army);
 }
 
@@ -798,6 +840,11 @@ export function applyRewardToArmy(
   maxEvolutionLevel: number = MAX_EVOLUTION_LEVEL
 ): ArmyState {
   const evolutionCap = resolveEvolutionCap(maxEvolutionLevel);
+  if (card.type === 'random_pick') {
+    return card.randomizedReward
+      ? applyRewardToArmy(army, card.randomizedReward, overrideTargetCharacterId, maxEvolutionLevel)
+      : army;
+  }
   const next: ArmyState = {
     ...army,
     rosterIds: army.rosterIds ? [...army.rosterIds] : undefined,
@@ -918,7 +965,9 @@ export function previewRewardOutcome(
   targetTopLevelAfter: number;
   shieldDelta: number;
 } {
-  const targetId = overrideTargetCharacterId ?? card.effect?.characterId ?? card.characterId;
+  const targetId = card.type === 'random_pick'
+    ? card.randomizedReward?.effect?.characterId ?? card.randomizedReward?.characterId
+    : overrideTargetCharacterId ?? card.effect?.characterId ?? card.characterId;
   const beforeSq = targetId ? army.squads.find((s) => s.characterId === targetId) : undefined;
   const nextArmy = applyRewardToArmy(army, card, overrideTargetCharacterId);
   const afterSq = targetId ? nextArmy.squads.find((s) => s.characterId === targetId) : undefined;
