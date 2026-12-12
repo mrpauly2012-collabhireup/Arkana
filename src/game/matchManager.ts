@@ -528,8 +528,8 @@ export function isRewardCardValidForArmy(
 }
 
 /**
- * Generates 3 strictly valid, unique reward cards spanning deployed squads AND eligible
- * owned/reserve collection units, with rebalanced frequencies and anti-repeat protection.
+ * Generates the four approved reward choices: three valid squad rewards plus Random Pick.
+ * Random Pick is always the fourth visible choice and resolves to one hidden valid reward.
  */
 export function generateRewardOffer(
   army: ArmyState,
@@ -784,10 +784,9 @@ function generateSingleRewardSet(
     }
   }
 
-  // Random Pick is a meta-choice: its hidden payload is selected from the entire valid pool,
-  // including eligible cards that did not make the three visible offers.
-  const recentRandomPick = recentSet.has('random_pick');
-  if (chosen.length > 0 && !recentRandomPick && Math.random() < RANDOM_PICK_APPEARANCE_CHANCE) {
+  // Random Pick is always the fourth approved choice, never a replacement for a core card.
+  // Its hidden payload is selected from the remaining valid rewards where possible.
+  if (chosen.length > 0) {
     const freshPool = allCandidates.filter((candidate) =>
       !excludeSignatures?.has(getRewardCardSignature(candidate))
     );
@@ -809,8 +808,7 @@ function generateSingleRewardSet(
       afterText: '?',
       randomizedReward,
     };
-    const replaceIndex = Math.floor(Math.random() * chosen.length);
-    chosen[replaceIndex] = randomCard;
+    chosen.push(randomCard);
   }
 
   return sortRewardCards(chosen, army);
