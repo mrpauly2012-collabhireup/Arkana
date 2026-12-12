@@ -155,13 +155,8 @@ export function generateDraftOffer(excludeIds: string[]): CharacterDef[] {
  * tactical scoring rules, without immediately deploying all 4 into Round 1.
  */
 export function draftAiRosterIds(): string[] {
-  const picked: string[] = [];
-  for (let step = 0; step < 4; step++) {
-    const offer = generateDraftOffer(picked);
-    const chosen = chooseBestAiDraftCard(offer, picked);
-    picked.push(chosen.id);
-  }
-  return picked;
+  // No character definitions remain in the roster.
+  return [];
 }
 
 /**

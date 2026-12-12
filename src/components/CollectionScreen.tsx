@@ -191,8 +191,14 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
         </div>
       </header>
 
-      {/* Collectible 2D Cartoon Card Roster Grid */}
+      {/* Empty roster state: no character entries remain. */}
       <main className="flex-1 overflow-y-auto w-full max-w-6xl mx-auto px-2.5 sm:px-5 pt-5 pb-8">
+        {filtered.length === 0 ? (
+          <div className="mx-auto mt-12 max-w-lg rounded-3xl border-2 border-white/20 bg-[#251754]/80 p-8 text-center shadow-xl">
+            <h2 className="font-display text-xl font-black text-white">No units in the collection</h2>
+            <p className="mt-2 text-sm font-semibold text-purple-100">The roster has been cleared. No locked or unlocked units are available.</p>
+          </div>
+        ) : (
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-x-2.5 gap-y-5 sm:gap-x-4 sm:gap-y-6">
           {filtered.map((char) => {
             const prog = getProg(char.id);
@@ -218,6 +224,8 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
             );
           })}
         </div>
+        </div>
+        )}
       </main>
 
       {/* Interactive 2D Cartoon Character, EXP Progression, Scale & Mastery Inspector Modal */}

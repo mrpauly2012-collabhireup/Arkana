@@ -63,15 +63,8 @@ export const DEFAULT_PROGRESS: PlayerProgress = {
   wins: 0,
   matchesPlayed: 0,
   highestRound: 1,
-  discoveredUnits: ['stoneguard', 'skybow', 'blazeling', 'frost_wolf', 'aegis_bot', 'scrap_imp'],
-  discoveredEvolutions: {
-    stoneguard: 1,
-    skybow: 1,
-    blazeling: 1,
-    frost_wolf: 1,
-    aegis_bot: 1,
-    scrap_imp: 1,
-  },
+  discoveredUnits: [],
+  discoveredEvolutions: {},
   unitProgression: {},
   unallocatedUnitExp: 0,
   story: {
@@ -104,14 +97,9 @@ export function loadProgress(): PlayerProgress {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return DEFAULT_PROGRESS;
     const parsed = JSON.parse(raw) as Partial<PlayerProgress>;
-    const discoveredUnits = Array.isArray(parsed.discoveredUnits)
-      ? parsed.discoveredUnits
-      : DEFAULT_PROGRESS.discoveredUnits;
+    const discoveredUnits: string[] = [];
 
-    const rawEvos: Record<string, number> = {
-      ...DEFAULT_PROGRESS.discoveredEvolutions,
-      ...(parsed.discoveredEvolutions ?? {}),
-    };
+    const rawEvos: Record<string, number> = {};
     const mergedEvos: Record<string, number> = {};
     for (const [k, v] of Object.entries(rawEvos)) {
       mergedEvos[k] = Math.max(1, Math.min(MAX_EVOLUTION_LEVEL, Math.round(Number(v) || 1)));

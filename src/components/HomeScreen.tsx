@@ -16,12 +16,11 @@ import {
   X,
 } from 'lucide-react';
 import { OfflineManagerState } from '../game/offlineManager';
-import { CHARACTER_MAP, RARITY_META } from '../game/roster';
+
 import { sound } from '../game/sound';
 import { STORY_BATTLES } from '../game/storyCampaign';
 import { PlayerProgress } from '../game/types';
-import { ArkanaEmblemLogo, GoldDiamondsBar, RoleCartoonIcon } from './CartoonUnitCard';
-import { UnitPortrait } from './UnitPortrait';
+import { ArkanaEmblemLogo, GoldDiamondsBar } from './CartoonUnitCard';
 
 interface HomeScreenProps {
   progress: PlayerProgress;
@@ -33,13 +32,7 @@ interface HomeScreenProps {
   onOpenSettings: () => void;
 }
 
-const SHOWCASE_HEROES = [
-  { id: 'dread_reaver', evo: 3 },
-  { id: 'frost_wolf', evo: 3 },
-  { id: 'moss_golem', evo: 3 },
-  { id: 'hex_caller', evo: 3 },
-  { id: 'stoneguard', evo: 3 },
-];
+
 
 export const HomeScreen: React.FC<HomeScreenProps> = ({
   progress,
@@ -51,13 +44,9 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   onOpenSettings,
 }) => {
   const bgRef = useRef<HTMLCanvasElement | null>(null);
-  const [heroIdx, setHeroIdx] = useState(0);
-  const [heroAction, setHeroAction] = useState<'idle' | 'attack'>('idle');
   const [downloadModalOpen, setDownloadModalOpen] = useState(false);
   const [installNotice, setInstallNotice] = useState<string | null>(null);
 
-  const featured = SHOWCASE_HEROES[heroIdx];
-  const featuredDef = CHARACTER_MAP[featured.id];
   const xpNeeded = progress.level * 150;
   const xpPct = Math.min(100, Math.round((progress.xp / xpNeeded) * 100));
 
@@ -211,15 +200,6 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
     };
   }, []);
 
-  const handleTapHero = () => {
-    sound.playClick();
-    setHeroAction('attack');
-    setTimeout(() => {
-      setHeroAction('idle');
-      setHeroIdx((i) => (i + 1) % SHOWCASE_HEROES.length);
-    }, 340);
-  };
-
   return (
     <div className="relative h-full w-full overflow-hidden flex flex-col justify-between">
       <canvas ref={bgRef} className="absolute inset-0 h-full w-full pointer-events-none" />
@@ -234,9 +214,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           }}
           className="flex items-center gap-2.5 bg-[#251754]/90 hover:bg-[#312266]/95 backdrop-blur-sm text-white rounded-2xl border-[2.5px] border-[#181026] pr-3.5 pl-1.5 py-1.5 shadow-[0_4px_0_#181026] transition-transform active:translate-y-0.5 cursor-pointer"
         >
-          <div className="h-10 w-10 rounded-xl bg-gradient-to-b from-[#8be0ff] via-[#3da6ff] to-[#1769ed] border-[2.5px] border-[#181026] flex items-center justify-center overflow-hidden shrink-0 shadow-inner">
-            <UnitPortrait characterId="stoneguard" evoLevel={3} size={42} />
-          </div>
+          <div className="h-10 w-10 rounded-xl bg-gradient-to-b from-[#8be0ff] via-[#3da6ff] to-[#1769ed] border-[2.5px] border-[#181026] flex items-center justify-center overflow-hidden shrink-0 shadow-inner"><span className="font-black text-white">A</span></div>
           <div className="text-left leading-tight">
             <div className="font-display font-black text-sm sm:text-base tracking-wide text-white text-stroke-cartoon truncate max-w-[115px] sm:max-w-[160px]">
               {progress.playerName}
@@ -288,42 +266,9 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           <ArkanaEmblemLogo />
         </div>
 
-        {/* Interactive Hero Trio Standing on the Floating Island */}
-        <button
-          type="button"
-          onClick={handleTapHero}
-          aria-label="Switch featured champion"
-          className="group relative flex items-end justify-center gap-0 sm:gap-2 my-1 focus:outline-none cursor-pointer"
-        >
-          <div className="opacity-95 -mr-5 sm:-mr-3 mb-2 transition-transform group-hover:-translate-x-1">
-            <UnitPortrait characterId="skybow" evoLevel={3} size={96} animate />
-          </div>
-          <div className="z-10 transition-transform group-hover:scale-105 active:scale-95">
-            <UnitPortrait
-              characterId={featured.id}
-              evoLevel={featured.evo}
-              size={156}
-              animate
-              animState={heroAction}
-            />
-          </div>
-          <div className="opacity-95 -ml-5 sm:-ml-3 mb-2 transition-transform group-hover:translate-x-1">
-            <UnitPortrait characterId="sylph_mender" evoLevel={3} size={96} animate />
-          </div>
-        </button>
-
-        <div className="mt-1 inline-flex items-center gap-2 bg-[#251754]/90 backdrop-blur-sm text-white px-3.5 py-1.5 rounded-2xl border-[2.5px] border-[#181026] text-xs sm:text-sm font-black shadow-[0_3px_0_#181026]">
-          <RoleCartoonIcon role={featuredDef.role} className="w-4 h-4 shrink-0" />
-          <span className="text-stroke-cartoon">
-            {featuredDef.name} · Lv.{featured.evo}{' '}
-            <span className="text-[#fde047]">{featuredDef.evolutions[featured.evo - 1].title}</span>
-          </span>
-          <span
-            className={`hidden sm:inline-block rounded-full border-[1.5px] border-[#181026] px-2 py-0.5 text-[9.5px] uppercase ${RARITY_META[featuredDef.rarity].ribbonBg} ${RARITY_META[featuredDef.rarity].ribbonText}`}
-          >
-            {RARITY_META[featuredDef.rarity].label}
-          </span>
-          <GoldDiamondsBar filled={3} size="sm" className="hidden sm:inline-flex" />
+        <div className="my-6 rounded-3xl border-[2.5px] border-[#181026] bg-[#251754]/90 px-8 py-6 shadow-[0_4px_0_#181026] text-white">
+          <div className="font-display font-black text-lg">Character roster cleared</div>
+          <p className="mt-2 text-sm font-semibold text-purple-100">No units are currently in the game.</p>
         </div>
 
         {installNotice && (
