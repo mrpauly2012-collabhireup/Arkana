@@ -16,7 +16,7 @@ import {
   X,
 } from 'lucide-react';
 import { OfflineManagerState } from '../game/offlineManager';
-import { CHARACTER_MAP, RARITY_META } from '../game/roster';
+import { CHARACTERS, CHARACTER_MAP, RARITY_META } from '../game/roster';
 import { sound } from '../game/sound';
 import { STORY_BATTLES } from '../game/storyCampaign';
 import { PlayerProgress } from '../game/types';
@@ -30,16 +30,19 @@ interface HomeScreenProps {
   onOpenStoryMode: () => void;
   onOpenArena: () => void;
   onOpenCollection: () => void;
+  onOpenCommanderProfile: () => void;
   onOpenSettings: () => void;
 }
 
-const SHOWCASE_HEROES = [
-  { id: 'dread_reaver', evo: 3 },
-  { id: 'frost_wolf', evo: 3 },
-  { id: 'moss_golem', evo: 3 },
-  { id: 'hex_caller', evo: 3 },
-  { id: 'stoneguard', evo: 3 },
-];
+function pickShowcaseTrio(): string[] {
+  const available = CHARACTERS.map((character) => character.id);
+  const picked: string[] = [];
+  while (picked.length < 3 && available.length > 0) {
+    const index = Math.floor(Math.random() * available.length);
+    picked.push(available.splice(index, 1)[0]);
+  }
+  return picked;
+}
 
 export const HomeScreen: React.FC<HomeScreenProps> = ({
   progress,
@@ -48,15 +51,18 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   onOpenStoryMode,
   onOpenArena,
   onOpenCollection,
+  onOpenCommanderProfile,
   onOpenSettings,
 }) => {
   const bgRef = useRef<HTMLCanvasElement | null>(null);
-  const [heroIdx, setHeroIdx] = useState(0);
+  const [featuredIds, setFeaturedIds] = useState<string[]>(() => pickShowcaseTrio());
   const [heroAction, setHeroAction] = useState<'idle' | 'attack'>('idle');
   const [downloadModalOpen, setDownloadModalOpen] = useState(false);
   const [installNotice, setInstallNotice] = useState<string | null>(null);
 
-  const featured = SHOWCASE_HEROES[heroIdx];
+  const featured = { id: featuredIds[1] ?? 'stoneguard', evo: 3 };
+  const leftFeaturedId = featuredIds[0] ?? 'skybow';
+  const rightFeaturedId = featuredIds[2] ?? 'sylph_mender';
   const featuredDef = CHARACTER_MAP[featured.id];
   const xpNeeded = progress.level * 150;
   const xpPct = Math.min(100, Math.round((progress.xp / xpNeeded) * 100));
@@ -216,7 +222,11 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
     setHeroAction('attack');
     setTimeout(() => {
       setHeroAction('idle');
-      setHeroIdx((i) => (i + 1) % SHOWCASE_HEROES.length);
+      setFeaturedIds((current) => {
+        let next = pickShowcaseTrio();
+        if (next.join('|') === current.join('|')) next = pickShowcaseTrio();
+        return next;
+      });
     }, 340);
   };
 
@@ -230,8 +240,9 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         <button
           onClick={() => {
             sound.playClick();
-            onOpenSettings();
+            onOpenCommanderProfile();
           }}
+          aria-label="Open commander profile"
           className="flex items-center gap-2.5 bg-[#251754]/90 hover:bg-[#312266]/95 backdrop-blur-sm text-white rounded-2xl border-[2.5px] border-[#181026] pr-3.5 pl-1.5 py-1.5 shadow-[0_4px_0_#181026] transition-transform active:translate-y-0.5 cursor-pointer"
         >
           <div className="h-10 w-10 rounded-xl bg-gradient-to-b from-[#8be0ff] via-[#3da6ff] to-[#1769ed] border-[2.5px] border-[#181026] flex items-center justify-center overflow-hidden shrink-0 shadow-inner">
@@ -296,7 +307,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           className="group relative flex items-end justify-center gap-0 sm:gap-2 my-1 focus:outline-none cursor-pointer"
         >
           <div className="opacity-95 -mr-5 sm:-mr-3 mb-2 transition-transform group-hover:-translate-x-1">
-            <UnitPortrait characterId="skybow" evoLevel={3} size={96} animate />
+            <UnitPortrait characterId={leftFeaturedId} evoLevel={3} size={96} animate />
           </div>
           <div className="z-10 transition-transform group-hover:scale-105 active:scale-95">
             <UnitPortrait
@@ -308,7 +319,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             />
           </div>
           <div className="opacity-95 -ml-5 sm:-ml-3 mb-2 transition-transform group-hover:translate-x-1">
-            <UnitPortrait characterId="sylph_mender" evoLevel={3} size={96} animate />
+            <UnitPortrait characterId={rightFeaturedId} evoLevel={3} size={96} animate />
           </div>
         </button>
 
