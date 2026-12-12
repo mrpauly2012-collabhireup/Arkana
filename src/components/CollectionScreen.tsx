@@ -81,6 +81,7 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
 }) => {
   const [factionFilter, setFactionFilter] = useState<'all' | FactionId>('all');
   const [selected, setSelected] = useState<CharacterDef | null>(null);
+  const [detailTab, setDetailTab] = useState<'stats' | 'mastery'>('stats');
   const [previewEvo, setPreviewEvo] = useState<number>(1);
   const [previewAnim, setPreviewAnim] = useState<AnimationState>('idle');
 
@@ -111,6 +112,7 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
     sound.playClick();
     const prog = getProg(char.id);
     setSelected(char);
+    setDetailTab('stats');
     setPreviewEvo(Math.max(1, Math.min(MAX_BATTLE_EVOLUTION_LEVEL, prog.level)));
     setPreviewAnim('idle');
   };
@@ -147,7 +149,7 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
                     : `${activeFactionLabel} - Unit Collection`}
                 </h1>
                 <p className="text-[10px] sm:text-[11px] text-[#f3e8ff] font-bold leading-none mt-0.5 truncate">
-                  {CHARACTERS.length} Units · {discoveredUnits.length} Drafted · Card Lv.1–Lv.5
+                  {CHARACTERS.length} Units · {discoveredUnits.length} Unlocked · Card Lv.1–Lv.5
                 </p>
               </div>
             </div>
@@ -199,9 +201,10 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
           {filtered.map((char) => {
             const prog = getProg(char.id);
             const lineLabel = getCombatLineLabel(getUnitCombatLine(char));
+            const unlocked = discoveredUnits.includes(char.id);
             return (
+              <div key={char.id} className="relative">
               <CartoonUnitCard
-                key={char.id}
                 char={char}
                 evoLevel={Math.min(MAX_BATTLE_EVOLUTION_LEVEL, prog.level)}
                 badgeValue={`L${prog.level}`}
@@ -217,6 +220,13 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
                   </div>
                 }
               />
+              {!unlocked && (
+                <div className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center rounded-[20px] border-[2px] border-white/35 bg-slate-950/65 text-white">
+                  <Lock className="h-8 w-8 drop-shadow-[0_2px_0_#181026]" />
+                  <span className="mt-1 font-display text-xs font-black uppercase tracking-wider text-stroke-cartoon">Locked</span>
+                </div>
+              )}
+              </div>
             );
           })}
         </div>
@@ -355,6 +365,15 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
 
                 {/* Scrollable Body: Unit EXP, Lv.1–Lv.5 Scale Preview, Stats & Mastery Tree */}
                 <div className="flex-1 overflow-y-auto p-4 sm:p-5 bg-gradient-to-b from-[#eef2ff] to-[#e0e7ff] text-slate-900 space-y-4">
+                  <div className="sticky top-0 z-20 -mx-1 flex rounded-2xl border-[2.5px] border-[#181026] bg-[#312266] p-1 shadow-[0_3px_0_#181026]">
+                    {(['stats', 'mastery'] as const).map((tab) => (
+                      <button key={tab} type="button" onClick={() => { sound.playClick(); setDetailTab(tab); }} className={`flex-1 rounded-xl px-3 py-2 font-display text-xs font-black uppercase tracking-wide ${detailTab === tab ? 'bg-gradient-to-b from-amber-300 to-orange-500 text-[#181026] shadow-inner' : 'text-purple-100'}`}>
+                        {tab === 'stats' ? 'Stats' : 'Mastery'}
+                      </button>
+                    ))}
+                  </div>
+                  {detailTab === 'stats' && (
+                    <>
                   {/* Individual Unit Level & EXP Progression Bar */}
                   <div className="rounded-2xl bg-white border-[2.5px] border-[#181026] shadow-[0_3px_0_rgba(24,16,38,0.18)] p-3">
                     <div className="flex items-center justify-between gap-2 mb-1.5">
@@ -507,6 +526,10 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
                     </div>
                   </div>
 
+                    </>
+                  )}
+                  {detailTab === 'mastery' && (
+                    <>
                   {/* Unit Mastery Specializations (Lv.2 Choice + Lv.3–Lv.5 Milestones) */}
                   <div className="space-y-2">
                     <div className="text-xs font-display font-black uppercase tracking-wide text-[#312e81]">
@@ -599,6 +622,10 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
                     </div>
                   </div>
 
+                  </div>
+                  )}
+                  {detailTab === 'stats' && (
+                    <>
                   {/* Base & Unlockable Abilities */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
                     <div className="bg-white border-[2.5px] border-[#181026] shadow-[0_3px_0_rgba(24,16,38,0.18)] rounded-2xl p-3">
@@ -619,6 +646,8 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
                       </p>
                     </div>
                   </div>
+                    </>
+                  )}
                 </div>
               </div>
             </div>
