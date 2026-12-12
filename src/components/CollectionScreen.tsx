@@ -224,7 +224,6 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
             );
           })}
         </div>
-        </div>
         )}
       </main>
 
