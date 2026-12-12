@@ -77,7 +77,7 @@ export const ArenaModesScreen: React.FC<ArenaModesScreenProps> = ({
     </header>
 
     <main className="relative z-10 flex-1 overflow-y-auto px-3 py-3">
-      <div className="mx-auto flex max-w-md flex-col gap-4 pb-6">
+      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-stretch gap-4 pb-6 sm:grid-cols-2 xl:grid-cols-5">
         <ModeCard title="Arena Clash" description="Standard battles. Choose your four-unit squad, fight enemy teams and earn rewards as you progress." accent="from-sky-700 via-blue-800 to-indigo-950" icon={<Swords className="h-3 w-3" />} actionLabel="PLAY ARENA CLASH" onClick={onArenaClash}>
           <div className="flex h-full items-end -space-x-5"><UnitPortrait characterId="stoneguard" evoLevel={2} size={116} animate /><UnitPortrait characterId="skybow" evoLevel={2} size={118} animate /><UnitPortrait characterId="blazeling" evoLevel={2} size={112} /></div>
         </ModeCard>
