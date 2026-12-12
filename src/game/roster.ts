@@ -62,6 +62,23 @@ function makeEvolutions(
   ];
 }
 
+
+type PdfReferenceUnitConfig = Omit<CharacterDef, 'faction' | 'isStationary' | 'evolutions'> & {
+  evoNames: [string, string, string];
+  evoNotes: [string, string, string];
+};
+
+/** Creates a unit from the approved PDF sheet while reusing the game's existing evolution scaling. */
+function makePdfReferenceUnit(config: PdfReferenceUnitConfig): CharacterDef {
+  const { evoNames, evoNotes, ...unit } = config;
+  return {
+    ...unit,
+    faction: 'monsters',
+    isStationary: false,
+    evolutions: makeEvolutions(evoNames, evoNotes),
+  };
+}
+
 export const FACTION_META: Record<
   FactionId,
   { name: string; short: string; color: string; bg: string; border: string; gradient: string }
@@ -1548,6 +1565,138 @@ export const CHARACTERS: CharacterDef[] = [
     ),
     synergyTags: ['arcane', 'swift', 'kingdoms'],
   },
+
+  // ======================== APPROVED PDF REFERENCE UNITS (10) ========================
+  makePdfReferenceUnit({
+    id: 'fox_spirit', name: 'Fox Spirit', rarity: 'epic', role: 'Support', lane: 'midline',
+    attackType: 'magic', targetPriority: 'backline', baseQuantity: 1, maxQuantity: 6,
+    baseHp: 1040, baseDamage: 92, baseArmor: 20, attackSpeed: 1.8, moveSpeed: 96,
+    attackRange: 190, radius: 13, isFlying: false, abilityName: 'Spirit Orb',
+    abilityDesc: 'Fires a mystical spirit orb at an enemy, dealing damage and briefly charming them.',
+    unlockAbilityName: 'Kitsune Charm', unlockAbilityDesc: 'Spirit Orb can charm a second nearby enemy.',
+    abilityType: 'summon_wisp', abilityCooldown: 5.4, archetype: 'fox_spirit',
+    palette: { primary: '#f97316', secondary: '#9a3412', accent: '#facc15', skin: '#fff7ed', weapon: '#fef08a', glow: '#fb923c' },
+    evoNames: ['Wild Fox', 'Spirit Fox', 'Kitsune'],
+    evoNotes: ['Orange spirit fox cub with a white-tipped tail.', 'Mystical fox with violet spirit flames and a fuller tail.', 'Radiant kitsune surrounded by foxfire and golden markings.'],
+    synergyTags: ['spirit', 'arcane', 'swift', 'monsters'],
+  }),
+  makePdfReferenceUnit({
+    id: 'crystal_crab', name: 'Crystal Crab', rarity: 'epic', role: 'Tank', lane: 'frontline',
+    attackType: 'melee', targetPriority: 'nearest', baseQuantity: 1, maxQuantity: 5,
+    baseHp: 1150, baseDamage: 104, baseArmor: 28, attackSpeed: 1.9, moveSpeed: 76,
+    attackRange: 34, radius: 16, isFlying: false, abilityName: 'Pincer Pull',
+    abilityDesc: 'Rushes forward, grabs an enemy with its crystal pincers and pulls it into the frontline.',
+    unlockAbilityName: 'Prism Clamp', unlockAbilityDesc: 'Pincer Pull roots its target and grants a crystal guard.',
+    abilityType: 'quake_slam', abilityCooldown: 5.8, archetype: 'crystal_crab',
+    palette: { primary: '#0e7490', secondary: '#164e63', accent: '#67e8f9', skin: '#a5f3fc', weapon: '#c084fc', glow: '#22d3ee' },
+    evoNames: ['Tide Crab', 'Reef Crab', 'Crystal Crab'],
+    evoNotes: ['Armoured tide crab with broad pincers.', 'Reef crab with thicker shell plates and glowing crystals.', 'Massive crystal crab crowned with radiant blue-violet shards.'],
+    synergyTags: ['armored', 'vanguard', 'monsters'],
+  }),
+  makePdfReferenceUnit({
+    id: 'scarecrow', name: 'Scarecrow', rarity: 'epic', role: 'Sniper', lane: 'backline',
+    attackType: 'ranged', targetPriority: 'backline', baseQuantity: 1, maxQuantity: 5,
+    baseHp: 940, baseDamage: 106, baseArmor: 20, attackSpeed: 1.8, moveSpeed: 68,
+    attackRange: 210, radius: 13, isFlying: false, abilityName: 'Binding Tether',
+    abilityDesc: 'Hurls cursed straw bindings that tether an enemy in place.',
+    unlockAbilityName: 'Harvest Snare', unlockAbilityDesc: 'Binding Tether can spread to a second nearby enemy.',
+    abilityType: 'venom_cloud', abilityCooldown: 5.6, archetype: 'scarecrow',
+    palette: { primary: '#a16207', secondary: '#78350f', accent: '#fbbf24', skin: '#d6a34a', weapon: '#92400e', glow: '#fde68a' },
+    evoNames: ['Field Scarecrow', 'Cursed Scarecrow', 'Harvest Reaper'],
+    evoNotes: ['Straw and burlap scarecrow with stitched face.', 'Cursed scarecrow wrapped in dark vines and runes.', 'Spectral harvest reaper with ragged cloak and scythe.'],
+    synergyTags: ['spirit', 'control', 'monsters'],
+  }),
+  makePdfReferenceUnit({
+    id: 'wraith', name: 'Wraith', rarity: 'legendary', role: 'Mage', lane: 'backline',
+    attackType: 'magic', targetPriority: 'highest_hp_enemy', baseQuantity: 1, maxQuantity: 4,
+    baseHp: 920, baseDamage: 104, baseArmor: 18, attackSpeed: 2.1, moveSpeed: 74,
+    attackRange: 205, radius: 13, isFlying: true, abilityName: 'Soul Drain',
+    abilityDesc: 'Fires a spectral wisp that drains an enemy and restores part of the Wraith’s health.',
+    unlockAbilityName: 'Bound Soul', unlockAbilityDesc: 'Soul Drain weakens its target and restores more health.',
+    abilityType: 'hellfire_orb', abilityCooldown: 5.2, archetype: 'wraith',
+    palette: { primary: '#312e81', secondary: '#1e1b4b', accent: '#c084fc', skin: '#e2e8f0', weapon: '#a78bfa', glow: '#8b5cf6' },
+    evoNames: ['Lost Spirit', 'Bound Wraith', 'Soul Reaper'],
+    evoNotes: ['Lost spirit in a dark hood with a cold blue glow.', 'Bound wraith with spectral chains and violet aura.', 'Legendary soul reaper with shadow cloak and arcane scythe.'],
+    synergyTags: ['spirit', 'arcane', 'monsters'],
+  }),
+  makePdfReferenceUnit({
+    id: 'mimic_overlord', name: 'Mimic Overlord', rarity: 'legendary', role: 'Frontline', lane: 'frontline',
+    attackType: 'melee', targetPriority: 'nearest', baseQuantity: 1, maxQuantity: 4,
+    baseHp: 1000, baseDamage: 110, baseArmor: 22, attackSpeed: 1.9, moveSpeed: 72,
+    attackRange: 34, radius: 15, isFlying: false, abilityName: 'Chest Snap',
+    abilityDesc: 'Lunges with a terrifying bite, dealing heavy damage and briefly stunning the target.',
+    unlockAbilityName: 'Treasure Trap', unlockAbilityDesc: 'Chest Snap can stun a second adjacent enemy.',
+    abilityType: 'cleave', abilityCooldown: 5.0, archetype: 'mimic',
+    palette: { primary: '#92400e', secondary: '#451a03', accent: '#fbbf24', skin: '#f59e0b', weapon: '#fde68a', glow: '#facc15' },
+    evoNames: ['Disguise Chest', 'Hungry Mimic', 'Mimic Overlord'],
+    evoNotes: ['Treasure chest with hidden mouth and sharp teeth.', 'Hungry mimic with tooth-lined lid and clawed corners.', 'Enormous treasure mimic with ornate gold armour and monstrous jaw.'],
+    synergyTags: ['construct', 'ambush', 'monsters'],
+  }),
+  makePdfReferenceUnit({
+    id: 'ram_stampede', name: 'Ram Stampede', rarity: 'epic', role: 'Frontline', lane: 'frontline',
+    attackType: 'melee', targetPriority: 'cluster', baseQuantity: 1, maxQuantity: 5,
+    baseHp: 980, baseDamage: 96, baseArmor: 24, attackSpeed: 1.8, moveSpeed: 92,
+    attackRange: 36, radius: 15, isFlying: false, abilityName: 'Stampede Charge',
+    abilityDesc: 'Charges through the enemy formation, knocking units aside and creating space for allies.',
+    unlockAbilityName: 'Thunder Stampede', unlockAbilityDesc: 'Stampede Charge travels farther and leaves a damaging shockwave.',
+    abilityType: 'quake_slam', abilityCooldown: 5.7, archetype: 'ram',
+    palette: { primary: '#d6d3d1', secondary: '#78350f', accent: '#facc15', skin: '#fef3c7', weapon: '#a16207', glow: '#fde68a' },
+    evoNames: ['Ram Kid', 'Thunder Ram', 'Stampede King'],
+    evoNotes: ['Young ram with small curled horns.', 'Thunder ram with larger horns and golden markings.', 'Armoured stampede king with massive curled horns.'],
+    synergyTags: ['vanguard', 'brute', 'monsters'],
+  }),
+  makePdfReferenceUnit({
+    id: 'giant_hornet', name: 'Giant Hornet', rarity: 'legendary', role: 'Flying', lane: 'flying',
+    attackType: 'ranged', targetPriority: 'backline', baseQuantity: 2, maxQuantity: 8,
+    baseHp: 920, baseDamage: 108, baseArmor: 16, attackSpeed: 1.6, moveSpeed: 128,
+    attackRange: 185, radius: 12, isFlying: true, abilityName: 'Venom Volley',
+    abilityDesc: 'Fires a rapid volley of venom stingers, dealing damage and applying poison.',
+    unlockAbilityName: 'Queen’s Venom', unlockAbilityDesc: 'Venom Volley fires additional stingers and strengthens its poison.',
+    abilityType: 'stinger_burst', abilityCooldown: 4.8, archetype: 'hornet',
+    palette: { primary: '#facc15', secondary: '#292524', accent: '#fef08a', skin: '#fbbf24', weapon: '#1f2937', glow: '#fde047' },
+    evoNames: ['Hornet Larva', 'Hive Hornet', 'Giant Hornet'],
+    evoNotes: ['Young hornet with bright yellow body and small wings.', 'Armoured hive hornet with stronger stingers and dark bands.', 'Giant golden hornet with broad wings and venomous stinger.'],
+    synergyTags: ['flying', 'swarm', 'monsters'],
+  }),
+  makePdfReferenceUnit({
+    id: 'chameleon_trickster', name: 'Chameleon Trickster', rarity: 'epic', role: 'Assassin', lane: 'midline',
+    attackType: 'ranged', targetPriority: 'backline', baseQuantity: 2, maxQuantity: 7,
+    baseHp: 740, baseDamage: 96, baseArmor: 12, attackSpeed: 1.7, moveSpeed: 112,
+    attackRange: 175, radius: 11, isFlying: false, abilityName: 'Mirage Spore',
+    abilityDesc: 'Spits a hallucinogenic spore that confuses an enemy and makes it briefly miss its target.',
+    unlockAbilityName: 'Illusion Shift', unlockAbilityDesc: 'Mirage Spore briefly camouflages the Chameleon after it strikes.',
+    abilityType: 'venom_cloud', abilityCooldown: 4.9, archetype: 'chameleon',
+    palette: { primary: '#65a30d', secondary: '#166534', accent: '#bef264', skin: '#d9f99d', weapon: '#84cc16', glow: '#a3e635' },
+    evoNames: ['Chameleon', 'Trickster Chameleon', 'Illusion Master'],
+    evoNotes: ['Bright-green chameleon with curled tail and large eyes.', 'Trickster chameleon with stronger colour-shifting markings.', 'Illusion master with magical scales and spiralling mirage aura.'],
+    synergyTags: ['ambush', 'swift', 'monsters'],
+  }),
+  makePdfReferenceUnit({
+    id: 'bee_hive_beast', name: 'Bee Hive Beast', rarity: 'epic', role: 'Summoner', lane: 'midline',
+    attackType: 'ranged', targetPriority: 'cluster', baseQuantity: 1, maxQuantity: 4,
+    baseHp: 780, baseDamage: 92, baseArmor: 18, attackSpeed: 1.7, moveSpeed: 82,
+    attackRange: 175, radius: 15, isFlying: false, abilityName: 'Hive Swarm',
+    abilityDesc: 'Unleashes a swarm of bees that harass a target area and deal repeated damage.',
+    unlockAbilityName: 'Hive Colossus', unlockAbilityDesc: 'Hive Swarm lasts longer and slows enemies caught within its area.',
+    abilityType: 'summon_wisp', abilityCooldown: 5.6, archetype: 'bee_hive_beast',
+    palette: { primary: '#d97706', secondary: '#292524', accent: '#facc15', skin: '#fde68a', weapon: '#78350f', glow: '#fbbf24' },
+    evoNames: ['Hive Grub', 'Hive Guardian', 'Hive Colossus'],
+    evoNotes: ['Small golden hive creature with dark bands and tiny wings.', 'Bulky hive guardian with stronger shell armour and buzzing wings.', 'Massive hive colossus covered in golden armour and surrounded by bees.'],
+    synergyTags: ['swarm', 'construct', 'monsters'],
+  }),
+  makePdfReferenceUnit({
+    id: 'blood_mosquito', name: 'Blood Mosquito', rarity: 'legendary', role: 'Swarm', lane: 'flying',
+    attackType: 'ranged', targetPriority: 'lowest_hp_ally', baseQuantity: 3, maxQuantity: 10,
+    baseHp: 620, baseDamage: 88, baseArmor: 10, attackSpeed: 1.9, moveSpeed: 124,
+    attackRange: 165, radius: 10, isFlying: true, abilityName: 'Blood Siphon',
+    abilityDesc: 'Pierces an enemy and drains life force, restoring a portion of the mosquito’s health.',
+    unlockAbilityName: 'Sanguisqueen', unlockAbilityDesc: 'Blood Siphon heals more and briefly weakens enemy attack damage.',
+    abilityType: 'venom_cloud', abilityCooldown: 5.0, archetype: 'blood_mosquito',
+    palette: { primary: '#be123c', secondary: '#4c0519', accent: '#fb7185', skin: '#fecdd3', weapon: '#881337', glow: '#f43f5e' },
+    evoNames: ['Blood Mosquito', 'Drainer Mosquito', 'Sanguisqueen'],
+    evoNotes: ['Crimson mosquito with long proboscis and translucent wings.', 'Drainer mosquito with a larger red abdomen and needle.', 'Sanguisqueen with ornate crimson plating and blood aura.'],
+    synergyTags: ['flying', 'swarm', 'monsters'],
+  }),
 ];
 
 export const CHARACTER_MAP: Record<string, CharacterDef> = Object.fromEntries(
