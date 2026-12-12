@@ -585,7 +585,7 @@ export const MatchEndScreen: React.FC<MatchEndScreenProps> = ({
         {/* Zone 2: Scrollable Results, Unlocks, Rewards & Final Army Body */}
         <div
           data-testid="match-end-scroll-body"
-          className="flex-1 min-h-0 overflow-y-auto overscroll-contain touch-pan-y p-4 sm:p-5 space-y-4 bg-slate-50"
+          className="flex-1 min-h-0 overflow-y-auto overscroll-contain touch-pan-y p-4 sm:p-5 space-y-4 bg-gradient-to-b from-[#fff7d6] via-[#eaf5ff] to-[#eee5ff]"
         >
           {/* Story Outro Dialogue on Victory */}
           {storyBattle && won && (
@@ -680,22 +680,23 @@ export const MatchEndScreen: React.FC<MatchEndScreenProps> = ({
               </div>
             )}
 
-          {/* Rewards Earned */}
+          {/* Commander Rewards Earned */}
+          <div className="font-display text-[11px] font-black uppercase tracking-wide text-[#312e81]">Commander Rewards</div>
           <div className="grid grid-cols-3 gap-2">
-            <div className="bg-white border border-slate-200 rounded-2xl p-2.5">
-              <div className="text-[11px] font-bold text-slate-500">Gold</div>
+            <div className="rounded-2xl border-[2px] border-[#181026] bg-gradient-to-b from-amber-50 to-amber-200 p-2.5 shadow-[0_3px_0_rgba(24,16,38,0.2)]">
+              <div className="text-[11px] font-bold text-amber-900">Gold</div>
               <div className="mt-0.5 font-num font-bold text-lg text-amber-600 inline-flex items-center gap-1">
                 <Coins className="w-4 h-4" /> +{goldEarned}
               </div>
             </div>
-            <div className="bg-white border border-slate-200 rounded-2xl p-2.5">
-              <div className="text-[11px] font-bold text-slate-500">Gems</div>
+            <div className="rounded-2xl border-[2px] border-[#181026] bg-gradient-to-b from-cyan-50 to-cyan-200 p-2.5 shadow-[0_3px_0_rgba(24,16,38,0.2)]">
+              <div className="text-[11px] font-bold text-cyan-900">Gems</div>
               <div className="mt-0.5 font-num font-bold text-lg text-cyan-600 inline-flex items-center gap-1">
                 <Gem className="w-4 h-4" /> +{gemsEarned}
               </div>
             </div>
-            <div className="bg-white border border-slate-200 rounded-2xl p-2.5">
-              <div className="text-[11px] font-bold text-slate-500">XP</div>
+            <div className="rounded-2xl border-[2px] border-[#181026] bg-gradient-to-b from-sky-50 to-sky-200 p-2.5 shadow-[0_3px_0_rgba(24,16,38,0.2)]">
+              <div className="text-[11px] font-bold text-sky-900">XP</div>
               <div className="mt-0.5 font-num font-bold text-lg text-blue-600 inline-flex items-center gap-1">
                 <Sparkles className="w-4 h-4" /> +{xpEarned}
               </div>
@@ -722,7 +723,7 @@ export const MatchEndScreen: React.FC<MatchEndScreenProps> = ({
 
           {/* Unit Battle EXP Earned (Strictly Deployed Units) */}
           {unitExpGains.length > 0 && (
-            <div className="bg-sky-50 border-2 border-sky-300 rounded-2xl p-3 text-left">
+            <div className="rounded-[22px] border-[2.5px] border-[#181026] bg-gradient-to-b from-sky-100 via-blue-100 to-indigo-100 p-3 text-left shadow-[0_3px_0_rgba(24,16,38,0.2)]">
               <div className="text-[11px] font-display font-black uppercase tracking-wide text-sky-900 mb-2">
                 Unit Card EXP Earned (Deployed Units)
               </div>
@@ -733,7 +734,7 @@ export const MatchEndScreen: React.FC<MatchEndScreenProps> = ({
                   return (
                     <div
                       key={g.characterId}
-                      className="rounded-xl bg-white border border-sky-200 px-2 py-1.5 flex items-center gap-2"
+                      className="rounded-xl bg-white border-[1.5px] border-[#181026] px-2 py-1.5 flex items-center gap-2 shadow-[0_2px_0_rgba(24,16,38,0.15)]"
                     >
                       <UnitPortrait characterId={g.characterId} evoLevel={g.toLevel} size={32} />
                       <div className="min-w-0 flex-1">
