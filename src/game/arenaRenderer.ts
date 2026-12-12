@@ -437,7 +437,8 @@ function drawFloatingIslandEnvironment(ctx: CanvasRenderingContext2D, time: numb
 
   // --- CHEERING SPECTATOR GRANDSTANDS ---
   drawSpectatorStand(ctx, -74, ARENA_H * 0.18, 60, 210, '#dc2626', '#fef2f2', time);
-  drawTopGrandstand(ctx, cx - 126, -74, 236, 54, time);
+  drawSpectatorStand(ctx, ARENA_W - 48, ARENA_H * 0.18, 60, 210, '#1d4ed8', '#dbeafe', time + 0.8);
+  drawTopGrandstand(ctx, cx - 126, -18, 236, 54, time);
 
   // --- WAVING ROYAL BANNERS ---
   drawBannerFlag(ctx, -20, -28, '#dc2626', time);
@@ -446,8 +447,8 @@ function drawFloatingIslandEnvironment(ctx: CanvasRenderingContext2D, time: numb
 
   // Approved coliseum entrances: enemy crimson fortress above, player rune mound below.
   // Both sit outside the playable sand so unit positions and combat rules are unchanged.
-  drawEnemyFortressGate(ctx, cx, -78, time);
-  drawPlayerRuneMound(ctx, cx, ARENA_H + 34, time);
+  drawEnemyFortressGate(ctx, cx, 12, time);
+  drawPlayerRuneMound(ctx, cx, ARENA_H - 112, time);
 }
 
 function drawEnemyFortressGate(ctx: CanvasRenderingContext2D, cx: number, y: number, time: number) {
