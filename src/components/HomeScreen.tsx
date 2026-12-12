@@ -26,6 +26,7 @@ interface HomeScreenProps {
   progress: PlayerProgress;
   offline: OfflineManagerState;
   onPlayBattle: () => void;
+  canPlayBattle: boolean;
   onOpenStoryMode: () => void;
   onOpenArena: () => void;
   onOpenCollection: () => void;
@@ -38,6 +39,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   progress,
   offline,
   onPlayBattle,
+  canPlayBattle,
   onOpenStoryMode,
   onOpenArena,
   onOpenCollection,
@@ -46,6 +48,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   const bgRef = useRef<HTMLCanvasElement | null>(null);
   const [downloadModalOpen, setDownloadModalOpen] = useState(false);
   const [installNotice, setInstallNotice] = useState<string | null>(null);
+  const [battleNotice, setBattleNotice] = useState<string | null>(null);
 
   const xpNeeded = progress.level * 150;
   const xpPct = Math.min(100, Math.round((progress.xp / xpNeeded) * 100));
@@ -285,6 +288,11 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             type="button"
             onClick={() => {
               sound.playDraftPick();
+              if (!canPlayBattle) {
+                setBattleNotice('The character roster is being rebuilt. Battles will be available once the new characters are added.');
+                return;
+              }
+              setBattleNotice(null);
               onPlayBattle();
             }}
             className="btn-game-gold w-full py-3.5 px-5 rounded-2xl flex items-center justify-center gap-2.5 text-slate-950 font-display font-bold text-xl sm:text-2xl tracking-wide cursor-pointer"
@@ -308,6 +316,11 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             </span>
           </button>
         </div>
+        {battleNotice && (
+          <p role="status" className="rounded-xl border-2 border-amber-300 bg-amber-100 px-3 py-2 text-center text-sm font-bold text-amber-950">
+            {battleNotice}
+          </p>
+        )}
 
         <button
           type="button"
