@@ -482,6 +482,7 @@ export default function App() {
           progress={progress}
           offline={offline}
           onPlayBattle={startNewMatch}
+          canPlayBattle={CHARACTERS.length > 0}
           onOpenStoryMode={() => {
             if (CHARACTERS.length > 0) setScreen('story_map');
           }}
