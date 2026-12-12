@@ -90,9 +90,6 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
       ? CHARACTERS
       : CHARACTERS.filter((c) => c.faction === factionFilter);
 
-  const activeFactionLabel =
-    FACTION_TABS.find((t) => t.id === factionFilter)?.label ?? `All (${CHARACTERS.length})`;
-
   const getProg = (charId: string): UnitProgressionState => {
     const existing = unitProgression[charId];
     if (existing) return existing;
