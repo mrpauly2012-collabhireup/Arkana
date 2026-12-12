@@ -628,9 +628,10 @@ export default function App() {
               soundEnabled={progress.settings.soundEnabled}
               showDamageNumbers={progress.settings.showDamageNumbers}
               onToggleSound={toggleSound}
+              onOpenSettings={() => setSettingsOpen(true)}
               onCompleteRewardsAfterBattle={handleCompleteRewardsAfterBattle}
               onMatchEnded={handleMatchEnded}
-              onExitToHome={() => setScreen(activeStoryBattle ? 'story_map' : 'home')}
+              onExitToHome={() => setScreen(activeStoryBattle ? 'story_map' : 'arena_modes')}
             />
           )}
 
