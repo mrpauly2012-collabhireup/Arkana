@@ -3,24 +3,23 @@ import {
   BookOpen,
   CheckCircle2,
   Coins,
-  Compass,
   Download,
-  Flame,
   Gem,
   HardDriveDownload,
   RefreshCw,
   Settings,
   Smartphone,
+  Sparkles,
   Swords,
   Trophy,
   X,
 } from 'lucide-react';
 import { OfflineManagerState } from '../game/offlineManager';
-import { CHARACTERS, CHARACTER_MAP, RARITY_META } from '../game/roster';
+import { CHARACTERS, CHARACTER_MAP } from '../game/roster';
 import { sound } from '../game/sound';
 import { STORY_BATTLES } from '../game/storyCampaign';
 import { PlayerProgress } from '../game/types';
-import { ArkanaEmblemLogo, GoldDiamondsBar, RoleCartoonIcon } from './CartoonUnitCard';
+import { ArkanaEmblemLogo, RoleCartoonIcon } from './CartoonUnitCard';
 import { UnitPortrait } from './UnitPortrait';
 
 interface HomeScreenProps {
