@@ -16,6 +16,7 @@ import { APPROVED_MAPPED_SPRITES } from '../game/approvedSpritesManifest';
 import {
   CHARACTERS,
   FACTION_META,
+  getActiveMasteriesForUnit,
   getCombatLineLabel,
   getExpRequiredForNextLevel,
   getLevelVisualScale,
@@ -29,6 +30,7 @@ import {
   AnimationState,
   CharacterDef,
   FactionId,
+  MAX_BATTLE_EVOLUTION_LEVEL,
   MAX_EVOLUTION_LEVEL,
   UnitProgressionState,
 } from '../game/types';
@@ -79,6 +81,7 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
 }) => {
   const [factionFilter, setFactionFilter] = useState<'all' | FactionId>('all');
   const [selected, setSelected] = useState<CharacterDef | null>(null);
+  const [detailTab, setDetailTab] = useState<'stats' | 'mastery'>('stats');
   const [previewEvo, setPreviewEvo] = useState<number>(1);
   const [previewAnim, setPreviewAnim] = useState<AnimationState>('idle');
 
@@ -86,9 +89,6 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
     factionFilter === 'all'
       ? CHARACTERS
       : CHARACTERS.filter((c) => c.faction === factionFilter);
-
-  const activeFactionLabel =
-    FACTION_TABS.find((t) => t.id === factionFilter)?.label ?? `All (${CHARACTERS.length})`;
 
   const getProg = (charId: string): UnitProgressionState => {
     const existing = unitProgression[charId];
@@ -109,81 +109,39 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
     sound.playClick();
     const prog = getProg(char.id);
     setSelected(char);
-    setPreviewEvo(Math.max(1, Math.min(MAX_EVOLUTION_LEVEL, prog.level)));
+    setDetailTab('stats');
+    setPreviewEvo(Math.max(1, Math.min(MAX_BATTLE_EVOLUTION_LEVEL, prog.level)));
     setPreviewAnim('idle');
   };
 
   return (
     <div className="h-dvh w-full bg-arkana-stars flex flex-col overflow-hidden text-white select-none">
-      {/* Approved Reference Crowned Header */}
-      <header className="shrink-0 z-20 bg-[#251754]/90 backdrop-blur-md border-b-[3px] border-[#181026] shadow-[0_6px_18px_rgba(12,8,28,0.45)] px-3 sm:px-6 py-2.5">
-        <div className="max-w-6xl mx-auto flex items-center justify-between gap-2 sm:gap-4">
-          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-            <button
-              type="button"
-              onClick={() => {
-                sound.playClick();
-                onBack();
-              }}
-              className="h-10 px-3 sm:px-3.5 rounded-2xl bg-gradient-to-b from-[#60a5fa] to-[#2563eb] hover:brightness-110 border-[2.5px] border-[#181026] shadow-[0_3px_0_#181026] font-display font-black text-xs sm:text-sm text-white text-stroke-cartoon flex items-center gap-1.5 cursor-pointer active:translate-y-0.5 shrink-0"
-            >
-              <ArrowLeft className="w-4 h-4 stroke-[3]" />
-              <span>Home</span>
-            </button>
-
-            {/* Reference-style Crown Shield + Purple Ribbon Title */}
-            <div className="flex items-center min-w-0">
-              <div className="relative z-10 w-10 h-10 sm:w-11 sm:h-11 rounded-2xl border-[2.5px] border-[#181026] bg-gradient-to-b from-[#fde047] via-[#f59e0b] to-[#b45309] shadow-[0_3px_0_#181026] flex items-center justify-center shrink-0 -mr-2">
-                <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl border-[2px] border-[#181026] bg-gradient-to-b from-[#7c3aed] to-[#4c1d95] flex items-center justify-center">
-                  <Crown className="w-4 h-4 sm:w-5 sm:h-5 text-[#fde047] fill-[#fde047]" />
-                </div>
-              </div>
-              <div className="rounded-r-2xl border-[2.5px] border-[#181026] bg-gradient-to-b from-[#a855f7] via-[#7c3aed] to-[#5b21b6] pl-4 pr-3.5 py-1 shadow-[0_3px_0_#181026] min-w-0">
-                <h1 className="font-display font-black text-sm sm:text-lg text-white text-stroke-cartoon leading-tight truncate">
-                  {factionFilter === 'all'
-                    ? 'Unit Collection'
-                    : `${activeFactionLabel} - Unit Collection`}
-                </h1>
-                <p className="text-[10px] sm:text-[11px] text-[#f3e8ff] font-bold leading-none mt-0.5 truncate">
-                  {CHARACTERS.length} Units · {discoveredUnits.length} Drafted · Lv.1–Lv.5 Mastery
-                </p>
-              </div>
+      {/* Illustrated collection banner and roster filters */}
+      <header className="relative z-20 shrink-0 border-b-[4px] border-[#100726] bg-gradient-to-b from-[#1551a1] via-[#30206e] to-[#170b43] px-2.5 pb-3 pt-2 shadow-[0_7px_22px_rgba(0,0,0,.5)]">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-2">
+          <button type="button" onClick={() => { sound.playClick(); onBack(); }} className="flex h-10 shrink-0 items-center gap-1 rounded-xl border-[3px] border-[#100726] bg-gradient-to-b from-sky-300 to-blue-700 px-2.5 font-display text-xs font-black text-white text-stroke-cartoon shadow-[0_4px_0_#100726] active:translate-y-1">
+            <ArrowLeft className="h-4 w-4 stroke-[3]" />HOME
+          </button>
+          <div className="min-w-0 flex-1 text-center">
+            <div className="flex justify-center"><ArkanaEmblemLogo compact /></div>
+            <div className="-mt-0.5 inline-flex items-center rounded-xl border-[3px] border-[#100726] bg-gradient-to-b from-fuchsia-400 via-purple-700 to-indigo-950 px-4 py-1 shadow-[0_4px_0_#100726] sm:px-7">
+              <h1 className="font-display text-lg font-black tracking-wide text-white text-stroke-cartoon sm:text-2xl">UNIT COLLECTION</h1>
             </div>
           </div>
-
-          <div className="flex items-center gap-2 shrink-0">
-            {unallocatedUnitExp > 0 && (
-              <div className="rounded-2xl border-[2.5px] border-[#181026] bg-gradient-to-b from-[#38bdf8] to-[#0284c7] px-3 py-1.5 shadow-[0_3px_0_#181026] flex items-center gap-1.5">
-                <BookOpen className="w-4 h-4 text-[#fde047]" />
-                <span className="font-num font-black text-xs sm:text-sm text-white text-stroke-cartoon">
-                  {unallocatedUnitExp} EXP Bank
-                </span>
-              </div>
-            )}
-            <div className="hidden md:block">
-              <ArkanaEmblemLogo compact />
-            </div>
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border-[3px] border-[#100726] bg-gradient-to-b from-amber-300 to-orange-600 text-[#32113c] shadow-[0_4px_0_#100726]">
+            <Crown className="h-5 w-5 fill-amber-100" />
           </div>
         </div>
-
-        {/* Bold Cartoon Faction Filter Tabs */}
-        <div className="max-w-6xl mx-auto mt-2.5 flex items-center gap-1.5 overflow-x-auto pb-0.5">
+        <div className="mx-auto mt-2 flex max-w-xl items-center justify-center gap-2 rounded-xl border-[2.5px] border-[#100726] bg-[#100726]/90 px-3 py-1.5 font-display text-xs font-black text-white shadow-inner sm:text-sm">
+          <span>ROSTER: {CHARACTERS.length}/{CHARACTERS.length}</span><span className="text-amber-300">|</span><span>UNLOCKED: {discoveredUnits.length}/{CHARACTERS.length}</span>
+          {unallocatedUnitExp > 0 && <span className="ml-1 inline-flex items-center gap-1 text-cyan-200"><BookOpen className="h-3.5 w-3.5" />{unallocatedUnitExp} EXP</span>}
+        </div>
+        <div className="mx-auto mt-3 flex max-w-6xl items-center gap-1.5 overflow-x-auto pb-1">
           {FACTION_TABS.map((tab) => {
             const active = factionFilter === tab.id;
             return (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => {
-                  sound.playClick();
-                  setFactionFilter(tab.id);
-                }}
-                className={`px-3.5 py-1.5 rounded-2xl border-[2.5px] border-[#181026] text-xs sm:text-sm font-display font-black whitespace-nowrap shrink-0 transition-all cursor-pointer active:translate-y-0.5 ${
-                  active
-                    ? 'bg-gradient-to-b from-[#fde047] via-[#fbbf24] to-[#f59e0b] text-white text-stroke-cartoon shadow-[0_3px_0_#181026]'
-                    : 'bg-gradient-to-b from-[#4c3a8a] to-[#312266] text-[#e2d9ff] hover:brightness-110 shadow-[0_3px_0_#181026]'
-                }`}
-              >
+              <button key={tab.id} type="button" onClick={() => { sound.playClick(); setFactionFilter(tab.id); }}
+                className={`shrink-0 rounded-xl border-[3px] border-[#100726] px-3 py-2 font-display text-[10px] font-black uppercase tracking-wide shadow-[0_4px_0_#100726] transition-all sm:text-xs ${active ? 'bg-gradient-to-b from-yellow-200 via-amber-400 to-orange-500 text-[#431b20]' : 'bg-gradient-to-b from-fuchsia-500 via-purple-700 to-indigo-950 text-white'}`}>
                 {tab.label}
               </button>
             );
@@ -193,28 +151,36 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
 
       {/* Collectible 2D Cartoon Card Roster Grid */}
       <main className="flex-1 overflow-y-auto w-full max-w-6xl mx-auto px-2.5 sm:px-5 pt-5 pb-8">
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-x-2.5 gap-y-5 sm:gap-x-4 sm:gap-y-6">
+        <div className="grid grid-cols-2 min-[520px]:grid-cols-3 lg:grid-cols-4 gap-x-2.5 gap-y-4 px-1 sm:gap-x-4 sm:gap-y-5">
           {filtered.map((char) => {
             const prog = getProg(char.id);
             const lineLabel = getCombatLineLabel(getUnitCombatLine(char));
+            const unlocked = discoveredUnits.includes(char.id);
             return (
-              <CartoonUnitCard
-                key={char.id}
-                char={char}
-                evoLevel={prog.level}
-                badgeValue={`L${prog.level}`}
-                compact
-                portraitSize={90}
-                onClick={() => openDetail(char)}
-                footerExtra={
-                  <div className="flex items-center justify-between gap-1 rounded-lg border-[1.5px] border-[#181026] bg-[#181026]/40 px-1.5 py-0.5 text-[9px] font-black text-white text-stroke-cartoon">
-                    <span className="truncate text-[#fde68a]">{lineLabel}</span>
-                    <span className="text-[#86efac] shrink-0">
-                      Lv.{prog.level}/{MAX_EVOLUTION_LEVEL}
-                    </span>
+              <div key={char.id} className="relative">
+                <div className={unlocked ? '' : 'grayscale brightness-[.22] saturate-0'}>
+                  <CartoonUnitCard
+                    char={char}
+                    evoLevel={Math.min(MAX_BATTLE_EVOLUTION_LEVEL, prog.level)}
+                    badgeValue={`L${prog.level}`}
+                    compact
+                    portraitSize={90}
+                    onClick={() => openDetail(char)}
+                    footerExtra={
+                      <div className="flex items-center justify-between gap-1 rounded-lg border-[1.5px] border-[#181026] bg-[#181026]/75 px-1.5 py-0.5 text-[9px] font-black text-white text-stroke-cartoon">
+                        <span className="truncate text-[#fde68a]">{lineLabel}</span>
+                        <span className="shrink-0 text-[#86efac]">Lv.{prog.level}/{MAX_EVOLUTION_LEVEL}</span>
+                      </div>
+                    }
+                  />
+                </div>
+                {!unlocked && (
+                  <div className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center rounded-[20px] border-[3px] border-amber-300/90 bg-[#130825]/35 text-white shadow-[inset_0_0_24px_rgba(0,0,0,.8)]">
+                    <div className="rounded-full border-[3px] border-white/80 bg-[#150b34]/90 p-2 shadow-[0_0_14px_rgba(255,255,255,.25)]"><Lock className="h-7 w-7" /></div>
+                    <span className="mt-1 rounded-md border border-amber-200/80 bg-[#190b36]/95 px-2 py-0.5 font-display text-[10px] font-black uppercase tracking-wider text-amber-100">Locked</span>
                   </div>
-                }
-              />
+                )}
+              </div>
             );
           })}
         </div>
@@ -232,17 +198,20 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
               ? 100
               : Math.min(100, Math.round((prog.exp / Math.max(1, expReq)) * 100));
           const allMasteries = getUnitMasteriesForCharacter(selected);
-          const st = getUnitStatsForEvo(selected, previewEvo, prog.selectedMasteries);
+          const st = getUnitStatsForEvo(selected, previewEvo, prog.selectedMasteries, prog.level);
           const tier =
             selected.evolutions[
-              Math.min(MAX_EVOLUTION_LEVEL - 1, Math.max(0, previewEvo - 1))
+              Math.min(MAX_BATTLE_EVOLUTION_LEVEL - 1, Math.max(0, previewEvo - 1))
             ];
           const visualScale = getLevelVisualScale(previewEvo);
           const investChunk = Math.min(unallocatedUnitExp, 60);
 
           const lv2Options = allMasteries.filter((m) => m.unlockLevel === 2);
           const chosenLv2 =
-            lv2Options.find((m) => prog.selectedMasteries.includes(m.id)) ?? lv2Options[0];
+            prog.level >= 2
+              ? lv2Options.find((m) => prog.selectedMasteries.includes(m.id)) ??
+                getActiveMasteriesForUnit(selected, 2, []).find((m) => m.unlockLevel === 2)
+              : undefined;
           const upperMasteries = allMasteries.filter((m) => m.unlockLevel >= 3);
 
           return (
@@ -350,12 +319,21 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
 
                 {/* Scrollable Body: Unit EXP, Lv.1–Lv.5 Scale Preview, Stats & Mastery Tree */}
                 <div className="flex-1 overflow-y-auto p-4 sm:p-5 bg-gradient-to-b from-[#eef2ff] to-[#e0e7ff] text-slate-900 space-y-4">
+                  <div className="sticky top-0 z-20 -mx-1 flex rounded-2xl border-[2.5px] border-[#181026] bg-[#312266] p-1 shadow-[0_3px_0_#181026]">
+                    {(['stats', 'mastery'] as const).map((tab) => (
+                      <button key={tab} type="button" onClick={() => { sound.playClick(); setDetailTab(tab); }} className={`flex-1 rounded-xl px-3 py-2 font-display text-xs font-black uppercase tracking-wide ${detailTab === tab ? 'bg-gradient-to-b from-amber-300 to-orange-500 text-[#181026] shadow-inner' : 'text-purple-100'}`}>
+                        {tab === 'stats' ? 'Stats' : 'Mastery'}
+                      </button>
+                    ))}
+                  </div>
+                  {detailTab === 'stats' && (
+                    <>
                   {/* Individual Unit Level & EXP Progression Bar */}
                   <div className="rounded-2xl bg-white border-[2.5px] border-[#181026] shadow-[0_3px_0_rgba(24,16,38,0.18)] p-3">
                     <div className="flex items-center justify-between gap-2 mb-1.5">
                       <div className="flex items-center gap-2">
                         <span className="font-display font-black text-sm text-[#181026]">
-                          Unit Level {prog.level}/{MAX_EVOLUTION_LEVEL}
+                          Unit Card Level {prog.level}/{MAX_EVOLUTION_LEVEL}
                         </span>
                         <span className="text-[11px] font-bold text-slate-500">
                           ({prog.battlesParticipated} battles fought)
@@ -393,18 +371,21 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
                     </div>
                   </div>
 
-                  {/* Lv.1 -> Lv.5 Evolution & Visual Scale Preview Strip */}
+                  {/* Three available battle evolution forms, separate from permanent card levels 1–5. */}
                   <div>
                     <div className="text-xs font-display font-black uppercase tracking-wide text-[#312e81] mb-2">
                       {APPROVED_MAPPED_SPRITES[selected.id]?.formCount === 1
-                        ? 'Upgrade Tiers Lv.1 – Lv.5 & Battlefield Size Scaling'
-                        : 'Evolution Tiers Lv.1 – Lv.5 & Battlefield Size Scaling'}
+                        ? 'Battle Forms Lv.1 – Lv.3 & Battlefield Size Scaling'
+                        : 'Battle Evolution Lv.1 – Lv.3 & Battlefield Size Scaling'}
                     </div>
-                    <div className="grid grid-cols-5 gap-1.5 sm:gap-2">
-                      {selected.evolutions.map((evoTier) => {
+                    <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
+                      {selected.evolutions.slice(0, MAX_BATTLE_EVOLUTION_LEVEL).map((evoTier) => {
                         const active = previewEvo === evoTier.level;
                         const reached =
-                          Math.max(prog.level, discoveredEvolutions[selected.id] ?? 1) >=
+                          Math.max(
+                            Math.min(MAX_BATTLE_EVOLUTION_LEVEL, prog.level),
+                            Math.min(MAX_BATTLE_EVOLUTION_LEVEL, discoveredEvolutions[selected.id] ?? 1)
+                          ) >=
                           evoTier.level;
                         return (
                           <button
@@ -491,8 +472,18 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
                         ×{selected.baseQuantity}
                       </div>
                     </div>
+                    <div>
+                      <div className="text-[10px] font-extrabold text-slate-500">ABILITY POWER</div>
+                      <div className="font-num font-black text-xs text-slate-800">
+                        {Math.round((st.abilityPowerMult ?? 1) * 100)}%
+                      </div>
+                    </div>
                   </div>
 
+                    </>
+                  )}
+                  {detailTab === 'mastery' && (
+                    <>
                   {/* Unit Mastery Specializations (Lv.2 Choice + Lv.3–Lv.5 Milestones) */}
                   <div className="space-y-2">
                     <div className="text-xs font-display font-black uppercase tracking-wide text-[#312e81]">
@@ -503,19 +494,23 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                       {lv2Options.map((m) => {
                         const isSelected = chosenLv2?.id === m.id;
-                        const unlocked = previewEvo >= 2 || prog.level >= 2;
+                        const unlocked = prog.level >= 2;
                         return (
                           <button
                             key={m.id}
                             type="button"
+                            disabled={!unlocked}
                             onClick={() => {
+                              if (!unlocked) return;
                               sound.playDraftPick();
                               onSelectUnitMastery?.(selected.id, m.id);
                             }}
-                            className={`rounded-2xl border-[2.5px] p-2.5 text-left transition-all cursor-pointer ${
+                            className={`rounded-2xl border-[2.5px] p-2.5 text-left transition-all ${
                               isSelected
                                 ? 'bg-amber-50 border-[#181026] ring-2 ring-amber-400 shadow-[0_3px_0_#181026]'
-                                : 'bg-white border-slate-300 hover:border-[#181026]'
+                                : unlocked
+                                  ? 'bg-white border-slate-300 hover:border-[#181026] cursor-pointer'
+                                  : 'bg-slate-100 border-slate-300 opacity-75 cursor-not-allowed'
                             }`}
                           >
                             <div className="flex items-center justify-between gap-1">
@@ -554,7 +549,7 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
                     {/* Lv.3 Tactical, Lv.4 Special, Lv.5 Ultimate */}
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                       {upperMasteries.map((m) => {
-                        const activeAtPreview = previewEvo >= m.unlockLevel;
+                        const activeAtPreview = Math.max(prog.level, previewEvo) >= m.unlockLevel;
                         return (
                           <div
                             key={m.id}
@@ -580,7 +575,10 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
                       })}
                     </div>
                   </div>
-
+                    </>
+                  )}
+                  {detailTab === 'stats' && (
+                    <>
                   {/* Base & Unlockable Abilities */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
                     <div className="bg-white border-[2.5px] border-[#181026] shadow-[0_3px_0_rgba(24,16,38,0.18)] rounded-2xl p-3">
@@ -601,6 +599,8 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
                       </p>
                     </div>
                   </div>
+                    </>
+                  )}
                 </div>
               </div>
             </div>

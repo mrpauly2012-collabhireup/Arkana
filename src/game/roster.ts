@@ -1857,14 +1857,20 @@ export function getMilestoneMasteryForLevel(
 export function getUnitStatsForEvo(
   def: CharacterDef,
   evoLevel: number,
-  selectedMasteries?: string[]
+  selectedMasteries?: string[],
+  progressionLevel = evoLevel
 ) {
   const clamped = Math.max(1, Math.min(MAX_EVOLUTION_LEVEL, Math.round(evoLevel)));
+  // A mastery can be active from permanent card level OR from a temporary in-match evolution.
+  const clampedProgression = Math.max(
+    clamped,
+    Math.max(1, Math.min(MAX_EVOLUTION_LEVEL, Math.round(progressionLevel)))
+  );
   const tier = def.evolutions[clamped - 1];
   const tuning = getRoleCombatTuning(def);
   const evoArmorBonus = def.baseArmor >= 12 ? (clamped - 1) * 4 : (clamped - 1) * 2;
 
-  const activeMasteries = getActiveMasteriesForUnit(def, clamped, selectedMasteries);
+  const activeMasteries = getActiveMasteriesForUnit(def, clampedProgression, selectedMasteries);
   let masteryHpPct = 0;
   let masteryDmgPct = 0;
   let masteryArmor = 0;
@@ -1872,6 +1878,7 @@ export function getUnitStatsForEvo(
   let masteryMoveSpdPct = 0;
   let masteryCrit = 0;
   let masteryCdrPct = 0;
+  let masteryAbilityPowerPct = 0;
 
   for (const m of activeMasteries) {
     masteryHpPct += m.hpBonusPct ?? 0;
@@ -1881,6 +1888,7 @@ export function getUnitStatsForEvo(
     masteryMoveSpdPct += m.moveSpdBonusPct ?? 0;
     masteryCrit += m.critBonus ?? 0;
     masteryCdrPct += m.cooldownReductionPct ?? 0;
+    masteryAbilityPowerPct += m.abilityPowerPct ?? 0;
   }
 
   const cdrMult = Math.max(0.55, 1 - masteryCdrPct / 100);
@@ -1895,6 +1903,7 @@ export function getUnitStatsForEvo(
     moveSpeed: Math.round(def.moveSpeed * (1 + masteryMoveSpdPct / 100)),
     critChance: Math.min(0.65, tuning.critChance + (clamped - 1) * 0.025 + masteryCrit),
     abilityCooldown: Number((def.abilityCooldown * tuning.cooldownScale * cdrMult).toFixed(2)),
+    abilityPowerMult: 1 + masteryAbilityPowerPct / 100,
     scale: tier.scaleMult,
     title: tier.title,
     activeMasteries,

@@ -8,7 +8,9 @@ import {
 import {
   ArmyState,
   CharacterDef,
+  MAX_BATTLE_EVOLUTION_LEVEL,
   MAX_EVOLUTION_LEVEL,
+  UnitProgressionState,
   RareCampaignCardId,
   RareSpecialKind,
   RewardCard,
@@ -31,6 +33,8 @@ export interface RewardOfferOptions {
   allowRecovery?: boolean;
   /** Maximum active squads allowed in formation */
   maxActiveSquads?: number;
+  /** Optional mode-specific evolution ceiling; omitted to preserve the global five-level progression. */
+  maxEvolutionLevel?: number;
 }
 
 /**
@@ -40,8 +44,14 @@ export const UPGRADE_CARD_APPEARANCE_CHANCE = 0.42;
 export const MAX_UPGRADE_CARDS_PER_LINEUP = 1;
 export const X2_REWARD_APPEARANCE_CHANCE = 0.22;
 export const RARE_SPECIAL_APPEARANCE_CHANCE = 0;
+export const RANDOM_PICK_APPEARANCE_CHANCE = 0.22;
 export const RESERVE_RECRUIT_APPEARANCE_CHANCE = 0;
 export const DEFAULT_MAX_ACTIVE_SQUADS = 6;
+
+/** Resolve a mode-specific evolution ceiling without changing the global roster progression. */
+function resolveEvolutionCap(requested?: number): number {
+  return Math.max(1, Math.min(MAX_EVOLUTION_LEVEL, Math.floor(requested ?? MAX_EVOLUTION_LEVEL)));
+}
 
 /**
  * Configurable X2 Reward Card behaviour: strictly doubles the target squad's exact unit count
@@ -57,6 +67,7 @@ const APPROVED_REWARD_TYPES: ReadonlySet<RewardType> = new Set([
   'reinforce',
   'double_squad',
   'evolve',
+  'random_pick',
 ]);
 
 /** Canonical display order so reward cards always appear in a logical, predictable sequence */
@@ -66,6 +77,7 @@ export const REWARD_CATEGORY_ORDER: Record<RewardType, number> = {
   evolve: 2,
   double_squad: 3,
   rare_special: 4,
+  random_pick: 5,
 };
 
 const AI_NAMES = [
@@ -134,6 +146,41 @@ export function addDraftedCharacter(
   const squads = [...army.squads, createSquadFromDef(def, startUnlocked)];
   // Zero faction synergies or hidden squad combination bonuses
   return { ...army, squads, activeSynergyIds: [] };
+}
+
+/**
+ * Applies persistent player unit-card progression to a deployed army.
+ * Card levels 1–3 set the minimum starting battle evolution; card levels 4–5
+ * keep the battle form at Level 3 and activate their additional mastery milestones.
+ */
+export function applyPersistentUnitProgression(
+  army: ArmyState,
+  unitProgression?: Record<string, UnitProgressionState>
+): ArmyState {
+  return {
+    ...army,
+    squads: army.squads.map((sq) => {
+      const saved = unitProgression?.[sq.characterId];
+      const progressionLevel = Math.max(
+        1,
+        Math.min(MAX_EVOLUTION_LEVEL, Math.floor(saved?.level ?? 1))
+      );
+      const startingBattleEvolution = Math.min(MAX_BATTLE_EVOLUTION_LEVEL, progressionLevel);
+      return {
+        ...sq,
+        progressionLevel,
+        unitLevels: sq.unitLevels.map((level) =>
+          Math.min(MAX_BATTLE_EVOLUTION_LEVEL, Math.max(level, startingBattleEvolution))
+        ),
+        abilityUnlocked: sq.abilityUnlocked || startingBattleEvolution >= 2,
+        abilityRank: Math.min(3, Math.max(sq.abilityRank ?? 1, startingBattleEvolution)),
+        masteryIds:
+          saved?.selectedMasteries.length
+            ? [...saved.selectedMasteries]
+            : [...(sq.masteryIds ?? [])],
+      };
+    }),
+  };
 }
 
 /**
@@ -410,6 +457,9 @@ function chooseBestAiDraftCard(offer: CharacterDef[], alreadyPicked: string[]): 
  * and across sequential post-battle sets are never duplicated.
  */
 export function getRewardCardSignature(card: RewardCard): string {
+  if (card.type === 'random_pick') {
+    return card.randomizedReward ? getRewardCardSignature(card.randomizedReward) : card.id;
+  }
   if (card.type === 'rare_special') {
     return `${card.type}:${card.title}:${card.bonusKind ?? ''}:${card.characterId ?? ''}`;
   }
@@ -443,9 +493,17 @@ export function sortRewardCards(cards: RewardCard[], army: ArmyState): RewardCar
 export function isRewardCardValidForArmy(
   army: ArmyState,
   card: RewardCard,
-  _maxActiveSquads = DEFAULT_MAX_ACTIVE_SQUADS
+  _maxActiveSquads = DEFAULT_MAX_ACTIVE_SQUADS,
+  maxEvolutionLevel: number = MAX_EVOLUTION_LEVEL
 ): boolean {
   if (!APPROVED_REWARD_TYPES.has(card.type)) return false;
+  if (card.type === 'random_pick') {
+    return Boolean(
+      card.randomizedReward &&
+      card.randomizedReward.type !== 'random_pick' &&
+      isRewardCardValidForArmy(army, card.randomizedReward, _maxActiveSquads, maxEvolutionLevel)
+    );
+  }
   if (!card.characterId) return false;
   const sq = army.squads.find((s) => s.characterId === card.characterId);
   const def = CHARACTER_MAP[card.characterId];
@@ -463,15 +521,15 @@ export function isRewardCardValidForArmy(
   }
   if (card.type === 'evolve') {
     const minEvo = Math.min(...sq.unitLevels);
-    return minEvo < MAX_EVOLUTION_LEVEL;
+    return minEvo < resolveEvolutionCap(maxEvolutionLevel);
   }
 
   return false;
 }
 
 /**
- * Generates 3 strictly valid, unique reward cards spanning deployed squads AND eligible
- * owned/reserve collection units, with rebalanced frequencies and anti-repeat protection.
+ * Generates the four approved reward choices: three valid squad rewards plus Random Pick.
+ * Random Pick is always the fourth visible choice and resolves to one hidden valid reward.
  */
 export function generateRewardOffer(
   army: ArmyState,
@@ -514,6 +572,7 @@ function buildValidRewardCandidates(
 ): RewardCard[] {
   const candidates: RewardCard[] = [];
   const maxActiveSquads = options?.maxActiveSquads ?? DEFAULT_MAX_ACTIVE_SQUADS;
+  const maxEvolutionLevel = resolveEvolutionCap(options?.maxEvolutionLevel);
   const shuffledSquads = [...army.squads].sort(() => Math.random() - 0.5);
 
   for (const sq of shuffledSquads) {
@@ -579,13 +638,13 @@ function buildValidRewardCandidates(
       });
     }
 
-    // 3. EVOLVE (evolve all current units by +1 up to Lv.5; clearly displays Lv.X → Lv.Y & unlocked Mastery!)
-    if (minEvo < MAX_EVOLUTION_LEVEL) {
-      const fromEvo = maxEvo < MAX_EVOLUTION_LEVEL ? maxEvo : minEvo;
-      const nextPreview = Math.min(MAX_EVOLUTION_LEVEL, fromEvo + 1);
+    // 3. EVOLVE (evolve eligible units by +1 up to this mode's evolution cap; clearly displays Lv.X → Lv.Y & unlocked Mastery!)
+    if (minEvo < maxEvolutionLevel) {
+      const fromEvo = maxEvo < maxEvolutionLevel ? maxEvo : minEvo;
+      const nextPreview = Math.min(maxEvolutionLevel, fromEvo + 1);
       const nextTierTitle = def.evolutions[nextPreview - 1].title;
       const milestone = getMilestoneMasteryForLevel(def, nextPreview, sq.masteryIds);
-      const affectedCount = sq.unitLevels.filter((lv) => lv < MAX_EVOLUTION_LEVEL).length;
+      const affectedCount = sq.unitLevels.filter((lv) => lv < maxEvolutionLevel).length;
       const effect: RewardEffect = {
         type: 'evolve',
         characterId: def.id,
@@ -622,7 +681,7 @@ function buildValidRewardCandidates(
 
   }
 
-  return candidates.filter((c) => isRewardCardValidForArmy(army, c, maxActiveSquads));
+  return candidates.filter((c) => isRewardCardValidForArmy(army, c, maxActiveSquads, maxEvolutionLevel));
 }
 
 function generateSingleRewardSet(
@@ -664,7 +723,7 @@ function generateSingleRewardSet(
 
   const tryAdd = (cand: RewardCard | undefined, allowSameChar = false): boolean => {
     if (!cand || chosen.length >= 3) return false;
-    if (!isRewardCardValidForArmy(army, cand, maxActiveSquads)) return false;
+    if (!isRewardCardValidForArmy(army, cand, maxActiveSquads, options?.maxEvolutionLevel)) return false;
     const sig = getRewardCardSignature(cand);
     if (chosenSigs.has(sig)) return false;
     if (cand.type === 'evolve' && countOfType('evolve') >= MAX_UPGRADE_CARDS_PER_LINEUP) return false;
@@ -718,11 +777,38 @@ function generateSingleRewardSet(
     for (const cand of pickFreshFirst(allCandidates)) {
       if (chosen.length >= 3) break;
       const sig = getRewardCardSignature(cand);
-      if (!chosenSigs.has(sig) && isRewardCardValidForArmy(army, cand, maxActiveSquads)) {
+      if (!chosenSigs.has(sig) && isRewardCardValidForArmy(army, cand, maxActiveSquads, options?.maxEvolutionLevel)) {
         chosen.push(cand);
         chosenSigs.add(sig);
       }
     }
+  }
+
+  // Random Pick is always the fourth approved choice, never a replacement for a core card.
+  // Its hidden payload is selected from the remaining valid rewards where possible.
+  if (chosen.length > 0) {
+    const freshPool = allCandidates.filter((candidate) =>
+      !excludeSignatures?.has(getRewardCardSignature(candidate))
+    );
+    const unseenPool = (freshPool.length > 0 ? freshPool : allCandidates).filter((candidate) =>
+      !chosen.some((visible) => getRewardCardSignature(visible) === getRewardCardSignature(candidate))
+    );
+    const randomPool = unseenPool.length > 0 ? unseenPool : freshPool.length > 0 ? freshPool : allCandidates;
+    const randomizedReward = randomPool[Math.floor(Math.random() * randomPool.length)];
+    const randomCard: RewardCard = {
+      id: `random_pick_${setIdx}_${Math.random().toString(36).slice(2, 8)}`,
+      type: 'random_pick',
+      categoryLabel: 'Random Reward',
+      affectedName: 'Mystery Reward',
+      title: 'Random Pick',
+      subtitle: 'Mystery Reward',
+      description: 'Receive one random eligible reward from your current army’s full reward pool.',
+      rarity: 'epic',
+      beforeText: '?',
+      afterText: '?',
+      randomizedReward,
+    };
+    chosen.push(randomCard);
   }
 
   return sortRewardCards(chosen, army);
@@ -730,9 +816,10 @@ function generateSingleRewardSet(
 
 function syncSquadMasteriesForLevel(sq: SquadState, def: CharacterDef, extraMasteryId?: string): void {
   const topEvo = Math.min(MAX_EVOLUTION_LEVEL, Math.max(1, ...sq.unitLevels));
+  const masteryLevel = Math.max(topEvo, sq.progressionLevel ?? 1);
   const current = new Set(sq.masteryIds ?? []);
   if (extraMasteryId) current.add(extraMasteryId);
-  const resolved = getActiveMasteriesForUnit(def, topEvo, Array.from(current)).map((m) => m.id);
+  const resolved = getActiveMasteriesForUnit(def, masteryLevel, Array.from(current)).map((m) => m.id);
   sq.masteryIds = Array.from(new Set(resolved));
   if (topEvo >= 2) {
     sq.abilityUnlocked = true;
@@ -747,8 +834,15 @@ function syncSquadMasteriesForLevel(sq: SquadState, def: CharacterDef, extraMast
 export function applyRewardToArmy(
   army: ArmyState,
   card: RewardCard,
-  overrideTargetCharacterId?: string
+  overrideTargetCharacterId?: string,
+  maxEvolutionLevel: number = MAX_EVOLUTION_LEVEL
 ): ArmyState {
+  const evolutionCap = resolveEvolutionCap(maxEvolutionLevel);
+  if (card.type === 'random_pick') {
+    return card.randomizedReward
+      ? applyRewardToArmy(army, card.randomizedReward, overrideTargetCharacterId, maxEvolutionLevel)
+      : army;
+  }
   const next: ArmyState = {
     ...army,
     rosterIds: army.rosterIds ? [...army.rosterIds] : undefined,
@@ -804,7 +898,7 @@ export function applyRewardToArmy(
     const sq = next.squads.find((s) => s.characterId === targetCharId);
     const def = CHARACTER_MAP[targetCharId];
     if (sq && def) {
-      sq.unitLevels = sq.unitLevels.map((lv) => Math.min(MAX_EVOLUTION_LEVEL, lv + 1));
+      sq.unitLevels = sq.unitLevels.map((lv) => Math.min(evolutionCap, lv + 1));
       syncSquadMasteriesForLevel(sq, def, eff?.masteryId);
     }
   } else if (card.type === 'rare_special') {
@@ -826,7 +920,7 @@ export function applyRewardToArmy(
         const def = CHARACTER_MAP[sq.characterId];
         for (let n = 0; n < picksPerSquad; n++) {
           let lowestIdx = -1;
-          let lowestLv: number = MAX_EVOLUTION_LEVEL;
+          let lowestLv: number = evolutionCap;
           sq.unitLevels.forEach((lv, idx) => {
             if (lv < lowestLv) {
               lowestLv = lv;
@@ -834,7 +928,7 @@ export function applyRewardToArmy(
             }
           });
           if (lowestIdx >= 0) {
-            sq.unitLevels[lowestIdx] = Math.min(MAX_EVOLUTION_LEVEL, sq.unitLevels[lowestIdx] + 1);
+            sq.unitLevels[lowestIdx] = Math.min(evolutionCap, sq.unitLevels[lowestIdx] + 1);
           }
         }
         if (def) syncSquadMasteriesForLevel(sq, def);
@@ -843,7 +937,7 @@ export function applyRewardToArmy(
       const sq = next.squads.find((s) => s.characterId === targetCharId);
       const def = CHARACTER_MAP[targetCharId];
       if (sq && def && sq.unitLevels.length < def.maxQuantity) {
-        const vetLevel = Math.max(2, Math.min(MAX_EVOLUTION_LEVEL, amt || 2));
+        const vetLevel = Math.max(2, Math.min(evolutionCap, amt || 2));
         sq.unitLevels.push(vetLevel);
         syncSquadMasteriesForLevel(sq, def);
       }
@@ -869,7 +963,9 @@ export function previewRewardOutcome(
   targetTopLevelAfter: number;
   shieldDelta: number;
 } {
-  const targetId = overrideTargetCharacterId ?? card.effect?.characterId ?? card.characterId;
+  const targetId = card.type === 'random_pick'
+    ? card.randomizedReward?.effect?.characterId ?? card.randomizedReward?.characterId
+    : overrideTargetCharacterId ?? card.effect?.characterId ?? card.characterId;
   const beforeSq = targetId ? army.squads.find((s) => s.characterId === targetId) : undefined;
   const nextArmy = applyRewardToArmy(army, card, overrideTargetCharacterId);
   const afterSq = targetId ? nextArmy.squads.find((s) => s.characterId === targetId) : undefined;
@@ -910,12 +1006,14 @@ export function pickNextAiRewardCard(
   stepIdx: number,
   usedSigs: Set<string>,
   storySmartness?: number,
-  recentRewardTypes?: RewardType[]
+  recentRewardTypes?: RewardType[],
+  maxEvolutionLevel: number = MAX_EVOLUTION_LEVEL
 ): { updatedArmy: ArmyState; pickedCard: RewardCard } | null {
   const options = generateRewardOffer(aiArmy, round, stepIdx, usedSigs, {
     allowReserveRecruit: false,
     maxActiveSquads: DEFAULT_MAX_ACTIVE_SQUADS,
     recentRewardTypes,
+    maxEvolutionLevel,
   });
   if (options.length === 0) return null;
   options.forEach((c) => usedSigs.add(getRewardCardSignature(c)));
@@ -949,7 +1047,7 @@ export function pickNextAiRewardCard(
   }
 
   return {
-    updatedArmy: applyRewardToArmy(aiArmy, chosen),
+    updatedArmy: applyRewardToArmy(aiArmy, chosen, undefined, maxEvolutionLevel),
     pickedCard: chosen,
   };
 }

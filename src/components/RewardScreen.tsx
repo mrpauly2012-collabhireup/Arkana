@@ -1,6 +1,6 @@
 import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { motion } from 'motion/react';
-import { Check, Crown, Eye, EyeOff } from 'lucide-react';
+import { Check, CircleHelp, Crown, Eye, EyeOff } from 'lucide-react';
 import { computeArenaTransform } from '../game/arenaRenderer';
 import { sortRewardCards } from '../game/matchManager';
 import { sound } from '../game/sound';
@@ -45,6 +45,20 @@ interface ReferenceCardStyle {
  * Consistent card height, sawtooth banner baseline, typography, and zero unauthorised rarity badges or ability cards.
  */
 function getApprovedCardStyle(card: RewardCard): ReferenceCardStyle {
+  if (card.type === 'random_pick') {
+    return {
+      borderClass: 'border-[#6b3aa8]',
+      outerShadow: 'shadow-[0_5px_0_#44216f,0_10px_20px_rgba(168,85,247,0.38)]',
+      bodyBg: 'bg-gradient-to-b from-[#f3e8ff] via-[#c4a1ff] to-[#8b5cf6]',
+      radialGlow: 'rgba(255, 255, 255, 0.85)',
+      sawtoothStroke: '#6b3aa8',
+      bannerBg: 'bg-gradient-to-b from-[#facc15] via-[#f59e0b] to-[#d97706]',
+      bannerFillHex: '#facc15',
+      subtitleClass: 'text-[#4a2400]',
+      hasSparkles: true,
+    };
+  }
+
   if (card.type === 'double_squad') {
     return {
       borderClass: 'border-[#4a76b0]',
@@ -319,7 +333,9 @@ export const RewardScreen: React.FC<RewardOverlayProps> = ({
                   ? null
                   : card.type === 'evolve'
                     ? `Lv.${evolveFromLv} → Lv.${evolveToLv}`
-                    : card.subtitle;
+                    : card.type === 'random_pick'
+                      ? 'MYSTERY REWARD'
+                      : card.subtitle;
 
               return (
                 <motion.button
@@ -374,7 +390,16 @@ export const RewardScreen: React.FC<RewardOverlayProps> = ({
                   {/* CENTER ARTWORK SHOWCASE (Uniform height, clear, unobstructed across all reward types) */}
                   <div className="relative z-10 flex-1 w-full px-1.5 pt-2 pb-2 flex flex-col items-center justify-center min-h-0">
                     <div className="relative w-full h-full flex items-center justify-center transition-transform duration-150 group-hover:scale-105">
-                      {card.type === 'double_squad' ? (
+                      {card.type === 'random_pick' ? (
+                        <div className="relative flex h-full w-full flex-col items-center justify-center gap-2">
+                          <span className="absolute left-3 top-2 text-amber-300"><CartoonSparkle className="h-5 w-5" /></span>
+                          <span className="absolute right-3 bottom-2 text-white"><CartoonSparkle className="h-6 w-6" /></span>
+                          <div className="flex h-20 w-20 items-center justify-center rounded-[24px] border-[4px] border-[#181026] bg-gradient-to-b from-amber-200 via-yellow-400 to-orange-500 shadow-[0_6px_0_#181026]">
+                            <CircleHelp className="h-14 w-14 stroke-[3.5] text-purple-950" />
+                          </div>
+                          <span className="rounded-full border-2 border-[#181026] bg-purple-950 px-3 py-1 font-display text-[10px] font-black uppercase tracking-widest text-white">Mystery</span>
+                        </div>
+                      ) : card.type === 'double_squad' ? (
                         <div className="relative flex items-center justify-center w-full">
                           <CartoonSparkle className="w-5 h-5 sm:w-7 sm:h-7 absolute top-0.5 right-1.5 opacity-95 drop-shadow-[0_1px_2px_rgba(37,99,235,0.35)]" />
                           <CartoonSparkle className="w-3.5 h-3.5 sm:w-4 sm:h-4 absolute bottom-1 left-2 opacity-90" />

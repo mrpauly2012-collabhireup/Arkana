@@ -852,7 +852,7 @@ export function selectUnitMastery(
   const existing = getUnitProgression(prev, characterId);
   const all = getUnitMasteriesForCharacter(def);
   const target = all.find((m) => m.id === masteryId);
-  if (!target || (target.unlockLevel > 2 && existing.level < target.unlockLevel)) return prev;
+  if (!target || existing.level < target.unlockLevel) return prev;
 
   // Replace any other mastery at the same unlockLevel (e.g. Lv.2 Offensive vs Defensive choice)
   const sameTierIds = new Set(all.filter((m) => m.unlockLevel === target.unlockLevel).map((m) => m.id));

@@ -1,11 +1,16 @@
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { WifiOff } from 'lucide-react';
 import { HomeScreen } from './components/HomeScreen';
+import { LoadingScreen } from './components/LoadingScreen';
 import { ARENA_MODE_MAP, ARENA_MUTATOR_MAP } from './game/arenaMode';
 import {
+  addDraftedCharacter,
+  applyPersistentUnitProgression,
   createEmptyArmy,
+  createSquadFromDef,
   randomAiName,
 } from './game/matchManager';
+import { CHARACTER_MAP } from './game/roster';
 import { useOfflineManager } from './game/offlineManager';
 import { preloadCharacterSprites } from './game/characterSprites';
 import { sound } from './game/sound';
@@ -37,6 +42,7 @@ import {
   RareCampaignCardId,
   StoryBattleNode,
   UnitExpGainSummary,
+  MAX_BATTLE_EVOLUTION_LEVEL,
 } from './game/types';
 
 const ArenaHubScreen = lazy(() =>
@@ -66,14 +72,14 @@ const RosterSelectScreen = lazy(() =>
 const StoryMapScreen = lazy(() =>
   import('./components/StoryMapScreen').then((m) => ({ default: m.StoryMapScreen }))
 );
-
-const ScreenLoadingFallback = () => (
-  <div className="h-full w-full bg-gradient-to-b from-sky-500 via-sky-400 to-sky-200 flex items-center justify-center">
-    <div className="rounded-2xl bg-[#251754]/90 border-[2.5px] border-[#181026] px-5 py-3 text-white font-display font-bold text-base shadow-[0_4px_0_#181026]">
-      Loading...
-    </div>
-  </div>
+const ArenaModesScreen = lazy(() =>
+  import('./components/ArenaModesScreen').then((m) => ({ default: m.ArenaModesScreen }))
 );
+const CommanderProfileScreen = lazy(() =>
+  import('./components/CommanderProfileScreen').then((m) => ({ default: m.CommanderProfileScreen }))
+);
+
+const ScreenLoadingFallback = () => <LoadingScreen />;
 
 export default function App() {
   const [progress, setProgress] = useState<PlayerProgress>(() => loadProgress());
@@ -209,14 +215,38 @@ export default function App() {
   };
 
   /**
-   * Player locked in their 4-unit team roster (NOT deployed yet!).
-   * Advances to DraftScreen for Steps 2-7: Starting Formation (3 picks + visible AI picks)
-   * -> Teams Confirmed -> First Reward Phase (3 picks) -> Ready for Round 1.
+   * Story Mode uses the same Round 1 setup as Play Battle once the player has chosen
+   * their own four units: deploy the complete team and the stage's complete enemy roster,
+   * then enter the shared BattleScreen without extra formation or pre-battle reward picks.
    */
   const handleConfirmRoster = (rosterIds: string[]) => {
     const cleanRoster = rosterIds.slice(0, 4);
     setPlayerRosterIds(cleanRoster);
-    setPlayerArmy(createEmptyArmy('player', progress.playerName, cleanRoster));
+
+    const selectedPlayerArmy = applyPersistentUnitProgression(
+      cleanRoster.reduce(
+        (army, characterId) =>
+          addDraftedCharacter(army, characterId, progress.story.unlockedAbilities),
+        createEmptyArmy('player', progress.playerName, cleanRoster)
+      ),
+      progress.unitProgression
+    );
+
+    const enemyStartEvo = Math.max(
+      1,
+      Math.min(MAX_BATTLE_EVOLUTION_LEVEL, Math.floor(activeStoryBattle?.enemyStartEvo ?? 1))
+    );
+    const selectedAiArmy: ArmyState = {
+      ...aiArmy,
+      rosterIds: [...aiRosterIds],
+      squads: aiRosterIds.flatMap((characterId) => {
+        const def = CHARACTER_MAP[characterId];
+        return def ? [createSquadFromDef(def, false, enemyStartEvo)] : [];
+      }),
+    };
+
+    setPlayerArmy(selectedPlayerArmy);
+    setAiArmy(selectedAiArmy);
 
     const mergedDiscovered = Array.from(new Set([...progress.discoveredUnits, ...cleanRoster]));
     if (mergedDiscovered.length !== progress.discoveredUnits.length) {
@@ -226,7 +256,7 @@ export default function App() {
       });
     }
 
-    setScreen('draft');
+    setScreen('battle');
   };
 
   const mergeUnitExpSummaries = (
@@ -281,14 +311,7 @@ export default function App() {
    * newly discovered units/evolutions, and launches Round 1 combat!
    */
   const handleCompletePreBattle = (finalPlayerArmy: ArmyState, finalAiArmy: ArmyState) => {
-    const seededPlayerArmy: ArmyState = {
-      ...finalPlayerArmy,
-      squads: finalPlayerArmy.squads.map((sq) => {
-        const savedMasteries = progress.unitProgression?.[sq.characterId]?.selectedMasteries ?? [];
-        const merged = Array.from(new Set([...(sq.masteryIds ?? []), ...savedMasteries]));
-        return { ...sq, masteryIds: merged };
-      }),
-    };
+    const seededPlayerArmy = applyPersistentUnitProgression(finalPlayerArmy, progress.unitProgression);
     setPlayerArmy(seededPlayerArmy);
     setAiArmy(finalAiArmy);
 
@@ -319,7 +342,6 @@ export default function App() {
     setPlayerLives(nextPlayerLives);
     setAiLives(nextAiLives);
 
-    setPlayerArmy(updatedPlayerArmy);
     setAiArmy(updatedAiArmy);
 
     const expAward = awardUnitBattleExp(
@@ -332,9 +354,14 @@ export default function App() {
       setMatchUnitExpGains((prev) => mergeUnitExpSummaries(prev, expAward.summaries));
     }
 
+    const progressedPlayerArmy = applyPersistentUnitProgression(
+      updatedPlayerArmy,
+      expAward.next.unitProgression
+    );
+    setPlayerArmy(progressedPlayerArmy);
     const mergedEvos = mergeEvolutionDiscoveries(
       expAward.next.discoveredEvolutions,
-      updatedPlayerArmy
+      progressedPlayerArmy
     );
     handleUpdateProgress({ ...expAward.next, discoveredEvolutions: mergedEvos });
 
@@ -360,6 +387,11 @@ export default function App() {
       matchUnitExpGains,
       finalExpAward.summaries
     );
+    const finalProgressedPlayerArmy = applyPersistentUnitProgression(
+      playerArmy,
+      finalExpAward.next.unitProgression
+    );
+    setPlayerArmy(finalProgressedPlayerArmy);
     setMatchUnitExpGains(totalMatchUnitExpGains);
 
     if (activeStoryBattle) {
@@ -370,7 +402,7 @@ export default function App() {
         region,
         won,
         round,
-        playerArmy
+        finalProgressedPlayerArmy
       );
       setProgress(awarded.next);
       const nextNode = won
@@ -399,7 +431,7 @@ export default function App() {
         },
       });
     } else {
-      const awarded = awardMatchProgress(finalExpAward.next, won, round, playerArmy);
+      const awarded = awardMatchProgress(finalExpAward.next, won, round, finalProgressedPlayerArmy);
       setProgress(awarded.next);
       setMatchSummary({
         won,
@@ -479,7 +511,8 @@ export default function App() {
           offline={offline}
           onPlayBattle={startNewMatch}
           onOpenStoryMode={() => setScreen('story_map')}
-          onOpenArena={() => setScreen('arena_hub')}
+          onOpenArena={() => setScreen('arena_modes')}
+          onOpenCommanderProfile={() => setScreen('commander_profile')}
           onOpenCollection={() => setScreen('collection')}
           onOpenSettings={() => setSettingsOpen(true)}
         />
@@ -487,13 +520,24 @@ export default function App() {
 
       {screen !== 'home' && (
         <Suspense fallback={<ScreenLoadingFallback />}>
+          {screen === 'arena_modes' && (
+            <ArenaModesScreen
+              onBack={() => setScreen('home')}
+              onArenaClash={startNewMatch}
+              onHordeMode={() => handleSelectArenaMode('endless_survival', [])}
+              onBossRush={() => handleSelectArenaMode('boss_rush', [])}
+              onRandomDraft={startNewMatch}
+              onOpenMoreChallenges={() => setScreen('arena_hub')}
+            />
+          )}
+
           {screen === 'arena_hub' && (
             <ArenaHubScreen
               progress={progress}
               selectedMutators={arenaCustomMutators}
               onToggleMutator={handleToggleArenaMutator}
               onSelectMode={handleSelectArenaMode}
-              onBack={() => setScreen('home')}
+              onBack={() => setScreen('arena_modes')}
             />
           )}
 
@@ -563,6 +607,7 @@ export default function App() {
               unlockedAbilities={progress.story.unlockedAbilities}
               unlockedRareCards={progress.story.unlockedRareCards}
               eligibleOwnedUnitIds={progress.discoveredUnits}
+              unitProgression={progress.unitProgression}
               onCompletePreBattle={handleCompletePreBattle}
               onCancelToHome={() => setScreen(activeStoryBattle ? 'story_map' : 'home')}
             />
@@ -583,9 +628,19 @@ export default function App() {
               soundEnabled={progress.settings.soundEnabled}
               showDamageNumbers={progress.settings.showDamageNumbers}
               onToggleSound={toggleSound}
+              onOpenSettings={() => setSettingsOpen(true)}
               onCompleteRewardsAfterBattle={handleCompleteRewardsAfterBattle}
               onMatchEnded={handleMatchEnded}
-              onExitToHome={() => setScreen(activeStoryBattle ? 'story_map' : 'home')}
+              onExitToHome={() => setScreen(activeStoryBattle ? 'story_map' : 'arena_modes')}
+            />
+          )}
+
+          {screen === 'commander_profile' && (
+            <CommanderProfileScreen
+              progress={progress}
+              onBack={() => setScreen('home')}
+              onUpdateProgress={handleUpdateProgress}
+              onEquipCosmetic={handleEquipCosmetic}
             />
           )}
 

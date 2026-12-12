@@ -11,6 +11,10 @@ import {
   Hourglass,
   Pause,
   Play,
+  BookOpen,
+  RotateCcw,
+  Settings,
+  X,
   Shield,
   Skull,
   Sparkles,
@@ -51,6 +55,7 @@ import {
   RareCampaignCardId,
   RewardCard,
   StoryBattleNode,
+  MAX_BATTLE_EVOLUTION_LEVEL,
 } from '../game/types';
 import { ArmyOverviewModal } from './ArmyOverviewModal';
 import { ArmyRosterBar } from './ArmyRosterBar';
@@ -72,6 +77,7 @@ interface BattleScreenProps {
   soundEnabled: boolean;
   showDamageNumbers: boolean;
   onToggleSound: () => void;
+  onOpenSettings: () => void;
   onCompleteRewardsAfterBattle: (
     stats: BattleStats,
     updatedPlayerArmy: ArmyState,
@@ -105,6 +111,7 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
   soundEnabled,
   showDamageNumbers,
   onToggleSound,
+  onOpenSettings,
   onCompleteRewardsAfterBattle,
   onMatchEnded,
   onExitToHome,
@@ -124,7 +131,11 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
   const shakeControlsRef = useRef(shakeControls);
   shakeControlsRef.current = shakeControls;
   const [paused, setPaused] = useState(false);
-  const [speed, setSpeed] = useState<1 | 2 | 3>(initialSpeed);
+  const [restartToken, setRestartToken] = useState(0);
+  const [restartConfirmOpen, setRestartConfirmOpen] = useState(false);
+  const [quitConfirmOpen, setQuitConfirmOpen] = useState(false);
+  // Start main-mode battles at 2× so normal rounds do not drag; the player can still select 1× or 3×.
+  const [speed, setSpeed] = useState<1 | 2 | 3>(initialSpeed === 1 ? 2 : initialSpeed);
   const [aliveCounts, setAliveCounts] = useState({ player: 0, ai: 0 });
   const [momentum, setMomentum] = useState<BattleMomentumSnapshot>({
     elapsedSec: 0,
@@ -256,7 +267,7 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
       bossModifier: storyBattle?.bossModifier,
       bossEntity: storyBattle?.bossEntity,
       challenge: storyBattle?.challenge,
-      disableSynergies: Boolean(storyBattle),
+      fastMatchPacing: true,
     });
     engineRef.current = engine;
     stageRef.current = null;
@@ -350,7 +361,7 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
       clearTimeout(t3);
       clearTimeout(t4);
     };
-  }, [round, playerArmy, aiArmy, storyBattle]);
+  }, [round, playerArmy, aiArmy, storyBattle, restartToken]);
 
   // Main 60fps simulation & HTML5 Canvas render loop (handles both live battle and live army-growth stage)
   useEffect(() => {
@@ -396,7 +407,7 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
       const parent = canvas.parentElement;
       const w = parent ? parent.clientWidth : window.innerWidth;
       const h = parent ? parent.clientHeight : window.innerHeight;
-      const biomeTheme: ArenaBiomeTheme = storyBattleRef.current?.regionId ?? 'kingdoms_realm';
+      const biomeTheme: ArenaBiomeTheme = storyBattleRef.current?.regionId ?? 'colosseum';
 
       // Post-battle live dual-army staging, visible reward animations & Pre-Round Preview
       const stage = stageRef.current;
@@ -497,12 +508,14 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
 
             const used = new Set<string>();
             const isStory = Boolean(storyBattleRef.current);
+            const maxRewardEvolutionLevel = MAX_BATTLE_EVOLUTION_LEVEL;
             const firstSet = generateRewardOffer(currentArmy, roundRef.current, 0, used, {
               unlockedRareCards: isStory ? unlockedRareCardsRef.current : undefined,
               eligibleOwnedUnitIds: eligibleOwnedUnitIdsRef.current,
               recentRewardTypes: recentRewardTypesRef.current,
               allowReserveRecruit: false,
               maxActiveSquads: 6,
+              maxEvolutionLevel: maxRewardEvolutionLevel,
             });
             firstSet.forEach((c) => used.add(getRewardCardSignature(c)));
             recentRewardTypesRef.current = firstSet.map((c) => c.type);
@@ -626,7 +639,8 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
             affectedName: CHARACTER_MAP[resolvedTargetId]?.name ?? card.affectedName,
           }
         : card;
-    const updatedArmy = applyRewardToArmy(workingArmy, card, targetCharacterId);
+    const maxRewardEvolutionLevel = MAX_BATTLE_EVOLUTION_LEVEL;
+    const updatedArmy = applyRewardToArmy(workingArmy, card, targetCharacterId, maxRewardEvolutionLevel);
     setWorkingArmy(updatedArmy);
     workingArmyRef.current = updatedArmy;
     setPlayerRoundPicks((prev) => [...prev, resolvedCard]);
@@ -638,7 +652,8 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
       currentStep - 1,
       aiUsedSignaturesRef.current,
       storyBattleRef.current?.enemyAiSmartness,
-      aiRecentRewardTypesRef.current
+      aiRecentRewardTypesRef.current,
+      maxRewardEvolutionLevel
     );
     const updatedAi = aiPick ? aiPick.updatedArmy : workingAiArmyRef.current;
     if (aiPick) {
@@ -683,6 +698,7 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
               recentRewardTypes: recentRewardTypesRef.current,
               allowReserveRecruit: false,
               maxActiveSquads: 6,
+              maxEvolutionLevel: maxRewardEvolutionLevel,
             }
           );
           freshSet.forEach((c) => usedSignaturesRef.current.add(getRewardCardSignature(c)));
@@ -859,14 +875,14 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
 
         {/* Glossy Blue Player 5-Hearts (left), Live Battle Momentum + Timer (center), Red Opponent 5-Hearts (right) */}
         <div className="w-full flex items-center justify-between gap-2 px-2.5 mt-1">
-          <div className="flex items-center gap-0.5 sm:gap-1 bg-slate-950/45 backdrop-blur-[1px] px-2 py-0.5 rounded-full border border-sky-300/40 shrink-0">
+          <div className="flex items-center gap-0.5 sm:gap-1 bg-gradient-to-b from-slate-950/75 to-indigo-950/85 backdrop-blur-[1px] px-2 py-0.5 rounded-full border-2 border-amber-400/90 shadow-[0_2px_0_#713f12] shrink-0">
             {Array.from({ length: maxPlayerHearts }, (_, i) => (
               <Heart
                 key={i}
                 className={`w-3.5 h-3.5 sm:w-4 sm:h-4 drop-shadow-[0_1.5px_1px_rgba(0,0,0,0.6)] ${
                   i < projectedPlayerLives
-                    ? 'fill-sky-400 text-blue-950'
-                    : 'fill-slate-800/80 text-slate-950'
+                    ? 'fill-sky-400 text-amber-300 stroke-[2.5]'
+                    : 'fill-slate-800/80 text-amber-600 stroke-[2.5]'
                 }`}
               />
             ))}
@@ -908,14 +924,14 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
             </div>
           )}
 
-          <div className="flex items-center gap-0.5 sm:gap-1 bg-slate-950/45 backdrop-blur-[1px] px-2 py-0.5 rounded-full border border-rose-300/40 shrink-0">
+          <div className="flex items-center gap-0.5 sm:gap-1 bg-gradient-to-b from-slate-950/75 to-rose-950/85 backdrop-blur-[1px] px-2 py-0.5 rounded-full border-2 border-amber-400/90 shadow-[0_2px_0_#713f12] shrink-0">
             {Array.from({ length: maxAiHearts }, (_, i) => (
               <Heart
                 key={i}
                 className={`w-3.5 h-3.5 sm:w-4 sm:h-4 drop-shadow-[0_1.5px_1px_rgba(0,0,0,0.6)] ${
                   i < projectedAiLives
-                    ? 'fill-rose-500 text-red-950'
-                    : 'fill-slate-800/80 text-slate-950'
+                    ? 'fill-rose-500 text-amber-300 stroke-[2.5]'
+                    : 'fill-slate-800/80 text-amber-600 stroke-[2.5]'
                 }`}
               />
             ))}
@@ -1320,31 +1336,57 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
         </div>
       )}
 
-      {/* Paused Overlay */}
+      {/* Approved purple-and-gold Battle Pause panel over the dimmed live battlefield */}
       {paused && postPhase === 'fighting' && !battleResult && (
-        <div className="absolute inset-0 z-30 bg-slate-950/55 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl game-card-frame p-6 max-w-xs w-full text-center space-y-4">
-            <h2 className="font-display font-bold text-2xl text-slate-900">Battle Paused</h2>
-            <button
-              type="button"
-              onClick={() => {
-                sound.playClick();
-                setPaused(false);
-              }}
-              className="btn-game-gold w-full py-3 rounded-2xl font-display font-bold text-lg text-slate-950 cursor-pointer"
-            >
-              Resume Battle
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                sound.playClick();
-                onExitToHome();
-              }}
-              className="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 font-bold text-sm text-slate-700 cursor-pointer"
-            >
-              Return to Home
-            </button>
+        <div className="absolute inset-0 z-30 flex items-center justify-center overflow-y-auto bg-[#0d081d]/80 p-3 backdrop-blur-sm">
+          <div className="relative my-auto w-full max-w-[360px] overflow-hidden rounded-[28px] border-[4px] border-[#181026] bg-gradient-to-b from-[#4c267f] via-[#28164f] to-[#160d32] p-4 shadow-[0_10px_0_#090516,0_22px_44px_rgba(0,0,0,0.65)]">
+            <div className="pointer-events-none absolute inset-[4px] rounded-[22px] border-[2px] border-amber-200/40" />
+            <div className="relative z-10 mb-3 text-center">
+              <div className="font-display text-xl font-black tracking-wide text-amber-300 text-stroke-cartoon">ARKANA</div>
+              <div className="text-[9px] font-black uppercase tracking-[0.3em] text-purple-100">Shattered Realms</div>
+              <div className="mt-3 rounded-2xl border-[3px] border-[#181026] bg-gradient-to-b from-fuchsia-500 via-purple-700 to-indigo-950 px-3 py-2 shadow-[0_4px_0_#181026]">
+                <h2 className="font-display text-2xl font-black text-white text-stroke-cartoon">BATTLE PAUSE</h2>
+              </div>
+            </div>
+            <div className="relative z-10 space-y-2.5">
+              <button type="button" onClick={() => { sound.playClick(); setPaused(false); }} className="flex w-full items-center justify-center gap-3 rounded-2xl border-[3px] border-[#181026] bg-gradient-to-b from-emerald-300 via-green-500 to-green-700 px-3 py-3 font-display text-lg font-black text-white text-stroke-cartoon shadow-[0_5px_0_#181026] active:translate-y-1 active:shadow-[0_2px_0_#181026]">
+                <Play className="h-6 w-6 fill-white" /> RESUME BATTLE
+              </button>
+              <button type="button" onClick={() => { sound.playClick(); setRestartConfirmOpen(true); }} className="flex w-full items-center justify-center gap-3 rounded-2xl border-[3px] border-[#181026] bg-gradient-to-b from-sky-300 via-blue-500 to-blue-800 px-3 py-3 font-display text-base font-black text-white text-stroke-cartoon shadow-[0_5px_0_#181026] active:translate-y-1 active:shadow-[0_2px_0_#181026]">
+                <RotateCcw className="h-5 w-5" /> RESTART BATTLE
+              </button>
+              <button type="button" onClick={() => { sound.playClick(); onOpenSettings(); }} className="flex w-full items-center justify-center gap-3 rounded-2xl border-[3px] border-[#181026] bg-gradient-to-b from-sky-300 via-blue-500 to-blue-800 px-3 py-3 font-display text-base font-black text-white text-stroke-cartoon shadow-[0_5px_0_#181026] active:translate-y-1 active:shadow-[0_2px_0_#181026]">
+                <Settings className="h-5 w-5" /> BATTLE SETTINGS
+              </button>
+              <button type="button" onClick={() => { sound.playClick(); setArmyOverviewTab('player'); setArmyOverviewOpen(true); }} className="flex w-full items-center justify-center gap-3 rounded-2xl border-[3px] border-[#181026] bg-gradient-to-b from-sky-300 via-blue-500 to-blue-800 px-3 py-3 font-display text-base font-black text-white text-stroke-cartoon shadow-[0_5px_0_#181026] active:translate-y-1 active:shadow-[0_2px_0_#181026]">
+                <BookOpen className="h-5 w-5" /> BATTLE INFO
+              </button>
+              <button type="button" onClick={() => { sound.playClick(); setQuitConfirmOpen(true); }} className="flex w-full items-center justify-center gap-3 rounded-2xl border-[3px] border-[#181026] bg-gradient-to-b from-rose-400 via-red-600 to-red-800 px-3 py-3 font-display text-base font-black text-white text-stroke-cartoon shadow-[0_5px_0_#181026] active:translate-y-1 active:shadow-[0_2px_0_#181026]">
+                <X className="h-5 w-5 stroke-[3]" /> QUIT TO MODES
+              </button>
+            </div>
+            {(restartConfirmOpen || quitConfirmOpen) && (
+              <div className="absolute inset-0 z-40 flex items-center justify-center bg-[#0d081d]/85 p-4 backdrop-blur-sm">
+                <div className="w-full rounded-2xl border-[3px] border-[#181026] bg-gradient-to-b from-amber-100 to-orange-200 p-4 text-center text-[#181026] shadow-[0_6px_0_#181026]">
+                  <h3 className="font-display text-xl font-black">{restartConfirmOpen ? 'Restart this battle?' : 'Quit this battle?'}</h3>
+                  <p className="mt-1 text-xs font-bold">{restartConfirmOpen ? 'The current round will restart from its opening countdown.' : 'You will leave the current battle and return to the mode selection.'}</p>
+                  <div className="mt-4 grid grid-cols-2 gap-2">
+                    <button type="button" onClick={() => { sound.playClick(); setRestartConfirmOpen(false); setQuitConfirmOpen(false); }} className="rounded-xl border-[2px] border-[#181026] bg-white px-2 py-2 font-display text-sm font-black shadow-[0_3px_0_#181026]">CANCEL</button>
+                    <button type="button" onClick={() => {
+                      sound.playClick();
+                      if (restartConfirmOpen) {
+                        setRestartConfirmOpen(false);
+                        setPaused(false);
+                        setRestartToken((value) => value + 1);
+                      } else {
+                        setQuitConfirmOpen(false);
+                        onExitToHome();
+                      }
+                    }} className="rounded-xl border-[2px] border-[#181026] bg-gradient-to-b from-emerald-300 to-green-600 px-2 py-2 font-display text-sm font-black text-white text-stroke-cartoon shadow-[0_3px_0_#181026]">CONFIRM</button>
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
         </div>
       )}

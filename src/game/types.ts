@@ -54,6 +54,8 @@ export type AbilityEffectType =
   | 'missile_barrage';
 
 export const MAX_EVOLUTION_LEVEL = 5 as const;
+/** Maximum in-battle evolution form; card levels 4–5 unlock masteries instead. */
+export const MAX_BATTLE_EVOLUTION_LEVEL = 3 as const;
 
 export interface EvolutionTier {
   level: 1 | 2 | 3 | 4 | 5;
@@ -193,6 +195,8 @@ export interface SquadState {
   bonusHpPct: number;
   bonusDmgPct: number;
   bonusAtkSpdPct: number;
+  /** Persistent unit-card progression level (1..5), independent of this match's evolution levels. */
+  progressionLevel?: number;
   /** Active mastery specialization IDs for this squad */
   masteryIds?: string[];
   /** Match-time EXP accumulated toward next unit level */
@@ -239,7 +243,8 @@ export type RewardType =
   | 'recruit_reserve'
   | 'double_squad'
   | 'evolve'
-  | 'rare_special';
+  | 'rare_special'
+  | 'random_pick';
 
 export type RareSpecialKind =
   | 'shield'
@@ -284,6 +289,8 @@ export interface RewardCard {
   effect?: RewardEffect;
   /** Payload metadata */
   amount?: number;
+  /** Hidden eligible reward selected from the full valid pool when Random Pick is generated. */
+  randomizedReward?: RewardCard;
   bonusKind?: RareSpecialKind;
   masteryName?: string;
   masteryDesc?: string;
@@ -321,6 +328,8 @@ export interface CombatUnit {
   attackCooldown: number;
   abilityCooldown: number;
   abilityMaxCooldown: number;
+  /** Multiplier applied only to ability effects from persistent mastery progress. */
+  abilityPowerMult?: number;
   abilityUnlocked: boolean;
   abilityRank: number;
   targetUid: string | null;
@@ -755,6 +764,8 @@ export interface PlayerProgress {
 
 export type AppScreen =
   | 'home'
+  | 'arena_modes'
+  | 'commander_profile'
   | 'story_map'
   | 'roster_select'
   | 'draft'

@@ -28,6 +28,7 @@ import {
 } from '../game/combatEngine';
 import {
   addDraftedCharacter,
+  applyPersistentUnitProgression,
   applyRewardToArmy,
   applyStartingFormationPick,
   chooseAiStartingFormationPick,
@@ -48,6 +49,7 @@ import {
   RewardCard,
   StartingFormationOption,
   StoryBattleNode,
+  UnitProgressionState,
 } from '../game/types';
 import { ArmyOverviewModal } from './ArmyOverviewModal';
 import { ArmyRosterBar } from './ArmyRosterBar';
@@ -69,6 +71,7 @@ interface DraftScreenProps {
   unlockedAbilities?: string[];
   unlockedRareCards?: RareCampaignCardId[];
   eligibleOwnedUnitIds?: string[];
+  unitProgression?: Record<string, UnitProgressionState>;
   onCompletePreBattle: (finalPlayerArmy: ArmyState, finalAiArmy: ArmyState) => void;
   onCancelToHome: () => void;
 }
@@ -102,6 +105,7 @@ export const DraftScreen: React.FC<DraftScreenProps> = ({
   unlockedAbilities = [],
   unlockedRareCards = [],
   eligibleOwnedUnitIds = [],
+  unitProgression = {},
   onCompletePreBattle,
   onCancelToHome,
 }) => {
@@ -347,12 +351,15 @@ export const DraftScreen: React.FC<DraftScreenProps> = ({
     sound.playDraftPick();
     setPickedOptionId(char.id);
 
-    // Raw Lv.1 unit selection — NO rewards, NO upgrades, NO pre-battle enhancements!
+    // Add the chosen character without extra pre-battle rewards, then apply its saved card progression.
     const rawAdded = addDraftedCharacter(workingPlayerArmy, char.id, undefined, true);
-    const nextPlayerArmy: ArmyState = {
-      ...rawAdded,
-      rosterIds: rawAdded.squads.map((s) => s.characterId),
-    };
+    const nextPlayerArmy = applyPersistentUnitProgression(
+      {
+        ...rawAdded,
+        rosterIds: rawAdded.squads.map((s) => s.characterId),
+      },
+      unitProgression
+    );
 
     // Enemy AI visibly drafts its next raw Lv.1 unit using existing balanced AI draft logic
     const aiPickResult = pickNextAiDraftUnit(workingAiArmy);
@@ -364,7 +371,7 @@ export const DraftScreen: React.FC<DraftScreenProps> = ({
     const t1 = window.setTimeout(() => {
       setSetupPhase('deploying');
       setAiIsActivelyPicking(true);
-      setPlayerBanner(`Drafted ${char.name} ×${char.baseQuantity} (Raw Lv.1)`);
+      setPlayerBanner(`Drafted ${char.name} ×${char.baseQuantity}`);
       setEnemyRevealBanner(`${workingAiArmy.name} is drafting Pick ${currentStep + 1}/4...`);
 
       queueLiveFormationDualSpawn(

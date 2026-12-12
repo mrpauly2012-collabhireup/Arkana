@@ -437,12 +437,221 @@ function drawFloatingIslandEnvironment(ctx: CanvasRenderingContext2D, time: numb
 
   // --- CHEERING SPECTATOR GRANDSTANDS ---
   drawSpectatorStand(ctx, -74, ARENA_H * 0.18, 60, 210, '#dc2626', '#fef2f2', time);
-  drawTopGrandstand(ctx, cx - 126, -74, 236, 54, time);
+  drawSpectatorStand(ctx, ARENA_W - 48, ARENA_H * 0.18, 60, 210, '#1d4ed8', '#dbeafe', time + 0.8);
+  drawTopGrandstand(ctx, cx - 126, -18, 236, 54, time);
 
   // --- WAVING ROYAL BANNERS ---
   drawBannerFlag(ctx, -20, -28, '#dc2626', time);
   drawBannerFlag(ctx, ARENA_W + 22, -26, '#1d4ed8', time + 1.0);
   drawBannerFlag(ctx, -22, ARENA_H + 14, '#1d4ed8', time + 0.5);
+
+  // Approved coliseum entrances: enemy crimson fortress above, player rune mound below.
+  // Both sit outside the playable sand so unit positions and combat rules are unchanged.
+  drawEnemyFortressGate(ctx, cx, 12, time);
+  drawPlayerRuneMound(ctx, cx, ARENA_H - 112, time);
+}
+
+function drawEnemyFortressGate(ctx: CanvasRenderingContext2D, cx: number, y: number, time: number) {
+  ctx.save();
+  ctx.translate(cx, y);
+  ctx.globalAlpha = 0.98;
+
+  // Rear stone wall and battlements
+  const stone = ctx.createLinearGradient(0, 0, 0, 104);
+  stone.addColorStop(0, '#cbd5e1');
+  stone.addColorStop(0.55, '#64748b');
+  stone.addColorStop(1, '#334155');
+  ctx.fillStyle = stone;
+  ctx.strokeStyle = '#1e293b';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.roundRect(-92, 24, 184, 70, 10);
+  ctx.fill();
+  ctx.stroke();
+
+  // Side towers
+  for (const side of [-1, 1]) {
+    const tx = side * 72;
+    ctx.fillStyle = '#94a3b8';
+    ctx.beginPath();
+    ctx.roundRect(tx - 21, -6, 42, 104, 8);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = '#475569';
+    ctx.beginPath();
+    ctx.moveTo(tx - 27, -6);
+    ctx.lineTo(tx, -39);
+    ctx.lineTo(tx + 27, -6);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = '#dc2626';
+    ctx.fillRect(tx - 2, -54, 4, 34);
+    ctx.beginPath();
+    ctx.moveTo(tx + 2, -53);
+    ctx.lineTo(tx + 25, -44);
+    ctx.lineTo(tx + 2, -34);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = '#facc15';
+    ctx.fillRect(tx - 13, 8, 26, 5);
+  }
+
+  // Central arched enemy entrance
+  ctx.fillStyle = '#1e1b4b';
+  ctx.strokeStyle = '#fbbf24';
+  ctx.lineWidth = 5;
+  ctx.beginPath();
+  ctx.moveTo(-43, 94);
+  ctx.lineTo(-43, 43);
+  ctx.quadraticCurveTo(-43, 5, 0, 5);
+  ctx.quadraticCurveTo(43, 5, 43, 43);
+  ctx.lineTo(43, 94);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  const portal = ctx.createLinearGradient(0, 12, 0, 92);
+  portal.addColorStop(0, '#fb7185');
+  portal.addColorStop(0.55, '#b91c1c');
+  portal.addColorStop(1, '#450a0a');
+  ctx.fillStyle = portal;
+  ctx.beginPath();
+  ctx.moveTo(-32, 91);
+  ctx.lineTo(-32, 45);
+  ctx.quadraticCurveTo(-32, 19, 0, 19);
+  ctx.quadraticCurveTo(32, 19, 32, 45);
+  ctx.lineTo(32, 91);
+  ctx.closePath();
+  ctx.fill();
+
+  // Heavy gate bars and glowing red crest
+  ctx.strokeStyle = 'rgba(254, 226, 226, 0.9)';
+  ctx.lineWidth = 3;
+  for (const bx of [-19, -6, 7, 20]) {
+    ctx.beginPath();
+    ctx.moveTo(bx, 38);
+    ctx.lineTo(bx, 91);
+    ctx.stroke();
+  }
+  ctx.strokeStyle = '#fca5a5';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(-31, 58);
+  ctx.lineTo(31, 58);
+  ctx.stroke();
+
+  // Gold crown-shaped insignia
+  ctx.fillStyle = '#facc15';
+  ctx.strokeStyle = '#78350f';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(-24, 0);
+  ctx.lineTo(-21, -17);
+  ctx.lineTo(-8, -7);
+  ctx.lineTo(0, -24);
+  ctx.lineTo(8, -7);
+  ctx.lineTo(21, -17);
+  ctx.lineTo(24, 0);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  // Subtle red portal glow
+  ctx.globalAlpha = 0.28 + 0.1 * Math.sin(time * 2.2);
+  ctx.fillStyle = '#ef4444';
+  ctx.beginPath();
+  ctx.ellipse(0, 62, 57, 55, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawPlayerRuneMound(ctx: CanvasRenderingContext2D, cx: number, y: number, time: number) {
+  ctx.save();
+  ctx.translate(cx, y);
+
+  // Raised stone mound, deliberately with no tunnel or doorway.
+  const rock = ctx.createLinearGradient(0, 4, 0, 106);
+  rock.addColorStop(0, '#94a3b8');
+  rock.addColorStop(0.55, '#64748b');
+  rock.addColorStop(1, '#334155');
+  ctx.fillStyle = rock;
+  ctx.strokeStyle = '#1e293b';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(-96, 36);
+  ctx.quadraticCurveTo(-80, 8, -40, 4);
+  ctx.quadraticCurveTo(0, -2, 40, 4);
+  ctx.quadraticCurveTo(80, 8, 96, 36);
+  ctx.lineTo(65, 91);
+  ctx.lineTo(0, 112);
+  ctx.lineTo(-65, 91);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  // Green turf crest
+  const grass = ctx.createLinearGradient(0, 0, 0, 38);
+  grass.addColorStop(0, '#bef264');
+  grass.addColorStop(1, '#4d7c0f');
+  ctx.fillStyle = grass;
+  ctx.strokeStyle = '#365314';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.ellipse(0, 15, 91, 27, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+
+  // Glowing blue rune circle
+  ctx.globalAlpha = 0.82 + 0.12 * Math.sin(time * 2.6);
+  ctx.strokeStyle = '#67e8f9';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.ellipse(0, 18, 47, 12, 0, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.strokeStyle = '#bfdbfe';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(-30, 18);
+  ctx.lineTo(0, 5);
+  ctx.lineTo(30, 18);
+  ctx.lineTo(0, 31);
+  ctx.closePath();
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(0, 5);
+  ctx.lineTo(0, 31);
+  ctx.moveTo(-30, 18);
+  ctx.lineTo(30, 18);
+  ctx.stroke();
+
+  // Two blue crystals flank the grass platform
+  for (const side of [-1, 1]) {
+    ctx.save();
+    ctx.translate(side * 69, -2);
+    ctx.fillStyle = '#0ea5e9';
+    ctx.strokeStyle = '#082f49';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(0, -31);
+    ctx.lineTo(16, -8);
+    ctx.lineTo(12, 24);
+    ctx.lineTo(-7, 27);
+    ctx.lineTo(-15, -7);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = '#bae6fd';
+    ctx.beginPath();
+    ctx.moveTo(0, -27);
+    ctx.lineTo(5, -7);
+    ctx.lineTo(-3, 20);
+    ctx.lineTo(-9, -8);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+  ctx.restore();
 }
 
 function drawStaticFloatingIslandGeometry(ctx: CanvasRenderingContext2D) {
@@ -577,57 +786,118 @@ function drawStaticFloatingIslandGeometry(ctx: CanvasRenderingContext2D) {
   ctx.stroke();
   ctx.restore();
 
-  // --- CENTRAL WARM GOLDEN-TAN SANDY BATTLEGROUND ---
+  // --- CENTRAL CRACKED-STONE BATTLEFIELD WITH GRASS VERGES ---
+  // Visual-only surface pass matching the approved arena reference. Unit coordinates,
+  // collision, combat lanes, attack ranges and team deployment positions are unchanged.
   ctx.save();
-  ctx.fillStyle = '#a16207';
-  ctx.beginPath();
-  ctx.roundRect(12, 12, ARENA_W - 24, ARENA_H - 24, 34);
-  ctx.fill();
+  const arenaPath = new Path2D();
+  arenaPath.roundRect(12, 12, ARENA_W - 24, ARENA_H - 24, 34);
+  ctx.fillStyle = '#1e293b';
+  ctx.fill(arenaPath);
 
-  const sandGrad = ctx.createRadialGradient(
-    cx,
-    ARENA_H * 0.48,
-    40,
-    cx,
-    ARENA_H * 0.5,
-    Math.max(ARENA_W, ARENA_H) * 0.6
-  );
-  sandGrad.addColorStop(0, '#fde68a');
-  sandGrad.addColorStop(0.55, '#f6c978');
-  sandGrad.addColorStop(1, '#e4ae5c');
-  ctx.fillStyle = sandGrad;
-  ctx.strokeStyle = '#92400e';
+  const stoneGrad = ctx.createLinearGradient(0, 16, 0, ARENA_H - 16);
+  stoneGrad.addColorStop(0, '#94a3b8');
+  stoneGrad.addColorStop(0.42, '#64748b');
+  stoneGrad.addColorStop(1, '#475569');
+  ctx.fillStyle = stoneGrad;
+  ctx.strokeStyle = '#1e293b';
   ctx.lineWidth = 3;
   ctx.beginPath();
   ctx.roundRect(16, 16, ARENA_W - 32, ARENA_H - 32, 30);
   ctx.fill();
   ctx.stroke();
 
-  ctx.fillStyle = 'rgba(180, 118, 42, 0.22)';
-  const pebbles: Array<[number, number, number]> = [
-    [ARENA_W * 0.13, ARENA_H * 0.14, 5],
-    [ARENA_W * 0.85, ARENA_H * 0.18, 4.8],
-    [ARENA_W * 0.18, ARENA_H * 0.44, 4.5],
-    [ARENA_W * 0.84, ARENA_H * 0.52, 5.2],
-    [ARENA_W * 0.21, ARENA_H * 0.82, 5.5],
-    [ARENA_W * 0.81, ARENA_H * 0.85, 4.5],
-    [ARENA_W * 0.34, ARENA_H * 0.34, 4.2],
-    [ARENA_W * 0.68, ARENA_H * 0.66, 4.4],
+  // Individually inset stone slabs create a readable arena floor rather than a flat rectangle.
+  ctx.save();
+  ctx.beginPath();
+  ctx.roundRect(19, 19, ARENA_W - 38, ARENA_H - 38, 26);
+  ctx.clip();
+  for (let row = 0; row < 15; row++) {
+    const y = 24 + row * 59;
+    const offset = row % 2 === 0 ? 0 : 22;
+    for (let col = -1; col < 7; col++) {
+      const x = 18 + col * 94 + offset;
+      const shade = (row * 5 + col * 3) % 4;
+      const fills = ['#8493a5', '#748397', '#68798d', '#91a0ae'];
+      ctx.fillStyle = fills[Math.abs(shade)];
+      ctx.strokeStyle = 'rgba(30, 41, 59, 0.42)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(x + 2, y + 2, 90, 55, 7);
+      ctx.fill();
+      ctx.stroke();
+      ctx.strokeStyle = 'rgba(226, 232, 240, 0.16)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(x + 12, y + 9);
+      ctx.lineTo(x + 75, y + 9);
+      ctx.stroke();
+    }
+  }
+
+  // Grassy, mossy patches around the playable floor edges.
+  const mossPatches: Array<[number, number, number, number]> = [
+    [56, 112, 44, 23], [ARENA_W - 58, 146, 39, 24],
+    [42, 334, 30, 18], [ARENA_W - 44, 408, 36, 22],
+    [54, 584, 42, 24], [ARENA_W - 58, 680, 40, 25],
+    [155, 82, 28, 15], [ARENA_W - 150, ARENA_H - 88, 34, 18],
   ];
-  for (const [px, py, pr] of pebbles) {
+  for (const [mx, my, mw, mh] of mossPatches) {
+    const moss = ctx.createRadialGradient(mx, my, 2, mx, my, Math.max(mw, mh));
+    moss.addColorStop(0, 'rgba(163, 230, 53, 0.82)');
+    moss.addColorStop(0.72, 'rgba(101, 163, 13, 0.66)');
+    moss.addColorStop(1, 'rgba(77, 124, 15, 0)');
+    ctx.fillStyle = moss;
     ctx.beginPath();
-    ctx.ellipse(px, py, pr * 1.4, pr * 0.85, 0.3, 0, Math.PI * 2);
+    ctx.ellipse(mx, my, mw, mh, -0.18, 0, Math.PI * 2);
     ctx.fill();
   }
 
-  drawEmbossedSandCrest(ctx, cx, ARENA_H / 2);
+  // Hairline cracks and chipped edges on selected slabs.
+  ctx.strokeStyle = 'rgba(30, 41, 59, 0.48)';
+  ctx.lineWidth = 2;
+  const cracks: Array<[number, number, number, number, number, number]> = [
+    [122, 218, 111, 231, 124, 244],
+    [500, 270, 488, 285, 505, 301],
+    [214, 496, 201, 511, 217, 526],
+    [430, 626, 417, 642, 438, 657],
+    [94, 744, 108, 754, 96, 769],
+    [548, 526, 535, 539, 550, 553],
+  ];
+  for (const [x1, y1, x2, y2, x3, y3] of cracks) {
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x2, y2);
+    ctx.lineTo(x3, y3);
+    ctx.stroke();
+  }
 
-  // Subtle tactical staging zones (top AI crimson tint, bottom Player sapphire tint)
-  ctx.fillStyle = 'rgba(220, 38, 38, 0.065)';
+  // Subtle engraved centre crest visible beneath units.
+  ctx.strokeStyle = 'rgba(15, 23, 42, 0.28)';
+  ctx.lineWidth = 5;
+  ctx.beginPath();
+  ctx.ellipse(cx, ARENA_H * 0.5, 102, 68, 0, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.strokeStyle = 'rgba(226, 232, 240, 0.24)';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.ellipse(cx, ARENA_H * 0.5, 92, 59, 0, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(cx, ARENA_H * 0.5 - 48);
+  ctx.lineTo(cx + 28, ARENA_H * 0.5);
+  ctx.lineTo(cx, ARENA_H * 0.5 + 48);
+  ctx.lineTo(cx - 28, ARENA_H * 0.5);
+  ctx.closePath();
+  ctx.stroke();
+  ctx.restore();
+
+  // Tactical staging zones: enemy crimson at the top, player sapphire at the bottom.
+  ctx.fillStyle = 'rgba(220, 38, 38, 0.09)';
   ctx.beginPath();
   ctx.roundRect(44, 38, ARENA_W - 88, 178, 22);
   ctx.fill();
-  ctx.fillStyle = 'rgba(37, 99, 235, 0.065)';
+  ctx.fillStyle = 'rgba(37, 99, 235, 0.10)';
   ctx.beginPath();
   ctx.roundRect(44, ARENA_H - 216, ARENA_W - 88, 178, 22);
   ctx.fill();
@@ -1349,17 +1619,26 @@ function drawCrateCluster(ctx: CanvasRenderingContext2D, x: number, y: number) {
 }
 
 /**
- * Authoritative base scale for battlefield sprites so Lv.1 units render ~2.35x larger
- * (~50 CSS px on standard mobile phones) as bold, readable cartoon figures across all classes,
- * while higher levels and bosses remain proportional and unclipped inside the 640x920 arena.
+ * Shared battlefield body scale for clearer spacing and less oversized unit models.
+ * Standard Lv.1 units target roughly 41 CSS px on a typical mobile viewport.
+ * Swarm-role units receive an additional reduction so groups of small units stay visibly
+ * smaller than individual frontline, ranged, and support characters.
+ * Evolution growth and boss scaling continue to apply on top of these role-based sizes.
  */
-export const BATTLEFIELD_UNIT_VISUAL_BOOST = 1.72;
+export const BATTLEFIELD_UNIT_VISUAL_BOOST = 1.42;
+export const BATTLEFIELD_SWARM_SIZE_MULTIPLIER = 0.78;
 export const BATTLEFIELD_UNIT_BASE_SCALE = 1.0 * BATTLEFIELD_UNIT_VISUAL_BOOST;
 
-export function getBattlefieldUnitRenderScale(evoLevel: number, popScale = 1, bossScale = 1): number {
+export function getBattlefieldUnitRenderScale(
+  evoLevel: number,
+  popScale = 1,
+  bossScale = 1,
+  isSwarm = false
+): number {
   const levelScale = getLevelVisualScale(evoLevel);
   const clampedBossScale = bossScale > 1 ? Math.min(1.32, bossScale) : bossScale;
-  return BATTLEFIELD_UNIT_BASE_SCALE * levelScale * popScale * clampedBossScale;
+  const roleScale = isSwarm ? BATTLEFIELD_SWARM_SIZE_MULTIPLIER : 1;
+  return BATTLEFIELD_UNIT_BASE_SCALE * levelScale * popScale * clampedBossScale * roleScale;
 }
 
 function drawCombatUnitWithHud(
@@ -1378,7 +1657,10 @@ function drawCombatUnitWithHud(
   const rawBossScale = u.bossScale ?? 1;
   const bossScale = rawBossScale > 1 ? Math.min(1.32, rawBossScale) : rawBossScale;
   const levelScale = getLevelVisualScale(u.evoLevel);
-  const effectiveRenderScale = BATTLEFIELD_UNIT_BASE_SCALE * levelScale * bossScale;
+  const roleSizeScale =
+    def.role === 'Swarm' ? BATTLEFIELD_SWARM_SIZE_MULTIPLIER : 1;
+  const effectiveRenderScale =
+    BATTLEFIELD_UNIT_BASE_SCALE * levelScale * bossScale * roleSizeScale;
   const evoFlash = u.evoFlash ?? 0;
 
   // Subtle team-colored base indicator scaled cleanly to unit footprint
@@ -1443,7 +1725,7 @@ function drawCombatUnitWithHud(
   drawCartoonUnit(ctx, def, u.evoLevel, {
     x: u.x,
     y: u.y - dropH,
-    scale: BATTLEFIELD_UNIT_BASE_SCALE * popScale * bossScale,
+    scale: BATTLEFIELD_UNIT_BASE_SCALE * popScale * bossScale * roleSizeScale,
     facing: u.facing,
     team: u.team,
     animState: u.animState,

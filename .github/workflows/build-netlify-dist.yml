@@ -1,0 +1,44 @@
+name: Build ARKANA Netlify Dist
+
+on:
+  push:
+    branches:
+      - gameplay/refight-level-3-cap
+  pull_request:
+    branches:
+      - main
+    types:
+      - opened
+      - synchronize
+      - reopened
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out test branch
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --legacy-peer-deps
+
+      - name: Build production site
+        run: npm run build
+
+      - name: Upload Netlify dist folder
+        uses: actions/upload-artifact@v4
+        with:
+          name: arkana-netlify-dist
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7

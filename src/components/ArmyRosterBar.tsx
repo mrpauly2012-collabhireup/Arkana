@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { CHARACTER_MAP, RARITY_META } from '../game/roster';
+import { CHARACTER_MAP, getActiveMasteriesForUnit, RARITY_META } from '../game/roster';
 import { ArmyState } from '../game/types';
 import { UnitPortrait } from './UnitPortrait';
 
@@ -67,6 +67,13 @@ export const ArmyRosterBar: React.FC<ArmyRosterBarProps> = ({
             const def = CHARACTER_MAP[sq.characterId];
             if (!def) return null;
             const rarity = RARITY_META[def.rarity];
+            const shownEvo = Math.max(1, ...sq.unitLevels);
+            const shownCardLevel = sq.progressionLevel ?? 1;
+            const activeMasteryCount = getActiveMasteriesForUnit(
+              def,
+              Math.max(shownEvo, shownCardLevel),
+              sq.masteryIds
+            ).length;
 
             return (
               <button
@@ -82,7 +89,7 @@ export const ArmyRosterBar: React.FC<ArmyRosterBarProps> = ({
                 <div className="relative z-10 shrink-0">
                   <UnitPortrait
                     characterId={sq.characterId}
-                    evoLevel={1}
+                    evoLevel={shownEvo}
                     size={48}
                     responsiveClassName="w-[40px] h-[40px] sm:w-[46px] sm:h-[46px]"
                   />
@@ -95,9 +102,17 @@ export const ArmyRosterBar: React.FC<ArmyRosterBarProps> = ({
                     <span className="inline-flex items-center rounded-md bg-[#181026]/85 border border-amber-300/80 px-1.5 py-0.5 font-num font-black text-[10px] sm:text-[10.5px] text-amber-300 leading-none">
                       ×{sq.unitLevels.length}
                     </span>
-                    <span className="inline-flex items-center rounded-md bg-[#0c4a6e]/90 border border-sky-300/80 px-1.5 py-0.5 font-num font-black text-[9.5px] sm:text-[10px] text-sky-100 leading-none">
-                      Lv.1
+                    <span className="inline-flex items-center rounded-md bg-[#075985]/95 border border-cyan-300/80 px-1.5 py-0.5 font-num font-black text-[9px] sm:text-[9.5px] text-cyan-100 leading-none">
+                      Card Lv.{shownCardLevel}
                     </span>
+                    <span className="inline-flex items-center rounded-md bg-[#0c4a6e]/90 border border-sky-300/80 px-1.5 py-0.5 font-num font-black text-[9px] sm:text-[9.5px] text-sky-100 leading-none">
+                      Evo Lv.{shownEvo}
+                    </span>
+                    {activeMasteryCount > 0 && (
+                      <span className="inline-flex items-center rounded-md bg-purple-950/90 border border-fuchsia-300/80 px-1.5 py-0.5 font-num font-black text-[9px] sm:text-[9.5px] text-fuchsia-100 leading-none">
+                        Mastery ×{activeMasteryCount}
+                      </span>
+                    )}
                   </div>
                 </div>
               </button>
@@ -150,6 +165,13 @@ export const ArmyRosterBar: React.FC<ArmyRosterBarProps> = ({
             liveCounts?.[charId] ?? (sq ? sq.unitLevels.length : 0);
           const shownEvo =
             liveTopEvo?.[charId] ?? (sq ? Math.max(1, ...sq.unitLevels) : 1);
+          const activeMasteryCount = sq
+            ? getActiveMasteriesForUnit(
+                def,
+                Math.max(shownEvo, sq.progressionLevel ?? 1),
+                sq.masteryIds
+              ).length
+            : 0;
           const isDeployed = Boolean(sq) && shownCount > 0;
           const isActiveTarget =
             isDeployed &&
@@ -196,9 +218,17 @@ export const ArmyRosterBar: React.FC<ArmyRosterBarProps> = ({
                     <span className="inline-flex items-center rounded-md bg-[#181026]/85 border border-amber-300/80 px-1.5 py-0.5 font-num font-black text-[10px] sm:text-[10.5px] text-amber-300 leading-none">
                       ×{shownCount}
                     </span>
-                    <span className="inline-flex items-center rounded-md bg-[#0c4a6e]/90 border border-sky-300/80 px-1.5 py-0.5 font-num font-black text-[9.5px] sm:text-[10px] text-sky-100 leading-none">
-                      Lv.{shownEvo}
+                    <span className="inline-flex items-center rounded-md bg-[#075985]/95 border border-cyan-300/80 px-1.5 py-0.5 font-num font-black text-[9px] sm:text-[9.5px] text-cyan-100 leading-none">
+                      Card Lv.{sq?.progressionLevel ?? (army.owner === 'ai' ? shownEvo : 1)}
                     </span>
+                    <span className="inline-flex items-center rounded-md bg-[#0c4a6e]/90 border border-sky-300/80 px-1.5 py-0.5 font-num font-black text-[9px] sm:text-[9.5px] text-sky-100 leading-none">
+                      Evo Lv.{shownEvo}
+                    </span>
+                    {activeMasteryCount > 0 && (
+                      <span className="inline-flex items-center rounded-md bg-purple-950/90 border border-fuchsia-300/80 px-1.5 py-0.5 font-num font-black text-[9px] sm:text-[9.5px] text-fuchsia-100 leading-none">
+                        Mastery ×{activeMasteryCount}
+                      </span>
+                    )}
                   </div>
                 ) : (
                   <div className="inline-flex items-center self-start rounded-md bg-slate-800/90 border border-slate-500/70 px-1.5 py-0.5 text-[9px] font-extrabold uppercase tracking-wide text-slate-200 leading-none">

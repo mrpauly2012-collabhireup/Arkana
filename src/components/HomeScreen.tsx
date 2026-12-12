@@ -3,24 +3,23 @@ import {
   BookOpen,
   CheckCircle2,
   Coins,
-  Compass,
   Download,
-  Flame,
   Gem,
   HardDriveDownload,
   RefreshCw,
   Settings,
   Smartphone,
+  Sparkles,
   Swords,
   Trophy,
   X,
 } from 'lucide-react';
 import { OfflineManagerState } from '../game/offlineManager';
-import { CHARACTER_MAP, RARITY_META } from '../game/roster';
+import { CHARACTERS, CHARACTER_MAP } from '../game/roster';
 import { sound } from '../game/sound';
 import { STORY_BATTLES } from '../game/storyCampaign';
 import { PlayerProgress } from '../game/types';
-import { ArkanaEmblemLogo, GoldDiamondsBar, RoleCartoonIcon } from './CartoonUnitCard';
+import { ArkanaEmblemLogo, RoleCartoonIcon } from './CartoonUnitCard';
 import { UnitPortrait } from './UnitPortrait';
 
 interface HomeScreenProps {
@@ -30,16 +29,19 @@ interface HomeScreenProps {
   onOpenStoryMode: () => void;
   onOpenArena: () => void;
   onOpenCollection: () => void;
+  onOpenCommanderProfile: () => void;
   onOpenSettings: () => void;
 }
 
-const SHOWCASE_HEROES = [
-  { id: 'dread_reaver', evo: 3 },
-  { id: 'frost_wolf', evo: 3 },
-  { id: 'moss_golem', evo: 3 },
-  { id: 'hex_caller', evo: 3 },
-  { id: 'stoneguard', evo: 3 },
-];
+function pickShowcaseTrio(): string[] {
+  const available = CHARACTERS.map((character) => character.id);
+  const picked: string[] = [];
+  while (picked.length < 3 && available.length > 0) {
+    const index = Math.floor(Math.random() * available.length);
+    picked.push(available.splice(index, 1)[0]);
+  }
+  return picked;
+}
 
 export const HomeScreen: React.FC<HomeScreenProps> = ({
   progress,
@@ -48,15 +50,18 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   onOpenStoryMode,
   onOpenArena,
   onOpenCollection,
+  onOpenCommanderProfile,
   onOpenSettings,
 }) => {
   const bgRef = useRef<HTMLCanvasElement | null>(null);
-  const [heroIdx, setHeroIdx] = useState(0);
+  const [featuredIds, setFeaturedIds] = useState<string[]>(() => pickShowcaseTrio());
   const [heroAction, setHeroAction] = useState<'idle' | 'attack'>('idle');
   const [downloadModalOpen, setDownloadModalOpen] = useState(false);
   const [installNotice, setInstallNotice] = useState<string | null>(null);
 
-  const featured = SHOWCASE_HEROES[heroIdx];
+  const featured = { id: featuredIds[1] ?? 'stoneguard', evo: 3 };
+  const leftFeaturedId = featuredIds[0] ?? 'skybow';
+  const rightFeaturedId = featuredIds[2] ?? 'sylph_mender';
   const featuredDef = CHARACTER_MAP[featured.id];
   const xpNeeded = progress.level * 150;
   const xpPct = Math.min(100, Math.round((progress.xp / xpNeeded) * 100));
@@ -216,218 +221,115 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
     setHeroAction('attack');
     setTimeout(() => {
       setHeroAction('idle');
-      setHeroIdx((i) => (i + 1) % SHOWCASE_HEROES.length);
+      setFeaturedIds((current) => {
+        let next = pickShowcaseTrio();
+        if (next.join('|') === current.join('|')) next = pickShowcaseTrio();
+        return next;
+      });
     }, 340);
   };
 
   return (
-    <div className="relative h-full w-full overflow-hidden flex flex-col justify-between">
-      <canvas ref={bgRef} className="absolute inset-0 h-full w-full pointer-events-none" />
+    <div className="relative min-h-dvh w-full overflow-x-hidden overflow-y-auto flex flex-col text-white bg-[#150b43]">
+      <canvas ref={bgRef} className="fixed inset-0 h-full w-full pointer-events-none" />
+      <div className="fixed inset-0 pointer-events-none bg-gradient-to-b from-[#063a91]/45 via-[#21106b]/35 to-[#120936]/95" />
+      <div className="fixed -top-28 left-1/2 -translate-x-1/2 h-72 w-[44rem] rounded-full bg-cyan-300/20 blur-3xl pointer-events-none" />
+      <div className="fixed -left-24 top-1/3 h-72 w-72 rounded-full bg-fuchsia-500/20 blur-3xl pointer-events-none" />
+      <div className="fixed -right-24 top-1/2 h-72 w-72 rounded-full bg-violet-500/25 blur-3xl pointer-events-none" />
 
-      {/* Top HUD Bar */}
-      <header className="relative z-10 w-full max-w-4xl mx-auto px-3 sm:px-6 pt-3 sm:pt-5 flex items-center justify-between gap-2">
-        {/* Player Profile Card */}
+      <header className="relative z-20 mx-auto flex w-full max-w-5xl items-center justify-between gap-2 px-3 pt-3 sm:px-6 sm:pt-5">
         <button
-          onClick={() => {
-            sound.playClick();
-            onOpenSettings();
-          }}
-          className="flex items-center gap-2.5 bg-[#251754]/90 hover:bg-[#312266]/95 backdrop-blur-sm text-white rounded-2xl border-[2.5px] border-[#181026] pr-3.5 pl-1.5 py-1.5 shadow-[0_4px_0_#181026] transition-transform active:translate-y-0.5 cursor-pointer"
+          type="button"
+          onClick={() => { sound.playClick(); onOpenCommanderProfile(); }}
+          aria-label="Open commander profile"
+          className="flex min-w-0 items-center gap-2 rounded-[20px] border-[3px] border-[#160b35] bg-gradient-to-r from-[#25145f]/95 to-[#54228c]/95 p-1.5 pr-3 shadow-[0_5px_0_#100726,0_0_18px_rgba(216,180,254,.28)]"
         >
-          <div className="h-10 w-10 rounded-xl bg-gradient-to-b from-[#8be0ff] via-[#3da6ff] to-[#1769ed] border-[2.5px] border-[#181026] flex items-center justify-center overflow-hidden shrink-0 shadow-inner">
-            <UnitPortrait characterId="stoneguard" evoLevel={3} size={42} />
+          <div className="h-12 w-12 shrink-0 overflow-hidden rounded-2xl border-[2.5px] border-[#160b35] bg-gradient-to-b from-sky-300 to-blue-700 shadow-inner">
+            <UnitPortrait characterId={progress.discoveredUnits[0] ?? "stoneguard"} evoLevel={1} size={48} />
           </div>
-          <div className="text-left leading-tight">
-            <div className="font-display font-black text-sm sm:text-base tracking-wide text-white text-stroke-cartoon truncate max-w-[115px] sm:max-w-[160px]">
-              {progress.playerName}
+          <div className="min-w-0 text-left">
+            <div className="max-w-[105px] truncate font-display text-sm font-black text-white text-stroke-cartoon sm:max-w-[150px] sm:text-base">{progress.playerName}</div>
+            <div className="mt-0.5 flex items-center gap-1.5 text-[10px] font-extrabold text-purple-100 sm:text-xs">
+              <span className="rounded-md border border-amber-300/80 bg-amber-500 px-1.5 py-0.5 text-[#241038]">Lv.{progress.level}</span>
+              <span className="inline-flex items-center gap-0.5 text-amber-200"><Trophy className="h-3 w-3" />{progress.wins}W</span>
             </div>
-            <div className="flex items-center gap-2 text-[11px] text-[#e9d5ff] font-extrabold">
-              <span className="font-num">Lv.{progress.level}</span>
-              <span aria-hidden="true">·</span>
-              <span className="inline-flex items-center gap-0.5 text-[#fde047] font-num">
-                <Trophy className="w-3 h-3" /> {progress.wins}W
-              </span>
-            </div>
-            <div className="mt-0.5 h-1.5 w-24 bg-[#181026] rounded-full overflow-hidden border border-white/15">
-              <div className="h-full bg-gradient-to-r from-[#fde047] to-[#f59e0b] rounded-full" style={{ width: `${xpPct}%` }} />
+            <div className="mt-1 h-2 w-24 overflow-hidden rounded-full border border-[#100726] bg-[#100726] sm:w-32">
+              <div className="h-full rounded-full bg-gradient-to-r from-fuchsia-400 via-purple-300 to-cyan-300" style={{width:`${xpPct}%`}} />
             </div>
           </div>
         </button>
 
-        {/* Resources & Settings */}
-        <div className="flex items-center gap-2 shrink-0">
-          <div className="flex items-center gap-3 bg-[#251754]/90 backdrop-blur-sm text-white rounded-2xl border-[2.5px] border-[#181026] px-3 py-2 shadow-[0_4px_0_#181026] text-xs sm:text-sm font-black font-num">
-            <span className="inline-flex items-center gap-1 text-[#fde047]">
-              <Coins className="w-4 h-4 text-[#fbbf24]" />
-              {progress.gold.toLocaleString()}
-            </span>
-            <span className="text-[#6d59a8]" aria-hidden="true">
-              |
-            </span>
-            <span className="inline-flex items-center gap-1 text-[#67e8f9]">
-              <Gem className="w-4 h-4 text-[#22d3ee]" />
-              {progress.gems.toLocaleString()}
-            </span>
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+          <div className="flex items-center gap-2 rounded-[18px] border-[3px] border-[#160b35] bg-gradient-to-b from-[#30206d]/95 to-[#171047]/95 px-2.5 py-2 shadow-[0_5px_0_#100726] sm:gap-3 sm:px-4">
+            <span className="inline-flex items-center gap-1 font-num text-xs font-black text-amber-200 sm:text-sm"><Coins className="h-4 w-4 text-yellow-300" />{progress.gold.toLocaleString()}</span>
+            <span className="h-5 w-px bg-purple-300/40" />
+            <span className="inline-flex items-center gap-1 font-num text-xs font-black text-cyan-100 sm:text-sm"><Gem className="h-4 w-4 text-cyan-300" />{progress.gems.toLocaleString()}</span>
           </div>
-          <button
-            onClick={() => {
-              sound.playClick();
-              onOpenSettings();
-            }}
-            aria-label="Settings"
-            className="h-11 w-11 rounded-2xl bg-[#251754]/90 hover:bg-[#312266] border-[2.5px] border-[#181026] text-white flex items-center justify-center shadow-[0_4px_0_#181026] transition-transform active:translate-y-0.5 cursor-pointer"
-          >
-            <Settings className="w-5 h-5" />
+          <button type="button" onClick={() => { sound.playClick(); onOpenSettings(); }} aria-label="Settings" className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[18px] border-[3px] border-[#160b35] bg-gradient-to-b from-sky-400 to-blue-700 text-white shadow-[0_5px_0_#100726,0_0_12px_rgba(56,189,248,.35)] active:translate-y-1 active:shadow-[0_2px_0_#100726]">
+            <Settings className="h-6 w-6 stroke-[2.8]" />
           </button>
         </div>
       </header>
 
-      {/* Center Logo & Animated Featured Squad */}
-      <main className="relative z-10 flex-1 flex flex-col items-center justify-center px-4 text-center">
-        <div className="mb-1 sm:mb-3">
+      <main className="relative z-10 mx-auto flex w-full max-w-4xl flex-1 flex-col items-center px-3 pb-3 pt-2 text-center sm:px-6">
+        <div className="relative z-20 -mb-1 scale-[.78] sm:scale-100">
           <ArkanaEmblemLogo />
         </div>
-
-        {/* Interactive Hero Trio Standing on the Floating Island */}
-        <button
-          type="button"
-          onClick={handleTapHero}
-          aria-label="Switch featured champion"
-          className="group relative flex items-end justify-center gap-0 sm:gap-2 my-1 focus:outline-none cursor-pointer"
-        >
-          <div className="opacity-95 -mr-5 sm:-mr-3 mb-2 transition-transform group-hover:-translate-x-1">
-            <UnitPortrait characterId="skybow" evoLevel={3} size={96} animate />
+        <div className="relative mt-1 flex w-full max-w-2xl flex-col items-center">
+          <div className="absolute top-8 h-56 w-[94%] rounded-[50%] border-[5px] border-[#302052] bg-gradient-to-b from-lime-300 via-emerald-600 to-[#17452e] shadow-[0_15px_0_#241342,0_0_38px_rgba(34,211,238,.45)] sm:h-64" />
+          <div className="absolute top-12 h-44 w-[82%] rounded-[50%] border-[3px] border-white/50 bg-gradient-to-b from-[#b5f46b]/80 via-[#4cae45]/75 to-[#2b6c45]/90 shadow-inner sm:h-52" />
+          <div className="pointer-events-none absolute left-[8%] top-8 rotate-12 text-cyan-200 drop-shadow-[0_0_12px_#22d3ee]"><Gem className="h-10 w-10 fill-cyan-300/40 sm:h-14 sm:w-14" /></div>
+          <div className="pointer-events-none absolute right-[8%] top-14 -rotate-12 text-fuchsia-200 drop-shadow-[0_0_12px_#e879f9]"><Gem className="h-8 w-8 fill-fuchsia-300/40 sm:h-12 sm:w-12" /></div>
+          <button type="button" onClick={handleTapHero} aria-label="Show a different squad" className="group relative z-10 flex h-[220px] w-full items-end justify-center px-2 pt-2 sm:h-[270px]">
+            <div className="mb-1 -mr-8 transition-transform group-hover:-translate-x-1 sm:-mr-12"><UnitPortrait characterId={leftFeaturedId} evoLevel={3} size={112} animate /></div>
+            <div className="z-10 -mb-1 transition-transform group-hover:scale-105">
+              <UnitPortrait characterId={featured.id} evoLevel={featured.evo} size={170} animate animState={heroAction} />
+            </div>
+            <div className="mb-1 -ml-8 transition-transform group-hover:translate-x-1 sm:-ml-12"><UnitPortrait characterId={rightFeaturedId} evoLevel={3} size={112} animate /></div>
+          </button>
+          <div className="relative z-20 -mt-1 flex min-w-[230px] items-center justify-center gap-2 rounded-2xl border-[3px] border-[#24113e] bg-gradient-to-b from-fuchsia-500 via-purple-700 to-indigo-950 px-5 py-2 shadow-[0_5px_0_#100726,0_0_18px_rgba(232,121,249,.4)]">
+            <Sparkles className="h-4 w-4 text-amber-200" />
+            <span className="font-display text-sm font-black tracking-wider text-white text-stroke-cartoon sm:text-base">YOUR SQUAD</span>
+            <Sparkles className="h-4 w-4 text-amber-200" />
           </div>
-          <div className="z-10 transition-transform group-hover:scale-105 active:scale-95">
-            <UnitPortrait
-              characterId={featured.id}
-              evoLevel={featured.evo}
-              size={156}
-              animate
-              animState={heroAction}
-            />
+          <div className="mt-2 flex items-center gap-2 rounded-full border-2 border-[#24113e] bg-[#21104f]/90 px-4 py-1.5 text-xs font-black text-white shadow-lg">
+            <RoleCartoonIcon role={featuredDef.role} className="h-4 w-4" />
+            <span>{featuredDef.name}</span>
+            <span className="text-amber-300">· Lv.{featured.evo}</span>
+            <span className="text-purple-100">{featuredDef.evolutions[featured.evo - 1].title}</span>
           </div>
-          <div className="opacity-95 -ml-5 sm:-ml-3 mb-2 transition-transform group-hover:translate-x-1">
-            <UnitPortrait characterId="sylph_mender" evoLevel={3} size={96} animate />
+          <div className="mt-2 flex items-center gap-2" aria-hidden="true">
+            <span className="h-2.5 w-2.5 rounded-full border border-[#170b39] bg-amber-300 shadow-[0_0_7px_#fde047]" />
+            <span className="h-2.5 w-2.5 rounded-full border border-[#170b39] bg-purple-400" />
+            <span className="h-2.5 w-2.5 rounded-full border border-[#170b39] bg-purple-400" />
           </div>
-        </button>
-
-        <div className="mt-1 inline-flex items-center gap-2 bg-[#251754]/90 backdrop-blur-sm text-white px-3.5 py-1.5 rounded-2xl border-[2.5px] border-[#181026] text-xs sm:text-sm font-black shadow-[0_3px_0_#181026]">
-          <RoleCartoonIcon role={featuredDef.role} className="w-4 h-4 shrink-0" />
-          <span className="text-stroke-cartoon">
-            {featuredDef.name} · Lv.{featured.evo}{' '}
-            <span className="text-[#fde047]">{featuredDef.evolutions[featured.evo - 1].title}</span>
-          </span>
-          <span
-            className={`hidden sm:inline-block rounded-full border-[1.5px] border-[#181026] px-2 py-0.5 text-[9.5px] uppercase ${RARITY_META[featuredDef.rarity].ribbonBg} ${RARITY_META[featuredDef.rarity].ribbonText}`}
-          >
-            {RARITY_META[featuredDef.rarity].label}
-          </span>
-          <GoldDiamondsBar filled={3} size="sm" className="hidden sm:inline-flex" />
+          {installNotice && <div className="mt-2 rounded-xl border-2 border-emerald-200 bg-emerald-700/95 px-3 py-1.5 text-xs font-bold text-white">{installNotice}</div>}
         </div>
-
-        {installNotice && (
-          <div className="mt-2 bg-emerald-600/95 text-white text-xs font-bold px-3.5 py-1.5 rounded-xl border border-emerald-300 shadow-lg">
-            {installNotice}
-          </div>
-        )}
       </main>
 
-      {/* Bottom Action Dock */}
-      <footer className="relative z-10 w-full max-w-md mx-auto px-4 pb-5 sm:pb-7 flex flex-col gap-2.5">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <button
-            type="button"
-            onClick={() => {
-              sound.playDraftPick();
-              onPlayBattle();
-            }}
-            className="btn-game-gold w-full py-3.5 px-5 rounded-2xl flex items-center justify-center gap-2.5 text-slate-950 font-display font-bold text-xl sm:text-2xl tracking-wide cursor-pointer"
-          >
-            <Swords className="w-6 h-6 sm:w-7 sm:h-7 stroke-[2.6]" />
-            <span>PLAY BATTLE</span>
+      <footer className="relative z-20 mx-auto flex w-full max-w-4xl flex-col gap-2.5 px-3 pb-4 pt-2 sm:px-6 sm:pb-6">
+        <div className="grid grid-cols-2 gap-2.5">
+          <button type="button" onClick={() => { sound.playDraftPick(); onPlayBattle(); }} className="flex min-h-[78px] items-center justify-center gap-2 rounded-[24px] border-[4px] border-[#692a00] bg-gradient-to-b from-yellow-200 via-amber-400 to-orange-500 px-2 py-3 font-display text-xl font-black leading-tight text-[#5b170c] shadow-[0_6px_0_#7c2d12,0_0_20px_rgba(251,191,36,.5),inset_0_3px_0_rgba(255,255,255,.8)] active:translate-y-1 active:shadow-[0_2px_0_#7c2d12] sm:text-2xl">
+            <Swords className="h-8 w-8 shrink-0 stroke-[3] text-white drop-shadow-[0_2px_2px_#7c2d12]" /><span>PLAY<br/>BATTLE</span>
           </button>
-
-          <button
-            type="button"
-            onClick={() => {
-              sound.playDraftPick();
-              onOpenStoryMode();
-            }}
-            className="w-full py-3.5 px-5 rounded-2xl flex items-center justify-center gap-2.5 text-white font-display font-bold text-xl sm:text-2xl tracking-wide cursor-pointer bg-gradient-to-b from-purple-500 via-indigo-600 to-indigo-700 border-[3px] border-slate-900 shadow-[0_5px_0_#1e1b4b,0_10px_20px_rgba(30,27,75,0.35)] hover:brightness-105 active:translate-y-1 active:shadow-[0_2px_0_#1e1b4b] transition-all"
-          >
-            <Compass className="w-6 h-6 sm:w-7 sm:h-7 stroke-[2.5] text-amber-300" />
-            <span className="text-stroke-sm">STORY MODE</span>
-            <span className="ml-0.5 bg-slate-950/60 border border-amber-300/60 text-amber-200 font-num text-[11px] px-1.5 py-0.5 rounded-lg leading-none">
-              {progress.story.completedBattleIds.length}/{STORY_BATTLES.length}
-            </span>
+          <button type="button" onClick={() => { sound.playDraftPick(); onOpenStoryMode(); }} className="flex min-h-[78px] items-center justify-center gap-2 rounded-[24px] border-[4px] border-[#3a135f] bg-gradient-to-b from-fuchsia-300 via-purple-500 to-indigo-700 px-2 py-3 font-display text-xl font-black leading-tight text-white text-stroke-cartoon shadow-[0_6px_0_#281052,0_0_20px_rgba(192,132,252,.4),inset_0_3px_0_rgba(255,255,255,.5)] active:translate-y-1 active:shadow-[0_2px_0_#281052] sm:text-2xl">
+            <BookOpen className="h-8 w-8 shrink-0 text-amber-200 drop-shadow-[0_2px_2px_#32105d]" /><span>STORY<br/>MODE</span>
           </button>
         </div>
 
-        <button
-          type="button"
-          onClick={() => {
-            sound.playDraftPick();
-            onOpenArena();
-          }}
-          className="w-full py-3 px-5 rounded-2xl flex items-center justify-center gap-2.5 text-white font-display font-bold text-lg sm:text-xl tracking-wide cursor-pointer bg-gradient-to-b from-orange-400 via-rose-500 to-red-700 border-[3px] border-slate-900 shadow-[0_5px_0_#450a0a,0_10px_20px_rgba(69,10,10,0.35)] hover:brightness-105 active:translate-y-1 active:shadow-[0_2px_0_#450a0a] transition-all"
-        >
-          <Flame className="w-5 h-5 sm:w-6 sm:h-6 stroke-[2.5] text-amber-200" />
-          <span className="text-stroke-sm">ARENA MODES</span>
-          <span className="ml-0.5 bg-slate-950/60 border border-amber-300/75 text-amber-200 font-num text-[11px] px-2 py-0.5 rounded-lg leading-none">
-            {progress.arena.bestEndlessWave > 0
-              ? `Best Wave ${progress.arena.bestEndlessWave}`
-              : 'Wave Survival · Boss Rush'}
-          </span>
+        <button type="button" onClick={() => { sound.playDraftPick(); onOpenArena(); }} className="flex min-h-[68px] w-full items-center justify-center gap-3 rounded-[24px] border-[4px] border-[#71152e] bg-gradient-to-b from-rose-300 via-rose-500 to-red-700 px-4 py-3 font-display text-xl font-black tracking-wide text-white text-stroke-cartoon shadow-[0_6px_0_#450a0a,0_0_20px_rgba(251,113,133,.45),inset_0_3px_0_rgba(255,255,255,.5)] active:translate-y-1 active:shadow-[0_2px_0_#450a0a] sm:text-2xl">
+          <Trophy className="h-8 w-8 text-amber-200 drop-shadow-[0_2px_2px_#7f1d1d]" /><span>ARENA MODES</span>
+          <span className="rounded-lg border border-amber-200/80 bg-red-950/50 px-2 py-1 font-num text-[10px] text-amber-100">{progress.arena.bestEndlessWave > 0 ? `BEST WAVE ${progress.arena.bestEndlessWave}` : 'BATTLE CHALLENGES'}</span>
         </button>
 
-        <div className="grid grid-cols-3 gap-2">
-          <button
-            type="button"
-            onClick={() => {
-              sound.playClick();
-              onOpenCollection();
-            }}
-            className="btn-game-blue py-2.5 px-2.5 sm:px-3.5 rounded-2xl flex items-center justify-center gap-1.5 text-white font-display font-bold text-sm sm:text-base cursor-pointer"
-          >
-            <BookOpen className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
-            <span>Collection</span>
+        <nav className="grid grid-cols-3 gap-2 rounded-[24px] border-[3px] border-[#2a124c] bg-gradient-to-b from-fuchsia-500 via-purple-700 to-indigo-950 p-2 shadow-[0_6px_0_#100726,0_0_20px_rgba(192,132,252,.28)]">
+          <button type="button" onClick={() => { sound.playClick(); onOpenCollection(); }} className="flex min-h-[54px] items-center justify-center gap-1.5 rounded-2xl border-[2.5px] border-[#170b39] bg-gradient-to-b from-violet-300 to-purple-600 px-1.5 font-display text-xs font-black text-white text-stroke-cartoon shadow-[0_3px_0_#170b39] sm:text-sm"><BookOpen className="h-5 w-5 shrink-0 text-amber-200" />COLLECTION</button>
+          <button type="button" onClick={handleDownloadClick} className={`flex min-h-[54px] items-center justify-center gap-1 rounded-2xl border-[2.5px] border-[#170b39] px-1.5 font-display text-[10px] font-black text-white text-stroke-cartoon shadow-[0_3px_0_#170b39] sm:text-xs ${offline.isStandalone ? 'bg-gradient-to-b from-emerald-300 to-green-700' : 'bg-gradient-to-b from-sky-300 to-blue-700'}`}>
+            {offline.isStandalone ? <CheckCircle2 className="h-5 w-5 shrink-0" /> : <Download className="h-5 w-5 shrink-0" />}<span>{offline.isStandalone ? 'INSTALLED' : 'DOWNLOAD / OFFLINE'}</span>
           </button>
-
-          <button
-            type="button"
-            onClick={handleDownloadClick}
-            aria-label="Download Arkana"
-            className={`py-2.5 px-2.5 sm:px-3.5 rounded-2xl flex items-center justify-center gap-1.5 text-white font-display font-bold text-sm sm:text-base cursor-pointer border-[3px] border-slate-900 transition-all active:translate-y-0.5 ${
-              offline.isStandalone
-                ? 'bg-gradient-to-b from-teal-500 to-emerald-700 shadow-[0_4px_0_#064e3b] hover:brightness-105'
-                : 'bg-gradient-to-b from-cyan-400 via-sky-500 to-blue-600 shadow-[0_4px_0_#1e3a8a] hover:brightness-105'
-            }`}
-          >
-            {offline.isStandalone ? (
-              <CheckCircle2 className="w-4 h-4 sm:w-5 sm:h-5 shrink-0 text-emerald-100" />
-            ) : (
-              <Download className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
-            )}
-            <span>{offline.isStandalone ? 'Installed' : 'Download'}</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => {
-              sound.playClick();
-              onOpenSettings();
-            }}
-            className="btn-game-emerald py-2.5 px-2.5 sm:px-3.5 rounded-2xl flex items-center justify-center gap-1.5 text-white font-display font-bold text-sm sm:text-base cursor-pointer"
-          >
-            <Settings className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
-            <span>Settings</span>
-          </button>
-        </div>
-
-        <p className="text-center text-xs font-semibold text-slate-800/80">
-          Draft 4 squads · Individual unit combat · 3 Evolution Tiers
-        </p>
+          <button type="button" onClick={() => { sound.playClick(); onOpenSettings(); }} className="flex min-h-[54px] items-center justify-center gap-1.5 rounded-2xl border-[2.5px] border-[#170b39] bg-gradient-to-b from-emerald-300 to-emerald-700 px-1.5 font-display text-xs font-black text-white text-stroke-cartoon shadow-[0_3px_0_#170b39] sm:text-sm"><Settings className="h-5 w-5 shrink-0" />SETTINGS</button>
+        </nav>
+        <p className="text-center text-[10px] font-extrabold tracking-wide text-purple-100 drop-shadow-md">Draft your squad · Master your units · Defend the realms</p>
       </footer>
 
       {/* Download & Install PWA / Offline Assets Modal */}
@@ -599,4 +501,3 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
     </div>
   );
 };
-
