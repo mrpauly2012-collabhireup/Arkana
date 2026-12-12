@@ -1659,7 +1659,7 @@ export const CHARACTERS: CharacterDef[] = [
     synergyTags: ['flying', 'swarm', 'monsters'],
   }),
   makePdfReferenceUnit({
-    id: 'chameleon_trickster', name: 'Chameleon Trickster', rarity: 'epic', role: 'Assassin', lane: 'midline',
+    id: 'chameleon_trickster', name: 'Chameleon Trickster', rarity: 'epic', role: 'Sniper', lane: 'midline',
     attackType: 'ranged', targetPriority: 'backline', baseQuantity: 2, maxQuantity: 7,
     baseHp: 740, baseDamage: 96, baseArmor: 12, attackSpeed: 1.7, moveSpeed: 112,
     attackRange: 175, radius: 11, isFlying: false, abilityName: 'Mirage Spore',
@@ -1686,7 +1686,7 @@ export const CHARACTERS: CharacterDef[] = [
   }),
   makePdfReferenceUnit({
     id: 'blood_mosquito', name: 'Blood Mosquito', rarity: 'legendary', role: 'Swarm', lane: 'flying',
-    attackType: 'ranged', targetPriority: 'lowest_hp_ally', baseQuantity: 3, maxQuantity: 10,
+    attackType: 'ranged', targetPriority: 'highest_hp_enemy', baseQuantity: 3, maxQuantity: 10,
     baseHp: 620, baseDamage: 88, baseArmor: 10, attackSpeed: 1.9, moveSpeed: 124,
     attackRange: 165, radius: 10, isFlying: true, abilityName: 'Blood Siphon',
     abilityDesc: 'Pierces an enemy and drains life force, restoring a portion of the mosquito’s health.',
