@@ -443,6 +443,214 @@ function drawFloatingIslandEnvironment(ctx: CanvasRenderingContext2D, time: numb
   drawBannerFlag(ctx, -20, -28, '#dc2626', time);
   drawBannerFlag(ctx, ARENA_W + 22, -26, '#1d4ed8', time + 1.0);
   drawBannerFlag(ctx, -22, ARENA_H + 14, '#1d4ed8', time + 0.5);
+
+  // Approved coliseum entrances: enemy crimson fortress above, player rune mound below.
+  // Both sit outside the playable sand so unit positions and combat rules are unchanged.
+  drawEnemyFortressGate(ctx, cx, -78, time);
+  drawPlayerRuneMound(ctx, cx, ARENA_H + 34, time);
+}
+
+function drawEnemyFortressGate(ctx: CanvasRenderingContext2D, cx: number, y: number, time: number) {
+  ctx.save();
+  ctx.translate(cx, y);
+  ctx.globalAlpha = 0.98;
+
+  // Rear stone wall and battlements
+  const stone = ctx.createLinearGradient(0, 0, 0, 104);
+  stone.addColorStop(0, '#cbd5e1');
+  stone.addColorStop(0.55, '#64748b');
+  stone.addColorStop(1, '#334155');
+  ctx.fillStyle = stone;
+  ctx.strokeStyle = '#1e293b';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.roundRect(-92, 24, 184, 70, 10);
+  ctx.fill();
+  ctx.stroke();
+
+  // Side towers
+  for (const side of [-1, 1]) {
+    const tx = side * 72;
+    ctx.fillStyle = '#94a3b8';
+    ctx.beginPath();
+    ctx.roundRect(tx - 21, -6, 42, 104, 8);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = '#475569';
+    ctx.beginPath();
+    ctx.moveTo(tx - 27, -6);
+    ctx.lineTo(tx, -39);
+    ctx.lineTo(tx + 27, -6);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = '#dc2626';
+    ctx.fillRect(tx - 2, -54, 4, 34);
+    ctx.beginPath();
+    ctx.moveTo(tx + 2, -53);
+    ctx.lineTo(tx + 25, -44);
+    ctx.lineTo(tx + 2, -34);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = '#facc15';
+    ctx.fillRect(tx - 13, 8, 26, 5);
+  }
+
+  // Central arched enemy entrance
+  ctx.fillStyle = '#1e1b4b';
+  ctx.strokeStyle = '#fbbf24';
+  ctx.lineWidth = 5;
+  ctx.beginPath();
+  ctx.moveTo(-43, 94);
+  ctx.lineTo(-43, 43);
+  ctx.quadraticCurveTo(-43, 5, 0, 5);
+  ctx.quadraticCurveTo(43, 5, 43, 43);
+  ctx.lineTo(43, 94);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  const portal = ctx.createLinearGradient(0, 12, 0, 92);
+  portal.addColorStop(0, '#fb7185');
+  portal.addColorStop(0.55, '#b91c1c');
+  portal.addColorStop(1, '#450a0a');
+  ctx.fillStyle = portal;
+  ctx.beginPath();
+  ctx.moveTo(-32, 91);
+  ctx.lineTo(-32, 45);
+  ctx.quadraticCurveTo(-32, 19, 0, 19);
+  ctx.quadraticCurveTo(32, 19, 32, 45);
+  ctx.lineTo(32, 91);
+  ctx.closePath();
+  ctx.fill();
+
+  // Heavy gate bars and glowing red crest
+  ctx.strokeStyle = 'rgba(254, 226, 226, 0.9)';
+  ctx.lineWidth = 3;
+  for (const bx of [-19, -6, 7, 20]) {
+    ctx.beginPath();
+    ctx.moveTo(bx, 38);
+    ctx.lineTo(bx, 91);
+    ctx.stroke();
+  }
+  ctx.strokeStyle = '#fca5a5';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(-31, 58);
+  ctx.lineTo(31, 58);
+  ctx.stroke();
+
+  // Gold crown-shaped insignia
+  ctx.fillStyle = '#facc15';
+  ctx.strokeStyle = '#78350f';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(-24, 0);
+  ctx.lineTo(-21, -17);
+  ctx.lineTo(-8, -7);
+  ctx.lineTo(0, -24);
+  ctx.lineTo(8, -7);
+  ctx.lineTo(21, -17);
+  ctx.lineTo(24, 0);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  // Subtle red portal glow
+  ctx.globalAlpha = 0.28 + 0.1 * Math.sin(time * 2.2);
+  ctx.fillStyle = '#ef4444';
+  ctx.beginPath();
+  ctx.ellipse(0, 62, 57, 55, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawPlayerRuneMound(ctx: CanvasRenderingContext2D, cx: number, y: number, time: number) {
+  ctx.save();
+  ctx.translate(cx, y);
+
+  // Raised stone mound, deliberately with no tunnel or doorway.
+  const rock = ctx.createLinearGradient(0, 4, 0, 106);
+  rock.addColorStop(0, '#94a3b8');
+  rock.addColorStop(0.55, '#64748b');
+  rock.addColorStop(1, '#334155');
+  ctx.fillStyle = rock;
+  ctx.strokeStyle = '#1e293b';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(-96, 36);
+  ctx.quadraticCurveTo(-80, 8, -40, 4);
+  ctx.quadraticCurveTo(0, -2, 40, 4);
+  ctx.quadraticCurveTo(80, 8, 96, 36);
+  ctx.lineTo(65, 91);
+  ctx.lineTo(0, 112);
+  ctx.lineTo(-65, 91);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  // Green turf crest
+  const grass = ctx.createLinearGradient(0, 0, 0, 38);
+  grass.addColorStop(0, '#bef264');
+  grass.addColorStop(1, '#4d7c0f');
+  ctx.fillStyle = grass;
+  ctx.strokeStyle = '#365314';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.ellipse(0, 15, 91, 27, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+
+  // Glowing blue rune circle
+  ctx.globalAlpha = 0.82 + 0.12 * Math.sin(time * 2.6);
+  ctx.strokeStyle = '#67e8f9';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.ellipse(0, 18, 47, 12, 0, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.strokeStyle = '#bfdbfe';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(-30, 18);
+  ctx.lineTo(0, 5);
+  ctx.lineTo(30, 18);
+  ctx.lineTo(0, 31);
+  ctx.closePath();
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(0, 5);
+  ctx.lineTo(0, 31);
+  ctx.moveTo(-30, 18);
+  ctx.lineTo(30, 18);
+  ctx.stroke();
+
+  // Two blue crystals flank the grass platform
+  for (const side of [-1, 1]) {
+    ctx.save();
+    ctx.translate(side * 69, -2);
+    ctx.fillStyle = '#0ea5e9';
+    ctx.strokeStyle = '#082f49';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(0, -31);
+    ctx.lineTo(16, -8);
+    ctx.lineTo(12, 24);
+    ctx.lineTo(-7, 27);
+    ctx.lineTo(-15, -7);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = '#bae6fd';
+    ctx.beginPath();
+    ctx.moveTo(0, -27);
+    ctx.lineTo(5, -7);
+    ctx.lineTo(-3, 20);
+    ctx.lineTo(-9, -8);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+  ctx.restore();
 }
 
 function drawStaticFloatingIslandGeometry(ctx: CanvasRenderingContext2D) {
