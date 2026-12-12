@@ -875,14 +875,14 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
 
         {/* Glossy Blue Player 5-Hearts (left), Live Battle Momentum + Timer (center), Red Opponent 5-Hearts (right) */}
         <div className="w-full flex items-center justify-between gap-2 px-2.5 mt-1">
-          <div className="flex items-center gap-0.5 sm:gap-1 bg-slate-950/45 backdrop-blur-[1px] px-2 py-0.5 rounded-full border border-sky-300/40 shrink-0">
+          <div className="flex items-center gap-0.5 sm:gap-1 bg-gradient-to-b from-slate-950/75 to-indigo-950/85 backdrop-blur-[1px] px-2 py-0.5 rounded-full border-2 border-amber-400/90 shadow-[0_2px_0_#713f12] shrink-0">
             {Array.from({ length: maxPlayerHearts }, (_, i) => (
               <Heart
                 key={i}
                 className={`w-3.5 h-3.5 sm:w-4 sm:h-4 drop-shadow-[0_1.5px_1px_rgba(0,0,0,0.6)] ${
                   i < projectedPlayerLives
-                    ? 'fill-sky-400 text-blue-950'
-                    : 'fill-slate-800/80 text-slate-950'
+                    ? 'fill-sky-400 text-amber-300 stroke-[2.5]'
+                    : 'fill-slate-800/80 text-amber-600 stroke-[2.5]'
                 }`}
               />
             ))}
@@ -924,14 +924,14 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
             </div>
           )}
 
-          <div className="flex items-center gap-0.5 sm:gap-1 bg-slate-950/45 backdrop-blur-[1px] px-2 py-0.5 rounded-full border border-rose-300/40 shrink-0">
+          <div className="flex items-center gap-0.5 sm:gap-1 bg-gradient-to-b from-slate-950/75 to-rose-950/85 backdrop-blur-[1px] px-2 py-0.5 rounded-full border-2 border-amber-400/90 shadow-[0_2px_0_#713f12] shrink-0">
             {Array.from({ length: maxAiHearts }, (_, i) => (
               <Heart
                 key={i}
                 className={`w-3.5 h-3.5 sm:w-4 sm:h-4 drop-shadow-[0_1.5px_1px_rgba(0,0,0,0.6)] ${
                   i < projectedAiLives
-                    ? 'fill-rose-500 text-red-950'
-                    : 'fill-slate-800/80 text-slate-950'
+                    ? 'fill-rose-500 text-amber-300 stroke-[2.5]'
+                    : 'fill-slate-800/80 text-amber-600 stroke-[2.5]'
                 }`}
               />
             ))}
