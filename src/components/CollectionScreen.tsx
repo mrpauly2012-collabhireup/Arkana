@@ -621,8 +621,6 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
                       })}
                     </div>
                   </div>
-
-                  </div>
                   )}
                   {detailTab === 'stats' && (
                     <>
