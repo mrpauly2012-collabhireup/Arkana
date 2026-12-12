@@ -246,7 +246,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           className="flex items-center gap-2.5 bg-[#251754]/90 hover:bg-[#312266]/95 backdrop-blur-sm text-white rounded-2xl border-[2.5px] border-[#181026] pr-3.5 pl-1.5 py-1.5 shadow-[0_4px_0_#181026] transition-transform active:translate-y-0.5 cursor-pointer"
         >
           <div className="h-10 w-10 rounded-xl bg-gradient-to-b from-[#8be0ff] via-[#3da6ff] to-[#1769ed] border-[2.5px] border-[#181026] flex items-center justify-center overflow-hidden shrink-0 shadow-inner">
-            <UnitPortrait characterId="stoneguard" evoLevel={3} size={42} />
+            <UnitPortrait characterId={progress.discoveredUnits[0] ?? "stoneguard"} evoLevel={1} size={42} />
           </div>
           <div className="text-left leading-tight">
             <div className="font-display font-black text-sm sm:text-base tracking-wide text-white text-stroke-cartoon truncate max-w-[115px] sm:max-w-[160px]">
