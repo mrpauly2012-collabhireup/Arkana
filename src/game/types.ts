@@ -243,7 +243,8 @@ export type RewardType =
   | 'recruit_reserve'
   | 'double_squad'
   | 'evolve'
-  | 'rare_special';
+  | 'rare_special'
+  | 'random_pick';
 
 export type RareSpecialKind =
   | 'shield'
@@ -288,6 +289,8 @@ export interface RewardCard {
   effect?: RewardEffect;
   /** Payload metadata */
   amount?: number;
+  /** Hidden eligible reward selected from the full valid pool when Random Pick is generated. */
+  randomizedReward?: RewardCard;
   bonusKind?: RareSpecialKind;
   masteryName?: string;
   masteryDesc?: string;
