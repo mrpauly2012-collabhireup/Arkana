@@ -1,6 +1,7 @@
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { WifiOff } from 'lucide-react';
 import { HomeScreen } from './components/HomeScreen';
+import { LoadingScreen } from './components/LoadingScreen';
 import { ARENA_MODE_MAP, ARENA_MUTATOR_MAP } from './game/arenaMode';
 import {
   addDraftedCharacter,
@@ -71,14 +72,14 @@ const RosterSelectScreen = lazy(() =>
 const StoryMapScreen = lazy(() =>
   import('./components/StoryMapScreen').then((m) => ({ default: m.StoryMapScreen }))
 );
-
-const ScreenLoadingFallback = () => (
-  <div className="h-full w-full bg-gradient-to-b from-sky-500 via-sky-400 to-sky-200 flex items-center justify-center">
-    <div className="rounded-2xl bg-[#251754]/90 border-[2.5px] border-[#181026] px-5 py-3 text-white font-display font-bold text-base shadow-[0_4px_0_#181026]">
-      Loading...
-    </div>
-  </div>
+const ArenaModesScreen = lazy(() =>
+  import('./components/ArenaModesScreen').then((m) => ({ default: m.ArenaModesScreen }))
 );
+const CommanderProfileScreen = lazy(() =>
+  import('./components/CommanderProfileScreen').then((m) => ({ default: m.CommanderProfileScreen }))
+);
+
+const ScreenLoadingFallback = () => <LoadingScreen />;
 
 export default function App() {
   const [progress, setProgress] = useState<PlayerProgress>(() => loadProgress());
@@ -510,7 +511,8 @@ export default function App() {
           offline={offline}
           onPlayBattle={startNewMatch}
           onOpenStoryMode={() => setScreen('story_map')}
-          onOpenArena={() => setScreen('arena_hub')}
+          onOpenArena={() => setScreen('arena_modes')}
+          onOpenCommanderProfile={() => setScreen('commander_profile')}
           onOpenCollection={() => setScreen('collection')}
           onOpenSettings={() => setSettingsOpen(true)}
         />
@@ -518,13 +520,24 @@ export default function App() {
 
       {screen !== 'home' && (
         <Suspense fallback={<ScreenLoadingFallback />}>
+          {screen === 'arena_modes' && (
+            <ArenaModesScreen
+              onBack={() => setScreen('home')}
+              onArenaClash={startNewMatch}
+              onHordeMode={() => handleSelectArenaMode('endless_survival', [])}
+              onBossRush={() => handleSelectArenaMode('boss_rush', [])}
+              onRandomDraft={startNewMatch}
+              onOpenMoreChallenges={() => setScreen('arena_hub')}
+            />
+          )}
+
           {screen === 'arena_hub' && (
             <ArenaHubScreen
               progress={progress}
               selectedMutators={arenaCustomMutators}
               onToggleMutator={handleToggleArenaMutator}
               onSelectMode={handleSelectArenaMode}
-              onBack={() => setScreen('home')}
+              onBack={() => setScreen('arena_modes')}
             />
           )}
 
@@ -618,6 +631,15 @@ export default function App() {
               onCompleteRewardsAfterBattle={handleCompleteRewardsAfterBattle}
               onMatchEnded={handleMatchEnded}
               onExitToHome={() => setScreen(activeStoryBattle ? 'story_map' : 'home')}
+            />
+          )}
+
+          {screen === 'commander_profile' && (
+            <CommanderProfileScreen
+              progress={progress}
+              onBack={() => setScreen('home')}
+              onUpdateProgress={handleUpdateProgress}
+              onEquipCosmetic={handleEquipCosmetic}
             />
           )}
 
