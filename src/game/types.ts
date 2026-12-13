@@ -257,7 +257,10 @@ export type RareSpecialKind =
   | 'shield'
   | 'vanguard_reinforce'
   | 'ascend_all'
-  | 'elite_recruit';
+  | 'elite_recruit'
+  | 'war_drums'
+  | 'battle_hardened'
+  | 'deadly_precision';
 
 /**
  * Single authoritative reward definition consumed by BOTH the Reward Card UI

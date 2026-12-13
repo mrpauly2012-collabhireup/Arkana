@@ -3798,16 +3798,15 @@ export function computeArmyRowFormationPositions(
     unitIndices: number[];
   }
 
-  const buildRowsForCapOffset = (capBonus: number): StrictUnitRow[] => {
+  const buildRows = (): StrictUnitRow[] => {
     const rows: StrictUnitRow[] = [];
     for (const sq of orderedSquads) {
       const def = CHARACTER_MAP[sq.characterId]!;
       const line = getUnitCombatLine(def);
       const topEvo = Math.max(1, ...sq.unitLevels);
       const visScale = getLevelVisualScale(topEvo);
-      // Adapted per-row capacities so enlarged sprites have clear breathing room and zero overlap
-      const baseCap = visScale >= 1.48 ? 4 : visScale >= 1.16 ? 5 : 6;
-      const cap = Math.min(8, baseCap + capBonus);
+      // Keep a fixed row capacity. Do not squeeze more units into a row just because the army grows.
+      const cap = visScale >= 1.48 ? 4 : visScale >= 1.16 ? 5 : 6;
       const rowCounts = computeStrictUnitRowCounts(sq.unitLevels.length, cap);
       let cursor = 0;
       for (const countInRow of rowCounts) {
@@ -3825,12 +3824,8 @@ export function computeArmyRowFormationPositions(
     return rows;
   };
 
-  let allRows = buildRowsForCapOffset(0);
-  const minSafeRowGap = mode === 'combat' ? 66 : team === 'player' ? 58 : 50;
-  for (let bonus = 1; bonus <= 2; bonus++) {
-    if (allRows.length <= 1 || availableDepth / (allRows.length - 1) >= minSafeRowGap) break;
-    allRows = buildRowsForCapOffset(bonus);
-  }
+  // Keep unit spacing stable as squads grow; add rows rather than widening rows to eight units.
+  const allRows = buildRows();
 
   // 3. Compute weighted vertical gaps: extra clear band separation whenever the CombatLine transitions!
   const gapWeights: number[] = [];
@@ -4539,12 +4534,29 @@ export function queueLiveRewardAnimation(
     return;
   }
 
-  // Army-wide RARE SPECIAL Battle Shield Barrier wave across every player unit
+  // Army-wide special reward animation: shields or permanent army-stat upgrades.
   const allUnits = stage.units.filter((u) => u.team === 'player');
   const { totalHpBonus, totalDmgBonus, totalSpdBonus, startShield } = computeArmyBuffMultipliers(updatedArmy);
   const total = allUnits.length;
-  const waveColor = '#38bdf8';
-  const floatTag = `+${card.amount ?? 160} SHD!`;
+  const bonusKind = card.effect?.bonusKind ?? card.bonusKind ?? 'shield';
+  const bonusAmount = card.effect?.amount ?? card.amount ?? 160;
+  const waveColor =
+    bonusKind === 'war_drums'
+      ? '#c084fc'
+      : bonusKind === 'battle_hardened'
+        ? '#fb923c'
+        : bonusKind === 'deadly_precision'
+          ? '#f43f5e'
+          : '#38bdf8';
+  const floatTag =
+    bonusKind === 'war_drums'
+      ? `+${bonusAmount}% SPD!`
+      : bonusKind === 'battle_hardened'
+        ? `+${bonusAmount}% HP!`
+        : bonusKind === 'deadly_precision'
+          ? `+${bonusAmount}% DMG!`
+          : `+${bonusAmount} SHD!`;
+  const isShieldReward = bonusKind === 'shield';
 
   callbacks.onProgress(
     {
@@ -4552,8 +4564,8 @@ export function queueLiveRewardAnimation(
       subline: card.subtitle,
       currentValue: 0,
       targetValue: total,
-      unitLabel: 'Shielded',
-      accent: 'sky',
+      unitLabel: 'Upgraded',
+      accent: isShieldReward ? 'sky' : 'purple',
     },
     { ...stage.displayCounts },
     { ...stage.displayTopEvo }
@@ -4568,21 +4580,22 @@ export function queueLiveRewardAnimation(
         const def = CHARACTER_MAP[u.characterId];
         if (sq && def) {
           const stats = getUnitStatsForEvo(def, u.evoLevel, sq.masteryIds);
+          const hpRatio = Math.max(0, Math.min(1, u.hp / Math.max(1, u.maxHp)));
           u.maxHp = Math.round(stats.hp * totalHpBonus * (1 + sq.bonusHpPct / 100));
-          u.hp = u.maxHp;
+          u.hp = Math.max(1, Math.round(u.maxHp * hpRatio));
           u.damage = Math.round(stats.damage * totalDmgBonus * (1 + sq.bonusDmgPct / 100));
           u.attackSpeed = stats.attackSpeed * totalSpdBonus * (1 + sq.bonusAtkSpdPct / 100);
-          u.shield = startShield;
+          if (isShieldReward) u.shield = Math.max(u.shield, startShield);
         }
         u.evoFlash = 0.55;
         u.spawnScale = 1.2;
         u.animState = 'ability';
         u.animTimer = 0.7;
-        u.shieldVisualTimer = 1.1;
+        u.shieldVisualTimer = isShieldReward ? 1.1 : 0;
 
         stage.effects.push({
           id: `fx_gl_${stage.seq++}`,
-          kind: 'shield_pop',
+          kind: isShieldReward ? 'shield_pop' : 'buff_aura',
           x: u.x,
           y: u.y,
           radius: 32,

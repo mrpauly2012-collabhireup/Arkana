@@ -1452,6 +1452,73 @@ function drawArticulatedCharacter(
  * renders the real extracted transparent PNG animation frames from the approved artwork pack.
  * Unmapped units render through the unified outlined 2D cartoon canvas engine.
  */
+interface RosebudOpaqueBounds {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
+const ROSEBUD_OPAQUE_BOUNDS = new WeakMap<HTMLImageElement, RosebudOpaqueBounds>();
+
+/**
+ * Imported sprites contain different amounts of transparent padding.
+ * Measure their visible pixels once so a tiny-looking image is not rendered tiny
+ * simply because its canvas has a large invisible border.
+ */
+function getRosebudOpaqueBounds(image: HTMLImageElement): RosebudOpaqueBounds {
+  const cached = ROSEBUD_OPAQUE_BOUNDS.get(image);
+  if (cached) return cached;
+
+  const fullBounds = {
+    x: 0,
+    y: 0,
+    width: Math.max(1, image.naturalWidth),
+    height: Math.max(1, image.naturalHeight),
+  };
+
+  if (typeof document === 'undefined' || !image.naturalWidth || !image.naturalHeight) {
+    return fullBounds;
+  }
+
+  try {
+    const scratch = document.createElement('canvas');
+    scratch.width = image.naturalWidth;
+    scratch.height = image.naturalHeight;
+    const scratchCtx = scratch.getContext('2d', { willReadFrequently: true });
+    if (!scratchCtx) return fullBounds;
+
+    scratchCtx.drawImage(image, 0, 0);
+    const pixels = scratchCtx.getImageData(0, 0, scratch.width, scratch.height).data;
+    let left = scratch.width;
+    let top = scratch.height;
+    let right = -1;
+    let bottom = -1;
+
+    for (let y = 0; y < scratch.height; y++) {
+      for (let x = 0; x < scratch.width; x++) {
+        if (pixels[(y * scratch.width + x) * 4 + 3] > 8) {
+          if (x < left) left = x;
+          if (x > right) right = x;
+          if (y < top) top = y;
+          if (y > bottom) bottom = y;
+        }
+      }
+    }
+
+    const bounds =
+      right >= left && bottom >= top
+        ? { x: left, y: top, width: right - left + 1, height: bottom - top + 1 }
+        : fullBounds;
+    ROSEBUD_OPAQUE_BOUNDS.set(image, bounds);
+    return bounds;
+  } catch {
+    // If a browser blocks pixel inspection, keep rendering the original full sprite.
+    ROSEBUD_OPAQUE_BOUNDS.set(image, fullBounds);
+    return fullBounds;
+  }
+}
+
 export function drawCartoonUnit(
   ctx: CanvasRenderingContext2D,
   def: CharacterDef,
@@ -1595,10 +1662,13 @@ export function drawCartoonUnit(
       dy = p * 9;
       sx = 1 + p * 0.08; sy = 1 - p * 0.24;
     }
-    const aspectRatio = rosebudImage.naturalWidth / Math.max(1, rosebudImage.naturalHeight);
+    const visibleBounds = opts.normalizePortraitScale
+      ? { x: 0, y: 0, width: rosebudImage.naturalWidth, height: rosebudImage.naturalHeight }
+      : getRosebudOpaqueBounds(rosebudImage);
+    const aspectRatio = visibleBounds.width / Math.max(1, visibleBounds.height);
     const height = opts.normalizePortraitScale
       ? Math.min(39, 46 / Math.max(0.01, aspectRatio))
-      : 58 * (def.spriteScale ?? 1) * 0.4;
+      : 58 * (def.spriteScale ?? 1) * 0.6;
     const width = height * aspectRatio;
     ctx.save();
     ctx.translate(dx, 3 + dy);
@@ -1606,7 +1676,17 @@ export function drawCartoonUnit(
     ctx.scale(sx, sy);
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = 'high';
-    ctx.drawImage(rosebudImage, -width / 2, 3 - height, width, height);
+    ctx.drawImage(
+      rosebudImage,
+      visibleBounds.x,
+      visibleBounds.y,
+      visibleBounds.width,
+      visibleBounds.height,
+      -width / 2,
+      3 - height,
+      width,
+      height
+    );
     ctx.restore();
   } else if (layeredRig) {
     // Reference-art rigs take priority only after a character has a complete, approved layered profile.

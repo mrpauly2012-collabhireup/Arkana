@@ -337,30 +337,32 @@ export function getRoleCombatTuning(def: CharacterDef): {
   cooldownScale: number;
 } {
   switch (def.role) {
+    // Reduced excess health and slightly stronger attacks shorten drawn-out battles
+    // while preserving the relative durability of each role.
     case 'Tank':
-      return { hpScale: 1.94, dmgScale: 1.0, armorBonus: 4, critChance: 0.08, cooldownScale: 1.0 };
+      return { hpScale: 1.7, dmgScale: 1.06, armorBonus: 4, critChance: 0.08, cooldownScale: 1.0 };
     case 'Frontline':
-      return { hpScale: 1.92, dmgScale: 1.0, armorBonus: 3, critChance: 0.12, cooldownScale: 1.0 };
+      return { hpScale: 1.68, dmgScale: 1.07, armorBonus: 3, critChance: 0.12, cooldownScale: 1.0 };
     case 'Melee':
-      return { hpScale: 1.9, dmgScale: 1.0, armorBonus: 2, critChance: 0.16, cooldownScale: 1.0 };
+      return { hpScale: 1.64, dmgScale: 1.08, armorBonus: 2, critChance: 0.16, cooldownScale: 1.0 };
     case 'Swarm':
-      return { hpScale: 1.92, dmgScale: 1.0, armorBonus: 1, critChance: 0.18, cooldownScale: 1.0 };
+      return { hpScale: 1.62, dmgScale: 1.08, armorBonus: 1, critChance: 0.18, cooldownScale: 1.0 };
     case 'Flying':
-      return { hpScale: 1.88, dmgScale: 1.0, armorBonus: 2, critChance: 0.16, cooldownScale: 1.0 };
+      return { hpScale: 1.64, dmgScale: 1.08, armorBonus: 2, critChance: 0.16, cooldownScale: 1.0 };
     case 'Healer':
-      return { hpScale: 1.84, dmgScale: 1.0, armorBonus: 2, critChance: 0.06, cooldownScale: 1.05 };
+      return { hpScale: 1.62, dmgScale: 0.96, armorBonus: 2, critChance: 0.06, cooldownScale: 1.05 };
     case 'Support':
-      return { hpScale: 1.86, dmgScale: 1.0, armorBonus: 2, critChance: 0.1, cooldownScale: 1.0 };
+      return { hpScale: 1.64, dmgScale: 1.05, armorBonus: 2, critChance: 0.1, cooldownScale: 1.0 };
     case 'Summoner':
-      return { hpScale: 1.84, dmgScale: 1.0, armorBonus: 2, critChance: 0.12, cooldownScale: 1.05 };
+      return { hpScale: 1.62, dmgScale: 1.06, armorBonus: 2, critChance: 0.12, cooldownScale: 1.05 };
     case 'Engineer':
-      return { hpScale: 1.88, dmgScale: 1.0, armorBonus: 4, critChance: 0.14, cooldownScale: 1.0 };
+      return { hpScale: 1.66, dmgScale: 1.07, armorBonus: 4, critChance: 0.14, cooldownScale: 1.0 };
     case 'Mage':
-      return { hpScale: 1.84, dmgScale: 1.0, armorBonus: 0, critChance: 0.15, cooldownScale: 1.0 };
+      return { hpScale: 1.6, dmgScale: 1.09, armorBonus: 0, critChance: 0.15, cooldownScale: 1.0 };
     case 'Archer':
     case 'Sniper':
     default:
-      return { hpScale: 1.84, dmgScale: 1.0, armorBonus: 0, critChance: 0.2, cooldownScale: 1.0 };
+      return { hpScale: 1.58, dmgScale: 1.09, armorBonus: 0, critChance: 0.2, cooldownScale: 1.0 };
   }
 }
 
