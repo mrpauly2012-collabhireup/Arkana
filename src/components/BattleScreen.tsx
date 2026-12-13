@@ -603,11 +603,11 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
   }, [postPhase, armyOverviewOpen, changesDrawerOpen, previewCountdownMs]);
 
   /**
-   * Handles selecting 1 reward card (Step 1/3, 2/3, 3/3):
+   * Handles selecting one reward card from each of the four post-battle reward screens:
    * 1. Locks selection to prevent double-taps.
    * 2. Applies player reward & visibly picks the Enemy AI's matching step reward so enemy upgrades
    *    appear live on the top half of the battlefield (zero hidden upgrades!).
-   * 3. After Step 3/3, repositions BOTH complete upgraded armies face-to-face and enters the
+   * 3. After Step 4/4, repositions BOTH complete upgraded armies face-to-face and enters the
    *    recurring Pre-Round Preview before automatically launching Round N+1's 3-2-1-FIGHT!
    */
   const handleSelectRewardCard = (card: RewardCard, targetCharacterId?: string) => {
@@ -692,7 +692,7 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
           rewardLockRef.current = false;
           setPostPhase('reward');
         } else {
-          // All 3 player & enemy rewards complete! Align BOTH upgraded armies face-to-face
+          // All 4 player & enemy rewards complete! Align BOTH upgraded armies face-to-face
           // for the recurring Pre-Round Preview before Round N+1's 3-2-1-FIGHT! begins.
           repositionStageToPreBattle(stage, updatedArmy, updatedAi);
           setRewardCards(null);
