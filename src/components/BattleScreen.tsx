@@ -136,9 +136,9 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
   const [challengeHud, setChallengeHud] = useState<ChallengeHudSnapshot | null>(null);
   const [battleResult, setBattleResult] = useState<BattleStats | null>(null);
 
-  // Continuous 3-step live-battlefield reward & recurring Pre-Round Preview state (works before Round 2, 3, 4...)
+  // Continuous 4-step live-battlefield reward & recurring Pre-Round Preview state.
   const [postPhase, setPostPhase] = useState<PostBattlePhase>('fighting');
-  const [rewardStep, setRewardStep] = useState<1 | 2 | 3>(1);
+  const [rewardStep, setRewardStep] = useState<1 | 2 | 3 | 4>(1);
   const [rewardCards, setRewardCards] = useState<RewardCard[] | null>(null);
   const [workingArmy, setWorkingArmy] = useState<ArmyState>(playerArmy);
   const [workingAiArmy, setWorkingAiArmy] = useState<ArmyState>(aiArmy);
@@ -650,7 +650,7 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
       workingAiArmyRef.current = updatedAi;
       setAiRoundPicks((prev) => [...prev, aiPick.pickedCard]);
       setAiRevealBanner(
-        `${updatedAi.name} chose ${aiPick.pickedCard.title} (${currentStep}/3)`
+        `${updatedAi.name} chose ${aiPick.pickedCard.title} (${currentStep}/4)`
       );
       animateStageEnemyReward(stage, updatedAi, aiPick.pickedCard);
     }
@@ -669,8 +669,8 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
         setGrowthInfo(null);
         setAiRevealBanner(null);
 
-        if (currentStep < 3) {
-          const nextStep = (currentStep + 1) as 2 | 3;
+        if (currentStep < 4) {
+          const nextStep = (currentStep + 1) as 2 | 3 | 4;
           const isStory = Boolean(storyBattleRef.current);
           const freshSet = generateRewardOffer(
             updatedArmy,
@@ -1349,13 +1349,13 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
         </div>
       )}
 
-      {/* UPPER-MIDDLE 3-CARD REWARD OVERLAY (Consistent with Draft — Player's Live Army stays at the bottom!) */}
+      {/* UPPER-MIDDLE REWARD OVERLAY (Player's Live Army stays at the bottom!) */}
       <AnimatePresence>
         {battleResult && !isMatchEnding && postPhase === 'reward' && rewardCards && (
           <RewardScreen
             round={round}
             rewardStep={rewardStep}
-            totalSteps={3}
+            totalSteps={4}
             battleStats={battleResult}
             cards={rewardCards}
             playerArmy={workingArmy}
