@@ -418,7 +418,12 @@ export function getRewardCardSignature(card: RewardCard): string {
  */
 export function sortRewardCards(cards: RewardCard[], army: ArmyState): RewardCard[] {
   const squadRank = new Map<string, number>();
-  army.squads.forEach((sq, idx) => squadRank.set(sq.characterId, idx));
+  const displayOrder = army.rosterIds?.length
+    ? [...army.rosterIds, ...army.squads.map((sq) => sq.characterId).filter((id) => !army.rosterIds!.includes(id))]
+    : army.squads.map((sq) => sq.characterId);
+  displayOrder.forEach((characterId, idx) => {
+    if (!squadRank.has(characterId)) squadRank.set(characterId, idx);
+  });
 
   return [...cards].sort((a, b) => {
     const typeDiff = REWARD_CATEGORY_ORDER[a.type] - REWARD_CATEGORY_ORDER[b.type];
@@ -451,16 +456,23 @@ export function isRewardCardValidForArmy(
     return false;
   }
   if (!card.characterId) return false;
+
   const sq = army.squads.find((s) => s.characterId === card.characterId);
   const def = CHARACTER_MAP[card.characterId];
-  if (!sq || !def || sq.unitLevels.length === 0) return false;
+  if (!def) return false;
 
-  const count = sq.unitLevels.length;
   if (card.type === 'reinforce') {
-    const requested = card.effect?.addCount ?? card.amount ?? 2;
-    const add = Math.min(requested, def.maxQuantity - count);
-    return count < def.maxQuantity && add === requested && add >= 1;
+    // Every one of the four drafted units can be offered, including a unit not yet deployed.
+    if (!sq && !army.rosterIds?.includes(card.characterId)) return false;
+    const count = sq?.unitLevels.length ?? 0;
+    // Match the character's normal squad size, with a minimum +2 reinforcement batch.
+    const expectedAdd = Math.max(2, def.baseQuantity);
+    const requested = card.effect?.addCount ?? card.amount ?? expectedAdd;
+    return requested === expectedAdd && count + expectedAdd <= def.maxQuantity;
   }
+
+  if (!sq || sq.unitLevels.length === 0) return false;
+  const count = sq.unitLevels.length;
   if (card.type === 'double_squad') {
     // Strictly require exact 2× doubling without cap truncation so "Name ×2" is NEVER misleading
     return count >= 1 && count * 2 <= def.maxQuantity;
@@ -518,18 +530,25 @@ function buildValidRewardCandidates(
 ): RewardCard[] {
   const candidates: RewardCard[] = [];
   const maxActiveSquads = options?.maxActiveSquads ?? DEFAULT_MAX_ACTIVE_SQUADS;
-  const shuffledSquads = [...army.squads].sort(() => Math.random() - 0.5);
+  // Reward choices rotate across all four drafted team units, not only the squads deployed so far.
+  const rosterIds = army.rosterIds?.length
+    ? army.rosterIds
+    : army.squads.map((sq) => sq.characterId);
+  const candidateIds = Array.from(new Set([...rosterIds, ...army.squads.map((sq) => sq.characterId)]));
+  const shuffledUnitIds = [...candidateIds].sort(() => Math.random() - 0.5);
 
-  for (const sq of shuffledSquads) {
-    const def = CHARACTER_MAP[sq.characterId];
-    if (!def || sq.unitLevels.length === 0) continue;
-    const count = sq.unitLevels.length;
-    const maxEvo = Math.max(...sq.unitLevels);
-    const minEvo = Math.min(...sq.unitLevels);
+  for (const characterId of shuffledUnitIds) {
+    const def = CHARACTER_MAP[characterId];
+    if (!def) continue;
+    const sq = army.squads.find((s) => s.characterId === characterId);
+    const count = sq?.unitLevels.length ?? 0;
+    const maxEvo = sq?.unitLevels.length ? Math.max(...sq.unitLevels) : 1;
+    const minEvo = sq?.unitLevels.length ? Math.min(...sq.unitLevels) : 1;
 
-    // 1. REINFORCE (adds 2 new Level 1 units of the selected squad, or 1 if 1 below cap)
-    if (count < def.maxQuantity) {
-      const add = Math.min(2, def.maxQuantity - count);
+    // 1. REINFORCE: show drafted units even when they are not deployed yet.
+    // Reinforcement quantity follows that character's normal base squad size, with +2 minimum.
+    const add = Math.max(2, def.baseQuantity);
+    if (count + add <= def.maxQuantity) {
       const effect: RewardEffect = {
         type: 'reinforce',
         characterId: def.id,
@@ -543,7 +562,9 @@ function buildValidRewardCandidates(
         affectedName: def.name,
         title: `+${add} ${def.name}`,
         subtitle: `Add ${add} Lv.1 ${def.role}${add === 1 ? '' : 's'}`,
-        description: `Add ${add} new Level 1 ${def.name} fighter${add === 1 ? '' : 's'} directly into your formation.`,
+        description: sq
+          ? `Add ${add} new Level 1 ${def.name} fighter${add === 1 ? '' : 's'} directly into your formation.`
+          : `Deploy ${add} Level 1 ${def.name} reinforcements from your four drafted team units.`,
         characterId: def.id,
         rarity: 'common',
         beforeText: `${count} Units`,
@@ -554,6 +575,9 @@ function buildValidRewardCandidates(
         effect,
       });
     }
+
+    // Undeployed roster characters can be brought into the active army via Reinforce.
+    if (!sq) continue;
 
     // 2. SQUAD MULTIPLIER (strictly exact 2× doubling; NEVER offered if cap would truncate it)
     if (count >= 1 && count * 2 <= def.maxQuantity) {
@@ -791,6 +815,12 @@ function generateSingleRewardSet(
     tryAdd(pickDistinctFrom(x2Pool));
   }
 
+  // Every reward screen should offer at least one Reinforce choice when any drafted unit can grow.
+  // The fresh-first pool naturally rotates between the four drafted characters across reward steps.
+  if (reinforcePool.length > 0 && chosen.length < 3) {
+    tryAdd(reinforcePool[0], true);
+  }
+
   // 3. Fill remaining core slots cleanly with approved Reinforce -> Evolve -> Squad ×2 (distinct squads first)
   for (const pool of [reinforcePool, evolvePool, x2Pool]) {
     for (const cand of pool) {
@@ -862,9 +892,28 @@ export function applyRewardToArmy(
     const sq = next.squads.find((s) => s.characterId === targetCharId);
     const def = CHARACTER_MAP[targetCharId];
     if (sq && def) {
-      const requested = eff?.addCount ?? card.amount ?? 2;
-      const add = Math.max(0, Math.min(requested, def.maxQuantity - sq.unitLevels.length));
+      const requested = eff?.addCount ?? card.amount ?? Math.max(2, def.baseQuantity);
+      const add = Math.min(requested, Math.max(0, def.maxQuantity - sq.unitLevels.length));
       for (let i = 0; i < add; i++) sq.unitLevels.push(1);
+    } else if (def && next.rosterIds?.includes(targetCharId)) {
+      // Deploy a drafted-but-not-yet-active team unit through its Reinforce card.
+      const add = Math.min(
+        eff?.addCount ?? card.amount ?? Math.max(2, def.baseQuantity),
+        def.maxQuantity
+      );
+      if (add > 0) {
+        next.squads.push({
+          characterId: def.id,
+          unitLevels: Array.from({ length: add }, () => 1),
+          abilityUnlocked: false,
+          abilityRank: 1,
+          bonusHpPct: 0,
+          bonusDmgPct: 0,
+          bonusAtkSpdPct: 0,
+          masteryIds: [],
+          unitExp: 0,
+        });
+      }
     }
   } else if (card.type === 'recruit_reserve' && targetCharId) {
     const def = CHARACTER_MAP[targetCharId];
