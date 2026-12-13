@@ -9,7 +9,7 @@ import { UnitPortrait } from './UnitPortrait';
 
 interface RewardOverlayProps {
   round: number;
-  rewardStep: 1 | 2 | 3;
+  rewardStep: 1 | 2 | 3 | 4;
   totalSteps?: number;
   /** Optional post-battle stats; omitted during the Pre-Round 1 First Reward Phase */
   battleStats?: BattleStats | null;
@@ -125,7 +125,7 @@ const EvolveArcArrow: React.FC<{ className?: string }> = ({ className = 'w-7 h-7
 export const RewardScreen: React.FC<RewardOverlayProps> = ({
   round,
   rewardStep,
-  totalSteps = 3,
+  totalSteps = 4,
   battleStats = null,
   phaseLabel,
   cards,
