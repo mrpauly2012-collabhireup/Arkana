@@ -79,7 +79,8 @@ function uniqueAttackSpeedMultiplier(characterId: string): number {
     hash = Math.imul(hash ^ characterId.charCodeAt(i), 16777619);
   }
   const normalized = (hash >>> 0) / 4294967295;
-  return 0.72 + normalized * 0.62;
+  // Keep every unit individually tuned without creating extreme attack-speed outliers.
+  return 0.82 + normalized * 0.4;
 }
 
 function baseStats(role: UnitRole, index: number, characterId: string) {
