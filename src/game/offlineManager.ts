@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { registerSW } from 'virtual:pwa-register';
 import { APPROVED_MAPPED_SPRITES } from './approvedSpritesManifest';
+import { CHARACTERS } from './roster';
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -38,6 +39,32 @@ export interface OfflineManagerState {
 
 const OFFLINE_CACHE_NAME = 'arkana-offline-assets-v1';
 
+/**
+ * Do not report offline readiness just because a worker is installing or waiting.
+ * The active worker must control this page, otherwise offline navigations can fail.
+ */
+async function waitForControlledServiceWorker(timeoutMs = 12000): Promise<ServiceWorkerRegistration | null> {
+  if (!('serviceWorker' in navigator)) return null;
+
+  const registration = await Promise.race<ServiceWorkerRegistration | null>([
+    navigator.serviceWorker.ready,
+    new Promise((resolve) => window.setTimeout(() => resolve(null), timeoutMs)),
+  ]);
+
+  if (!registration?.active || registration.active.state !== 'activated') return null;
+
+  if (!navigator.serviceWorker.controller) {
+    await Promise.race([
+      new Promise<void>((resolve) => {
+        navigator.serviceWorker.addEventListener('controllerchange', () => resolve(), { once: true });
+      }),
+      new Promise<void>((resolve) => window.setTimeout(resolve, 3500)),
+    ]);
+  }
+
+  return navigator.serviceWorker.controller ? registration : null;
+}
+
 function formatBytes(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`;
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
@@ -55,6 +82,11 @@ function collectAppAssetUrls(): string[] {
     '/pwa-512x512.png',
     '/pwa-maskable-512x512.png',
   ]);
+
+  // Include every newly added Rosebud WebP sprite in the manual offline package.
+  for (const character of CHARACTERS) {
+    if (character.spritePath) urls.add(character.spritePath);
+  }
 
   for (const entry of Object.values(APPROVED_MAPPED_SPRITES)) {
     for (const form of Object.values(entry.forms)) {
@@ -166,8 +198,13 @@ export function useOfflineManager(
     }
 
     try {
-      const registrations = await navigator.serviceWorker.getRegistrations();
-      const hasActiveSw = registrations.some((reg) => Boolean(reg.active || reg.waiting || reg.installing));
+      // An installing/waiting worker is NOT sufficient: it must be active and controlling this page.
+      const controlledRegistration = await waitForControlledServiceWorker(4500);
+      const hasActiveSw = Boolean(
+        controlledRegistration?.active &&
+        controlledRegistration.active.state === 'activated' &&
+        navigator.serviceWorker.controller
+      );
       setSwActive(hasActiveSw);
 
       let totalEntries = 0;
@@ -180,6 +217,11 @@ export function useOfflineManager(
         }
       }
       setCachedFileCount(totalEntries);
+
+      const offlineCache = await caches.open(OFFLINE_CACHE_NAME);
+      const rootCached = Boolean(await offlineCache.match(new URL('/', window.location.origin).href));
+      const indexCached = Boolean(await offlineCache.match(new URL('/index.html', window.location.origin).href));
+      const shellCached = rootCached && indexCached;
 
       if (navigator.storage && navigator.storage.estimate) {
         const est = await navigator.storage.estimate();
@@ -198,14 +240,18 @@ export function useOfflineManager(
         setEnvironmentNote(null);
       }
 
-      if (hasActiveSw && totalEntries > 0) {
+      if (hasActiveSw && totalEntries > 0 && shellCached) {
         setStatus('ready');
         setProgressPct(100);
-        setStatusMessage('Game assets cached. Story Mode & AI Battles are ready offline.');
+        setStatusMessage('Offline package verified. The service worker controls this app and the game shell is cached.');
       } else {
         setStatus('not_installed');
         setProgressPct(0);
-        setStatusMessage('Not downloaded for offline play yet.');
+        setStatusMessage(
+          !hasActiveSw
+            ? 'The offline service worker is not controlling this app yet. Close ARKANA completely, reopen it while online, then retry the offline download.'
+            : 'The offline package is incomplete. Download it again while connected to the internet.'
+        );
       }
     } catch {
       setStatus('unsupported');
@@ -319,19 +365,29 @@ export function useOfflineManager(
     setStatusMessage('Registering offline service worker...');
 
     try {
-      // 1. Ensure service worker is registered and active
+      // 1. Register the worker, then wait for an activated worker that actually controls this page.
       try {
         const updateSW = registerSW({ immediate: true });
-        await Promise.race([
-          updateSW(false),
-          new Promise((resolve) => setTimeout(resolve, 1200)),
-        ]);
+        void updateSW(false);
       } catch {
-        // Fallback check below verifies real registration
+        // The explicit controlled-worker check below reports the real failure.
+      }
+
+      const controlledRegistration = await waitForControlledServiceWorker(12000);
+      if (!controlledRegistration) {
+        setStatus('error');
+        setProgressPct(0);
+        setStatusMessage(
+          'The offline service worker has not taken control of this app yet. Close ARKANA completely, reopen it while online, then try Download for Offline Play again.'
+        );
+        setEnvironmentNote(
+          'The download button must be running inside the installed HTTPS app after its service worker has activated. No data has been deleted.'
+        );
+        return false;
       }
 
       setProgressPct(22);
-      setStatusMessage('Preparing game shell, Story Mode maps & unit renderers...');
+      setStatusMessage('Preparing game shell, all 54 character sprites, Story Mode maps & unit renderers...');
 
       // 2. Cache core app shell, scripts, styles, manifest, and icons explicitly with live progress
       const assetUrls = collectAppAssetUrls();
@@ -353,27 +409,41 @@ export function useOfflineManager(
         setProgressPct(pct);
       }
 
-      // 3. Verify real service worker registration actually exists
-      const regs = await navigator.serviceWorker.getRegistrations();
-      const hasActiveSw = regs.some((r) => Boolean(r.active || r.waiting || r.installing));
-      setSwActive(hasActiveSw);
+      // 3. Verify the actual app shell and every new Rosebud sprite are in the same
+      // cache that the service worker's NetworkFirst route reads while offline.
+      const rootUrl = new URL('/', window.location.origin).href;
+      const indexUrl = new URL('/index.html', window.location.origin).href;
+      const rootCached = Boolean(await cache.match(rootUrl));
+      const indexCached = Boolean(await cache.match(indexUrl));
+      const missingSprites: string[] = [];
+      for (const character of CHARACTERS) {
+        if (!character.spritePath) continue;
+        const spriteUrl = new URL(character.spritePath, window.location.origin).href;
+        if (!(await cache.match(spriteUrl))) missingSprites.push(character.name);
+      }
 
-      if (!hasActiveSw) {
+      const workerStillControlsPage = Boolean(
+        controlledRegistration.active?.state === 'activated' &&
+        navigator.serviceWorker.controller
+      );
+
+      if (!workerStillControlsPage) {
         setStatus('error');
         setProgressPct(0);
         setStatusMessage(
-          'Assets were cached locally, but this browser context blocked Service Worker activation.'
-        );
-        setEnvironmentNote(
-          'To play completely offline after closing the tab, open the deployed HTTPS game URL directly in Chrome, Edge, or Safari (outside an embedded preview iframe).'
+          'The service worker lost control of this page during the download. Close ARKANA, reopen it while online, and download the package again.'
         );
         return false;
       }
 
-      if (cachedOk === 0) {
+      if (cachedOk === 0 || !rootCached || !indexCached || missingSprites.length > 0) {
         setStatus('error');
         setProgressPct(0);
-        setStatusMessage('Could not cache game files. Check your internet connection and retry.');
+        setStatusMessage(
+          missingSprites.length > 0
+            ? `Offline package is incomplete: ${missingSprites.length} character images could not be cached.`
+            : 'The offline app shell could not be verified in the service-worker cache. Please retry while online.'
+        );
         return false;
       }
 
