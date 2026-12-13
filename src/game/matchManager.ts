@@ -57,6 +57,7 @@ const APPROVED_REWARD_TYPES: ReadonlySet<RewardType> = new Set([
   'reinforce',
   'double_squad',
   'evolve',
+  'rare_special',
 ]);
 
 /** Canonical display order so reward cards always appear in a logical, predictable sequence */
@@ -441,6 +442,14 @@ export function isRewardCardValidForArmy(
   _maxActiveSquads = DEFAULT_MAX_ACTIVE_SQUADS
 ): boolean {
   if (!APPROVED_REWARD_TYPES.has(card.type)) return false;
+  if (card.type === 'rare_special') {
+    const bonusKind = card.effect?.bonusKind ?? card.bonusKind;
+    if (bonusKind === 'shield') return true;
+    if (bonusKind === 'war_drums') return army.globalAtkSpdPct < 40;
+    if (bonusKind === 'battle_hardened') return army.globalHpBonusPct < 40;
+    if (bonusKind === 'deadly_precision') return army.globalDmgBonusPct < 40;
+    return false;
+  }
   if (!card.characterId) return false;
   const sq = army.squads.find((s) => s.characterId === card.characterId);
   const def = CHARACTER_MAP[card.characterId];
@@ -620,6 +629,85 @@ function buildValidRewardCandidates(
   return candidates.filter((c) => isRewardCardValidForArmy(army, c, maxActiveSquads));
 }
 
+function buildEmergencyArmyRewardCandidates(army: ArmyState, setIdx: number): RewardCard[] {
+  const candidates: RewardCard[] = [];
+  const percentOptions: Array<{
+    kind: RareSpecialKind;
+    current: number;
+    title: string;
+    category: string;
+    subtitle: string;
+    description: string;
+  }> = [
+    {
+      kind: 'war_drums',
+      current: army.globalAtkSpdPct,
+      title: 'War Drums',
+      category: 'Army Training',
+      subtitle: '+8% Attack Speed',
+      description: 'Train the entire army to attack 8% faster.',
+    },
+    {
+      kind: 'battle_hardened',
+      current: army.globalHpBonusPct,
+      title: 'Battle Hardened',
+      category: 'Army Training',
+      subtitle: '+8% Max Health',
+      description: 'Increase the maximum health of every unit in your army by 8%.',
+    },
+    {
+      kind: 'deadly_precision',
+      current: army.globalDmgBonusPct,
+      title: 'Deadly Precision',
+      category: 'Army Training',
+      subtitle: '+8% Attack Damage',
+      description: 'Increase the attack damage of every unit in your army by 8%.',
+    },
+  ];
+
+  for (const option of percentOptions) {
+    const amount = Math.min(8, Math.max(0, 40 - option.current));
+    if (amount <= 0) continue;
+    candidates.push({
+      id: `army_${option.kind}_${setIdx}`,
+      type: 'rare_special',
+      categoryLabel: option.category,
+      affectedName: 'Entire Army',
+      title: option.title,
+      subtitle: option.subtitle.replace('8%', `${amount}%`),
+      description: option.description.replace('8%', `${amount}%`),
+      rarity: 'epic',
+      beforeText: `+${option.current}%`,
+      afterText: `+${option.current + amount}%`,
+      bonusKind: option.kind,
+      amount,
+      effect: { type: 'rare_special', bonusKind: option.kind, amount },
+    });
+  }
+
+  // Shield rewards remain available after every unit has reached its quantity and evolution caps.
+  // Different amounts give the player three real choices instead of an empty reward screen.
+  for (const amount of [80, 120, 160]) {
+    candidates.push({
+      id: `army_shield_${amount}_${setIdx}`,
+      type: 'rare_special',
+      categoryLabel: 'Army Defence',
+      affectedName: 'Entire Army',
+      title: `Shield Cache +${amount}`,
+      subtitle: `+${amount} Starting Shield`,
+      description: `Grant every battle-ready unit an additional ${amount} starting shield points.`,
+      rarity: 'rare',
+      beforeText: `+${army.startShieldBonus} Shield`,
+      afterText: `+${army.startShieldBonus + amount} Shield`,
+      bonusKind: 'shield',
+      amount,
+      effect: { type: 'rare_special', bonusKind: 'shield', amount },
+    });
+  }
+
+  return candidates.filter((card) => isRewardCardValidForArmy(army, card));
+}
+
 function generateSingleRewardSet(
   army: ArmyState,
   round: number,
@@ -629,6 +717,17 @@ function generateSingleRewardSet(
 ): RewardCard[] {
   const maxActiveSquads = options?.maxActiveSquads ?? DEFAULT_MAX_ACTIVE_SQUADS;
   const allCandidates = buildValidRewardCandidates(army, setIdx, options);
+  if (allCandidates.length < 3) {
+    const emergencyCandidates = buildEmergencyArmyRewardCandidates(army, setIdx);
+    const missingSlots = 3 - allCandidates.length;
+    const start = emergencyCandidates.length > 0 ? setIdx % emergencyCandidates.length : 0;
+    for (let i = 0; i < emergencyCandidates.length && allCandidates.length < 3; i++) {
+      const candidate = emergencyCandidates[(start + i) % emergencyCandidates.length];
+      if (!allCandidates.some((existing) => getRewardCardSignature(existing) === getRewardCardSignature(candidate))) {
+        allCandidates.push(candidate);
+      }
+    }
+  }
   if (allCandidates.length === 0) return [];
 
   const recentSet = new Set<RewardType>(options?.recentRewardTypes ?? []);
@@ -807,6 +906,12 @@ export function applyRewardToArmy(
     const amt = eff?.amount ?? card.amount ?? 1;
     if (bonusKind === 'shield') {
       next.startShieldBonus += amt || 160;
+    } else if (bonusKind === 'war_drums') {
+      next.globalAtkSpdPct = Math.min(40, next.globalAtkSpdPct + amt);
+    } else if (bonusKind === 'battle_hardened') {
+      next.globalHpBonusPct = Math.min(40, next.globalHpBonusPct + amt);
+    } else if (bonusKind === 'deadly_precision') {
+      next.globalDmgBonusPct = Math.min(40, next.globalDmgBonusPct + amt);
     } else if (bonusKind === 'vanguard_reinforce') {
       const perSquad = Math.max(1, amt);
       for (const sq of next.squads) {
