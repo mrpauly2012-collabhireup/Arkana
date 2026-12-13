@@ -4534,7 +4534,7 @@ export function queueLiveRewardAnimation(
     return;
   }
 
-  // Army-wide RARE SPECIAL Battle Shield Barrier wave across every player unit
+  // Army-wide special reward animation: shields or permanent army-stat upgrades.
   const allUnits = stage.units.filter((u) => u.team === 'player');
   const { totalHpBonus, totalDmgBonus, totalSpdBonus, startShield } = computeArmyBuffMultipliers(updatedArmy);
   const total = allUnits.length;
@@ -4591,7 +4591,7 @@ export function queueLiveRewardAnimation(
         u.spawnScale = 1.2;
         u.animState = 'ability';
         u.animTimer = 0.7;
-        u.shieldVisualTimer = 1.1;
+        u.shieldVisualTimer = isShieldReward ? 1.1 : 0;
 
         stage.effects.push({
           id: `fx_gl_${stage.seq++}`,
