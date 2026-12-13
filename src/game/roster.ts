@@ -1,4 +1,4 @@
-import {
+﻿import {
   CharacterDef,
   CombatLine,
   EvolutionTier,
@@ -8,6 +8,7 @@ import {
   UnitMasteryDef,
   UnitRarity,
 } from './types';
+import { ROSEBUD_54_CHARACTERS } from './rosebud54Roster';
 
 /**
  * Balanced battlefield visual scale progression across Levels 1 to 5:
@@ -46,7 +47,7 @@ function makeEvolutions(
     {
       level: 4,
       title: `Ascended ${names[2]}`,
-      visualNote: `Lv.4 Ascended Titan Form — ${notes[2]}`,
+      visualNote: `Lv.4 Ascended Titan Form â€” ${notes[2]}`,
       hpMult: 2.95,
       dmgMult: 2.68,
       scaleMult: LEVEL_VISUAL_SCALES[3],
@@ -54,7 +55,7 @@ function makeEvolutions(
     {
       level: 5,
       title: `Mythic ${names[2]}`,
-      visualNote: `Lv.5 Mythic Colossus Form — ${notes[2]}`,
+      visualNote: `Lv.5 Mythic Colossus Form â€” ${notes[2]}`,
       hpMult: 3.9,
       dmgMult: 3.5,
       scaleMult: LEVEL_VISUAL_SCALES[4],
@@ -186,12 +187,36 @@ export const UNCOMMON_VISUAL_THEME = {
   sunburstColor: 'rgba(232, 255, 220, 0.65)',
 };
 
-export const CHARACTERS: CharacterDef[] = [];
+export const CHARACTERS: CharacterDef[] = ROSEBUD_54_CHARACTERS;
 
-export const CHARACTER_MAP: Record<string, CharacterDef> = Object.fromEntries(
+const PRIMARY_CHARACTER_MAP: Record<string, CharacterDef> = Object.fromEntries(
   CHARACTERS.map((c) => [c.id, c])
 );
 
+// Compatibility aliases keep the existing Story Campaign and boss encounters valid.
+// They reuse the nearest matching new sprite without adding duplicate cards to the 54-unit collection.
+const LEGACY_CHARACTER_ALIASES: Record<string, string> = {
+  nano_medic: 'solbloom_keeper', volt_turret: 'cogshot_hedgeguard', skybow: 'bramble_deadeye',
+  moss_golem: 'mosswall_colossus', scrap_imp: 'forkflame', blazeling: 'flickerflint',
+  gel_hopper: 'gelgrit', ember_drake: 'sunspit_drake', dread_reaver: 'hollow_reaper',
+  pulse_drone: 'deepglow_drifter', stoneguard: 'starshield_squire', obsidian_brute: 'grudgecleaver',
+  rail_vanguard: 'cogshot_hedgeguard', frost_wolf: 'rimebell', sunblade: 'solbloom_keeper',
+  plague_thrower: 'bubblebrine', thorn_weaver: 'seedling_scout', aegis_bot: 'aegis_anvil',
+  valkyr_lancer: 'needlecrest', hex_caller: 'moonmuffin_arcanist', cinder_fiend: 'cinderkip',
+  mech_striker: 'tickbeak', sylph_mender: 'coral_oracle', storm_wasp: 'queen_hexara',
+  echo_whisper_bat: 'lanternwisp', river_otter_mystic: 'coral_oracle', sandstorm_scorpion: 'needlecrest',
+  spikeshell_ranger: 'shellblade_ronin', clockwork_jester: 'jinxle', chrono_pixie: 'lunaloom',
+};
+
+export const CHARACTER_MAP: Record<string, CharacterDef> = {
+  ...PRIMARY_CHARACTER_MAP,
+  ...Object.fromEntries(
+    Object.entries(LEGACY_CHARACTER_ALIASES).flatMap(([legacyId, currentId]) => {
+      const source = PRIMARY_CHARACTER_MAP[currentId];
+      return source ? [[legacyId, { ...source, id: legacyId }]] : [];
+    })
+  ),
+};
 export const SYNERGIES: SynergyBonus[] = [
   {
     id: 'kingdoms_banner',
@@ -374,7 +399,7 @@ export function getCombatLineLabel(line: CombatLine): string {
 }
 
 /**
- * Generates meaningful, role-tuned Mastery specializations for each character across Lv.2–Lv.5.
+ * Generates meaningful, role-tuned Mastery specializations for each character across Lv.2â€“Lv.5.
  */
 export function getUnitMasteriesForCharacter(def: CharacterDef): UnitMasteryDef[] {
   const isFront = getUnitCombatLine(def) === 'frontline';

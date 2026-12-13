@@ -1,4 +1,5 @@
 import { AnimationState, CharacterDef, CosmeticId, MAX_EVOLUTION_LEVEL } from './types';
+import { getRosebudSpriteImage } from './rosebudSpriteLoader';
 import { drawLayeredCharacter } from './articulatedSpriteRig';
 import { getLayeredCharacterRig } from './articulatedSpriteRigs';
 import { evaluateRigPose, LimbPose } from './characterRig';
@@ -113,7 +114,7 @@ function drawArticulatedCharacter(
   const hR = pose.headRot;
 
   switch (def.archetype) {
-    // 01. STONEGUARD — Exact Sheet #01: Light-blue rounded knight, red plume, back-left sword, front-right blue/gold shield with yellow +
+    // 01. STONEGUARD â€” Exact Sheet #01: Light-blue rounded knight, red plume, back-left sword, front-right blue/gold shield with yellow +
     case 'knight': {
       // Evo Lv.3+ heroic flowing cape behind
       if (evo >= 3) {
@@ -214,7 +215,7 @@ function drawArticulatedCharacter(
       break;
     }
 
-    // 02. SKYBOW — Exact Sheet #02: Bright green pointy hood, peach face, green tunic, brown bow & arrow
+    // 02. SKYBOW â€” Exact Sheet #02: Bright green pointy hood, peach face, green tunic, brown bow & arrow
     case 'archer': {
       drawArticulatedBoots(ctx, pose, '#78350f');
 
@@ -302,7 +303,7 @@ function drawArticulatedCharacter(
       break;
     }
 
-    // 03. BLAZELING — Exact Sheet #03: Wide purple wizard hat + yellow band, purple flowing robe, BIG glowing lime-yellow orb!
+    // 03. BLAZELING â€” Exact Sheet #03: Wide purple wizard hat + yellow band, purple flowing robe, BIG glowing lime-yellow orb!
     case 'mage': {
       // Subtle peeking purple shoes under robe hem during walk
       drawArticulatedBoots(ctx, pose, '#4c1d95', 4.0, 5.4, 4.2);
@@ -369,7 +370,7 @@ function drawArticulatedCharacter(
       break;
     }
 
-    // 04. SUNBLADE — Exact Sheet #04: Golden royal crown with white rim & red gem, yellow-gold armor, blue cape, big silver broadsword
+    // 04. SUNBLADE â€” Exact Sheet #04: Golden royal crown with white rim & red gem, yellow-gold armor, blue cape, big silver broadsword
     case 'paladin': {
       // Fluttering royal blue cape behind
       withPart(ctx, -6, -14, bX, bY, bR - pose.plumeSwing * 0.5, () => {
@@ -430,7 +431,7 @@ function drawArticulatedCharacter(
       break;
     }
 
-    // 05. SYLPH MENDER — Exact Sheet #05: Bubblegum-pink rounded hood & dress, mint-white fairy wing, green + clover staff!
+    // 05. SYLPH MENDER â€” Exact Sheet #05: Bubblegum-pink rounded hood & dress, mint-white fairy wing, green + clover staff!
     case 'fairy': {
       // Independent flapping mint-white fairy wing(s) behind
       withPart(ctx, -6, -15, bX, bY, bR, () => {
@@ -482,7 +483,7 @@ function drawArticulatedCharacter(
       break;
     }
 
-    // 06. VALKYR LANCER — Exact Sheet #06: Blue helmet with white curved Viking horns, white feathered angel wing, blue armor, silver lance!
+    // 06. VALKYR LANCER â€” Exact Sheet #06: Blue helmet with white curved Viking horns, white feathered angel wing, blue armor, silver lance!
     case 'valkyrie': {
       // Independent flapping white feathered angel wing(s)
       withPart(ctx, -6, -15, bX, bY, bR, () => {
@@ -545,7 +546,7 @@ function drawArticulatedCharacter(
       break;
     }
 
-    // 07. SCRAP IMP — Exact Sheet #07: Bright lime-green goblin, HUGE pointy triangular ears, olive tunic + bright orange stripe, long spear!
+    // 07. SCRAP IMP â€” Exact Sheet #07: Bright lime-green goblin, HUGE pointy triangular ears, olive tunic + bright orange stripe, long spear!
     case 'goblin': {
       drawArticulatedBoots(ctx, pose, '#4ade80');
 
@@ -607,7 +608,7 @@ function drawArticulatedCharacter(
       break;
     }
 
-    // 08. DREAD REAVER — Exact Sheet #08: Dark charcoal horned demon-iron helmet, black visor with glowing ORANGE eyes & fiery mouth bar, orange magma hammer!
+    // 08. DREAD REAVER â€” Exact Sheet #08: Dark charcoal horned demon-iron helmet, black visor with glowing ORANGE eyes & fiery mouth bar, orange magma hammer!
     case 'reaver': {
       drawArticulatedBoots(ctx, pose, '#475569', 5.0);
 
@@ -665,7 +666,7 @@ function drawArticulatedCharacter(
       break;
     }
 
-    // 09. HEX CALLER — Exact Sheet #09: Big round purple hood, dark interior, glowing PINK oval eyes, purple robe, staff with WHITE CARTOON SKULL!
+    // 09. HEX CALLER â€” Exact Sheet #09: Big round purple hood, dark interior, glowing PINK oval eyes, purple robe, staff with WHITE CARTOON SKULL!
     case 'warlock': {
       drawArticulatedBoots(ctx, pose, '#3b0764', 4.2, 5.8, 4.4);
 
@@ -709,7 +710,7 @@ function drawArticulatedCharacter(
       break;
     }
 
-    // 10. CINDER FIEND — Exact Sheet #10: Bright red horned devil, wide pointed bat wings, angry V-brows & glowing yellow eyes, fiery yellow dagger!
+    // 10. CINDER FIEND â€” Exact Sheet #10: Bright red horned devil, wide pointed bat wings, angry V-brows & glowing yellow eyes, fiery yellow dagger!
     case 'demon': {
       // Independent flapping wide red bat wings
       withPart(ctx, 0, -14, bX, bY, bR, () => {
@@ -764,7 +765,7 @@ function drawArticulatedCharacter(
       break;
     }
 
-    // 11. PLAGUE THROWER — Exact Sheet #11: Rounded dark slate-teal hazmat hood, black mask, 2 HUGE glowing neon-green eyes, emerald tunic, BIG glowing lime orb!
+    // 11. PLAGUE THROWER â€” Exact Sheet #11: Rounded dark slate-teal hazmat hood, black mask, 2 HUGE glowing neon-green eyes, emerald tunic, BIG glowing lime orb!
     case 'alchemist': {
       drawArticulatedBoots(ctx, pose, '#334155');
 
@@ -806,7 +807,7 @@ function drawArticulatedCharacter(
       break;
     }
 
-    // 12. OBSIDIAN BRUTE — Exact Sheet #12: Wide bulky dark-charcoal armored juggernaut, 2 pointed iron ear-horns, glowing ORANGE eyes, big round shield-pauldron & magma hammer!
+    // 12. OBSIDIAN BRUTE â€” Exact Sheet #12: Wide bulky dark-charcoal armored juggernaut, 2 pointed iron ear-horns, glowing ORANGE eyes, big round shield-pauldron & magma hammer!
     case 'brute': {
       drawArticulatedBoots(ctx, pose, '#334155', 5.8, 7.8, 6.0);
 
@@ -862,7 +863,7 @@ function drawArticulatedCharacter(
       break;
     }
 
-    // 13. FROST WOLF — Exact Sheet #13: Cute chunky quadruped SKY-BLUE & WHITE wolf with fluffy white chest/muzzle, pointy ears, wagging white-tipped tail!
+    // 13. FROST WOLF â€” Exact Sheet #13: Cute chunky quadruped SKY-BLUE & WHITE wolf with fluffy white chest/muzzle, pointy ears, wagging white-tipped tail!
     case 'wolf': {
       // Independent wagging fluffy blue & white wolf tail behind
       withPart(ctx, -11.0, -10.0, bX, bY, bR + pose.tailWag, () => {
@@ -934,7 +935,7 @@ function drawArticulatedCharacter(
       break;
     }
 
-    // 14. MOSS GOLEM — Exact Sheet #14: Wide grey stone boulder body, 2 thick lush green moss pads on top, pale green eyes, 2 MASSIVE oversized round grey boulder fists!
+    // 14. MOSS GOLEM â€” Exact Sheet #14: Wide grey stone boulder body, 2 thick lush green moss pads on top, pale green eyes, 2 MASSIVE oversized round grey boulder fists!
     case 'golem': {
       drawArticulatedBoots(ctx, pose, '#475569', 5.8, 7.6, 5.6);
 
@@ -978,7 +979,7 @@ function drawArticulatedCharacter(
       break;
     }
 
-    // 15. GEL HOPPER — Exact Sheet #15: Adorable dome-shaped bright mint/emerald green slime blob, white gloss highlight, dot eyes, pink blush cheeks, cute U-smile!
+    // 15. GEL HOPPER â€” Exact Sheet #15: Adorable dome-shaped bright mint/emerald green slime blob, white gloss highlight, dot eyes, pink blush cheeks, cute U-smile!
     case 'slime': {
       // Hop & bounce articulated via pose.bodyY & pose.bodySquash
       const hopStretch = pose.leftLegY < -0.5 || pose.rightLegY < -0.5 ? 1.08 : 1.0;
@@ -1017,7 +1018,7 @@ function drawArticulatedCharacter(
       break;
     }
 
-    // 16. EMBER DRAKE — Exact Sheet #16: Cute chunky bright ORANGE dragon, golden-yellow chest, red pointed bat wing, 2 red-tipped horns, cute smiling snout!
+    // 16. EMBER DRAKE â€” Exact Sheet #16: Cute chunky bright ORANGE dragon, golden-yellow chest, red pointed bat wing, 2 red-tipped horns, cute smiling snout!
     case 'dragon': {
       // Independent flapping crimson bat wing on back
       withPart(ctx, -5.5, -14.5, bX, bY, bR, () => {
@@ -1077,7 +1078,7 @@ function drawArticulatedCharacter(
       break;
     }
 
-    // 17. THORN WEAVER — Exact Sheet #17: Warm brown tree-trunk body, BIG puffy bright-green leafy canopy dotted with PINK blossoms, HUGE glowing yellow-orange eyes, leafy blossom staff!
+    // 17. THORN WEAVER â€” Exact Sheet #17: Warm brown tree-trunk body, BIG puffy bright-green leafy canopy dotted with PINK blossoms, HUGE glowing yellow-orange eyes, leafy blossom staff!
     case 'treant': {
       drawArticulatedBoots(ctx, pose, '#78350f', 4.6, 6.4, 5.2);
 
@@ -1120,7 +1121,7 @@ function drawArticulatedCharacter(
       break;
     }
 
-    // 18. STORM WASP — Exact Sheet #18: Chubby yellow-and-black striped wasp body, 2 crisp WHITE/ice-blue oval buzzing wings, black head with curly antennae & yellow dot eyes!
+    // 18. STORM WASP â€” Exact Sheet #18: Chubby yellow-and-black striped wasp body, 2 crisp WHITE/ice-blue oval buzzing wings, black head with curly antennae & yellow dot eyes!
     case 'wasp': {
       // Independent rapid-buzzing crisp white/ice-blue oval wings
       withPart(ctx, 0, -16, bX, bY, bR, () => {
@@ -1172,7 +1173,7 @@ function drawArticulatedCharacter(
       break;
     }
 
-    // 19. AEGIS BOT — Exact Sheet #19: Smooth round white/sky-blue robot, glowing cyan antenna ball, black visor with 2 cyan oval eyes, ROYAL-BLUE shield with WHITE + cross!
+    // 19. AEGIS BOT â€” Exact Sheet #19: Smooth round white/sky-blue robot, glowing cyan antenna ball, black visor with 2 cyan oval eyes, ROYAL-BLUE shield with WHITE + cross!
     case 'robot': {
       drawArticulatedBoots(ctx, pose, '#38bdf8');
 
@@ -1232,7 +1233,7 @@ function drawArticulatedCharacter(
       break;
     }
 
-    // 20. RAIL VANGUARD — Exact Sheet #20: Smooth rounded white/light-blue visor helmet, black pill visor + glowing CYAN horizontal eye bar, slate-blue body, LONG glowing cyan railgun!
+    // 20. RAIL VANGUARD â€” Exact Sheet #20: Smooth rounded white/light-blue visor helmet, black pill visor + glowing CYAN horizontal eye bar, slate-blue body, LONG glowing cyan railgun!
     case 'sniper': {
       drawArticulatedBoots(ctx, pose, '#475569');
 
@@ -1274,7 +1275,7 @@ function drawArticulatedCharacter(
       break;
     }
 
-    // 21. VOLT TURRET — Exact Sheet #21: Dark-grey sloped armored chassis, TWO BIG CHUNKY ROTATING WHEELS, OVERSIZED angled BRIGHT YELLOW-ORANGE barrel!
+    // 21. VOLT TURRET â€” Exact Sheet #21: Dark-grey sloped armored chassis, TWO BIG CHUNKY ROTATING WHEELS, OVERSIZED angled BRIGHT YELLOW-ORANGE barrel!
     case 'turret': {
       // Sloped dark-grey armored carriage + oversized yellow-orange cannon barrel!
       withPart(ctx, 0, -14, bX, bY, bR, () => {
@@ -1313,7 +1314,7 @@ function drawArticulatedCharacter(
       break;
     }
 
-    // 22. PULSE DRONE — Exact Sheet #22: Floating round white/light-blue orb, LARGE black bezel + glowing CYAN circular lens eye, 2 curved glowing cyan side wing pods, cyan thruster jet!
+    // 22. PULSE DRONE â€” Exact Sheet #22: Floating round white/light-blue orb, LARGE black bezel + glowing CYAN circular lens eye, 2 curved glowing cyan side wing pods, cyan thruster jet!
     case 'drone': {
       // Hovering thruster jet beneath
       withPart(ctx, 0, -4, bX, bY, bR, () => {
@@ -1350,7 +1351,7 @@ function drawArticulatedCharacter(
       break;
     }
 
-    // 23. NANO MEDIC — Exact Sheet #23: Smooth WHITE sci-fi helmet with BOLD RED + CROSS, dark visor with 2 cyan oval eyes, blue/white robot body with glowing cyan chest core!
+    // 23. NANO MEDIC â€” Exact Sheet #23: Smooth WHITE sci-fi helmet with BOLD RED + CROSS, dark visor with 2 cyan oval eyes, blue/white robot body with glowing cyan chest core!
     case 'medic': {
       drawArticulatedBoots(ctx, pose, '#1e3a8a');
 
@@ -1385,7 +1386,7 @@ function drawArticulatedCharacter(
       break;
     }
 
-    // 24. MECH STRIKER — Exact Sheet #24: Chunky BRIGHT ORANGE-AND-YELLOW mini-mech walker, SKY-BLUE domed helmet canopy with cyan goggles, grey shoulder radar dish, HUGE arm cannon!
+    // 24. MECH STRIKER â€” Exact Sheet #24: Chunky BRIGHT ORANGE-AND-YELLOW mini-mech walker, SKY-BLUE domed helmet canopy with cyan goggles, grey shoulder radar dish, HUGE arm cannon!
     case 'mech': {
       drawArticulatedBoots(ctx, pose, '#ea580c', 5.4, 7.6, 6.2);
 
@@ -1560,9 +1561,54 @@ export function drawCartoonUnit(
   ctx.translate(0, flyHover);
   ctx.scale(baseScale * facing, baseScale);
 
+  const rosebudImage = def.spritePath ? getRosebudSpriteImage(def.spritePath, def.id) : null;
   const layeredRig = !opts.normalizePortraitScale ? getLayeredCharacterRig(def.id) : null;
 
-  if (layeredRig) {
+  if (rosebudImage) {
+    const motion = def.spriteAttackMotion ?? { idleBob: 1.5, idleSway: 0.025, attackLunge: 4, attackLift: 2, attackRotation: 0.08, attackSquash: 0.06, recoil: 2.5, attackSpin: 0.1, deathTilt: 0.12 };
+    const duration = Math.max(0.22, opts.actionAnimDuration ?? 0.42);
+    let dx = 0; let dy = 0; let rotation = 0; let sx = 1; let sy = 1;
+    if (state === 'idle') {
+      dy = -Math.sin(t * 2.6 + def.name.length) * motion.idleBob;
+      rotation = Math.sin(t * 1.7 + def.name.length * 0.3) * motion.idleSway;
+    } else if (state === 'walk') {
+      const wave = Math.sin(t * Math.max(7, (opts.moveSpeed ?? def.moveSpeed) * 0.12));
+      dy = -Math.abs(wave) * motion.idleBob * 1.55;
+      rotation = wave * motion.idleSway * 1.8;
+      sx = 1 + Math.abs(wave) * 0.018;
+      sy = 1 - Math.abs(wave) * 0.018;
+    } else if (state === 'attack' || state === 'ability') {
+      const p = Math.max(0, Math.min(1, t / duration));
+      const strike = Math.sin(p * Math.PI);
+      const windup = p < 0.28 ? p / 0.28 : 0;
+      dx = p < 0.28 ? -motion.attackLunge * 0.35 * windup : motion.attackLunge * strike;
+      dy = -motion.attackLift * strike;
+      rotation = (p < 0.28 ? -1 : 1) * motion.attackRotation * strike + motion.attackSpin * strike * (state === 'ability' ? 1.35 : 1);
+      const squash = motion.attackSquash * strike;
+      sx = 1 + squash; sy = 1 - squash;
+    } else if (state === 'hit') {
+      dx = -motion.recoil; rotation = -motion.attackRotation * 1.7;
+      sx = 1 + motion.attackSquash; sy = 1 - motion.attackSquash;
+    } else if (state === 'death') {
+      const p = Math.max(0, Math.min(1, opts.deathProgress ?? 1));
+      rotation = motion.deathTilt * p;
+      dy = p * 9;
+      sx = 1 + p * 0.08; sy = 1 - p * 0.24;
+    }
+    const aspectRatio = rosebudImage.naturalWidth / Math.max(1, rosebudImage.naturalHeight);
+    const height = opts.normalizePortraitScale
+      ? Math.min(39, 46 / Math.max(0.01, aspectRatio))
+      : 58 * (def.spriteScale ?? 1) * 0.4;
+    const width = height * aspectRatio;
+    ctx.save();
+    ctx.translate(dx, 3 + dy);
+    if (rotation) ctx.rotate(rotation);
+    ctx.scale(sx, sy);
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(rosebudImage, -width / 2, 3 - height, width, height);
+    ctx.restore();
+  } else if (layeredRig) {
     // Reference-art rigs take priority only after a character has a complete, approved layered profile.
     // Until then the existing renderer remains unchanged.
     drawLayeredCharacter(ctx, layeredRig, {

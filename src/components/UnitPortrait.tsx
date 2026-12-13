@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import { CHARACTER_MAP } from '../game/roster';
 import { drawCartoonUnit } from '../game/characterRenderer';
 import { subscribeCharacterSpritesLoaded } from '../game/characterSprites';
+import { subscribeRosebudSpriteLoaded } from '../game/rosebudSpriteLoader';
 import { AnimationState } from '../game/types';
 
 interface UnitPortraitProps {
@@ -112,10 +113,14 @@ export const UnitPortrait: React.FC<UnitPortraitProps> = ({
         renderFrame(performance.now());
       }
     }, characterId);
+    const unsubscribeRosebud = subscribeRosebudSpriteLoaded(characterId, () => {
+      renderFrame(performance.now(), true);
+    });
 
     return () => {
       if (raf) cancelAnimationFrame(raf);
       unsubscribe();
+      unsubscribeRosebud();
       canvas.width = 0;
       canvas.height = 0;
     };

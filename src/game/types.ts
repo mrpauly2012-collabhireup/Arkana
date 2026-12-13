@@ -1,4 +1,4 @@
-export type FactionId = 'kingdoms' | 'chaos' | 'monsters' | 'scifi';
+﻿export type FactionId = 'kingdoms' | 'chaos' | 'monsters' | 'scifi';
 
 export type UnitRole =
   | 'Tank'
@@ -179,6 +179,18 @@ export interface CharacterDef {
   palette: CharacterPalette;
   evolutions: [EvolutionTier, EvolutionTier, EvolutionTier, EvolutionTier, EvolutionTier];
   synergyTags: string[];
+  /** Optional local Rosebud WebP artwork; kept separate from the legacy approved sprite sheets. */
+  spritePath?: string;
+  /** Displayable name and description for this unit's normal attack. */
+  basicAttackName?: string;
+  basicAttackDesc?: string;
+  /** Per-character body-size multiplier for the imported artwork. */
+  spriteScale?: number;
+  /** Unique data-driven motion profile for this character's static source artwork. */
+  spriteAttackMotion?: {
+    idleBob: number; idleSway: number; attackLunge: number; attackLift: number;
+    attackRotation: number; attackSquash: number; recoil: number; attackSpin: number; deathTilt: number;
+  };
 }
 
 export interface SquadState {
