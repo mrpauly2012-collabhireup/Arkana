@@ -1,6 +1,7 @@
 import { CHARACTER_MAP, getLevelVisualScale } from './roster';
 import { drawCartoonUnit } from './characterRenderer';
 import { getApprovedVfxSprite } from './characterSprites';
+import { getArkanaAnimationDuration } from './arkanaCharacterAnimationManifest';
 import { CombatUnit, CosmeticId, FloatingText, Projectile, StoryRegionId, VisualEffect } from './types';
 
 export const ARENA_W = 640;
@@ -1452,7 +1453,9 @@ function drawCombatUnitWithHud(
         ? u.animTimer
         : time + u.seed,
     hitFlash: u.hitFlash,
-    deathProgress: u.dead ? Math.min(1, u.deathTimer / 0.45) : undefined,
+    deathProgress: u.dead
+      ? Math.min(1, u.deathTimer / (getArkanaAnimationDuration(u.characterId, 'death') ?? 0.5))
+      : undefined,
     shield: (u.shieldVisualTimer ?? 0) > 0 ? u.shield : 0,
     bastionActive: u.damageReductionTimer > 0,
     poisoned: u.poisonTimer > 0,
