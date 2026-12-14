@@ -2173,6 +2173,33 @@ export class CombatEngine {
       return best;
     };
 
+    // Read the tactical intent already authored for each character in the roster.
+    // These preferences influence target choice without overriding immediate self-defence
+    // or the existing frontline protection rules.
+    const pickByTacticalIntent = (pool: CombatUnit[]): CombatUnit => {
+      if (pool.length <= 1) return pool[0];
+      const priority = def?.targetPriority;
+
+      if (priority === 'highest_hp_enemy') {
+        return [...pool].sort((a, b) => b.hp / Math.max(1, b.maxHp) - a.hp / Math.max(1, a.maxHp) || distTo(a) - distTo(b))[0];
+      }
+
+      if (priority === 'cluster' || def?.attackType === 'aoe') {
+        const clusterScore = (candidate: CombatUnit) =>
+          enemies.filter((other) =>
+            other.uid !== candidate.uid &&
+            Math.hypot(other.x - candidate.x, other.y - candidate.y) <= 118
+          ).length;
+        return [...pool].sort((a, b) =>
+          clusterScore(b) - clusterScore(a) ||
+          distTo(a) - distTo(b) ||
+          (crowdCounts.get(a.uid) ?? 0) - (crowdCounts.get(b.uid) ?? 0)
+        )[0];
+      }
+
+      return pickClosestWithSpread(pool, 26, 0.08);
+    };
+
     // 1. SPECIALIST ASSASSINS (reappeared behind enemy back row):
     // Attack enemy backline -> midline -> nearest remaining enemy from their specialist position
     if (isReappearedAssassin) {
@@ -2216,6 +2243,18 @@ export class CombatEngine {
         validPool = enemies;
       }
 
+      // Backline specialists look for a genuinely exposed rear target, but do not
+      // abandon the frontline to chase a protected enemy across the battlefield.
+      if (def?.targetPriority === 'backline' && enemyRearline.length > 0) {
+        const closestValidDistance = Math.min(...validPool.map(distTo));
+        const exposedRearline = enemyRearline.filter(
+          (candidate) => distTo(candidate) <= closestValidDistance + 92
+        );
+        if (exposedRearline.length > 0) {
+          validPool = exposedRearline;
+        }
+      }
+
       // Compute the absolute closest valid enemy
       let closestCand = validPool[0];
       let closestDist = distTo(closestCand);
@@ -2237,7 +2276,7 @@ export class CombatEngine {
 
       // Pick the closest valid enemy (preferring already-in-range units only when practically equidistant)
       const nearClosest = validPool.filter((e) => distTo(e) <= closestDist + 20);
-      return pickClosestWithSpread(nearClosest, 6, 0.04);
+      return pickByTacticalIntent(nearClosest);
     }
 
     // 3. MELEE / FRONTLINE UNITS:
@@ -2284,6 +2323,13 @@ export class CombatEngine {
           return existing;
         }
       }
+    }
+
+    // Apply the character's authored tactical preference inside the valid formation pool.
+    // Tanks favour durable opponents, area attackers seek clusters, and ordinary melee
+    // fighters retain nearest-target behaviour with crowd-aware spreading.
+    if (def?.targetPriority === 'highest_hp_enemy' || def?.targetPriority === 'cluster' || def?.attackType === 'aoe') {
+      return pickByTacticalIntent(formationPriorityPool);
     }
 
     return pickClosestWithSpread(formationPriorityPool, 52, 0.14);
