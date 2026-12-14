@@ -194,7 +194,7 @@ export class CombatEngine {
     const totalHpBonus = 1 + (army.globalHpBonusPct ?? 0) / 100;
     const totalDmgBonus = 1 + (army.globalDmgBonusPct ?? 0) / 100;
     const totalSpdBonus = 1 + (army.globalAtkSpdPct ?? 0) / 100;
-    const startShield = army.startShieldBonus ?? 0;
+    const startShield = 0;
 
     const formationPositions = computeArmyRowFormationPositions(army, team, 'combat');
 
@@ -268,7 +268,7 @@ export class CombatEngine {
           facing: team === 'player' ? 1 : -1,
           hp: startHp,
           maxHp,
-          shield: startShield,
+          shield: 0,
           armor: stats.armor + mutatorArmorBonus,
           damage,
           attackSpeed: atkSpd,
@@ -342,7 +342,7 @@ export class CombatEngine {
       facing: -1,
       hp: maxHp,
       maxHp,
-      shield: Math.round(maxHp * 0.06) + aiArmy.startShieldBonus,
+      shield: 0,
       armor: stats.armor + 12 + (this.mutators.has('titan_bosses') ? 10 : 0),
       damage,
       attackSpeed: def.attackSpeed * (1 + aiArmy.globalAtkSpdPct / 100) * hasteMult,
@@ -487,7 +487,7 @@ export class CombatEngine {
         facing: -1,
         hp: maxHp,
         maxHp,
-        shield: this.aiArmyRef.startShieldBonus,
+        shield: 0,
         armor: stats.armor,
         damage,
         attackSpeed: def.attackSpeed * (1 + this.aiArmyRef.globalAtkSpdPct / 100),
@@ -643,7 +643,6 @@ export class CombatEngine {
     // Phase 2 transition at <= 65% HP
     if (currentPhase === 1 && hpPct <= 0.65) {
       u.bossPhase = 2;
-      u.shield += Math.round(u.maxHp * 0.14);
       u.damage = Math.round(u.damage * 1.14);
       u.attackSpeed *= 1.12;
       u.buffTimer = Math.max(u.buffTimer, 4.0);
@@ -699,7 +698,6 @@ export class CombatEngine {
     // Phase 3 transition at <= 30% HP (3-phase bosses)
     else if (cfg.maxPhases === 3 && currentPhase === 2 && hpPct <= 0.3) {
       u.bossPhase = 3;
-      u.shield += Math.round(u.maxHp * 0.16);
       u.damage = Math.round(u.damage * 1.16);
       u.attackSpeed *= 1.16;
       u.buffTimer = Math.max(u.buffTimer, 5.5);
@@ -862,9 +860,7 @@ export class CombatEngine {
 
     switch (cfg.archetype) {
       case 'royal_warlord': {
-        u.shield += Math.round(u.maxHp * 0.065);
         for (const ally of aiUnits.slice(0, 5)) {
-          ally.shield += Math.round(ally.maxHp * 0.14);
         }
         const target = nearestUnit(u, playerUnits);
         const tx = target.x;
@@ -1096,7 +1092,6 @@ export class CombatEngine {
       }
 
       case 'arcane_construct': {
-        u.shield += Math.round(u.maxHp * 0.055);
         const previewTargets = [...playerUnits]
           .sort((a, b) => Math.hypot(a.x - u.x, a.y - u.y) - Math.hypot(b.x - u.x, b.y - u.y))
           .slice(0, u.bossPhase === 3 ? 4 : 3);
@@ -1216,14 +1211,13 @@ export class CombatEngine {
     if (mod.kind === 'royal_aegis') {
       const targets = aiUnits.slice(0, 6);
       for (const a of targets) {
-        a.shield += 45;
         a.damageReduction = Math.max(a.damageReduction, 0.25);
         a.damageReductionTimer = Math.max(a.damageReductionTimer, 3.5);
       }
       const lead = targets[0];
       this.effects.push({
         id: this.nextId('fx'),
-        kind: 'shield_pop',
+        kind: 'buff_aura',
         x: lead.x,
         y: lead.y - 8,
         radius: 75,
@@ -1308,7 +1302,6 @@ export class CombatEngine {
         }
       }
       for (const a of aiUnits.slice(0, 5)) {
-        a.shield += 35;
       }
       this.effects.push({
         id: this.nextId('fx'),
@@ -1332,7 +1325,6 @@ export class CombatEngine {
       });
     } else if (mod.kind === 'orbital_overclock') {
       for (const a of aiUnits) {
-        a.shield += 40;
         a.buffTimer = Math.max(a.buffTimer, 3.5);
         a.buffAtkSpdMult = Math.max(a.buffAtkSpdMult, 1.2);
       }
@@ -1366,7 +1358,6 @@ export class CombatEngine {
         }
       }
       for (const a of aiUnits.slice(0, 6)) {
-        a.shield += 40;
         a.buffTimer = Math.max(a.buffTimer, 3.0);
         a.buffDmgMult = Math.max(a.buffDmgMult, 1.16);
       }
@@ -1700,12 +1691,6 @@ export class CombatEngine {
         this.elapsed < 2.6 &&
         dist > 155;
 
-      // Enforce clean shield cap so stacked barriers stay tactical and never cause infinite stalemates
-      if (u.shield > 0) {
-        const maxAllowedShield = Math.round(u.maxHp * (u.isBossUnit ? 0.16 : 0.28));
-        if (u.shield > maxAllowedShield) u.shield = maxAllowedShield;
-      }
-
       // Cast Ability when ready and in range (Giant Bosses use their dedicated multi-phase Boss abilities)
       if (
         !u.isBossUnit &&
@@ -1777,7 +1762,7 @@ export class CombatEngine {
             this.performBasicAttack(u, target, overtimeMult);
           }
           const finalAtkSpd = u.attackSpeed * u.buffAtkSpdMult * chillAtkMult;
-          u.attackCooldown = 1 / Math.max(0.28, finalAtkSpd);
+          u.attackCooldown = def.attackType === 'heal' ? Math.max(2.8, 3.2 / Math.max(0.5, finalAtkSpd)) : 1 / Math.max(0.28, finalAtkSpd);
           u.actionAnimDuration = clamp(0.56 / Math.max(0.45, finalAtkSpd), 0.24, 0.64);
           u.animState = 'attack';
           u.animTimer = 0.01;
@@ -2547,7 +2532,7 @@ export class CombatEngine {
   }
 
   private performHealAction(u: CombatUnit, ally: CombatUnit) {
-    const healAmt = Math.round(u.damage * (1.2 + (u.abilityRank - 1) * 0.14));
+    const healAmt = Math.max(1, Math.round(u.damage * (0.48 + (u.abilityRank - 1) * 0.06)));
     this.projectiles.push({
       id: this.nextId('pr'),
       team: u.team,
@@ -2585,13 +2570,11 @@ export class CombatEngine {
     switch (def.abilityType) {
       case 'shield_wall': {
         // Orc Warrior — Bastion Shield: tactical barrier absorbing incoming frontline burst without stalling battles
-        const shieldVal = Math.round(u.maxHp * 0.13 * rankMult);
-        u.shield += shieldVal;
+        // Bastion retains temporary damage reduction and knockback without health shields.
         u.damageReduction = Math.max(u.damageReduction, 0.2);
         u.damageReductionTimer = Math.max(u.damageReductionTimer, 2.8);
         for (const a of allies) {
           if (a.uid !== u.uid && Math.hypot(a.x - u.x, a.y - u.y) < 84) {
-            a.shield += Math.round(shieldVal * 0.35);
             a.damageReduction = Math.max(a.damageReduction, 0.14);
             a.damageReductionTimer = Math.max(a.damageReductionTimer, 2.4);
           }
@@ -2599,7 +2582,7 @@ export class CombatEngine {
         this.effects.push(
           {
             id: this.nextId('fx'),
-            kind: 'shield_pop',
+            kind: 'buff_aura',
             x: u.x,
             y: u.y - 8,
             radius: 48,
@@ -2656,14 +2639,11 @@ export class CombatEngine {
 
       case 'energy_barrier': {
         // Ice Golem — Frost Barrier: crystalline glacier dome absorbing incoming hits cleanly
-        const shieldVal = Math.round(u.maxHp * 0.14 * rankMult);
-        u.shield += shieldVal;
+        // Frost Barrier retains temporary damage reduction and knockback without health shields.
         u.damageReduction = Math.max(u.damageReduction, 0.15);
         u.damageReductionTimer = Math.max(u.damageReductionTimer, 2.4);
         for (const a of allies) {
           if (a.uid !== u.uid && Math.hypot(a.x - u.x, a.y - u.y) < 78) {
-            a.shield += Math.round(shieldVal * 0.28);
-            a.shieldVisualTimer = Math.max(a.shieldVisualTimer ?? 0, 2.4);
           }
         }
         this.effects.push({
@@ -2839,11 +2819,9 @@ export class CombatEngine {
         if (u.abilityUnlocked) {
           const ally = allies.find((a) => a.uid !== u.uid);
           if (ally) {
-            ally.shield += Math.round(u.maxHp * 0.2);
-            ally.shieldVisualTimer = Math.max(ally.shieldVisualTimer ?? 0, 3.5);
             this.effects.push({
               id: this.nextId('fx'),
-              kind: 'shield_pop',
+              kind: 'buff_aura',
               x: ally.x,
               y: ally.y - 6,
               radius: 26,
@@ -2859,7 +2837,7 @@ export class CombatEngine {
       case 'blossom_heal':
       case 'nanite_overdrive':
       case 'briar_buff': {
-        const healAmt = Math.round(u.damage * 1.42 * rankMult);
+        const healAmt = Math.max(1, Math.round(u.damage * 0.62 * rankMult));
         const wounded = [...allies].sort((a, b) => a.hp / a.maxHp - b.hp / b.maxHp).slice(0, 3);
         for (const a of wounded) {
           this.applyHeal(a, healAmt);
@@ -2871,8 +2849,6 @@ export class CombatEngine {
             }
           }
           if (def.abilityType === 'briar_buff' || (def.abilityType === 'nanite_overdrive' && u.abilityUnlocked)) {
-            a.shield += Math.round(healAmt * 0.65);
-            a.shieldVisualTimer = Math.max(a.shieldVisualTimer ?? 0, 3.4);
           }
           if (def.abilityType === 'blossom_heal' && u.abilityUnlocked) {
             a.poisonTimer = 0;
@@ -3194,7 +3170,6 @@ export class CombatEngine {
         // Moss Golem — Stone Skin: orbiting emerald-rune boulders + heavy damage reduction
         u.damageReduction = Math.max(u.damageReduction, 0.34);
         u.damageReductionTimer = Math.max(u.damageReductionTimer, 3.4);
-        u.shield += Math.round(u.maxHp * 0.15 * rankMult);
         if (u.abilityUnlocked) {
           this.applyHeal(u, Math.round(u.maxHp * 0.1));
         }
@@ -3225,8 +3200,6 @@ export class CombatEngine {
           }
         }
         if (u.abilityUnlocked) {
-          u.shield += Math.round(u.maxHp * 0.18);
-          u.shieldVisualTimer = Math.max(u.shieldVisualTimer ?? 0, 3.2);
         }
         this.effects.push({
           id: this.nextId('fx'),
@@ -3428,12 +3401,6 @@ export class CombatEngine {
       }
     }
 
-    if (target.shield > 0) {
-      const absorbed = Math.min(target.shield, dmg);
-      target.shield -= absorbed;
-      dmg -= absorbed;
-    }
-
     if (dmg > 0) {
       target.hp -= dmg;
       target.hitFlash = 1;
@@ -3484,7 +3451,7 @@ export class CombatEngine {
 
   private applyHeal(target: CombatUnit, amount: number) {
     if (target.dead) return;
-    let healMult = this.mutators.has('reduced_healing') ? 0.6 : 1;
+    let healMult = this.mutators.has('reduced_healing') ? 0.42 : 0.55;
     const overtimeStart = this.bossEntityConfig ? 240 : 120;
     if (this.elapsed > overtimeStart) {
       healMult *= Math.max(0.2, 1 - (this.elapsed - overtimeStart) * 0.012);
@@ -3631,7 +3598,7 @@ export class CombatEngine {
       characterId: cfg.characterId,
       hp: Math.max(0, Math.round(boss.hp)),
       maxHp: boss.maxHp,
-      shield: Math.round(boss.shield),
+      shield: 0,
       phase,
       maxPhases: cfg.maxPhases,
       phaseName: boss.bossEnraged ? 'ENRAGED!' : cfg.phaseNames[phase - 1] ?? `Phase ${phase}`,
@@ -3938,7 +3905,7 @@ function computeArmyBuffMultipliers(army: ArmyState) {
     totalHpBonus: 1 + army.globalHpBonusPct / 100,
     totalDmgBonus: 1 + army.globalDmgBonusPct / 100,
     totalSpdBonus: 1 + army.globalAtkSpdPct / 100,
-    startShield: army.startShieldBonus,
+    startShield: 0,
   };
 }
 
@@ -3952,7 +3919,7 @@ function makeStageUnit(
   team: 'player' | 'ai' = 'player'
 ): CombatUnit {
   const def = CHARACTER_MAP[sq.characterId];
-  const { totalHpBonus, totalDmgBonus, totalSpdBonus, startShield } = computeArmyBuffMultipliers(army);
+  const { totalHpBonus, totalDmgBonus, totalSpdBonus } = computeArmyBuffMultipliers(army);
   const stats = getUnitStatsForEvo(def, evoLevel, sq.masteryIds);
   const maxHp = Math.round(stats.hp * totalHpBonus * (1 + sq.bonusHpPct / 100));
   const damage = Math.round(stats.damage * totalDmgBonus * (1 + sq.bonusDmgPct / 100));
@@ -3975,7 +3942,7 @@ function makeStageUnit(
     facing: team === 'player' ? 1 : -1,
     hp: maxHp,
     maxHp,
-    shield: startShield,
+    shield: 0,
     armor: stats.armor,
     damage,
     attackSpeed: stats.attackSpeed * totalSpdBonus * (1 + sq.bonusAtkSpdPct / 100),
@@ -4075,11 +4042,7 @@ export function queueLiveRewardAnimation(
   stage.animating = true;
   stage.onComplete = callbacks.onComplete;
 
-  const isSpawnReward =
-    card.type === 'reinforce' ||
-    card.type === 'recruit_reserve' ||
-    card.type === 'double_squad' ||
-    (card.type === 'rare_special' && card.bonusKind === 'elite_recruit');
+  const isSpawnReward = card.type === 'reinforce' || card.type === 'double_squad';
   const isEvolveReward = card.type === 'evolve';
 
   if (isSpawnReward && card.characterId) {
@@ -4111,29 +4074,19 @@ export function queueLiveRewardAnimation(
       const addCount = Math.max(0, targetCount - startCount);
       const targetSlots = newPositions.get(sq.characterId) ?? [];
 
-      const isEliteRecruit = card.type === 'rare_special' && card.bonusKind === 'elite_recruit';
-      const isReserveRecruit = card.type === 'recruit_reserve';
-      const headline = isEliteRecruit
-        ? `VETERAN ${def.name.toUpperCase()}!`
-        : isReserveRecruit
-        ? `RESERVE DEPLOY: ${def.name.toUpperCase()}!`
-        : card.type === 'double_squad'
+      const headline = card.type === 'double_squad'
         ? `${def.name.toUpperCase()} ×2!`
         : `+${addCount} ${def.name.toUpperCase()}!`;
 
       callbacks.onProgress(
         {
           headline,
-          subline: isEliteRecruit
-            ? `Deploying a battle-ready Level ${card.amount ?? 2} ${def.name} into formation`
-            : isReserveRecruit
-            ? `Calling ${addCount} owned ${def.name} from your collection reserves!`
-            : `Deploying ${addCount} new Level 1 ${def.name} into your formation`,
+          subline: `Deploying ${addCount} new Level 1 ${def.name} into your formation`,
           charId: def.id,
           currentValue: startCount,
           targetValue: targetCount,
           unitLabel: 'Units',
-          accent: isEliteRecruit ? 'amber' : card.type === 'double_squad' ? 'sky' : 'emerald',
+          accent: card.type === 'double_squad' ? 'sky' : 'emerald',
         },
         { ...stage.displayCounts },
         { ...stage.displayTopEvo }
@@ -4236,7 +4189,7 @@ export function queueLiveRewardAnimation(
       const total = targetUnits.length;
       const newTopEvo = Math.min(MAX_EVOLUTION_LEVEL, Math.max(1, ...sq.unitLevels));
       const tierName = def.evolutions[Math.min(MAX_EVOLUTION_LEVEL - 1, newTopEvo - 1)].title;
-      const { totalHpBonus, totalDmgBonus, totalSpdBonus, startShield } = computeArmyBuffMultipliers(updatedArmy);
+      const { totalHpBonus, totalDmgBonus, totalSpdBonus } = computeArmyBuffMultipliers(updatedArmy);
 
       callbacks.onProgress(
         {
@@ -4280,7 +4233,6 @@ export function queueLiveRewardAnimation(
             u.armor = stats.armor;
             u.damage = Math.round(stats.damage * totalDmgBonus * (1 + sq.bonusDmgPct / 100));
             u.attackSpeed = stats.attackSpeed * totalSpdBonus * (1 + sq.bonusAtkSpdPct / 100);
-            u.shield = startShield;
             u.abilityUnlocked = sq.abilityUnlocked;
             u.abilityRank = sq.abilityRank;
             u.radius = computeCombatCollisionRadius(def.radius, nextEvo);
@@ -4382,7 +4334,7 @@ export function queueLiveRewardAnimation(
         subline: `Deploying ${totalNew} reinforcements across your entire army`,
         currentValue: 0,
         targetValue: Math.max(1, totalNew),
-        unitLabel: 'Recruited',
+        unitLabel: 'Reinforcements',
         accent: 'purple',
       },
       { ...stage.displayCounts },
@@ -4436,7 +4388,7 @@ export function queueLiveRewardAnimation(
               subline: `Army Muster (${i + 1}/${Math.max(1, totalNew)}) · Reinforcements Ready`,
               currentValue: i + 1,
               targetValue: Math.max(1, totalNew),
-              unitLabel: 'Recruited',
+              unitLabel: 'Reinforcements',
               accent: 'purple',
             },
             { ...stage.displayCounts },
@@ -4452,7 +4404,7 @@ export function queueLiveRewardAnimation(
 
   // Rare Special: Ascension Catalyst (Evolves lowest-level fighter(s) across every non-maxed squad)
   if (card.type === 'rare_special' && card.bonusKind === 'ascend_all') {
-    const { totalHpBonus, totalDmgBonus, totalSpdBonus, startShield } = computeArmyBuffMultipliers(updatedArmy);
+    const { totalHpBonus, totalDmgBonus, totalSpdBonus } = computeArmyBuffMultipliers(updatedArmy);
     const upgradedEntries: Array<{ u: CombatUnit; sq: SquadState; nextEvo: number }> = [];
 
     for (const sq of updatedArmy.squads) {
@@ -4493,7 +4445,6 @@ export function queueLiveRewardAnimation(
           u.armor = stats.armor;
           u.damage = Math.round(stats.damage * totalDmgBonus * (1 + sq.bonusDmgPct / 100));
           u.attackSpeed = def.attackSpeed * totalSpdBonus * (1 + sq.bonusAtkSpdPct / 100);
-          u.shield = startShield;
           u.abilityUnlocked = sq.abilityUnlocked;
           u.abilityRank = sq.abilityRank;
           u.radius = def.radius * stats.scale * 0.95;
@@ -4546,11 +4497,11 @@ export function queueLiveRewardAnimation(
     return;
   }
 
-  // Army-wide special reward animation: shields or permanent army-stat upgrades.
+  // Army-wide special reward animation: permanent army-stat upgrades.
   const allUnits = stage.units.filter((u) => u.team === 'player');
-  const { totalHpBonus, totalDmgBonus, totalSpdBonus, startShield } = computeArmyBuffMultipliers(updatedArmy);
+  const { totalHpBonus, totalDmgBonus, totalSpdBonus } = computeArmyBuffMultipliers(updatedArmy);
   const total = allUnits.length;
-  const bonusKind = card.effect?.bonusKind ?? card.bonusKind ?? 'shield';
+  const bonusKind = card.effect?.bonusKind ?? card.bonusKind ?? 'war_drums';
   const bonusAmount = card.effect?.amount ?? card.amount ?? 160;
   const waveColor =
     bonusKind === 'war_drums'
@@ -4567,8 +4518,7 @@ export function queueLiveRewardAnimation(
         ? `+${bonusAmount}% HP!`
         : bonusKind === 'deadly_precision'
           ? `+${bonusAmount}% DMG!`
-          : `+${bonusAmount} SHD!`;
-  const isShieldReward = bonusKind === 'shield';
+          : 'ARMY UPGRADED!';
 
   callbacks.onProgress(
     {
@@ -4577,7 +4527,7 @@ export function queueLiveRewardAnimation(
       currentValue: 0,
       targetValue: total,
       unitLabel: 'Upgraded',
-      accent: isShieldReward ? 'sky' : 'purple',
+      accent: 'purple',
     },
     { ...stage.displayCounts },
     { ...stage.displayTopEvo }
@@ -4597,17 +4547,17 @@ export function queueLiveRewardAnimation(
           u.hp = Math.max(1, Math.round(u.maxHp * hpRatio));
           u.damage = Math.round(stats.damage * totalDmgBonus * (1 + sq.bonusDmgPct / 100));
           u.attackSpeed = stats.attackSpeed * totalSpdBonus * (1 + sq.bonusAtkSpdPct / 100);
-          if (isShieldReward) u.shield = Math.max(u.shield, startShield);
+          
         }
         u.evoFlash = 0.55;
         u.spawnScale = 1.2;
         u.animState = 'ability';
         u.animTimer = 0.7;
-        u.shieldVisualTimer = isShieldReward ? 1.1 : 0;
+        
 
         stage.effects.push({
           id: `fx_gl_${stage.seq++}`,
-          kind: isShieldReward ? 'shield_pop' : 'buff_aura',
+          kind: 'buff_aura',
           x: u.x,
           y: u.y,
           radius: 32,

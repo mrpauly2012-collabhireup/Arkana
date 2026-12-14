@@ -63,7 +63,6 @@ const APPROVED_REWARD_TYPES: ReadonlySet<RewardType> = new Set([
 /** Canonical display order so reward cards always appear in a logical, predictable sequence */
 export const REWARD_CATEGORY_ORDER: Record<RewardType, number> = {
   reinforce: 0,
-  recruit_reserve: 1,
   evolve: 2,
   double_squad: 3,
   rare_special: 4,
@@ -449,7 +448,6 @@ export function isRewardCardValidForArmy(
   if (!APPROVED_REWARD_TYPES.has(card.type)) return false;
   if (card.type === 'rare_special') {
     const bonusKind = card.effect?.bonusKind ?? card.bonusKind;
-    if (bonusKind === 'shield') return true;
     if (bonusKind === 'war_drums') return army.globalAtkSpdPct < 40;
     if (bonusKind === 'battle_hardened') return army.globalHpBonusPct < 40;
     if (bonusKind === 'deadly_precision') return army.globalDmgBonusPct < 40;
@@ -710,26 +708,6 @@ function buildEmergencyArmyRewardCandidates(army: ArmyState, setIdx: number): Re
     });
   }
 
-  // Shield rewards remain available after every unit has reached its quantity and evolution caps.
-  // Different amounts give the player three real choices instead of an empty reward screen.
-  for (const amount of [80, 120, 160]) {
-    candidates.push({
-      id: `army_shield_${amount}_${setIdx}`,
-      type: 'rare_special',
-      categoryLabel: 'Army Defence',
-      affectedName: 'Entire Army',
-      title: `Shield Cache +${amount}`,
-      subtitle: `+${amount} Starting Shield`,
-      description: `Grant every battle-ready unit an additional ${amount} starting shield points.`,
-      rarity: 'rare',
-      beforeText: `+${army.startShieldBonus} Shield`,
-      afterText: `+${army.startShieldBonus + amount} Shield`,
-      bonusKind: 'shield',
-      amount,
-      effect: { type: 'rare_special', bonusKind: 'shield', amount },
-    });
-  }
-
   return candidates.filter((card) => isRewardCardValidForArmy(army, card));
 }
 
@@ -916,26 +894,6 @@ export function applyRewardToArmy(
         });
       }
     }
-  } else if (card.type === 'recruit_reserve' && targetCharId) {
-    const def = CHARACTER_MAP[targetCharId];
-    const existing = next.squads.find((s) => s.characterId === targetCharId);
-    if (def && !existing) {
-      const qty = Math.max(1, Math.min(eff?.addCount ?? card.amount ?? def.baseQuantity, def.maxQuantity));
-      next.squads.push({
-        characterId: def.id,
-        unitLevels: Array.from({ length: qty }, () => 1),
-        abilityUnlocked: false,
-        abilityRank: 1,
-        bonusHpPct: 0,
-        bonusDmgPct: 0,
-        bonusAtkSpdPct: 0,
-        masteryIds: [],
-        unitExp: 0,
-      });
-      if (next.rosterIds && !next.rosterIds.includes(def.id)) {
-        next.rosterIds.push(def.id);
-      }
-    }
   } else if (card.type === 'double_squad' && targetCharId) {
     const sq = next.squads.find((s) => s.characterId === targetCharId);
     const def = CHARACTER_MAP[targetCharId];
@@ -954,9 +912,7 @@ export function applyRewardToArmy(
   } else if (card.type === 'rare_special') {
     const bonusKind = eff?.bonusKind ?? card.bonusKind;
     const amt = eff?.amount ?? card.amount ?? 1;
-    if (bonusKind === 'shield') {
-      next.startShieldBonus += amt || 160;
-    } else if (bonusKind === 'war_drums') {
+    if (bonusKind === 'war_drums') {
       next.globalAtkSpdPct = Math.min(40, next.globalAtkSpdPct + amt);
     } else if (bonusKind === 'battle_hardened') {
       next.globalHpBonusPct = Math.min(40, next.globalHpBonusPct + amt);
@@ -988,14 +944,6 @@ export function applyRewardToArmy(
           }
         }
         if (def) syncSquadMasteriesForLevel(sq, def);
-      }
-    } else if (bonusKind === 'elite_recruit' && targetCharId) {
-      const sq = next.squads.find((s) => s.characterId === targetCharId);
-      const def = CHARACTER_MAP[targetCharId];
-      if (sq && def && sq.unitLevels.length < def.maxQuantity) {
-        const vetLevel = Math.max(2, Math.min(MAX_EVOLUTION_LEVEL, amt || 2));
-        sq.unitLevels.push(vetLevel);
-        syncSquadMasteriesForLevel(sq, def);
       }
     }
   }
@@ -1031,7 +979,7 @@ export function previewRewardOutcome(
     targetUnitsAfter: afterSq ? afterSq.unitLevels.length : 0,
     targetTopLevelBefore: beforeSq ? Math.max(1, ...beforeSq.unitLevels) : 0,
     targetTopLevelAfter: afterSq ? Math.max(1, ...afterSq.unitLevels) : 0,
-    shieldDelta: nextArmy.startShieldBonus - army.startShieldBonus,
+    shieldDelta: 0,
   };
 }
 
@@ -1115,7 +1063,7 @@ export function computeRoundArmyChanges(
 ): RoundArmyChangeSummary {
   const prevTotal = getTotalUnitCount(prevArmy);
   const nextTotal = getTotalUnitCount(nextArmy);
-  const shieldDelta = Math.max(0, nextArmy.startShieldBonus - prevArmy.startShieldBonus);
+  const shieldDelta = 0;
   const squadDeltas: Record<string, SquadRoundDelta> = {};
 
   for (const sq of nextArmy.squads) {
