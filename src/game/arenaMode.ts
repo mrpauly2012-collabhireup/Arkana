@@ -791,7 +791,7 @@ export function generateArenaWave(
     const defensiveRoster = [...arch.roster].sort((a, b) => {
       const roleA = CHARACTER_MAP[a]?.role;
       const roleB = CHARACTER_MAP[b]?.role;
-      const score = (role: string | undefined) => role === 'tank' ? 0 : role === 'support' ? 1 : 2;
+      const score = (role: string | undefined) => role === 'Tank' || role === 'Frontline' ? 0 : role === 'Healer' || role === 'Support' ? 1 : 2;
       return score(roleA) - score(roleB);
     });
     const aiArmy = buildArenaEnemyArmy(`Hill Keepers · ${arch.name}`, defensiveRoster, {
