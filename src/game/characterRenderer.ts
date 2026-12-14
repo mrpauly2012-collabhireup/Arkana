@@ -1,6 +1,7 @@
 import { AnimationState, CharacterDef, CosmeticId, MAX_EVOLUTION_LEVEL } from './types';
 import { getRosebudSpriteImage } from './rosebudSpriteLoader';
 import { getRosebudAtlasFrame } from './rosebudAnimationManifest';
+import { getArkanaAnimationFrame } from './arkanaCharacterAnimationManifest';
 import { drawLayeredCharacter } from './articulatedSpriteRig';
 import { getLayeredCharacterRig } from './articulatedSpriteRigs';
 import { evaluateRigPose, LimbPose } from './characterRig';
@@ -1543,7 +1544,11 @@ export function drawCartoonUnit(
   const actionDuration = opts.actionAnimDuration ?? 0.42;
   // Combat action timers count upward from zero, so use them directly as elapsed time.
   const animationTime = t;
-  const facing = opts.facing ?? 1;
+  const arkanaAnimationFrame = !opts.isSummon
+    ? getArkanaAnimationFrame(def.id, state, animationTime, opts.deathProgress)
+    : null;
+  // Exported sheets are drawn facing right by default, except the few marked as native-left.
+  const facing = (opts.facing ?? 1) * (arkanaAnimationFrame?.facing ?? 1);
   const spriteOutlineVariant: SpriteOutlineVariant =
     opts.team === 'player' ? 'player' : opts.team === 'ai' ? 'ai' : 'neutral';
   const approvedFrame = !opts.isSummon
@@ -1640,13 +1645,17 @@ export function drawCartoonUnit(
   ctx.translate(0, flyHover);
   ctx.scale(baseScale * facing, baseScale);
 
-  const rosebudAtlasFrame = !opts.isSummon
+  const arkanaAnimationImage = arkanaAnimationFrame
+    ? getRosebudSpriteImage(arkanaAnimationFrame.src, def.id)
+    : null;
+  const rosebudAtlasFrame = !arkanaAnimationImage && !opts.isSummon
     ? getRosebudAtlasFrame(def.id, evo, state, animationTime, actionDuration)
     : null;
   const rosebudAtlasImage = rosebudAtlasFrame
     ? getRosebudSpriteImage(rosebudAtlasFrame.src, def.id)
     : null;
   const rosebudImage =
+    arkanaAnimationImage ??
     rosebudAtlasImage ??
     (def.spritePath ? getRosebudSpriteImage(def.spritePath, def.id) : null);
   const layeredRig = !opts.normalizePortraitScale ? getLayeredCharacterRig(def.id) : null;
@@ -1676,13 +1685,20 @@ export function drawCartoonUnit(
       sx = 1 + p * 0.08; sy = 1 - p * 0.24;
     }
     const visibleBounds =
-      rosebudAtlasImage && rosebudAtlasFrame
+      arkanaAnimationImage && arkanaAnimationFrame
         ? {
-            x: (rosebudAtlasFrame.column * rosebudAtlasImage.naturalWidth) / rosebudAtlasFrame.columns,
-            y: (rosebudAtlasFrame.row * rosebudAtlasImage.naturalHeight) / rosebudAtlasFrame.rows,
-            width: rosebudAtlasImage.naturalWidth / rosebudAtlasFrame.columns,
-            height: rosebudAtlasImage.naturalHeight / rosebudAtlasFrame.rows,
+            x: arkanaAnimationFrame.x,
+            y: arkanaAnimationFrame.y,
+            width: arkanaAnimationFrame.width,
+            height: arkanaAnimationFrame.height,
           }
+        : rosebudAtlasImage && rosebudAtlasFrame
+          ? {
+              x: (rosebudAtlasFrame.column * rosebudAtlasImage.naturalWidth) / rosebudAtlasFrame.columns,
+              y: (rosebudAtlasFrame.row * rosebudAtlasImage.naturalHeight) / rosebudAtlasFrame.rows,
+              width: rosebudAtlasImage.naturalWidth / rosebudAtlasFrame.columns,
+              height: rosebudAtlasImage.naturalHeight / rosebudAtlasFrame.rows,
+            }
         : opts.normalizePortraitScale
           ? { x: 0, y: 0, width: rosebudImage.naturalWidth, height: rosebudImage.naturalHeight }
           : getRosebudOpaqueBounds(rosebudImage);
@@ -1704,7 +1720,8 @@ export function drawCartoonUnit(
       visibleBounds.width,
       visibleBounds.height,
       -width / 2,
-      3 - height,
+      arkanaAnimationImage && arkanaAnimationFrame ? -width * arkanaAnimationFrame.anchorX : -width / 2,
+      arkanaAnimationImage && arkanaAnimationFrame ? 3 - height * arkanaAnimationFrame.anchorY : 3 - height,
       width,
       height
     );
