@@ -481,7 +481,10 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
     }
 
     const resolveArenaBiome = (): ArenaBiomeTheme => {
-      const arch = currentWaveRef.current.bossEntity?.archetype;
+      const wave = currentWaveRef.current;
+      const arch = wave.bossEntity?.archetype;
+      // Boss arenas stay tied to their Realm. Endless waves rotate through all eight
+      // campaign environments so the battlefield changes as the run progresses.
       if (arch === 'forest_guardian') return 'forest_realm';
       if (arch === 'swamp_matriarch') return 'swamp_realm';
       if (arch === 'desert_colossus') return 'desert_realm';
@@ -489,6 +492,19 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
       if (arch === 'ice_dragon') return 'frozen_realm';
       if (arch === 'arcane_construct') return 'arcane_realm';
       if (arch === 'void_sovereign') return 'citadel_realm';
+      if (mode === 'endless_survival' || mode === 'mutator_clash') {
+        const rotatingRealms: ArenaBiomeTheme[] = [
+          'kingdoms_realm',
+          'forest_realm',
+          'swamp_realm',
+          'desert_realm',
+          'volcano_realm',
+          'frozen_realm',
+          'arcane_realm',
+          'citadel_realm',
+        ];
+        return rotatingRealms[(Math.max(1, wave.waveNumber) - 1) % rotatingRealms.length];
+      }
       return 'colosseum';
     };
 
