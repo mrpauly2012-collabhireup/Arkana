@@ -492,7 +492,7 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
       if (arch === 'ice_dragon') return 'frozen_realm';
       if (arch === 'arcane_construct') return 'arcane_realm';
       if (arch === 'void_sovereign') return 'citadel_realm';
-      if (mode === 'endless_survival' || mode === 'mutator_clash') {
+      if (mode === 'endless_survival' || mode === 'mutator_clash' || mode === 'horde_mode') {
         const rotatingRealms: ArenaBiomeTheme[] = [
           'kingdoms_realm',
           'forest_realm',
