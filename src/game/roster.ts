@@ -373,24 +373,15 @@ export function getRoleCombatTuning(def: CharacterDef): {
  * - rearline: Archers, Snipers, backline Mages, Healers, Summoners, siege artillery
  */
 export function getUnitCombatLine(def: CharacterDef): CombatLine {
-  if (def.lane === 'frontline') return 'frontline';
-  if (
-    def.role === 'Tank' ||
-    def.role === 'Frontline' ||
-    (def.attackType === 'melee' && !def.isFlying)
-  ) {
+  // Ground melee units form the frontline. Non-melee attackers stay in the rear
+  // and fire from behind their protective screen; flying units use the midline.
+  if (def.lane === 'frontline' || def.role === 'Tank' || def.role === 'Frontline') {
     return 'frontline';
   }
-  if (
-    def.lane === 'midline' ||
-    def.lane === 'flying' ||
-    def.role === 'Flying' ||
-    def.role === 'Support' ||
-    def.id === 'plague_thrower' ||
-    def.id === 'mech_striker'
-  ) {
+  if (def.isFlying || def.lane === 'flying' || def.role === 'Flying') {
     return 'midline';
   }
+  if (def.attackType === 'melee') return 'frontline';
   return 'rearline';
 }
 
