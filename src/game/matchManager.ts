@@ -137,8 +137,9 @@ export function addDraftedCharacter(
 }
 
 /**
- * Generates 3 unique random character cards excluding already-drafted character IDs
- * using an unbiased Fisher-Yates shuffle.
+ * Every draft offer deliberately presents three different tactical choices:
+ * one Mage, one ground melee/frontline fighter, and one non-mage ranged attacker.
+ * This prevents repeated offers that leave the player without a ranged option.
  */
 export function generateDraftOffer(excludeIds: string[]): CharacterDef[] {
   const pool = CHARACTERS.filter((c) => !excludeIds.includes(c.id));
@@ -147,7 +148,29 @@ export function generateDraftOffer(excludeIds: string[]): CharacterDef[] {
     const j = Math.floor(Math.random() * (i + 1));
     [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
   }
-  return shuffled.slice(0, 3);
+
+  const mage = shuffled.find((c) => c.role === 'Mage' || c.attackType === 'magic');
+  const melee = shuffled.find((c) =>
+    !c.isFlying &&
+    (c.attackType === 'melee' || c.role === 'Tank' || c.role === 'Frontline' || c.role === 'Melee')
+  );
+  const ranged = shuffled.find((c) =>
+    c.role !== 'Mage' &&
+    !c.isFlying &&
+    (c.attackType === 'ranged' || c.attackType === 'laser' || c.role === 'Archer' || c.role === 'Sniper')
+  );
+
+  const offer: CharacterDef[] = [];
+  for (const choice of [mage, melee, ranged]) {
+    if (choice && !offer.some((c) => c.id === choice.id)) offer.push(choice);
+  }
+
+  // Defensive fallback for unusual/custom rosters, while keeping all cards unique.
+  for (const choice of shuffled) {
+    if (offer.length >= 3) break;
+    if (!offer.some((c) => c.id === choice.id)) offer.push(choice);
+  }
+  return offer;
 }
 
 /**
