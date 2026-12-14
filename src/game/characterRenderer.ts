@@ -1630,7 +1630,7 @@ export function drawCartoonUnit(
   ctx.scale(baseScale * facing, baseScale);
 
   const rosebudAtlasFrame = !opts.isSummon
-    ? getRosebudAtlasFrame(def.id, evo, state, t, opts.actionAnimDuration ?? 0.42, opts.deathProgress)
+    ? getRosebudAtlasFrame(def.id, evo, state, t, opts.actionAnimDuration ?? 0.42)
     : null;
   const rosebudAtlasImage = rosebudAtlasFrame
     ? getRosebudSpriteImage(rosebudAtlasFrame.src, def.id)
