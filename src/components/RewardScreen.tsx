@@ -205,7 +205,6 @@ export const RewardScreen: React.FC<RewardOverlayProps> = ({
     () => sortRewardCards(Array.isArray(cards) ? cards : [], playerArmy),
     [cards, playerArmy]
   );
-  const animateCardPortraits = viewport.w >= 640;
 
   const ribbonText = phaseLabel
     ? phaseLabel
@@ -383,8 +382,6 @@ export const RewardScreen: React.FC<RewardOverlayProps> = ({
                               characterId={previewCharId}
                               evoLevel={currentTopEvo}
                               size={112}
-                              animate={animateCardPortraits}
-                              animState={isPicked ? 'attack' : 'idle'}
                               responsiveClassName={
                                 cardLayout.isCompact
                                   ? 'w-[58px] h-[58px] sm:w-[80px] sm:h-[80px]'
@@ -422,8 +419,6 @@ export const RewardScreen: React.FC<RewardOverlayProps> = ({
                               characterId={previewCharId}
                               evoLevel={evolveToLv}
                               size={102}
-                              animate={animateCardPortraits}
-                              animState={isPicked ? 'ability' : 'idle'}
                               responsiveClassName={
                                 cardLayout.isCompact
                                   ? 'w-[56px] h-[56px] sm:w-[76px] sm:h-[76px]'
@@ -438,8 +433,6 @@ export const RewardScreen: React.FC<RewardOverlayProps> = ({
                           evoLevel={1}
                           size={120}
                           countPreview={card.type === 'reinforce' ? Math.min(5, Math.max(1, card.amount ?? 2)) : 1}
-                          animate={animateCardPortraits}
-                          animState={isPicked ? 'walk' : 'idle'}
                           responsiveClassName={
                             cardLayout.isCompact
                               ? 'w-[74px] h-[74px] sm:w-[100px] sm:h-[100px]'
