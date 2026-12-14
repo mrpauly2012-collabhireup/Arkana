@@ -9,6 +9,8 @@ import {
   Gem,
   Heart,
   Home,
+  Maximize2,
+  Minimize2,
   Pause,
   Play,
   RotateCcw,
@@ -148,6 +150,36 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
   const [countdown, setCountdown] = useState<BattleCountdownPhase>('3');
   const [paused, setPaused] = useState(false);
   const [speed, setSpeed] = useState<1 | 2 | 3>(progress.settings.battleSpeed);
+  const [landscapeView, setLandscapeView] = useState(false);
+  const [orientationPrompt, setOrientationPrompt] = useState(false);
+
+  useEffect(() => {
+    return () => {
+      try {
+        if (typeof screen !== 'undefined' && screen.orientation?.unlock) {
+          screen.orientation.unlock();
+        }
+      } catch {
+        // Orientation locking is optional and browser-dependent.
+      }
+    };
+  }, []);
+
+  const toggleArenaView = () => {
+    sound.playClick();
+    const nextView = !landscapeView;
+    setLandscapeView(nextView);
+    setOrientationPrompt(false);
+    if (typeof screen !== 'undefined' && screen.orientation?.lock) {
+      if (nextView) {
+        void screen.orientation.lock('landscape').catch(() => setOrientationPrompt(true));
+      } else if (screen.orientation.unlock) {
+        screen.orientation.unlock();
+      }
+    } else if (nextView) {
+      setOrientationPrompt(true);
+    }
+  };
   const [aliveCounts, setAliveCounts] = useState({ player: 0, ai: 0 });
   const [momentum, setMomentum] = useState<BattleMomentumSnapshot>({
     elapsedSec: 0,
@@ -516,7 +548,7 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
           true,
           cosmeticRef.current,
           stageInsetsRef.current,
-          { biomeTheme: 'colosseum', isLiveCombat: false }
+          { biomeTheme: 'colosseum', isLiveCombat: false, arenaEnvironment: 'colosseum', landscapeView }
         );
         raf = requestAnimationFrame(tick);
         return;
@@ -653,7 +685,7 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
           damageNumRef.current,
           cosmeticRef.current,
           liveCombatInsetsRef.current,
-          { biomeTheme, isLiveCombat: true }
+          { biomeTheme, isLiveCombat: true, arenaEnvironment: 'colosseum', landscapeView }
         );
       }
 
@@ -1023,6 +1055,20 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
             </div>
           </div>
 
+          {/* Arena view toggle, speed and pause */}
+          <div className="flex items-center gap-1.5 pointer-events-auto">
+            <button
+              type="button"
+              onClick={toggleArenaView}
+              aria-label={landscapeView ? 'Return to portrait arena view' : 'Expand arena to landscape view'}
+              title={landscapeView ? 'Return to portrait' : 'Expand arena'}
+              className="h-11 px-2.5 sm:px-3 rounded-2xl border-[2.5px] border-slate-950 bg-gradient-to-b from-amber-300 via-yellow-400 to-orange-500 text-slate-950 font-display font-black text-[10px] sm:text-xs flex items-center gap-1.5 shadow-[0_3px_0_#0f172a] cursor-pointer active:translate-y-0.5 ring-2 ring-white/70"
+            >
+              {landscapeView ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
+              <span className="whitespace-nowrap">{landscapeView ? 'PORTRAIT' : 'EXPAND ARENA'}</span>
+            </button>
+          </div>
+
           {/* 1x / 2x / 3x Speed & Pause */}
           <div className="flex items-center gap-1.5 pointer-events-auto">
             <button
@@ -1055,6 +1101,17 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
             >
               {paused ? <Play className="w-5 h-5 fill-slate-950" /> : <Pause className="w-5 h-5" />}
             </button>
+          </div>
+        </div>
+      )}
+
+      {orientationPrompt && landscapeView && (
+        <div className="absolute inset-0 z-[60] bg-slate-950/85 flex items-center justify-center p-5">
+          <div className="max-w-xs rounded-3xl border-[3px] border-amber-300 bg-[#251754] p-5 text-center text-white shadow-2xl">
+            <Maximize2 className="mx-auto mb-3 h-10 w-10 text-amber-300" />
+            <h2 className="font-display text-xl font-black">Expand the Colosseum</h2>
+            <p className="mt-2 text-sm font-semibold text-purple-100">Rotate your device sideways for the full arena view. Your battle will continue when you return.</p>
+            <button type="button" onClick={() => setOrientationPrompt(false)} className="mt-4 rounded-xl border-2 border-slate-950 bg-gradient-to-b from-amber-300 to-orange-500 px-5 py-2 font-display font-black text-slate-950 shadow-[0_3px_0_#0f172a]">CONTINUE</button>
           </div>
         </div>
       )}
