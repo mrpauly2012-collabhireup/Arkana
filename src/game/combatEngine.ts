@@ -3762,19 +3762,19 @@ export function computeArmyRowFormationPositions(
     characterId: string;
     line: CombatLine;
     maxScale: number;
-    spriteScale: number;
     unitIndices: number[];
   }
 
-  const buildRows = (): StrictUnitRow[] => {
+  const buildRowsForCapOffset = (capBonus: number): StrictUnitRow[] => {
     const rows: StrictUnitRow[] = [];
     for (const sq of orderedSquads) {
       const def = CHARACTER_MAP[sq.characterId]!;
       const line = getUnitCombatLine(def);
       const topEvo = Math.max(1, ...sq.unitLevels);
       const visScale = getLevelVisualScale(topEvo);
-      // Keep a fixed row capacity. Do not squeeze more units into a row just because the army grows.
-      const cap = visScale >= 1.48 ? 4 : visScale >= 1.16 ? 5 : 6;
+      // Adapted per-row capacities so enlarged sprites have clear breathing room and zero overlap
+      const baseCap = visScale >= 1.48 ? 4 : visScale >= 1.16 ? 5 : 6;
+      const cap = Math.min(8, baseCap + capBonus);
       const rowCounts = computeStrictUnitRowCounts(sq.unitLevels.length, cap);
       let cursor = 0;
       for (const countInRow of rowCounts) {
@@ -3784,7 +3784,6 @@ export function computeArmyRowFormationPositions(
           characterId: sq.characterId,
           line,
           maxScale: visScale,
-          spriteScale: def.spriteScale ?? 1,
           unitIndices: indices,
         });
         cursor += countInRow;
@@ -3793,63 +3792,57 @@ export function computeArmyRowFormationPositions(
     return rows;
   };
 
-  // Keep unit spacing stable as squads grow; add rows rather than widening rows to eight units.
-  const allRows = buildRows();
+  let allRows = buildRowsForCapOffset(0);
+  const minSafeRowGap = mode === 'combat' ? 66 : team === 'player' ? 58 : 50;
+  for (let bonus = 1; bonus <= 2; bonus++) {
+    if (allRows.length <= 1 || availableDepth / (allRows.length - 1) >= minSafeRowGap) break;
+    allRows = buildRowsForCapOffset(bonus);
+  }
 
-  // 3. Keep the three tactical lines in fixed depth bands.
-  // This stops rearline units drifting towards the fight just because the army has fewer rows.
-  const rowsByLine: Record<CombatLine, StrictUnitRow[]> = {
-    frontline: allRows.filter((row) => row.line === 'frontline'),
-    midline: allRows.filter((row) => row.line === 'midline'),
-    rearline: allRows.filter((row) => row.line === 'rearline'),
-  };
-  const lineDepth: Record<CombatLine, number> = {
-    frontline: 0.03,
-    midline: 0.5,
-    rearline: 0.93,
-  };
-  const preferredRowGapY = mode === 'combat' ? 46 : 38;
-  const maxLineSpread = availableDepth * 0.13;
+  // 3. Compute weighted vertical gaps: extra clear band separation whenever the CombatLine transitions!
+  const gapWeights: number[] = [];
+  for (let i = 1; i < allRows.length; i++) {
+    const prev = allRows[i - 1];
+    const curr = allRows[i];
+    const scaleBoost = 1 + (Math.max(prev.maxScale, curr.maxScale) - 1) * 0.35;
+    const isLineTransition = prev.line !== curr.line;
+    const baseWeight = isLineTransition ? 1.65 : 1.0;
+    gapWeights.push(baseWeight * scaleBoost);
+  }
+
+  const totalWeight = gapWeights.reduce((s, w) => s + w, 0);
+  const preferredUnitGap = mode === 'combat' ? 88 : team === 'player' ? 78 : 68;
+  const rawTotalDepth = totalWeight * preferredUnitGap;
+  const scaleFactorY = rawTotalDepth > availableDepth && rawTotalDepth > 0 ? availableDepth / rawTotalDepth : 1;
+  const actualDepth = rawTotalDepth * scaleFactorY;
+  const slack = Math.max(0, availableDepth - actualDepth);
+  const startOffset = mode === 'combat' ? slack * 0.14 : slack * 0.3;
+  let cursorY = zoneFrontY + startOffset * flipY;
 
   for (const sq of army.squads) {
     result.set(sq.characterId, new Array(sq.unitLevels.length));
   }
 
-  for (const line of ['frontline', 'midline', 'rearline'] as const) {
-    const lineRows = rowsByLine[line];
-    if (lineRows.length === 0) continue;
+  allRows.forEach((row, rIdx) => {
+    if (rIdx > 0) {
+      cursorY += gapWeights[rIdx - 1] * preferredUnitGap * scaleFactorY * flipY;
+    }
+    const y = clamp(cursorY, zoneMinY, zoneMaxY);
+    const inRow = row.unitIndices.length;
+    const arr = result.get(row.characterId);
+    if (!arr) return;
 
-    const lineCenterY = zoneFrontY + availableDepth * lineDepth[line] * flipY;
-    const rowGapY =
-      lineRows.length > 1
-        ? Math.min(preferredRowGapY, (maxLineSpread * 2) / (lineRows.length - 1))
-        : 0;
+    // Horizontal spacing adapted to enlarged sprite widths so units stay crisply separated
+    const preferredStepX = (mode === 'combat' ? 104 : 96) * row.maxScale;
+    const stepX = inRow > 1 ? Math.min(preferredStepX, usableW / (inRow - 1)) : preferredStepX;
+    // Slight alternating X stagger when consecutive rows share parity so rear units peek cleanly between shoulders
+    const staggerX = rIdx > 0 && inRow > 1 && inRow < 6 ? (rIdx % 2 === 1 ? 14 : -14) : 0;
 
-    lineRows.forEach((row, lineRowIdx) => {
-      const rowOffset = (lineRowIdx - (lineRows.length - 1) / 2) * rowGapY * flipY;
-      const y = clamp(lineCenterY + rowOffset, zoneMinY, zoneMaxY);
-      const inRow = row.unitIndices.length;
-      const arr = result.get(row.characterId);
-      if (!arr) return;
-
-      // Smaller sprites stay in tighter groups; growing squads tighten further as more units join.
-      const visualSize = clamp(row.spriteScale, 0.7, 1.4);
-      const spriteSpacingFactor = 0.72 + visualSize * 0.28;
-      const crowdingFactor = inRow >= 5 ? 0.82 : inRow >= 3 ? 0.9 : 1;
-      const baseStepX = mode === 'combat' ? 72 : 64;
-      const preferredStepX = baseStepX * spriteSpacingFactor * crowdingFactor * row.maxScale;
-      const stepX = inRow > 1 ? Math.min(preferredStepX, usableW / (inRow - 1)) : preferredStepX;
-      // Keep rows gently staggered without opening the large gaps seen in the previous layout.
-      const staggerX = lineRowIdx > 0 && inRow > 1 && inRow < 6
-        ? (lineRowIdx % 2 === 1 ? 7 : -7)
-        : 0;
-
-      row.unitIndices.forEach((unitIdx, cIdx) => {
-        const x = clamp(ARENA_W * 0.5 + (cIdx - (inRow - 1) / 2) * stepX + staggerX, minX, maxX);
-        arr[unitIdx] = { x, y };
-      });
+    row.unitIndices.forEach((unitIdx, cIdx) => {
+      const x = clamp(ARENA_W * 0.5 + (cIdx - (inRow - 1) / 2) * stepX + staggerX, minX, maxX);
+      arr[unitIdx] = { x, y };
     });
-  }
+  });
 
   return result;
 }
