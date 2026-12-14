@@ -64,17 +64,33 @@ export const UnitPortrait: React.FC<UnitPortraitProps> = ({
       ctx.clearRect(0, 0, size, size);
 
       if (countPreview > 1) {
+        const previewCount = Math.max(2, Math.min(5, Math.round(countPreview)));
         const offsets =
-          countPreview === 2
+          previewCount === 2
             ? [
                 { dx: -size * 0.21, dy: size * 0.04, s: 0.78 },
                 { dx: size * 0.21, dy: size * 0.08, s: 0.82 },
               ]
-            : [
-                { dx: -size * 0.24, dy: -size * 0.04, s: 0.68 },
-                { dx: size * 0.24, dy: -size * 0.04, s: 0.68 },
-                { dx: 0, dy: size * 0.13, s: 0.78 },
-              ];
+            : previewCount === 3
+              ? [
+                  { dx: -size * 0.24, dy: -size * 0.04, s: 0.68 },
+                  { dx: size * 0.24, dy: -size * 0.04, s: 0.68 },
+                  { dx: 0, dy: size * 0.13, s: 0.78 },
+                ]
+              : previewCount === 4
+                ? [
+                    { dx: -size * 0.2, dy: -size * 0.1, s: 0.61 },
+                    { dx: size * 0.2, dy: -size * 0.1, s: 0.61 },
+                    { dx: -size * 0.2, dy: size * 0.15, s: 0.61 },
+                    { dx: size * 0.2, dy: size * 0.15, s: 0.61 },
+                  ]
+                : [
+                    { dx: -size * 0.27, dy: -size * 0.12, s: 0.53 },
+                    { dx: 0, dy: -size * 0.17, s: 0.56 },
+                    { dx: size * 0.27, dy: -size * 0.12, s: 0.53 },
+                    { dx: -size * 0.14, dy: size * 0.14, s: 0.59 },
+                    { dx: size * 0.14, dy: size * 0.14, s: 0.59 },
+                  ];
         for (const o of offsets) {
           drawCartoonUnit(ctx, def, evoLevel, {
             x: size / 2 + o.dx,
