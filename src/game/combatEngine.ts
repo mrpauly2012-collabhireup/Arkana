@@ -1737,6 +1737,15 @@ export class CombatEngine {
           }
         }
 
+        // Never restart a second swing while the exported non-looping attack is still playing.
+        if (
+          u.attackCooldown <= 0 &&
+          (u.animState === 'attack' || u.animState === 'ability') &&
+          u.animTimer <= (u.actionAnimDuration ?? 0.42)
+        ) {
+          continue;
+        }
+
         if (u.attackCooldown <= 0) {
           if (isHealingAlly) {
             this.performHealAction(u, target);
