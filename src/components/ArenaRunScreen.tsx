@@ -178,13 +178,13 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
   } | null>(null);
 
   const currentWave: ArenaWaveConfig = useMemo(
-    () => generateArenaWave(mode, waveNumber, mutators, dailyDateKey),
+    () => generateArenaWave(mode, waveNumber, mutators, dailyDateKey, teamRosterIds),
     [mode, waveNumber, mutators, dailyDateKey]
   );
 
   const nextWavePreview: ArenaWaveConfig | null = useMemo(() => {
     if (modeMeta.maxWaves !== null && waveNumber >= modeMeta.maxWaves) return null;
-    return generateArenaWave(mode, waveNumber + 1, mutators, dailyDateKey);
+    return generateArenaWave(mode, waveNumber + 1, mutators, dailyDateKey, teamRosterIds);
   }, [mode, modeMeta.maxWaves, waveNumber, mutators, dailyDateKey]);
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -641,7 +641,7 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
             } else {
               // Enter Between-Wave Tactical Camp with 1-of-3 rebalanced Reward Offer!
               const currentArmy = playerArmyRef.current;
-              const previewNext = generateArenaWave(mode, wave.waveNumber + 1, mutators, dailyDateKey);
+              const previewNext = generateArenaWave(mode, wave.waveNumber + 1, mutators, dailyDateKey, teamRosterIds);
               stageRef.current = createLiveDraftStage(previewNext.aiArmy, currentArmy);
 
               const used = new Set<string>();
