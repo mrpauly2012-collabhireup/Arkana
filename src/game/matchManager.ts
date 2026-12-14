@@ -498,7 +498,7 @@ export function isRewardCardValidForArmy(
   const count = sq.unitLevels.length;
   if (card.type === 'double_squad') {
     // Strictly require exact 2× doubling without cap truncation so "Name ×2" is NEVER misleading
-    return count >= 1 && count * 2 <= def.maxQuantity;
+    return def.baseQuantity !== 1 && count >= 1 && count * 2 <= def.maxQuantity;
   }
   if (card.type === 'evolve') {
     const minEvo = Math.min(...sq.unitLevels);
@@ -920,7 +920,7 @@ export function applyRewardToArmy(
         });
       }
     }
-  } else if (card.type === 'double_squad' && targetCharId) {
+  } else if (card.type === 'double_squad' && targetCharId && CHARACTER_MAP[targetCharId]?.baseQuantity !== 1) {
     const sq = next.squads.find((s) => s.characterId === targetCharId);
     const def = CHARACTER_MAP[targetCharId];
     if (sq && def) {
