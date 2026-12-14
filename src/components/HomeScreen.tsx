@@ -373,11 +373,11 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           className="w-full py-3 px-5 rounded-2xl flex items-center justify-center gap-2.5 text-white font-display font-bold text-lg sm:text-xl tracking-wide cursor-pointer bg-gradient-to-b from-orange-400 via-rose-500 to-red-700 border-[3px] border-slate-900 shadow-[0_5px_0_#450a0a,0_10px_20px_rgba(69,10,10,0.35)] hover:brightness-105 active:translate-y-1 active:shadow-[0_2px_0_#450a0a] transition-all"
         >
           <Flame className="w-5 h-5 sm:w-6 sm:h-6 stroke-[2.5] text-amber-200" />
-          <span className="text-stroke-sm">ARENA MODES</span>
+          <span className="text-stroke-sm">COLOSSEUM</span>
           <span className="ml-0.5 bg-slate-950/60 border border-amber-300/75 text-amber-200 font-num text-[11px] px-2 py-0.5 rounded-lg leading-none">
             {progress.arena.bestEndlessWave > 0
               ? `Best Wave ${progress.arena.bestEndlessWave}`
-              : 'Wave Survival · Boss Rush'}
+              : 'Grand Arena · Survival · Boss Rush'}
           </span>
         </button>
 
