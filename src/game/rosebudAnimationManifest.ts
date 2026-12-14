@@ -259,7 +259,7 @@ export const ROSEBUD_CHARACTER_ATLASES: Record<string, AtlasSet> = {
 // character's normal static artwork until their atlas frames are verified.
 const ROW_FOR_STATE: Partial<Record<AnimationState, number>> = {
   attack: 2,
-  ability: 2,
+  ability: 3,
 };
 
 export function getRosebudAtlasFrame(
@@ -276,12 +276,14 @@ export function getRosebudAtlasFrame(
   if (!atlases) return null;
 
   const level = Math.max(1, Math.min(5, Math.round(evolutionLevel)));
+  // Some units only have Ascended/Legendary atlases. Always use the closest
+  // available form so their attacks do not disappear at Lv.1-2 or Lv.5.
   const src =
     level >= 5
-      ? atlases.legendary
+      ? atlases.legendary ?? atlases.ascended ?? atlases.base
       : level >= 3
-        ? atlases.ascended ?? atlases.base
-        : atlases.base;
+        ? atlases.ascended ?? atlases.base ?? atlases.legendary
+        : atlases.base ?? atlases.ascended ?? atlases.legendary;
 
   if (!src) return null;
 
