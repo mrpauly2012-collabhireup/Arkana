@@ -629,6 +629,15 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
                 bankedGems: nextGems,
                 bankedXp: nextXp,
               });
+            } else if (mode === 'horde_mode') {
+              // Horde Mode never pauses for a tactical camp: survivors carry straight into
+              // the next surge, and the commander must keep pushing until the army falls.
+              setRewardCards(null);
+              setCampActionTaken(null);
+              stageRef.current = null;
+              rewardLockRef.current = false;
+              setWaveNumber(wave.waveNumber + 1);
+              setPhase('fighting');
             } else {
               // Enter Between-Wave Tactical Camp with 1-of-3 rebalanced Reward Offer!
               const currentArmy = playerArmyRef.current;
