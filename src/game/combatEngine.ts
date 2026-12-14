@@ -5,6 +5,7 @@ import {
   getUnitCombatLine,
   getUnitStatsForEvo,
 } from './roster';
+import { getArkanaAnimationDuration } from './arkanaCharacterAnimationManifest';
 import {
   ArenaMutatorId,
   ArmyState,
@@ -1656,7 +1657,10 @@ export class CombatEngine {
       u.targetUid = target ? target.uid : null;
 
       if (!target) {
-        u.animState = 'idle';
+        // Finish an in-progress exported attack before returning to idle, even if its target disappears.
+        if ((u.animState !== 'attack' && u.animState !== 'ability') || u.animTimer > (u.actionAnimDuration ?? 0.42)) {
+          u.animState = 'idle';
+        }
         continue;
       }
 
@@ -1744,7 +1748,7 @@ export class CombatEngine {
           }
           const finalAtkSpd = u.attackSpeed * u.buffAtkSpdMult * chillAtkMult;
           u.attackCooldown = def.attackType === 'heal' ? Math.max(3.2, 3.8 / Math.max(0.5, finalAtkSpd)) : 1.18 / Math.max(0.24, finalAtkSpd);
-          u.actionAnimDuration = clamp(0.56 / Math.max(0.45, finalAtkSpd), 0.24, 0.64);
+          u.actionAnimDuration = getArkanaAnimationDuration(u.characterId, 'attack') ?? clamp(0.56 / Math.max(0.45, finalAtkSpd), 0.24, 0.64);
           u.animState = 'attack';
           u.animTimer = 0.01;
         } else if (!canBackstep) {
@@ -1956,7 +1960,9 @@ export class CombatEngine {
     }
 
     // Remove finished death animations
-    this.units = this.units.filter((u) => !u.dead || u.deathTimer < 0.5);
+    this.units = this.units.filter(
+      (u) => !u.dead || u.deathTimer < (getArkanaAnimationDuration(u.characterId, 'death') ?? 0.5)
+    );
 
     // 2. Update Projectiles
     for (const p of this.projectiles) {
