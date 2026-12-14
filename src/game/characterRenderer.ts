@@ -1533,11 +1533,8 @@ export function drawCartoonUnit(
   const t = opts.animTime ?? 0;
   const state = opts.animState ?? 'idle';
   const actionDuration = opts.actionAnimDuration ?? 0.42;
-  // Combat stores action timers as time remaining; renderers need elapsed time.
-  const animationTime =
-    state === 'attack' || state === 'ability'
-      ? Math.max(0, actionDuration - t)
-      : t;
+  // Combat action timers count upward from zero, so use them directly as elapsed time.
+  const animationTime = t;
   const facing = opts.facing ?? 1;
   const spriteOutlineVariant: SpriteOutlineVariant =
     opts.team === 'player' ? 'player' : opts.team === 'ai' ? 'ai' : 'neutral';
