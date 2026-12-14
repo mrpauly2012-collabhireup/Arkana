@@ -63,6 +63,7 @@ const APPROVED_REWARD_TYPES: ReadonlySet<RewardType> = new Set([
 /** Canonical display order so reward cards always appear in a logical, predictable sequence */
 export const REWARD_CATEGORY_ORDER: Record<RewardType, number> = {
   reinforce: 0,
+  recruit_reserve: 1,
   evolve: 2,
   double_squad: 3,
   rare_special: 4,
