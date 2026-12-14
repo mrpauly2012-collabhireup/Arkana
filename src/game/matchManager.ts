@@ -63,7 +63,6 @@ const APPROVED_REWARD_TYPES: ReadonlySet<RewardType> = new Set([
 /** Canonical display order so reward cards always appear in a logical, predictable sequence */
 export const REWARD_CATEGORY_ORDER: Record<RewardType, number> = {
   reinforce: 0,
-  recruit_reserve: 1,
   evolve: 2,
   double_squad: 3,
   rare_special: 4,
@@ -895,26 +894,6 @@ export function applyRewardToArmy(
         });
       }
     }
-  } else if (card.type === 'recruit_reserve' && targetCharId) {
-    const def = CHARACTER_MAP[targetCharId];
-    const existing = next.squads.find((s) => s.characterId === targetCharId);
-    if (def && !existing) {
-      const qty = Math.max(1, Math.min(eff?.addCount ?? card.amount ?? def.baseQuantity, def.maxQuantity));
-      next.squads.push({
-        characterId: def.id,
-        unitLevels: Array.from({ length: qty }, () => 1),
-        abilityUnlocked: false,
-        abilityRank: 1,
-        bonusHpPct: 0,
-        bonusDmgPct: 0,
-        bonusAtkSpdPct: 0,
-        masteryIds: [],
-        unitExp: 0,
-      });
-      if (next.rosterIds && !next.rosterIds.includes(def.id)) {
-        next.rosterIds.push(def.id);
-      }
-    }
   } else if (card.type === 'double_squad' && targetCharId) {
     const sq = next.squads.find((s) => s.characterId === targetCharId);
     const def = CHARACTER_MAP[targetCharId];
@@ -965,14 +944,6 @@ export function applyRewardToArmy(
           }
         }
         if (def) syncSquadMasteriesForLevel(sq, def);
-      }
-    } else if (bonusKind === 'elite_recruit' && targetCharId) {
-      const sq = next.squads.find((s) => s.characterId === targetCharId);
-      const def = CHARACTER_MAP[targetCharId];
-      if (sq && def && sq.unitLevels.length < def.maxQuantity) {
-        const vetLevel = Math.max(2, Math.min(MAX_EVOLUTION_LEVEL, amt || 2));
-        sq.unitLevels.push(vetLevel);
-        syncSquadMasteriesForLevel(sq, def);
       }
     }
   }
