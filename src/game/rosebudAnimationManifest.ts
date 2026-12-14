@@ -19,8 +19,9 @@ const asset = (id: string) => `https://storage.googleapis.com/rosebud_assets_sto
 /**
  * Rosebud sprite atlases used by the 54-unit roster.
  *
- * The 4x4 atlas rows are treated as:
- * 0 = idle, 1 = walk, 2 = attack, 3 = ability.
+ * Every atlas is treated as a 4-column x 4-row sheet:
+ * row 0 = idle, row 1 = walk, row 2 = attack (also used for abilities),
+ * row 3 = death.
  * Units without a matching asset keep their existing local sprite.
  *
  * Levels 1-2 use the base atlas, levels 3-4 use Ascended, and level 5 uses
@@ -264,7 +265,8 @@ const ROW_FOR_STATE: Partial<Record<AnimationState, number>> = {
   idle: 0,
   walk: 1,
   attack: 2,
-  ability: 3,
+  ability: 2,
+  death: 3,
 };
 
 export function getRosebudAtlasFrame(
@@ -272,10 +274,11 @@ export function getRosebudAtlasFrame(
   evolutionLevel: number,
   state: AnimationState,
   elapsedSeconds: number,
-  actionDuration: number
+  actionDuration: number,
+  deathProgress?: number
 ): RosebudAtlasFrame | null {
-  const rows = ROW_FOR_STATE[state];
-  if (rows === undefined) return null;
+  const row = ROW_FOR_STATE[state];
+  if (row === undefined) return null;
 
   const atlases = ROSEBUD_CHARACTER_ATLASES[characterId];
   if (!atlases) return null;
@@ -290,17 +293,23 @@ export function getRosebudAtlasFrame(
 
   if (!src) return null;
 
-  const durationMs = state === 'idle' ? 220 : state === 'walk' ? 150 : 110;
   const elapsed = Math.max(0, Number.isFinite(elapsedSeconds) ? elapsedSeconds : 0);
   let column: number;
 
   if (state === 'idle' || state === 'walk') {
-    column = Math.floor((elapsed * 1000) / durationMs) % 4;
+    // Deliberately restrained playback: avoid the rapid slideshow effect.
+    const frameDurationMs = state === 'idle' ? 280 : 180;
+    column = Math.floor((elapsed * 1000) / frameDurationMs) % 4;
+  } else if (state === 'death') {
+    // Death is a one-shot sequence. Hold the final frame after it completes.
+    const progress = Math.max(0, Math.min(1, deathProgress ?? 1));
+    column = Math.min(3, Math.floor(progress * 4));
   } else {
-    const duration = Math.max(0.08, actionDuration);
+    // Attack and ability share the third atlas row and play once per action.
+    const duration = Math.max(0.12, Number.isFinite(actionDuration) ? actionDuration : 0.42);
     const progress = Math.max(0, Math.min(0.999, elapsed / duration));
     column = Math.min(3, Math.floor(progress * 4));
   }
 
-  return { src, row: rows, column, columns: 4, rows: 4 };
+  return { src, row, column, columns: 4, rows: 4 };
 }
