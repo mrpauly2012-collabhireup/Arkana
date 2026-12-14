@@ -115,9 +115,9 @@ export function getArkanaAnimationFrame(
     : Math.min(frameCount - 1, Math.floor(elapsedMs / frameDurationMs));
 
   return {
-    src: `/sprites/arkana-animations/characters/${set.folder}/${animation}.png`,
+    src: `/sprites/arkana-animations/characters/${set.folder}/atlas.webp`,
     x: (frameIndex % columns) * 256,
-    y: Math.floor(frameIndex / columns) * 256,
+    y: stateIndex * 512 + Math.floor(frameIndex / columns) * 256,
     width: 256,
     height: 256,
     anchorX: 0.5,
