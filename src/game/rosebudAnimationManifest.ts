@@ -260,11 +260,11 @@ export const ROSEBUD_CHARACTER_ATLASES: Record<string, AtlasSet> = {
   },
 };
 
+// Only the attack row is animated for now. Idle, walk and death use the
+// character's normal static artwork until their atlas frames are verified.
 const ROW_FOR_STATE: Partial<Record<AnimationState, number>> = {
-  idle: 0,
-  walk: 1,
   attack: 2,
-  ability: 3,
+  ability: 2,
 };
 
 export function getRosebudAtlasFrame(
@@ -290,17 +290,12 @@ export function getRosebudAtlasFrame(
 
   if (!src) return null;
 
-  const durationMs = state === 'idle' ? 220 : state === 'walk' ? 150 : 110;
+  // Attack and ability actions play the four frames across row 2 once per action.
+  // All other states return null above and therefore use the static character sprite.
   const elapsed = Math.max(0, Number.isFinite(elapsedSeconds) ? elapsedSeconds : 0);
-  let column: number;
-
-  if (state === 'idle' || state === 'walk') {
-    column = Math.floor((elapsed * 1000) / durationMs) % 4;
-  } else {
-    const duration = Math.max(0.08, actionDuration);
-    const progress = Math.max(0, Math.min(0.999, elapsed / duration));
-    column = Math.min(3, Math.floor(progress * 4));
-  }
+  const duration = Math.max(0.12, Number.isFinite(actionDuration) ? actionDuration : 0.42);
+  const progress = Math.max(0, Math.min(0.999, elapsed / duration));
+  const column = Math.min(3, Math.floor(progress * 4));
 
   return { src, row: rows, column, columns: 4, rows: 4 };
 }
