@@ -571,7 +571,8 @@ function buildValidRewardCandidates(
     // 1. REINFORCE: show drafted units even when they are not deployed yet.
     // Reinforcement quantity follows that character's normal base squad size, with +2 minimum.
     // Near the squad cap, offer exactly the remaining space rather than hiding Reinforce altogether.
-    const add = Math.min(Math.max(2, def.baseQuantity), Math.max(0, def.maxQuantity - count));
+    const reinforceAmount = def.baseQuantity === 1 ? 1 : Math.max(2, def.baseQuantity);
+    const add = Math.min(reinforceAmount, Math.max(0, def.maxQuantity - count));
     if (add >= 1) {
       const effect: RewardEffect = {
         type: 'reinforce',
@@ -604,7 +605,7 @@ function buildValidRewardCandidates(
     if (!sq) continue;
 
     // 2. SQUAD MULTIPLIER (strictly exact 2× doubling; NEVER offered if cap would truncate it)
-    if (count >= 1 && count * 2 <= def.maxQuantity) {
+    if (def.baseQuantity !== 1 && count >= 1 && count * 2 <= def.maxQuantity) {
       const gain = count;
       const effect: RewardEffect = {
         type: 'double_squad',
@@ -896,13 +897,13 @@ export function applyRewardToArmy(
     const sq = next.squads.find((s) => s.characterId === targetCharId);
     const def = CHARACTER_MAP[targetCharId];
     if (sq && def) {
-      const requested = eff?.addCount ?? card.amount ?? Math.max(2, def.baseQuantity);
+      const requested = eff?.addCount ?? card.amount ?? (def.baseQuantity === 1 ? 1 : Math.max(2, def.baseQuantity));
       const add = Math.min(requested, Math.max(0, def.maxQuantity - sq.unitLevels.length));
       for (let i = 0; i < add; i++) sq.unitLevels.push(1);
     } else if (def && next.rosterIds?.includes(targetCharId)) {
       // Deploy a drafted-but-not-yet-active team unit through its Reinforce card.
       const add = Math.min(
-        eff?.addCount ?? card.amount ?? Math.max(2, def.baseQuantity),
+        eff?.addCount ?? card.amount ?? (def.baseQuantity === 1 ? 1 : Math.max(2, def.baseQuantity)),
         def.maxQuantity
       );
       if (add > 0) {
