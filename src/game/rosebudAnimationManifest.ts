@@ -56,11 +56,6 @@ export const ROSEBUD_CHARACTER_ATLASES: Record<string, AtlasSet> = {
     ascended: asset('3542547c-d184-45eb-8e56-935b532be2d4'),
     legendary: asset('d856be07-f812-44ec-935e-c5e95264f534'),
   },
-  bubblebrine: {
-    base: asset('59ae5697-6ae9-4ff0-bb2c-efe0e58ace6a'),
-    ascended: asset('4246d5a1-bc2d-4ccd-afbd-c09802d49229'),
-    legendary: asset('02fae8a9-d4b9-43f2-880c-5451e15b197d'),
-  },
   starshield_squire: {
     base: asset('2d8c8524-b9fb-412b-a4bd-29ff735e6026'),
     ascended: asset('be281a44-3466-44f0-bb4a-39fa06112602'),
