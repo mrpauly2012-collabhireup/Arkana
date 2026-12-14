@@ -268,7 +268,7 @@ export class CombatEngine {
           facing: team === 'player' ? 1 : -1,
           hp: startHp,
           maxHp,
-          shield: startShield,
+          shield: 0,
           armor: stats.armor + mutatorArmorBonus,
           damage,
           attackSpeed: atkSpd,
@@ -2570,8 +2570,7 @@ export class CombatEngine {
     switch (def.abilityType) {
       case 'shield_wall': {
         // Orc Warrior — Bastion Shield: tactical barrier absorbing incoming frontline burst without stalling battles
-        const shieldVal = Math.round(u.maxHp * 0.13 * rankMult);
-        u.shield += shieldVal;
+        // Bastion retains temporary damage reduction and knockback without health shields.
         u.damageReduction = Math.max(u.damageReduction, 0.2);
         u.damageReductionTimer = Math.max(u.damageReductionTimer, 2.8);
         for (const a of allies) {
@@ -2583,7 +2582,7 @@ export class CombatEngine {
         this.effects.push(
           {
             id: this.nextId('fx'),
-            kind: 'shield_pop',
+            kind: 'buff_aura',
             x: u.x,
             y: u.y - 8,
             radius: 48,
@@ -2640,8 +2639,7 @@ export class CombatEngine {
 
       case 'energy_barrier': {
         // Ice Golem — Frost Barrier: crystalline glacier dome absorbing incoming hits cleanly
-        const shieldVal = Math.round(u.maxHp * 0.14 * rankMult);
-        u.shield += shieldVal;
+        // Frost Barrier retains temporary damage reduction and knockback without health shields.
         u.damageReduction = Math.max(u.damageReduction, 0.15);
         u.damageReductionTimer = Math.max(u.damageReductionTimer, 2.4);
         for (const a of allies) {
@@ -2821,10 +2819,9 @@ export class CombatEngine {
         if (u.abilityUnlocked) {
           const ally = allies.find((a) => a.uid !== u.uid);
           if (ally) {
-            ally.shieldVisualTimer = Math.max(ally.shieldVisualTimer ?? 0, 3.5);
             this.effects.push({
               id: this.nextId('fx'),
-              kind: 'shield_pop',
+              kind: 'buff_aura',
               x: ally.x,
               y: ally.y - 6,
               radius: 26,
@@ -3203,7 +3200,6 @@ export class CombatEngine {
           }
         }
         if (u.abilityUnlocked) {
-          u.shieldVisualTimer = Math.max(u.shieldVisualTimer ?? 0, 3.2);
         }
         this.effects.push({
           id: this.nextId('fx'),
@@ -3923,7 +3919,7 @@ function makeStageUnit(
   team: 'player' | 'ai' = 'player'
 ): CombatUnit {
   const def = CHARACTER_MAP[sq.characterId];
-  const { totalHpBonus, totalDmgBonus, totalSpdBonus, startShield } = computeArmyBuffMultipliers(army);
+  const { totalHpBonus, totalDmgBonus, totalSpdBonus } = computeArmyBuffMultipliers(army);
   const stats = getUnitStatsForEvo(def, evoLevel, sq.masteryIds);
   const maxHp = Math.round(stats.hp * totalHpBonus * (1 + sq.bonusHpPct / 100));
   const damage = Math.round(stats.damage * totalDmgBonus * (1 + sq.bonusDmgPct / 100));
@@ -3946,7 +3942,7 @@ function makeStageUnit(
     facing: team === 'player' ? 1 : -1,
     hp: maxHp,
     maxHp,
-    shield: startShield,
+    shield: 0,
     armor: stats.armor,
     damage,
     attackSpeed: stats.attackSpeed * totalSpdBonus * (1 + sq.bonusAtkSpdPct / 100),
@@ -4207,7 +4203,7 @@ export function queueLiveRewardAnimation(
       const total = targetUnits.length;
       const newTopEvo = Math.min(MAX_EVOLUTION_LEVEL, Math.max(1, ...sq.unitLevels));
       const tierName = def.evolutions[Math.min(MAX_EVOLUTION_LEVEL - 1, newTopEvo - 1)].title;
-      const { totalHpBonus, totalDmgBonus, totalSpdBonus, startShield } = computeArmyBuffMultipliers(updatedArmy);
+      const { totalHpBonus, totalDmgBonus, totalSpdBonus } = computeArmyBuffMultipliers(updatedArmy);
 
       callbacks.onProgress(
         {
@@ -4422,7 +4418,7 @@ export function queueLiveRewardAnimation(
 
   // Rare Special: Ascension Catalyst (Evolves lowest-level fighter(s) across every non-maxed squad)
   if (card.type === 'rare_special' && card.bonusKind === 'ascend_all') {
-    const { totalHpBonus, totalDmgBonus, totalSpdBonus, startShield } = computeArmyBuffMultipliers(updatedArmy);
+    const { totalHpBonus, totalDmgBonus, totalSpdBonus } = computeArmyBuffMultipliers(updatedArmy);
     const upgradedEntries: Array<{ u: CombatUnit; sq: SquadState; nextEvo: number }> = [];
 
     for (const sq of updatedArmy.squads) {
@@ -4515,9 +4511,9 @@ export function queueLiveRewardAnimation(
     return;
   }
 
-  // Army-wide special reward animation: shields or permanent army-stat upgrades.
+  // Army-wide special reward animation: permanent army-stat upgrades.
   const allUnits = stage.units.filter((u) => u.team === 'player');
-  const { totalHpBonus, totalDmgBonus, totalSpdBonus, startShield } = computeArmyBuffMultipliers(updatedArmy);
+  const { totalHpBonus, totalDmgBonus, totalSpdBonus } = computeArmyBuffMultipliers(updatedArmy);
   const total = allUnits.length;
   const bonusKind = card.effect?.bonusKind ?? card.bonusKind ?? 'war_drums';
   const bonusAmount = card.effect?.amount ?? card.amount ?? 160;
