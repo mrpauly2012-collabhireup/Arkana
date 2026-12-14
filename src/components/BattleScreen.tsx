@@ -780,6 +780,26 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
                 ? `${storyBattle.isBoss ? 'BOSS' : `STAGE ${storyBattle.globalOrder}`} · ROUND ${round}`
                 : `ARKANA · ROUND ${round}`}
           </span>
+          {postPhase === 'fighting' && !battleResult && (
+            <button
+              type="button"
+              onClick={() => {
+                sound.playClick();
+                setSpeed((current) => (current === 1 ? 2 : current === 2 ? 3 : 1));
+              }}
+              aria-label={`Battle speed ${speed}x`}
+              className={`ml-1 h-7 px-2 rounded-lg border-2 border-slate-900 font-display font-bold text-xs flex items-center gap-1 shadow-[0_2px_0_#0f172a] pointer-events-auto cursor-pointer active:translate-y-0.5 ${
+                speed === 3
+                  ? 'bg-gradient-to-b from-fuchsia-400 via-purple-600 to-indigo-700 text-white ring-1 ring-amber-300'
+                  : speed === 2
+                    ? 'bg-gradient-to-b from-sky-300 via-blue-500 to-blue-600 text-white ring-1 ring-amber-300'
+                    : 'bg-gradient-to-b from-sky-400 to-blue-600 text-white'
+              }`}
+            >
+              <span className="font-num">{speed}×</span>
+              <FastForward className="w-3 h-3" />
+            </button>
+          )}
         </div>
 
         <div className="relative w-full grid grid-cols-2 items-stretch rounded-2xl border-[2.5px] border-amber-300 shadow-[0_4px_0_rgba(15,23,42,0.55),0_6px_16px_rgba(15,23,42,0.35)] overflow-hidden">
@@ -1228,7 +1248,7 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
         )}
       </AnimatePresence>
 
-      {/* Bottom Fantasy Control Bar (Sound/Home left, Wood-and-Gold Round Bar center, Glossy 2x & Pause right) */}
+      {/* Bottom Fantasy Control Bar (Sound/Home left, Wood-and-Gold Round Bar center, Pause right) */}
       {postPhase === 'fighting' && !battleResult && (
         <div className="absolute bottom-2.5 left-2.5 right-2.5 z-20 max-w-3xl mx-auto flex items-center justify-between gap-2 pointer-events-none">
           <div className="flex items-center gap-1.5 pointer-events-auto">
@@ -1286,25 +1306,6 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
 
           {/* Glossy 1x / 2x / 3x Speed + Golden Pause Buttons */}
           <div className="flex items-center gap-1.5 pointer-events-auto">
-            <button
-              type="button"
-              onClick={() => {
-                sound.playClick();
-                setSpeed((s) => (s === 1 ? 2 : s === 2 ? 3 : 1));
-              }}
-              aria-label={`Battle speed ${speed}x`}
-              className={`h-11 px-3 sm:px-3.5 rounded-2xl border-2 border-slate-900 font-display font-bold text-sm sm:text-base flex items-center gap-1 shadow-[0_3px_0_#0f172a] cursor-pointer active:translate-y-0.5 ${
-                speed === 3
-                  ? 'bg-gradient-to-b from-fuchsia-400 via-purple-600 to-indigo-700 text-white ring-2 ring-amber-300'
-                  : speed === 2
-                  ? 'bg-gradient-to-b from-sky-300 via-blue-500 to-blue-600 text-white ring-2 ring-amber-300'
-                  : 'bg-gradient-to-b from-sky-400 to-blue-600 text-white'
-              }`}
-            >
-              <span className="font-num">{speed}×</span>
-              <FastForward className="w-3.5 h-3.5" />
-            </button>
-
             <button
               type="button"
               onClick={() => {
