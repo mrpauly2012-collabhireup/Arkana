@@ -19,6 +19,8 @@ import { OfflineManagerState } from '../game/offlineManager';
 
 import { sound } from '../game/sound';
 import { STORY_BATTLES } from '../game/storyCampaign';
+import { CHARACTERS } from '../game/roster';
+import { UnitPortrait } from './UnitPortrait';
 import { PlayerProgress } from '../game/types';
 import { ArkanaEmblemLogo, GoldDiamondsBar } from './CartoonUnitCard';
 
@@ -35,6 +37,19 @@ interface HomeScreenProps {
 
 
 
+function pickHomeScreenCharacters() {
+  const available = [...CHARACTERS];
+  const selected: typeof CHARACTERS = [];
+  const count = Math.min(3, available.length);
+
+  while (selected.length < count) {
+    const index = Math.floor(Math.random() * available.length);
+    selected.push(available.splice(index, 1)[0]);
+  }
+
+  return selected;
+}
+
 export const HomeScreen: React.FC<HomeScreenProps> = ({
   progress,
   offline,
@@ -49,6 +64,15 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   const [downloadModalOpen, setDownloadModalOpen] = useState(false);
   const [installNotice, setInstallNotice] = useState<string | null>(null);
   const [battleNotice, setBattleNotice] = useState<string | null>(null);
+  const [featuredCharacters, setFeaturedCharacters] = useState(pickHomeScreenCharacters);
+
+  useEffect(() => {
+    const rotation = window.setInterval(() => {
+      setFeaturedCharacters(pickHomeScreenCharacters());
+    }, 12000);
+
+    return () => window.clearInterval(rotation);
+  }, []);
 
   const xpNeeded = progress.level * 150;
   const xpPct = Math.min(100, Math.round((progress.xp / xpNeeded) * 100));
@@ -269,9 +293,27 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           <ArkanaEmblemLogo />
         </div>
 
-        <div className="my-6 rounded-3xl border-[2.5px] border-[#181026] bg-[#251754]/90 px-8 py-6 shadow-[0_4px_0_#181026] text-white">
-          <div className="font-display font-black text-lg">Character roster cleared</div>
-          <p className="mt-2 text-sm font-semibold text-purple-100">No units are currently in the game.</p>
+        <div
+          className="relative mt-2 sm:mt-4 w-full max-w-xl h-[142px] sm:h-[178px] flex items-end justify-center gap-1 sm:gap-3"
+          aria-label="Featured characters"
+        >
+          {featuredCharacters.map((character, index) => (
+            <div
+              key={character.id}
+              className={`relative flex flex-col items-center justify-end ${index === 1 ? 'z-10 -translate-y-2 sm:-translate-y-3' : 'z-0'}`}
+            >
+              <UnitPortrait
+                characterId={character.id}
+                size={144}
+                animate
+                className="drop-shadow-[0_7px_5px_rgba(24,16,38,0.45)]"
+                responsiveClassName="w-[clamp(88px,28vw,148px)] h-[clamp(88px,28vw,148px)]"
+              />
+              <span className="max-w-[110px] -mt-1 rounded-full border-2 border-[#181026] bg-[#251754]/90 px-2 py-0.5 text-[10px] sm:text-xs font-black text-white text-stroke-cartoon shadow-[0_2px_0_#181026] truncate">
+                {character.name}
+              </span>
+            </div>
+          ))}
         </div>
 
         {installNotice && (
