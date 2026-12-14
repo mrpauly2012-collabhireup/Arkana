@@ -715,7 +715,12 @@ export type ArenaModeId =
   | 'boss_rush'
   | 'elite_gauntlet'
   | 'daily_challenge'
-  | 'mutator_clash';
+  | 'mutator_clash'
+  | 'horde_mode'
+  | 'king_of_hill'
+  | 'relic_hunt'
+  | 'rift_defence'
+  | 'monster_hunt';
 
 export type ArenaMutatorId =
   | 'enemy_haste'
