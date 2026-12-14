@@ -505,7 +505,18 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
         ];
         return rotatingRealms[(Math.max(1, wave.waveNumber) - 1) % rotatingRealms.length];
       }
-      return 'colosseum';
+      const modeBiomes: Partial<Record<ArenaModeId, ArenaBiomeTheme>> = {
+        boss_rush: 'kingdoms_realm',
+        elite_gauntlet: 'citadel_realm',
+        daily_challenge: 'forest_realm',
+        mutator_clash: 'arcane_realm',
+        horde_mode: 'desert_realm',
+        king_of_hill: 'kingdoms_realm',
+        relic_hunt: 'desert_realm',
+        rift_defence: 'swamp_realm',
+        mirror_match: 'frozen_realm',
+      };
+      return modeBiomes[mode] ?? 'kingdoms_realm';
     };
 
     const tick = (now: number) => {
@@ -532,7 +543,7 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
           true,
           cosmeticRef.current,
           stageInsetsRef.current,
-          { biomeTheme: 'colosseum', isLiveCombat: false, arenaEnvironment: 'colosseum' }
+          { biomeTheme: resolveArenaBiome(), isLiveCombat: false, arenaMode: mode }
         );
         raf = requestAnimationFrame(tick);
         return;
@@ -678,7 +689,7 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
           damageNumRef.current,
           cosmeticRef.current,
           liveCombatInsetsRef.current,
-          { biomeTheme, isLiveCombat: true, arenaEnvironment: 'colosseum' }
+          { biomeTheme, isLiveCombat: true, arenaMode: mode }
         );
       }
 
