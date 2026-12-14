@@ -437,7 +437,7 @@ export const RewardScreen: React.FC<RewardOverlayProps> = ({
                           characterId={previewCharId}
                           evoLevel={1}
                           size={120}
-                          countPreview={card.type === 'reinforce' ? Math.min(3, Math.max(2, card.amount ?? 2)) : 1}
+                          countPreview={card.type === 'reinforce' ? Math.min(5, Math.max(1, card.amount ?? 2)) : 1}
                           animate={animateCardPortraits}
                           animState={isPicked ? 'walk' : 'idle'}
                           responsiveClassName={
