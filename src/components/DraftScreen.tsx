@@ -1201,7 +1201,7 @@ export const DraftScreen: React.FC<DraftScreenProps> = ({
                               characterId={char.id}
                               evoLevel={1}
                               size={108}
-                              countPreview={Math.min(3, Math.max(1, opt.amount))}
+                              countPreview={Math.min(5, Math.max(1, opt.amount))}
                               animate
                               animState={isPicked ? 'attack' : 'idle'}
                               responsiveClassName={
