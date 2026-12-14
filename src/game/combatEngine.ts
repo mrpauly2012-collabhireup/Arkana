@@ -234,9 +234,9 @@ export class CombatEngine {
           team === 'player' ? Math.max(1, Math.round(maxHp * this.playerInitialHpRatio)) : maxHp;
         const damage = Math.max(
           4,
-          Math.round(stats.damage * totalDmgBonus * (1 + (sq.bonusDmgPct ?? 0) / 100) * mutatorDmgMult)
+          Math.round(stats.damage * 0.82 * totalDmgBonus * (1 + (sq.bonusDmgPct ?? 0) / 100) * mutatorDmgMult)
         );
-        const atkSpd = stats.attackSpeed * totalSpdBonus * (1 + (sq.bonusAtkSpdPct ?? 0) / 100) * mutatorAtkSpdMult;
+        const atkSpd = stats.attackSpeed * 0.78 * totalSpdBonus * (1 + (sq.bonusAtkSpdPct ?? 0) / 100) * mutatorAtkSpdMult;
         const abilityMaxCd = Math.max(2.4, stats.abilityCooldown * mutatorCdMult);
 
         if (team === 'player') {
@@ -277,10 +277,10 @@ export class CombatEngine {
           radius: computeCombatCollisionRadius(def.radius, evoLevel),
           isFlying: def.isFlying,
           isStationary: def.isStationary,
-          attackCooldown: 0.15 + Math.random() * 0.25,
+          attackCooldown: 0.55 + Math.random() * 0.55,
           abilityCooldown: abilityMaxCd * (0.48 + Math.random() * 0.28),
           abilityMaxCooldown: abilityMaxCd,
-          abilityUnlocked: Boolean(sq.abilityUnlocked),
+          abilityUnlocked: false,
           abilityRank: Math.max(1, sq.abilityRank ?? 1),
           targetUid: null,
           animState: 'idle',
@@ -1691,27 +1691,8 @@ export class CombatEngine {
         this.elapsed < 2.6 &&
         dist > 155;
 
-      // Cast Ability when ready and in range (Giant Bosses use their dedicated multi-phase Boss abilities)
-      if (
-        !u.isBossUnit &&
-        !waitingForFrontlineClash &&
-        u.abilityCooldown <= 0 &&
-        (dist <= effectiveRange + 35 ||
-          def.abilityType === 'pack_howl' ||
-          def.abilityType === 'boulder_armor' ||
-          def.abilityType === 'shield_wall' ||
-          def.abilityType === 'energy_barrier')
-      ) {
-        if (!isBackline && !isHealingAlly && !isAssassinUnit(u.characterId) && dist <= effectiveRange + 20) {
-          this.frontlineEngaged = true;
-        }
-        this.castAbility(u, target, livingUnits, overtimeMult);
-        u.abilityCooldown = u.abilityMaxCooldown / Math.max(0.85, 1 + (u.abilityRank - 1) * 0.08);
-        u.actionAnimDuration = 0.52;
-        u.animState = 'ability';
-        u.animTimer = 0.01;
-        continue;
-      }
+      // Regular unit abilities are disabled: combat relies on each unit's distinct basic attack.
+      // Story bosses retain their separate, dedicated boss-phase mechanics.
 
       // Attack / Heal when inside range — with smart tactical kiting for backline units under melee pressure
       if (dist <= effectiveRange) {
@@ -1762,7 +1743,7 @@ export class CombatEngine {
             this.performBasicAttack(u, target, overtimeMult);
           }
           const finalAtkSpd = u.attackSpeed * u.buffAtkSpdMult * chillAtkMult;
-          u.attackCooldown = def.attackType === 'heal' ? Math.max(2.8, 3.2 / Math.max(0.5, finalAtkSpd)) : 1 / Math.max(0.28, finalAtkSpd);
+          u.attackCooldown = def.attackType === 'heal' ? Math.max(3.2, 3.8 / Math.max(0.5, finalAtkSpd)) : 1.18 / Math.max(0.24, finalAtkSpd);
           u.actionAnimDuration = clamp(0.56 / Math.max(0.45, finalAtkSpd), 0.24, 0.64);
           u.animState = 'attack';
           u.animTimer = 0.01;
@@ -1826,11 +1807,11 @@ export class CombatEngine {
           const lineBuffer =
             myLine === 'midline'
               ? u.isFlying
-                ? 66
-                : 82
+                ? 84
+                : 108
               : friendlyMid.length > 0
-              ? 78
-              : 132;
+              ? 112
+              : 158;
           safeFrontCapY = clamp(screenY + flipY * lineBuffer, 46, ARENA_H - 46);
         }
 
@@ -3762,6 +3743,7 @@ export function computeArmyRowFormationPositions(
     characterId: string;
     line: CombatLine;
     maxScale: number;
+    maxSpriteScale: number;
     unitIndices: number[];
   }
 
@@ -3784,6 +3766,7 @@ export function computeArmyRowFormationPositions(
           characterId: sq.characterId,
           line,
           maxScale: visScale,
+          maxSpriteScale: def.spriteScale ?? 1,
           unitIndices: indices,
         });
         cursor += countInRow;
@@ -3833,7 +3816,13 @@ export function computeArmyRowFormationPositions(
     if (!arr) return;
 
     // Horizontal spacing adapted to enlarged sprite widths so units stay crisply separated
-    const preferredStepX = (mode === 'combat' ? 104 : 96) * row.maxScale;
+    const preferredStepX = clamp(
+      (mode === 'combat' ? 46 : 44) +
+        (row.maxSpriteScale - 0.75) * 18 +
+        (row.maxScale - 1) * 8,
+      42,
+      64
+    );
     const stepX = inRow > 1 ? Math.min(preferredStepX, usableW / (inRow - 1)) : preferredStepX;
     // Slight alternating X stagger when consecutive rows share parity so rear units peek cleanly between shoulders
     const staggerX = rIdx > 0 && inRow > 1 && inRow < 6 ? (rIdx % 2 === 1 ? 14 : -14) : 0;
