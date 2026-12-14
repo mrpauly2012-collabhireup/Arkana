@@ -21,6 +21,7 @@ export interface ArenaModeMeta {
   accentGradient: string;
   borderHex: string;
   allowCustomMutators: boolean;
+  rewardTag?: string;
 }
 
 export interface ArenaMutatorDef {
@@ -132,7 +133,8 @@ export const ARENA_MODES: ArenaModeMeta[] = [
     title: 'Horde Mode',
     tagline: 'Endless Swarms · Boss Every 5 Waves',
     badge: 'SWARM SURVIVAL',
-    description: 'Face dense enemy swarms that grow every wave. The pressure keeps rising, with a Realm Boss leading the horde every fifth wave.',
+    description: 'Face dense enemy swarms that grow every wave. There are no tactical camp breaks: survive on your remaining strength, with a Realm Boss leading the horde every fifth wave.',
+    rewardTag: 'Horde Bounties · Bonus Gold & XP',
     maxWaves: null,
     accentGradient: 'from-orange-500 via-red-600 to-rose-800',
     borderHex: '#181026',
@@ -144,6 +146,7 @@ export const ARENA_MODES: ArenaModeMeta[] = [
     tagline: 'Break the Fortress · 8 Defensive Trials',
     badge: 'FORTRESS BREAKER',
     description: 'Break through heavily fortified enemy formations, shields and support lines. Each victory takes you deeper into the fortress.',
+    rewardTag: 'Conqueror’s Tribute · Gold & Gems',
     maxWaves: 8,
     accentGradient: 'from-amber-400 via-yellow-600 to-orange-700',
     borderHex: '#181026',
@@ -155,6 +158,7 @@ export const ARENA_MODES: ArenaModeMeta[] = [
     tagline: 'Elite Guardians · Treasure Rewards',
     badge: 'TREASURE RUN',
     description: 'Defeat elite guardian squads protecting ancient relics. Later guardians are tougher, but each victory brings extra Gems.',
+    rewardTag: 'Relic Spoils · Extra Gems',
     maxWaves: 8,
     accentGradient: 'from-cyan-400 via-blue-600 to-indigo-800',
     borderHex: '#181026',
@@ -166,6 +170,7 @@ export const ARENA_MODES: ArenaModeMeta[] = [
     tagline: 'Realm Breaches · Mixed Enemy Waves',
     badge: 'REALM INVASION',
     description: 'Hold against mixed armies spilling from unstable Realm Rifts. Every wave combines different enemy factions and escalates the invasion.',
+    rewardTag: 'Rift Spoils · Gold, Gems & XP',
     maxWaves: 10,
     accentGradient: 'from-fuchsia-500 via-violet-700 to-slate-900',
     borderHex: '#181026',
@@ -177,6 +182,7 @@ export const ARENA_MODES: ArenaModeMeta[] = [
     tagline: 'Fight Your Own Team · 6 Rival Trials',
     badge: 'YOUR RIVAL',
     description: 'Face an enemy copy of your chosen four-character roster. Each rematch evolves the rival army and strengthens its battlefield bonuses.',
+    rewardTag: 'Rival’s Insight · Bonus XP & Score',
     maxWaves: 6,
     accentGradient: 'from-emerald-400 via-teal-600 to-green-900',
     borderHex: '#181026',
