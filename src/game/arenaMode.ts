@@ -699,6 +699,179 @@ export function generateArenaWave(
     };
   }
 
+  // 4. HORDE MODE — dense swarms with a Realm Boss every fifth wave.
+  if (mode === 'horde_mode') {
+    const isBossWave = waveNumber % 5 === 0;
+    const loopIndex = Math.floor((waveNumber - 1) / 5);
+    if (isBossWave) {
+      const bossSlot = (Math.floor(waveNumber / 5) - 1) % REALM_BOSS_CYCLE.length;
+      const entry = REALM_BOSS_CYCLE[bossSlot];
+      const baseBoss = BOSS_ENTITIES[entry.bossKey];
+      const aiArmy = buildArenaEnemyArmy(baseBoss.name, entry.guards, {
+        baseEvo: Math.min(4, 1 + Math.floor(waveNumber / 10)),
+        promoteCount: Math.min(10, Math.floor(waveNumber / 2)),
+        sizeScale: Math.min(1.65, 0.9 + loopIndex * 0.12),
+        hpBonusPct: Math.min(95, loopIndex * 13),
+        dmgBonusPct: Math.min(80, loopIndex * 10),
+        startShield: Math.min(190, 35 + loopIndex * 25),
+        unlockAbilities: true,
+      });
+      return {
+        waveNumber, totalWaves: null,
+        title: `HORDE BOSS · ${baseBoss.name}`,
+        subtitle: 'The horde rallies behind a Realm Boss!',
+        isElite: true, isBossWave: true, aiArmy,
+        bossEntity: buildScaledArenaBoss(baseBoss, waveNumber + 2, loopIndex),
+        bossModifier: BOSS_MODIFIERS[entry.regionId],
+        rewardGold: Math.round((300 + waveNumber * 48) * rewardMult),
+        rewardGems: Math.round((20 + waveNumber * 2) * rewardMult),
+        rewardXp: Math.round((190 + waveNumber * 25) * rewardMult),
+        scoreValue: Math.round((850 + waveNumber * 145) * rewardMult),
+        previewRosterIds: [baseBoss.characterId, ...entry.guards],
+        tacticalHint: entry.hint,
+      };
+    }
+    const arch = WAVE_ARCHETYPES[(waveNumber - 1) % WAVE_ARCHETYPES.length];
+    const aiArmy = buildArenaEnemyArmy(`Horde · ${arch.name}`, arch.roster, {
+      baseEvo: waveNumber <= 4 ? 1 : waveNumber <= 10 ? 2 : 3,
+      promoteCount: Math.floor(waveNumber * 0.8),
+      sizeScale: Math.min(1.85, 0.92 + waveNumber * 0.065),
+      hpBonusPct: Math.min(90, Math.max(-8, waveNumber * 5)),
+      dmgBonusPct: Math.min(75, Math.max(-6, waveNumber * 4)),
+      startShield: Math.min(150, Math.max(0, (waveNumber - 2) * 9)),
+      unlockAbilities: waveNumber >= 3,
+    });
+    return {
+      waveNumber, totalWaves: null,
+      title: `HORDE WAVE ${waveNumber} · ${arch.name}`,
+      subtitle: 'Enemy numbers rise relentlessly · Realm Boss every 5 waves',
+      isElite: waveNumber % 3 === 0, isBossWave: false, aiArmy,
+      rewardGold: Math.round((125 + waveNumber * 34) * rewardMult),
+      rewardGems: Math.round((7 + waveNumber * 1.5) * rewardMult),
+      rewardXp: Math.round((95 + waveNumber * 22) * rewardMult),
+      scoreValue: Math.round((330 + waveNumber * 92) * rewardMult),
+      previewRosterIds: arch.roster,
+      tacticalHint: `Survive the growing ${arch.name} swarm. Keep your frontline alive and protect your backline.`,
+    };
+  }
+
+  // 5. MONSTER HUNT — all eight Realm Bosses, one hunt per wave.
+  if (mode === 'monster_hunt') {
+    const idx = Math.max(0, Math.min(REALM_BOSS_CYCLE.length - 1, waveNumber - 1));
+    const entry = REALM_BOSS_CYCLE[idx];
+    const baseBoss = BOSS_ENTITIES[entry.bossKey];
+    const aiArmy = buildArenaEnemyArmy(`${baseBoss.name}'s Hunting Pack`, entry.guards, {
+      baseEvo: 2 + Math.floor(idx / 3),
+      promoteCount: idx + 2,
+      sizeScale: 0.82 + idx * 0.075,
+      hpBonusPct: 8 + idx * 7,
+      dmgBonusPct: 6 + idx * 6,
+      startShield: 35 + idx * 14,
+      unlockAbilities: true,
+    });
+    return {
+      waveNumber, totalWaves: REALM_BOSS_CYCLE.length,
+      title: `MONSTER HUNT ${waveNumber}/8 · ${baseBoss.name}`,
+      subtitle: 'Realm Boss hunt · Defeat the guards, then the monster',
+      isElite: true, isBossWave: true, aiArmy,
+      bossEntity: buildScaledArenaBoss(baseBoss, waveNumber + 3, Math.floor(idx / 3)),
+      bossModifier: BOSS_MODIFIERS[entry.regionId],
+      rewardGold: Math.round((280 + waveNumber * 58) * rewardMult),
+      rewardGems: Math.round((24 + waveNumber * 5) * rewardMult),
+      rewardXp: Math.round((190 + waveNumber * 38) * rewardMult),
+      scoreValue: Math.round((850 + waveNumber * 210) * rewardMult),
+      previewRosterIds: [baseBoss.characterId, ...entry.guards],
+      tacticalHint: entry.hint,
+    };
+  }
+
+  // 6. KING OF THE HILL — fortified formations built around durable frontline units.
+  if (mode === 'king_of_hill') {
+    const arch = WAVE_ARCHETYPES[(waveNumber + 1) % WAVE_ARCHETYPES.length];
+    const defensiveRoster = [...arch.roster].sort((a, b) => {
+      const roleA = CHARACTER_MAP[a]?.role;
+      const roleB = CHARACTER_MAP[b]?.role;
+      const score = (role: string | undefined) => role === 'tank' ? 0 : role === 'support' ? 1 : 2;
+      return score(roleA) - score(roleB);
+    });
+    const aiArmy = buildArenaEnemyArmy(`Hill Keepers · ${arch.name}`, defensiveRoster, {
+      baseEvo: 1 + Math.floor(waveNumber / 3),
+      promoteCount: waveNumber + 1,
+      sizeScale: 0.82 + waveNumber * 0.055,
+      hpBonusPct: 12 + waveNumber * 7,
+      dmgBonusPct: 2 + waveNumber * 4,
+      startShield: 90 + waveNumber * 18,
+      unlockAbilities: true,
+    });
+    return {
+      waveNumber, totalWaves: 8,
+      title: `KING OF THE HILL ${waveNumber}/8`,
+      subtitle: 'Fortified defenders · Break the shield wall and seize the summit',
+      isElite: true, isBossWave: false, aiArmy,
+      rewardGold: Math.round((180 + waveNumber * 48) * rewardMult),
+      rewardGems: Math.round((14 + waveNumber * 4) * rewardMult),
+      rewardXp: Math.round((125 + waveNumber * 32) * rewardMult),
+      scoreValue: Math.round((540 + waveNumber * 155) * rewardMult),
+      previewRosterIds: defensiveRoster,
+      tacticalHint: 'Break through the armoured frontline, then focus the support units keeping it standing.',
+    };
+  }
+
+  // 7. RELIC HUNT — elite guardian squads with a larger Gem payout.
+  if (mode === 'relic_hunt') {
+    const arch = WAVE_ARCHETYPES[(waveNumber * 2 + 1) % WAVE_ARCHETYPES.length];
+    const guardianRoster = [...arch.roster].reverse();
+    const aiArmy = buildArenaEnemyArmy(`Relic Guardians · ${arch.name}`, guardianRoster, {
+      baseEvo: 1 + Math.floor(waveNumber / 3),
+      promoteCount: waveNumber + 2,
+      sizeScale: 0.78 + waveNumber * 0.06,
+      hpBonusPct: 8 + waveNumber * 5,
+      dmgBonusPct: 8 + waveNumber * 5,
+      startShield: 35 + waveNumber * 12,
+      unlockAbilities: true,
+    });
+    return {
+      waveNumber, totalWaves: 8,
+      title: `RELIC HUNT ${waveNumber}/8 · ${arch.name}`,
+      subtitle: 'Elite relic guardians · Bonus Gems for every recovered relic',
+      isElite: true, isBossWave: false, aiArmy,
+      rewardGold: Math.round((150 + waveNumber * 38) * rewardMult),
+      rewardGems: Math.round((28 + waveNumber * 7) * rewardMult),
+      rewardXp: Math.round((115 + waveNumber * 27) * rewardMult),
+      scoreValue: Math.round((460 + waveNumber * 135) * rewardMult),
+      previewRosterIds: guardianRoster,
+      tacticalHint: 'Defeat the relic guardians to recover their treasure. Prioritise healers and high-damage threats.',
+    };
+  }
+
+  // 8. RIFT DEFENCE — mixed rosters from two different Realm formations each wave.
+  if (mode === 'rift_defence') {
+    const first = WAVE_ARCHETYPES[(waveNumber - 1) % WAVE_ARCHETYPES.length];
+    const second = WAVE_ARCHETYPES[(waveNumber + 2) % WAVE_ARCHETYPES.length];
+    const mixedRoster = Array.from(new Set([...first.roster.slice(0, 2), ...second.roster.slice(0, 2)]));
+    const aiArmy = buildArenaEnemyArmy(`Rift Breach · ${first.name} / ${second.name}`, mixedRoster, {
+      baseEvo: 1 + Math.floor(waveNumber / 4),
+      promoteCount: waveNumber + 1,
+      sizeScale: 0.9 + waveNumber * 0.06,
+      hpBonusPct: 4 + waveNumber * 6,
+      dmgBonusPct: 5 + waveNumber * 5,
+      startShield: 25 + waveNumber * 14,
+      unlockAbilities: waveNumber >= 2,
+    });
+    return {
+      waveNumber, totalWaves: 10,
+      title: `RIFT DEFENCE ${waveNumber}/10`,
+      subtitle: `Realm breach · ${first.name} meets ${second.name}`,
+      isElite: waveNumber % 2 === 0, isBossWave: false, aiArmy,
+      rewardGold: Math.round((170 + waveNumber * 44) * rewardMult),
+      rewardGems: Math.round((18 + waveNumber * 4) * rewardMult),
+      rewardXp: Math.round((135 + waveNumber * 30) * rewardMult),
+      scoreValue: Math.round((510 + waveNumber * 150) * rewardMult),
+      previewRosterIds: mixedRoster,
+      tacticalHint: 'The rift mixes two enemy factions. Identify the dangerous backline units before they overwhelm your formation.',
+    };
+  }
+
   // 4. ENDLESS WAVE SURVIVAL & MUTATOR CLASH (Infinite waves, BOSS EVERY 5 WAVES!)
   const isBossWave = waveNumber % 5 === 0;
   const isElite = !isBossWave && (waveNumber % 3 === 0 || waveNumber >= 8);
