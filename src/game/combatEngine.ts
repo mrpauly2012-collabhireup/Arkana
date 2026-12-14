@@ -1832,9 +1832,6 @@ export class CombatEngine {
         // Compute the minimal valid attack/heal position preserving assigned column (homeX)
         const homeX = u.homeX ?? u.x;
         const desiredDist = Math.max(40, effectiveRange * 0.94);
-        const maxLateral = desiredDist * 0.86;
-        const dxFromHome = target.x - homeX;
-
         // Keep ranged and support units in their assigned formation columns.
         // Following a target's X position pulled whole rear rows towards the arena centre.
         const goalX = clamp(homeX, 42, ARENA_W - 42);
