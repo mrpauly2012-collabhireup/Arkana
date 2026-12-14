@@ -23,6 +23,8 @@ export interface ArenaViewportInsets {
 export interface BattleCanvasRenderOptions {
   biomeTheme?: ArenaBiomeTheme;
   isLiveCombat?: boolean;
+  arenaEnvironment?: 'colosseum';
+  landscapeView?: boolean;
 }
 
 interface BiomeSkyPalette {
@@ -219,13 +221,28 @@ export function renderBattleCanvas(
   // 1. Biome-tinted cerulean/fantasy sky, sun glow & drifting clouds
   drawSkyAndClouds(ctx, width, height, time, biomeTheme);
 
-  const tr = computeArenaTransform(width, height, viewportInsets);
+  // Landscape view rotates the same live battlefield canvas; the combat simulation and
+  // unit coordinates remain untouched. This keeps health, attacks and formations continuous.
+  const landscapeView = Boolean(renderOpts?.landscapeView);
+  let renderWidth = width;
+  let renderHeight = height;
   ctx.save();
+  if (landscapeView) {
+    ctx.translate(width, 0);
+    ctx.rotate(Math.PI / 2);
+    renderWidth = height;
+    renderHeight = width;
+  }
+  const tr = computeArenaTransform(renderWidth, renderHeight, viewportInsets);
   ctx.translate(tr.offsetX, tr.offsetY);
   ctx.scale(tr.scale, tr.scale);
 
-  // 2. Floating Island Cliff, Waterfalls, Lush Grass, Scenery, Sandy Arena (cached static layer + live animated elements)
-  drawFloatingIslandEnvironment(ctx, time);
+  // Arena runs use a purpose-built colosseum. Story battles retain their existing floating-island environment.
+  if (renderOpts?.arenaEnvironment === 'colosseum') {
+    drawColosseumEnvironment(ctx, time);
+  } else {
+    drawFloatingIslandEnvironment(ctx, time);
+  }
 
   // 3. Ground-level effects (telegraphs, poison pools, quake rings, summon portals, frost novas)
   for (let i = 0; i < effects.length; i++) {
@@ -400,6 +417,164 @@ function drawBiomeAmbientParticles(
     ctx.fill();
   }
   ctx.restore();
+}
+
+function drawColosseumEnvironment(ctx: CanvasRenderingContext2D, time: number) {
+  const cx = ARENA_W / 2;
+  const cy = ARENA_H / 2;
+
+  // Vast stone stadium shell and tiered spectator stands.
+  const outer = ctx.createLinearGradient(0, 0, ARENA_W, ARENA_H);
+  outer.addColorStop(0, '#b8a58a');
+  outer.addColorStop(0.48, '#75634f');
+  outer.addColorStop(1, '#493b35');
+  ctx.fillStyle = outer;
+  ctx.strokeStyle = '#30251f';
+  ctx.lineWidth = 8;
+  ctx.beginPath();
+  ctx.ellipse(cx, cy, 318, 452, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+
+  // Concentric seating tiers, kept outside the fighting floor.
+  for (let tier = 0; tier < 5; tier++) {
+    ctx.beginPath();
+    ctx.ellipse(cx, cy, 298 - tier * 13, 430 - tier * 17, 0, 0, Math.PI * 2);
+    ctx.strokeStyle = tier % 2 === 0 ? '#e8d4ad' : '#8f765b';
+    ctx.lineWidth = 10;
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.ellipse(cx, cy, 291 - tier * 13, 423 - tier * 17, 0, 0, Math.PI * 2);
+    ctx.strokeStyle = 'rgba(40, 28, 22, 0.55)';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+  }
+
+  // Small colourful spectator pennants and crowd dots around the tiers.
+  const crowdColours = ['#dc2626', '#2563eb', '#facc15', '#f8fafc', '#16a34a', '#9333ea'];
+  for (let i = 0; i < 108; i++) {
+    const angle = (i / 108) * Math.PI * 2;
+    const rx = 272 + Math.sin(i * 2.1) * 7;
+    const ry = 399 + Math.cos(i * 1.7) * 8;
+    ctx.fillStyle = crowdColours[i % crowdColours.length];
+    ctx.beginPath();
+    ctx.arc(cx + Math.cos(angle) * rx, cy + Math.sin(angle) * ry, 2.8 + (i % 3) * 0.5, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Grand gate at the far end and a matching lower entrance.
+  const gate = (x: number, y: number, flip: boolean) => {
+    ctx.save();
+    ctx.translate(x, y);
+    if (flip) ctx.rotate(Math.PI);
+    ctx.fillStyle = '#5b4637';
+    ctx.strokeStyle = '#2d211b';
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.roundRect(-78, -28, 156, 76, 20);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = '#1f2937';
+    ctx.beginPath();
+    ctx.roundRect(-45, -20, 90, 58, 38);
+    ctx.fill();
+    ctx.strokeStyle = '#fbbf24';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(-24, -26); ctx.lineTo(-13, -48); ctx.lineTo(0, -31);
+    ctx.lineTo(13, -48); ctx.lineTo(24, -26);
+    ctx.stroke();
+    ctx.restore();
+  };
+  gate(cx, 36, false);
+  gate(cx, ARENA_H - 36, true);
+
+  // Huge circular sandy fighting floor with a broad stone boundary.
+  ctx.fillStyle = '#5c4635';
+  ctx.strokeStyle = '#30251f';
+  ctx.lineWidth = 7;
+  ctx.beginPath();
+  ctx.ellipse(cx, cy, 238, 346, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+
+  const sand = ctx.createRadialGradient(cx - 45, cy - 80, 25, cx, cy, 390);
+  sand.addColorStop(0, '#f9df9a');
+  sand.addColorStop(0.65, '#e9bd70');
+  sand.addColorStop(1, '#c78c49');
+  ctx.fillStyle = sand;
+  ctx.strokeStyle = '#8b5a2b';
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  ctx.ellipse(cx, cy, 226, 334, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+
+  // Inlaid concentric markings and a central crown medallion.
+  ctx.strokeStyle = 'rgba(133, 83, 35, 0.42)';
+  ctx.lineWidth = 3;
+  for (let ring = 0; ring < 3; ring++) {
+    ctx.beginPath();
+    ctx.ellipse(cx, cy, 72 + ring * 48, 108 + ring * 70, 0, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+  ctx.fillStyle = 'rgba(255, 226, 150, 0.55)';
+  ctx.strokeStyle = '#a66b2e';
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  ctx.arc(cx, cy, 43, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+  ctx.fillStyle = '#b7791f';
+  ctx.beginPath();
+  ctx.moveTo(cx - 24, cy + 13);
+  ctx.lineTo(cx - 18, cy - 15);
+  ctx.lineTo(cx - 5, cy - 2);
+  ctx.lineTo(cx, cy - 22);
+  ctx.lineTo(cx + 8, cy - 2);
+  ctx.lineTo(cx + 20, cy - 15);
+  ctx.lineTo(cx + 25, cy + 13);
+  ctx.closePath();
+  ctx.fill();
+
+  // Animated braziers at the four cardinal points.
+  const flicker = Math.sin(time * 8) * 2;
+  for (const [x, y] of [[cx, 112], [cx, ARENA_H - 112], [cx - 205, cy], [cx + 205, cy]]) {
+    ctx.fillStyle = '#59402d';
+    ctx.strokeStyle = '#2d211b';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.roundRect(x - 9, y - 7, 18, 24, 4);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = '#f97316';
+    ctx.beginPath();
+    ctx.ellipse(x, y - 12 - flicker, 7, 13 + flicker, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#fde047';
+    ctx.beginPath();
+    ctx.ellipse(x, y - 12 - flicker, 3, 7 + flicker * 0.4, 0, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Coloured royal banners on the inner stadium rim.
+  for (const [x, y, colour] of [
+    [cx - 286, cy - 190, '#dc2626'],
+    [cx + 286, cy - 190, '#2563eb'],
+    [cx - 286, cy + 190, '#2563eb'],
+    [cx + 286, cy + 190, '#dc2626'],
+  ] as Array<[number, number, string]>) {
+    ctx.fillStyle = '#facc15';
+    ctx.fillRect(x - 3, y - 22, 6, 58);
+    ctx.fillStyle = colour;
+    ctx.strokeStyle = '#3b2418';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(x, y - 20); ctx.lineTo(x + 30, y - 12); ctx.lineTo(x + 27, y + 20); ctx.lineTo(x, y + 12);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+  }
 }
 
 function drawFloatingIslandEnvironment(ctx: CanvasRenderingContext2D, time: number) {
