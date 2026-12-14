@@ -1644,16 +1644,9 @@ export function drawCartoonUnit(
     const motion = def.spriteAttackMotion ?? { idleBob: 1.5, idleSway: 0.025, attackLunge: 4, attackLift: 2, attackRotation: 0.08, attackSquash: 0.06, recoil: 2.5, attackSpin: 0.1, deathTilt: 0.12 };
     const duration = Math.max(0.22, opts.actionAnimDuration ?? 0.42);
     let dx = 0; let dy = 0; let rotation = 0; let sx = 1; let sy = 1;
-    if (state === 'idle') {
-      dy = -Math.sin(t * 2.6 + def.name.length) * motion.idleBob;
-      rotation = Math.sin(t * 1.7 + def.name.length * 0.3) * motion.idleSway;
-    } else if (state === 'walk') {
-      const wave = Math.sin(t * Math.max(7, (opts.moveSpeed ?? def.moveSpeed) * 0.12));
-      dy = -Math.abs(wave) * motion.idleBob * 1.55;
-      rotation = wave * motion.idleSway * 1.8;
-      sx = 1 + Math.abs(wave) * 0.018;
-      sy = 1 - Math.abs(wave) * 0.018;
-    } else if (state === 'attack' || state === 'ability') {
+    // Keep idle and walk sprites static for now; battlefield movement and
+    // formation positioning remain handled by the combat engine.
+    if (state === 'attack' || state === 'ability') {
       const p = Math.max(0, Math.min(1, t / duration));
       const strike = Math.sin(p * Math.PI);
       const windup = p < 0.28 ? p / 0.28 : 0;
