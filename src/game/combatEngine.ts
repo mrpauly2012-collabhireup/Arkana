@@ -4042,11 +4042,7 @@ export function queueLiveRewardAnimation(
   stage.animating = true;
   stage.onComplete = callbacks.onComplete;
 
-  const isSpawnReward =
-    card.type === 'reinforce' ||
-    card.type === 'recruit_reserve' ||
-    card.type === 'double_squad' ||
-    (card.type === 'rare_special' && card.bonusKind === 'elite_recruit');
+  const isSpawnReward = card.type === 'reinforce' || card.type === 'double_squad';
   const isEvolveReward = card.type === 'evolve';
 
   if (isSpawnReward && card.characterId) {
@@ -4078,29 +4074,19 @@ export function queueLiveRewardAnimation(
       const addCount = Math.max(0, targetCount - startCount);
       const targetSlots = newPositions.get(sq.characterId) ?? [];
 
-      const isEliteRecruit = card.type === 'rare_special' && card.bonusKind === 'elite_recruit';
-      const isReserveRecruit = card.type === 'recruit_reserve';
-      const headline = isEliteRecruit
-        ? `VETERAN ${def.name.toUpperCase()}!`
-        : isReserveRecruit
-        ? `RESERVE DEPLOY: ${def.name.toUpperCase()}!`
-        : card.type === 'double_squad'
+      const headline = card.type === 'double_squad'
         ? `${def.name.toUpperCase()} ×2!`
         : `+${addCount} ${def.name.toUpperCase()}!`;
 
       callbacks.onProgress(
         {
           headline,
-          subline: isEliteRecruit
-            ? `Deploying a battle-ready Level ${card.amount ?? 2} ${def.name} into formation`
-            : isReserveRecruit
-            ? `Calling ${addCount} owned ${def.name} from your collection reserves!`
-            : `Deploying ${addCount} new Level 1 ${def.name} into your formation`,
+          subline: `Deploying ${addCount} new Level 1 ${def.name} into your formation`,
           charId: def.id,
           currentValue: startCount,
           targetValue: targetCount,
           unitLabel: 'Units',
-          accent: isEliteRecruit ? 'amber' : card.type === 'double_squad' ? 'sky' : 'emerald',
+          accent: card.type === 'double_squad' ? 'sky' : 'emerald',
         },
         { ...stage.displayCounts },
         { ...stage.displayTopEvo }
@@ -4348,7 +4334,7 @@ export function queueLiveRewardAnimation(
         subline: `Deploying ${totalNew} reinforcements across your entire army`,
         currentValue: 0,
         targetValue: Math.max(1, totalNew),
-        unitLabel: 'Recruited',
+        unitLabel: 'Reinforcements',
         accent: 'purple',
       },
       { ...stage.displayCounts },
@@ -4402,7 +4388,7 @@ export function queueLiveRewardAnimation(
               subline: `Army Muster (${i + 1}/${Math.max(1, totalNew)}) · Reinforcements Ready`,
               currentValue: i + 1,
               targetValue: Math.max(1, totalNew),
-              unitLabel: 'Recruited',
+              unitLabel: 'Reinforcements',
               accent: 'purple',
             },
             { ...stage.displayCounts },
@@ -4532,7 +4518,7 @@ export function queueLiveRewardAnimation(
         ? `+${bonusAmount}% HP!`
         : bonusKind === 'deadly_precision'
           ? `+${bonusAmount}% DMG!`
-          : `+${bonusAmount} SHD!`;
+          : 'ARMY UPGRADED!';
 
   callbacks.onProgress(
     {
