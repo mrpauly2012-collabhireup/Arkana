@@ -287,44 +287,73 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         </div>
       </header>
 
-      {/* Center Logo & Animated Featured Squad */}
-      <main className="relative z-10 flex-1 flex flex-col items-center justify-center px-4 text-center">
-        <div className="mb-1 sm:mb-3">
-          <ArkanaEmblemLogo />
+      {/* Cartoon hero stage */}
+      <main className="relative z-10 flex-1 min-h-0 flex flex-col items-center justify-center px-3 sm:px-4 text-center">
+        <div className="mb-1 sm:mb-2">
+          <div className="inline-flex items-center gap-2 rounded-full border-[2.5px] border-[#181026] bg-gradient-to-b from-[#fff7ad] to-[#fbbf24] px-3 py-1 text-[10px] sm:text-xs font-black tracking-[0.16em] text-[#422006] shadow-[0_3px_0_#181026] -rotate-1">
+            <span aria-hidden="true">✦</span>
+            THE ADVENTURE BEGINS
+            <span aria-hidden="true">✦</span>
+          </div>
+          <div className="mt-2 drop-shadow-[0_5px_0_rgba(24,16,38,0.28)]">
+            <ArkanaEmblemLogo />
+          </div>
         </div>
 
-        <div
-          className="relative mt-2 sm:mt-4 w-full max-w-xl h-[142px] sm:h-[178px] flex items-end justify-center gap-1 sm:gap-3"
-          aria-label="Featured characters"
-        >
-          {featuredCharacters.map((character, index) => (
-            <div
-              key={character.id}
-              className={`relative flex flex-col items-center justify-end ${index === 1 ? 'z-10 -translate-y-2 sm:-translate-y-3' : 'z-0'}`}
-            >
-              <UnitPortrait
-                characterId={character.id}
-                size={144}
-                animate
-                className="drop-shadow-[0_7px_5px_rgba(24,16,38,0.45)]"
-                responsiveClassName="w-[clamp(88px,28vw,148px)] h-[clamp(88px,28vw,148px)]"
-              />
-              <span className="max-w-[110px] -mt-1 rounded-full border-2 border-[#181026] bg-[#251754]/90 px-2 py-0.5 text-[10px] sm:text-xs font-black text-white text-stroke-cartoon shadow-[0_2px_0_#181026] truncate">
-                {character.name}
-              </span>
-            </div>
-          ))}
-        </div>
+        <section className="relative w-full max-w-xl rounded-[28px] border-[3px] border-[#181026] bg-gradient-to-b from-[#38266f]/95 via-[#251754]/95 to-[#17103c]/95 px-3 pt-2.5 pb-3 shadow-[0_7px_0_#181026,0_15px_28px_rgba(24,16,38,0.32)]">
+          <div className="pointer-events-none absolute inset-[4px] rounded-[22px] border-2 border-white/15" aria-hidden="true" />
+          <div className="relative z-10 flex items-center justify-center gap-2">
+            <span className="h-px w-8 bg-gradient-to-r from-transparent to-amber-300/80" />
+            <span className="rounded-full border border-amber-200/60 bg-amber-300/15 px-3 py-0.5 text-[10px] sm:text-[11px] font-black tracking-[0.18em] text-amber-200">
+              YOUR HEROES ARE READY
+            </span>
+            <span className="h-px w-8 bg-gradient-to-l from-transparent to-amber-300/80" />
+          </div>
+
+          <div
+            className="relative mt-1 w-full h-[126px] sm:h-[166px] flex items-end justify-center gap-1 sm:gap-3"
+            aria-label="Featured characters"
+          >
+            <div className="pointer-events-none absolute bottom-2 left-1/2 h-8 w-[78%] -translate-x-1/2 rounded-[50%] bg-cyan-300/20 blur-xl" />
+            {featuredCharacters.map((character, index) => (
+              <div
+                key={character.id}
+                className={`relative flex flex-col items-center justify-end ${index === 1 ? 'z-10 -translate-y-2 sm:-translate-y-3' : 'z-0'}`}
+              >
+                <UnitPortrait
+                  characterId={character.id}
+                  size={144}
+                  animate
+                  className="drop-shadow-[0_8px_5px_rgba(0,0,0,0.55)]"
+                  responsiveClassName="w-[clamp(82px,25vw,142px)] h-[clamp(82px,25vw,142px)]"
+                />
+                <span className="max-w-[112px] -mt-1 rounded-full border-[2px] border-[#181026] bg-gradient-to-b from-[#fff7cc] to-[#fbbf24] px-2.5 py-0.5 text-[10px] sm:text-xs font-black text-[#422006] shadow-[0_2px_0_#181026] truncate">
+                  {character.name}
+                </span>
+              </div>
+            ))}
+          </div>
+          <div className="relative z-10 mt-1 flex items-center justify-center gap-1.5 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wider text-violet-200">
+            <span className="text-amber-300">✦</span>
+            New heroes take the spotlight every few seconds
+            <span className="text-amber-300">✦</span>
+          </div>
+        </section>
 
         {installNotice && (
-          <div className="mt-2 bg-emerald-600/95 text-white text-xs font-bold px-3.5 py-1.5 rounded-xl border border-emerald-300 shadow-lg">
+          <div className="mt-2 rounded-xl border-2 border-emerald-300 bg-emerald-600/95 px-3.5 py-1.5 text-xs font-bold text-white shadow-lg">
             {installNotice}
           </div>
         )}
       </main>
 
       {/* Bottom Action Dock */}
-      <footer className="relative z-10 w-full max-w-md mx-auto px-4 pb-5 sm:pb-7 flex flex-col gap-2.5">
+      <footer className="relative z-10 w-full max-w-md mx-auto px-3 sm:px-4 pb-4 sm:pb-6 flex flex-col gap-2.5 rounded-t-[30px] border-t-[3px] border-x-[3px] border-[#181026] bg-gradient-to-b from-[#38266f]/95 via-[#251754]/95 to-[#17103c]/95 pt-3 shadow-[0_-5px_0_rgba(24,16,38,0.35),0_0_28px_rgba(24,16,38,0.28)]">
+        <div className="mb-0.5 flex items-center justify-center gap-2 text-[10px] font-black tracking-[0.2em] text-amber-200">
+          <span className="h-px w-8 bg-amber-300/50" />
+          CHOOSE YOUR ADVENTURE
+          <span className="h-px w-8 bg-amber-300/50" />
+        </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <button
             type="button"
@@ -425,7 +454,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           </button>
         </div>
 
-        <p className="text-center text-xs font-semibold text-slate-800/80">
+        <p className="text-center text-[10px] sm:text-xs font-bold text-violet-100/80">
           Draft 4 squads · Individual unit combat · 3 Evolution Tiers
         </p>
       </footer>
