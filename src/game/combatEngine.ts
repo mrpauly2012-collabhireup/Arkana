@@ -1617,7 +1617,7 @@ export class CombatEngine {
             u.attackCooldown = 0.12;
             u.animState = 'attack';
             u.actionAnimDuration = 0.34;
-            u.animTimer = u.actionAnimDuration;
+            u.animTimer = 0.01;
             u.facing = anchor && anchor.x < u.x ? -1 : 1;
 
             this.effects.push(
@@ -1709,7 +1709,7 @@ export class CombatEngine {
         u.abilityCooldown = u.abilityMaxCooldown / Math.max(0.85, 1 + (u.abilityRank - 1) * 0.08);
         u.actionAnimDuration = 0.52;
         u.animState = 'ability';
-        u.animTimer = u.actionAnimDuration;
+        u.animTimer = 0.01;
         continue;
       }
 
@@ -1765,7 +1765,7 @@ export class CombatEngine {
           u.attackCooldown = def.attackType === 'heal' ? Math.max(2.8, 3.2 / Math.max(0.5, finalAtkSpd)) : 1 / Math.max(0.28, finalAtkSpd);
           u.actionAnimDuration = clamp(0.56 / Math.max(0.45, finalAtkSpd), 0.24, 0.64);
           u.animState = 'attack';
-          u.animTimer = u.actionAnimDuration;
+          u.animTimer = 0.01;
         } else if (!canBackstep) {
           const animDur = u.actionAnimDuration ?? 0.34;
           if ((u.animState !== 'attack' && u.animState !== 'ability') || u.animTimer > animDur) {
