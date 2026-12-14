@@ -720,7 +720,7 @@ export type ArenaModeId =
   | 'king_of_hill'
   | 'relic_hunt'
   | 'rift_defence'
-  | 'monster_hunt';
+  | 'mirror_match';
 
 export type ArenaMutatorId =
   | 'enemy_haste'
