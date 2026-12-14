@@ -83,7 +83,7 @@ function uniqueAttackSpeedMultiplier(characterId: string): number {
   return 0.82 + normalized * 0.4;
 }
 
-function baseStats(role: UnitRole, index: number, characterId: string) {
+function baseStats(role: UnitRole, index: number, characterId: string, spriteScale: number) {
   const presets: Record<UnitRole, { q:number; mq:number; hp:number; dmg:number; armor:number; as:number; ms:number; range:number; radius:number }> = {
     Tank: { q:1, mq:12, hp:390, dmg:31, armor:24, as:0.66, ms:44, range:34, radius:18 },
     Frontline: { q:2, mq:18, hp:305, dmg:35, armor:15, as:0.86, ms:58, range:34, radius:15 },
@@ -100,7 +100,14 @@ function baseStats(role: UnitRole, index: number, characterId: string) {
   };
   const p = presets[role];
   const v = 0.92 + ((index * 7) % 17) * 0.012;
-  return { baseQuantity: p.q, maxQuantity: p.mq, baseHp: Math.round(p.hp * v), baseDamage: Math.round(p.dmg * (1.08 - (v - 0.92) * 0.7)), baseArmor: Math.round(p.armor + (index % 4)), attackSpeed: Number((p.as * uniqueAttackSpeedMultiplier(characterId)).toFixed(2)), moveSpeed: Math.round(p.ms * (0.92 + (index % 6) * 0.035)), attackRange: p.range, radius: p.radius + (index % 3) };
+  // Small, fragile low-damage units receive larger starting groups to compensate for their lower individual impact.
+  const isSmallAndFragile = spriteScale <= 0.95 && p.hp <= 205 && p.dmg <= 37;
+  const baseQuantity = role === 'Swarm'
+    ? 5
+    : isSmallAndFragile
+      ? (spriteScale <= 0.78 || (p.hp <= 175 && p.dmg <= 32) ? 5 : 4)
+      : p.q;
+  return { baseQuantity, maxQuantity: p.mq, baseHp: Math.round(p.hp * v), baseDamage: Math.round(p.dmg * (1.08 - (v - 0.92) * 0.7)), baseArmor: Math.round(p.armor + (index % 4)), attackSpeed: Number((p.as * uniqueAttackSpeedMultiplier(characterId)).toFixed(2)), moveSpeed: Math.round(p.ms * (0.92 + (index % 6) * 0.035)), attackRange: p.range, radius: p.radius + (index % 3) };
 }
 
 function makeMotion(index: number) {
@@ -108,7 +115,7 @@ function makeMotion(index: number) {
 }
 
 export const ROSEBUD_54_CHARACTERS: CharacterDef[] = SEEDS.map((seed, index) => {
-  const stats = baseStats(seed.role, index, seed.id);
+  const stats = baseStats(seed.role, index, seed.id, seed.spriteScale);
   const unlock = { shield_wall: 'Fortified Stance', volley: 'Second Volley', fireball: 'Starburst', radiant_smite: 'Radiant Renewal', blossom_heal: 'Bloomguard', dive_lance: 'Skyfall Follow-through', frenzy: 'Relentless Rhythm', cleave: 'Wide Arc', summon_wisp: 'Second Wisp', hellfire_orb: 'Infernal Bloom', venom_cloud: 'Toxic Residue', quake_slam: 'Aftershock', pack_howl: 'Rallying Cry', boulder_armor: 'Stonehide', slime_split: 'Gel Replication', flame_breath: 'Dragonfire', briar_buff: 'Thorned Blessing', stinger_burst: 'Venom Needle', energy_barrier: 'Prismatic Aegis', rail_pierce: 'Overpenetration', arc_lightning: 'Chain Spark', plasma_twin: 'Shadow Echo', nanite_overdrive: 'Nanite Surge', missile_barrage: 'Extra Payload' } as const;
   const evolutions = [1,2,3,4,5].map((level) => ({ level: level as 1|2|3|4|5, title: level === 1 ? seed.name : level === 2 ? `Awakened ${seed.name}` : level === 3 ? `Ascended ${seed.name}` : level === 4 ? `Elder ${seed.name}` : `Mythic ${seed.name}`, visualNote: level === 1 ? 'Original Rosebud sprite artwork.' : `A more powerful ${seed.name} form, enhanced with a brighter aura and stronger presence.`, hpMult: EVOLUTION_MULTIPLIERS[level - 1], dmgMult: EVOLUTION_DAMAGE[level - 1], scaleMult: [1,1.16,1.32,1.48,1.64][level - 1] }));
   return { ...seed, ...stats, spritePath: `/sprites/rosebud-54/${encodeURIComponent(seed.file)}`, spriteAttackMotion: makeMotion(index), palette: makePalette(index), isStationary: false, abilityCooldown: 8.2 + (index % 6) * 0.65, unlockAbilityName: unlock[seed.abilityType], unlockAbilityDesc: `Empowers ${seed.abilityName.toLowerCase()} with an additional character-specific effect.`, synergyTags: [seed.faction, seed.role.toLowerCase(), seed.isFlying ? 'flying' : 'ground'] , evolutions: evolutions as CharacterDef['evolutions'] };
