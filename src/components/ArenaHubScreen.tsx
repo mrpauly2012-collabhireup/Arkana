@@ -446,6 +446,54 @@ export const ArenaHubScreen: React.FC<ArenaHubScreenProps> = ({
               </button>
             </div>
           </div>
+
+          {/* NEW SPECIALIST MODES */}
+          <section className="space-y-2.5">
+            <div className="flex items-end justify-between gap-2 px-1">
+              <div>
+                <div className="text-[10px] font-black uppercase tracking-[0.18em] text-amber-300">More ways to battle</div>
+                <h2 className="font-display font-black text-xl sm:text-2xl text-white text-stroke-cartoon">Specialist Challenges</h2>
+              </div>
+              <span className="text-[10px] sm:text-xs font-bold text-purple-200">5 NEW MODES</span>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {ARENA_MODES.slice(5).map((mode) => (
+                <article
+                  key={mode.id}
+                  className={`rounded-[22px] border-[3px] border-[#181026] bg-gradient-to-br ${mode.accentGradient} p-4 shadow-[0_5px_0_#181026] flex flex-col gap-3`}
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="min-w-0">
+                      <span className="inline-flex px-2 py-0.5 rounded-lg bg-[#181026]/80 border border-white/30 text-[9px] font-black tracking-wider">
+                        {mode.badge}
+                      </span>
+                      <h3 className="font-display font-black text-xl text-white text-stroke-cartoon mt-1">{mode.title}</h3>
+                      <p className="text-[11px] font-black text-white/90">{mode.tagline}</p>
+                    </div>
+                    <div className="h-11 w-11 rounded-xl bg-[#181026]/45 border-2 border-white/35 flex items-center justify-center shrink-0">
+                      <Sparkles className="w-6 h-6 text-amber-200" />
+                    </div>
+                  </div>
+                  <p className="text-xs font-semibold text-white/95 leading-snug flex-1">{mode.description}</p>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[10px] font-black uppercase text-white/85">
+                      {mode.maxWaves === null ? 'Endless challenge' : `${mode.maxWaves} battles · Complete the run`}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        sound.playDraftPick();
+                        onSelectMode(mode.id, []);
+                      }}
+                      className="shrink-0 px-4 py-2 rounded-xl bg-gradient-to-b from-amber-300 to-orange-500 border-[2px] border-[#181026] shadow-[0_3px_0_#181026] text-[#181026] font-display font-black text-xs cursor-pointer active:translate-y-0.5"
+                    >
+                      PLAY MODE
+                    </button>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
         </div>
       </main>
     </div>
