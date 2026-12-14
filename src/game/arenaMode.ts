@@ -555,11 +555,12 @@ export function getDailyChallengeInfo(dateKey: string = getTodayDateKey()): {
 }
 
 /**
- * Generates any Arena wave cleanly across all 5 Arena modes.
+ * Generates Arena waves for the original five modes plus five specialist challenges.
  * - Endless Wave Survival / Mutator Clash: Escalates smoothly forever with BOSS WAVES every 5 waves (5, 10, 15, ...).
  * - Boss Rush: All 8 Realm Bosses in progressive order (Waves 1–8).
  * - Elite Gauntlet: 6 curated tactical Elite armies (Waves 1–6).
  * - Daily Challenge: Deterministic 4-wave trial capped by today's Boss on Wave 4.
+ * - Horde, King of the Hill, Relic Hunt, Rift Defence and Mirror Match each use dedicated enemy lineups and reward curves.
  */
 export function generateArenaWave(
   mode: ArenaModeId,
