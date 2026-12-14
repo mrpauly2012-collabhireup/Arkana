@@ -172,12 +172,12 @@ export const ARENA_MODES: ArenaModeMeta[] = [
     allowCustomMutators: false,
   },
   {
-    id: 'monster_hunt',
-    title: 'Monster Hunt',
-    tagline: 'Eight Boss Hunts · Trophy Rewards',
-    badge: 'BOSS HUNTER',
-    description: 'Hunt all eight Realm Bosses in sequence. Each boss has its own guard squad, battlefield and escalating challenge.',
-    maxWaves: 8,
+    id: 'mirror_match',
+    title: 'Mirror Match',
+    tagline: 'Fight Your Own Team · 6 Rival Trials',
+    badge: 'YOUR RIVAL',
+    description: 'Face an enemy copy of your chosen four-character roster. Each rematch evolves the rival army and strengthens its battlefield bonuses.',
+    maxWaves: 6,
     accentGradient: 'from-emerald-400 via-teal-600 to-green-900',
     borderHex: '#181026',
     allowCustomMutators: false,
@@ -559,7 +559,8 @@ export function generateArenaWave(
   mode: ArenaModeId,
   waveNumber: number,
   mutators: ArenaMutatorId[] = [],
-  dateKey?: string
+  dateKey?: string,
+  playerRosterIds: string[] = []
 ): ArenaWaveConfig {
   const rewardMult = computeMutatorRewardMultiplier(mutators);
 
@@ -755,33 +756,31 @@ export function generateArenaWave(
     };
   }
 
-  // 5. MONSTER HUNT — all eight Realm Bosses, one hunt per wave.
-  if (mode === 'monster_hunt') {
-    const idx = Math.max(0, Math.min(REALM_BOSS_CYCLE.length - 1, waveNumber - 1));
-    const entry = REALM_BOSS_CYCLE[idx];
-    const baseBoss = BOSS_ENTITIES[entry.bossKey];
-    const aiArmy = buildArenaEnemyArmy(`${baseBoss.name}'s Hunting Pack`, entry.guards, {
-      baseEvo: 2 + Math.floor(idx / 3),
-      promoteCount: idx + 2,
-      sizeScale: 0.82 + idx * 0.075,
-      hpBonusPct: 8 + idx * 7,
-      dmgBonusPct: 6 + idx * 6,
-      startShield: 35 + idx * 14,
+  // 5. MIRROR MATCH — fight an upgraded copy of the commander's selected roster.
+  if (mode === 'mirror_match') {
+    const mirrorRoster = playerRosterIds.filter((id, index, all) => CHARACTER_MAP[id] && all.indexOf(id) === index).slice(0, 4);
+    const fallbackRoster = WAVE_ARCHETYPES[(waveNumber - 1) % WAVE_ARCHETYPES.length].roster;
+    const roster = mirrorRoster.length > 0 ? mirrorRoster : fallbackRoster;
+    const aiArmy = buildArenaEnemyArmy('Mirror Rival', roster, {
+      baseEvo: Math.min(5, 1 + Math.floor(waveNumber / 2)),
+      promoteCount: waveNumber * 2,
+      sizeScale: 0.9 + waveNumber * 0.045,
+      hpBonusPct: 5 + waveNumber * 7,
+      dmgBonusPct: 5 + waveNumber * 6,
+      startShield: 20 + waveNumber * 16,
       unlockAbilities: true,
     });
     return {
-      waveNumber, totalWaves: REALM_BOSS_CYCLE.length,
-      title: `MONSTER HUNT ${waveNumber}/8 · ${baseBoss.name}`,
-      subtitle: 'Realm Boss hunt · Defeat the guards, then the monster',
-      isElite: true, isBossWave: true, aiArmy,
-      bossEntity: buildScaledArenaBoss(baseBoss, waveNumber + 3, Math.floor(idx / 3)),
-      bossModifier: BOSS_MODIFIERS[entry.regionId],
-      rewardGold: Math.round((280 + waveNumber * 58) * rewardMult),
-      rewardGems: Math.round((24 + waveNumber * 5) * rewardMult),
-      rewardXp: Math.round((190 + waveNumber * 38) * rewardMult),
-      scoreValue: Math.round((850 + waveNumber * 210) * rewardMult),
-      previewRosterIds: [baseBoss.characterId, ...entry.guards],
-      tacticalHint: entry.hint,
+      waveNumber, totalWaves: 6,
+      title: `MIRROR MATCH ${waveNumber}/6`,
+      subtitle: 'Your own chosen team returns as the rival army',
+      isElite: true, isBossWave: false, aiArmy,
+      rewardGold: Math.round((210 + waveNumber * 52) * rewardMult),
+      rewardGems: Math.round((16 + waveNumber * 4) * rewardMult),
+      rewardXp: Math.round((175 + waveNumber * 34) * rewardMult),
+      scoreValue: Math.round((620 + waveNumber * 170) * rewardMult),
+      previewRosterIds: roster,
+      tacticalHint: 'Your rival uses the same character lineup you selected. Adapt your formation and upgrades to beat your own strategy.',
     };
   }
 
