@@ -1835,11 +1835,9 @@ export class CombatEngine {
         const maxLateral = desiredDist * 0.86;
         const dxFromHome = target.x - homeX;
 
-        let goalX = homeX;
-        if (Math.abs(dxFromHome) > maxLateral) {
-          goalX = target.x - Math.sign(dxFromHome) * maxLateral;
-        }
-        goalX = clamp(goalX, 42, ARENA_W - 42);
+        // Keep ranged and support units in their assigned formation columns.
+        // Following a target's X position pulled whole rear rows towards the arena centre.
+        const goalX = clamp(homeX, 42, ARENA_W - 42);
 
         const horizOffset = target.x - goalX;
         const vertReach = Math.sqrt(Math.max(16, desiredDist * desiredDist - horizOffset * horizOffset));
