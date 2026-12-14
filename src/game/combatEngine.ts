@@ -1700,7 +1700,7 @@ export class CombatEngine {
         u.vy = 0;
         if (waitingForFrontlineClash) {
           u.attackCooldown = Math.max(u.attackCooldown, 0.06);
-          if (u.animState !== 'ability' || u.animTimer > (u.actionAnimDuration ?? 0.42)) {
+          if ((u.animState !== 'attack' && u.animState !== 'ability') || u.animTimer > (u.actionAnimDuration ?? 0.42)) {
             u.animState = 'idle';
           }
           continue;
@@ -1788,7 +1788,7 @@ export class CombatEngine {
         if (u.isStationary && protectiveScreen.length > 0) {
           u.vx = 0;
           u.vy = 0;
-          if (u.animState !== 'ability' || u.animTimer > (u.actionAnimDuration ?? 0.42)) {
+          if ((u.animState !== 'attack' && u.animState !== 'ability') || u.animTimer > (u.actionAnimDuration ?? 0.42)) {
             u.animState = 'idle';
           }
           continue;
@@ -1822,7 +1822,7 @@ export class CombatEngine {
           if (distFromHold <= 18) {
             u.vx = 0;
             u.vy = 0;
-            if (u.animState !== 'ability' || u.animTimer > (u.actionAnimDuration ?? 0.42)) {
+            if ((u.animState !== 'attack' && u.animState !== 'ability') || u.animTimer > (u.actionAnimDuration ?? 0.42)) {
               u.animState = 'idle';
             }
             continue;
@@ -1862,7 +1862,7 @@ export class CombatEngine {
           // Already positioned as far forward as safe behind frontline; hold row and wait for range
           u.vx = 0;
           u.vy = 0;
-          if (u.animState !== 'ability' || u.animTimer > (u.actionAnimDuration ?? 0.42)) {
+          if ((u.animState !== 'attack' && u.animState !== 'ability') || u.animTimer > (u.actionAnimDuration ?? 0.42)) {
             u.animState = 'idle';
           }
         } else {
@@ -1886,7 +1886,7 @@ export class CombatEngine {
           u.vy = (nextY - u.y) / Math.max(0.001, clampedDt);
           u.x = nextX;
           u.y = nextY;
-          if (u.animState !== 'ability' || u.animTimer > (u.actionAnimDuration ?? 0.42)) {
+          if ((u.animState !== 'attack' && u.animState !== 'ability') || u.animTimer > (u.actionAnimDuration ?? 0.42)) {
             u.animState = 'walk';
           }
         }
@@ -1903,7 +1903,7 @@ export class CombatEngine {
         const maxMoveY = u.assassinPhase === 'reappeared' ? ARENA_H - 26 : ARENA_H - 40;
         u.x = clamp(u.x + steer.x * actualStep, 50, ARENA_W - 50);
         u.y = clamp(u.y + steer.y * actualStep, minMoveY, maxMoveY);
-        if (u.animState !== 'ability' || u.animTimer > (u.actionAnimDuration ?? 0.42)) {
+        if ((u.animState !== 'attack' && u.animState !== 'ability') || u.animTimer > (u.actionAnimDuration ?? 0.42)) {
           u.animState = 'walk';
         }
       }
