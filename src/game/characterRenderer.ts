@@ -1719,7 +1719,6 @@ export function drawCartoonUnit(
       visibleBounds.y,
       visibleBounds.width,
       visibleBounds.height,
-      -width / 2,
       arkanaAnimationImage && arkanaAnimationFrame ? -width * arkanaAnimationFrame.anchorX : -width / 2,
       arkanaAnimationImage && arkanaAnimationFrame ? 3 - height * arkanaAnimationFrame.anchorY : 3 - height,
       width,
