@@ -259,7 +259,7 @@ export const ROSEBUD_CHARACTER_ATLASES: Record<string, AtlasSet> = {
 // character's normal static artwork until their atlas frames are verified.
 const ROW_FOR_STATE: Partial<Record<AnimationState, number>> = {
   attack: 2,
-  ability: 3,
+  ability: 2,
 };
 
 export function getRosebudAtlasFrame(
