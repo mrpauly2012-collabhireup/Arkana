@@ -267,7 +267,7 @@ export function generateStartingFormationOffer(
       };
     }
     const beforeCount = existing.unitLevels.length;
-    const amount = Math.min(2, Math.max(1, def.maxQuantity - beforeCount));
+    const amount = Math.min(Math.max(2, def.baseQuantity), Math.max(0, def.maxQuantity - beforeCount));
     return {
       characterId,
       action: 'reinforce',
@@ -465,10 +465,10 @@ export function isRewardCardValidForArmy(
     // Every one of the four drafted units can be offered, including a unit not yet deployed.
     if (!sq && !army.rosterIds?.includes(card.characterId)) return false;
     const count = sq?.unitLevels.length ?? 0;
-    // Match the character's normal squad size, with a minimum +2 reinforcement batch.
-    const expectedAdd = Math.max(2, def.baseQuantity);
+    // Match the character's normal squad size, with a minimum +2 batch, reduced only by the remaining cap.
+    const expectedAdd = Math.min(Math.max(2, def.baseQuantity), Math.max(0, def.maxQuantity - count));
     const requested = card.effect?.addCount ?? card.amount ?? expectedAdd;
-    return requested === expectedAdd && count + expectedAdd <= def.maxQuantity;
+    return expectedAdd >= 1 && requested === expectedAdd;
   }
 
   if (!sq || sq.unitLevels.length === 0) return false;
@@ -547,8 +547,9 @@ function buildValidRewardCandidates(
 
     // 1. REINFORCE: show drafted units even when they are not deployed yet.
     // Reinforcement quantity follows that character's normal base squad size, with +2 minimum.
-    const add = Math.max(2, def.baseQuantity);
-    if (count + add <= def.maxQuantity) {
+    // Near the squad cap, offer exactly the remaining space rather than hiding Reinforce altogether.
+    const add = Math.min(Math.max(2, def.baseQuantity), Math.max(0, def.maxQuantity - count));
+    if (add >= 1) {
       const effect: RewardEffect = {
         type: 'reinforce',
         characterId: def.id,
