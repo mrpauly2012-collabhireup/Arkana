@@ -4164,7 +4164,7 @@ export function queueLiveRewardAnimation(
                 currentValue: arrivalCount,
                 targetValue: targetCount,
                 unitLabel: 'Units',
-                accent: isEliteRecruit ? 'amber' : card.type === 'double_squad' ? 'sky' : 'emerald',
+                accent: card.type === 'double_squad' ? 'sky' : 'emerald',
               },
               { ...stage.displayCounts },
               { ...stage.displayTopEvo }
