@@ -179,13 +179,13 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
 
   const currentWave: ArenaWaveConfig = useMemo(
     () => generateArenaWave(mode, waveNumber, mutators, dailyDateKey, teamRosterIds),
-    [mode, waveNumber, mutators, dailyDateKey]
+    [mode, waveNumber, mutators, dailyDateKey, teamRosterIds]
   );
 
   const nextWavePreview: ArenaWaveConfig | null = useMemo(() => {
     if (modeMeta.maxWaves !== null && waveNumber >= modeMeta.maxWaves) return null;
     return generateArenaWave(mode, waveNumber + 1, mutators, dailyDateKey, teamRosterIds);
-  }, [mode, modeMeta.maxWaves, waveNumber, mutators, dailyDateKey]);
+  }, [mode, modeMeta.maxWaves, waveNumber, mutators, dailyDateKey, teamRosterIds]);
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const engineRef = useRef<CombatEngine | null>(null);
