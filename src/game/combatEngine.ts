@@ -2197,7 +2197,7 @@ export class CombatEngine {
         )[0];
       }
 
-      return pickClosestWithSpread(pool, 26, 0.08);
+      return pickClosestWithSpread(pool, 6, 0.04);
     };
 
     // 1. SPECIALIST ASSASSINS (reappeared behind enemy back row):
@@ -2307,6 +2307,20 @@ export class CombatEngine {
       if (enemyRearline.length > 0) return enemyRearline;
       return enemies;
     })();
+
+    // Melee specialists with a backline-hunter priority may pressure exposed
+    // archers and mages, but only when they are close enough to be a realistic choice.
+    if (def?.targetPriority === 'backline' && enemyRearline.length > 0) {
+      const nearestFormationThreat = Math.min(...formationPriorityPool.map(distTo));
+      const exposedRearline = enemyRearline.filter(
+        (candidate) =>
+          distTo(candidate) <= nearestFormationThreat + 78 ||
+          isInRangeOf(candidate)
+      );
+      if (exposedRearline.length > 0) {
+        formationPriorityPool.splice(0, formationPriorityPool.length, ...exposedRearline);
+      }
+    }
 
     const allowedUids = new Set(formationPriorityPool.map((e) => e.uid));
 
