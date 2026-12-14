@@ -817,6 +817,38 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
             </span>
           </div>
 
+          {/* Always-visible Colosseum view and battle speed controls */}
+          <div className="w-full flex justify-end items-center gap-2 pointer-events-auto">
+            <button
+              type="button"
+              onClick={() => {
+                sound.playClick();
+                setSpeed((s) => (s === 1 ? 2 : s === 2 ? 3 : 1));
+              }}
+              aria-label={`Battle speed ${speed}x`}
+              className={`h-10 px-3 rounded-xl border-2 border-slate-950 font-display font-black text-sm flex items-center gap-1 shadow-[0_3px_0_#0f172a] cursor-pointer active:translate-y-0.5 ${
+                speed === 3
+                  ? 'bg-gradient-to-b from-fuchsia-400 via-purple-600 to-indigo-700 text-white ring-2 ring-amber-300'
+                  : speed === 2
+                    ? 'bg-gradient-to-b from-sky-300 via-blue-500 to-blue-600 text-white ring-2 ring-amber-300'
+                    : 'bg-gradient-to-b from-sky-400 to-blue-600 text-white'
+              }`}
+            >
+              <span className="font-num">{speed}×</span>
+              <FastForward className="w-3.5 h-3.5" />
+            </button>
+            <button
+              type="button"
+              onClick={toggleArenaView}
+              aria-label={landscapeView ? 'Return to portrait arena view' : 'Expand arena to landscape view'}
+              title={landscapeView ? 'Return to portrait' : 'Expand arena'}
+              className="h-10 px-3 rounded-xl border-[2.5px] border-slate-950 bg-gradient-to-b from-amber-300 via-yellow-400 to-orange-500 text-slate-950 font-display font-black text-[10px] sm:text-xs flex items-center gap-1.5 shadow-[0_3px_0_#0f172a] cursor-pointer active:translate-y-0.5 ring-2 ring-white/70"
+            >
+              {landscapeView ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
+              <span className="whitespace-nowrap">{landscapeView ? 'PORTRAIT VIEW' : 'EXPAND ARENA'}</span>
+            </button>
+          </div>
+
           <div className="relative w-full grid grid-cols-2 items-stretch rounded-2xl border-[2.5px] border-amber-300 shadow-[0_5px_0_rgba(15,23,42,0.55)] overflow-hidden">
             {/* Player Half */}
             <div className="bg-gradient-to-r from-blue-700 via-blue-600 to-sky-600 px-2 py-1.5 flex items-center gap-2 min-w-0 pr-5">
@@ -1055,41 +1087,8 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
             </div>
           </div>
 
-          {/* Arena view toggle, speed and pause */}
+          {/* Pause remains in the lower battle controls */}
           <div className="flex items-center gap-1.5 pointer-events-auto">
-            <button
-              type="button"
-              onClick={toggleArenaView}
-              aria-label={landscapeView ? 'Return to portrait arena view' : 'Expand arena to landscape view'}
-              title={landscapeView ? 'Return to portrait' : 'Expand arena'}
-              className="h-11 px-2.5 sm:px-3 rounded-2xl border-[2.5px] border-slate-950 bg-gradient-to-b from-amber-300 via-yellow-400 to-orange-500 text-slate-950 font-display font-black text-[10px] sm:text-xs flex items-center gap-1.5 shadow-[0_3px_0_#0f172a] cursor-pointer active:translate-y-0.5 ring-2 ring-white/70"
-            >
-              {landscapeView ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
-              <span className="whitespace-nowrap">{landscapeView ? 'PORTRAIT' : 'EXPAND ARENA'}</span>
-            </button>
-          </div>
-
-          {/* 1x / 2x / 3x Speed & Pause */}
-          <div className="flex items-center gap-1.5 pointer-events-auto">
-            <button
-              type="button"
-              onClick={() => {
-                sound.playClick();
-                setSpeed((s) => (s === 1 ? 2 : s === 2 ? 3 : 1));
-              }}
-              aria-label={`Battle speed ${speed}x`}
-              className={`h-11 px-3 sm:px-3.5 rounded-2xl border-2 border-slate-900 font-display font-bold text-sm sm:text-base flex items-center gap-1 shadow-[0_3px_0_#0f172a] cursor-pointer active:translate-y-0.5 ${
-                speed === 3
-                  ? 'bg-gradient-to-b from-fuchsia-400 via-purple-600 to-indigo-700 text-white ring-2 ring-amber-300'
-                  : speed === 2
-                    ? 'bg-gradient-to-b from-sky-300 via-blue-500 to-blue-600 text-white ring-2 ring-amber-300'
-                    : 'bg-gradient-to-b from-sky-400 to-blue-600 text-white'
-              }`}
-            >
-              <span className="font-num">{speed}×</span>
-              <FastForward className="w-3.5 h-3.5" />
-            </button>
-
             <button
               type="button"
               onClick={() => {
