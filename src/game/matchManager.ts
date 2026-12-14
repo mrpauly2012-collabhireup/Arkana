@@ -151,13 +151,14 @@ export function generateDraftOffer(excludeIds: string[]): CharacterDef[] {
 
   const mage = shuffled.find((c) => c.role === 'Mage' || c.attackType === 'magic');
   const melee = shuffled.find((c) =>
+    c.id !== mage?.id &&
     !c.isFlying &&
     (c.attackType === 'melee' || c.role === 'Tank' || c.role === 'Frontline' || c.role === 'Melee')
   );
   const ranged = shuffled.find((c) =>
-    c.role !== 'Mage' &&
+    c.id !== mage?.id &&
     !c.isFlying &&
-    (c.attackType === 'ranged' || c.attackType === 'laser' || c.role === 'Archer' || c.role === 'Sniper')
+    (c.attackType === 'ranged' || c.attackType === 'laser' || c.role === 'Archer' || c.role === 'Sniper' || c.role === 'Engineer')
   );
 
   const offer: CharacterDef[] = [];
