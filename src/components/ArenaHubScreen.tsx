@@ -475,6 +475,11 @@ export const ArenaHubScreen: React.FC<ArenaHubScreenProps> = ({
                     </div>
                   </div>
                   <p className="text-xs font-semibold text-white/95 leading-snug flex-1">{mode.description}</p>
+                  {mode.rewardTag && (
+                    <div className="inline-flex self-start px-2.5 py-1 rounded-lg bg-[#181026]/65 border border-amber-200/35 text-[10px] font-black uppercase tracking-wide text-amber-100">
+                      {mode.rewardTag}
+                    </div>
+                  )}
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-[10px] font-black uppercase text-white/85">
                       {mode.maxWaves === null ? 'Endless challenge' : `${mode.maxWaves} battles · Complete the run`}
