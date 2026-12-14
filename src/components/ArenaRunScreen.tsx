@@ -804,7 +804,8 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
             >
               <span className="font-num">{speed}×</span>
               <FastForward className="w-3.5 h-3.5" />
-            </button>          </div>
+            </button>
+          </div>
 
           <div className="relative w-full grid grid-cols-2 items-stretch rounded-2xl border-[2.5px] border-amber-300 shadow-[0_5px_0_rgba(15,23,42,0.55)] overflow-hidden">
             {/* Player Half */}
