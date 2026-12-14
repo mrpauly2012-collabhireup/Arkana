@@ -83,7 +83,7 @@ export const ArenaHubScreen: React.FC<ArenaHubScreenProps> = ({
               </span>
             </div>
             <h1 className="font-display font-black text-lg sm:text-2xl text-white text-stroke-cartoon leading-tight truncate">
-              Choose Your Arena Challenge
+              Choose Your Colosseum Challenge
             </h1>
           </div>
         </div>
