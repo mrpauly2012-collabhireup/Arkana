@@ -1532,6 +1532,12 @@ export function drawCartoonUnit(
   const baseScale = (opts.scale ?? 1) * effectiveLevelScale * (opts.isSummon ? 0.68 : 1);
   const t = opts.animTime ?? 0;
   const state = opts.animState ?? 'idle';
+  const actionDuration = opts.actionAnimDuration ?? 0.42;
+  // Combat stores action timers as time remaining; renderers need elapsed time.
+  const animationTime =
+    state === 'attack' || state === 'ability'
+      ? Math.max(0, actionDuration - t)
+      : t;
   const facing = opts.facing ?? 1;
   const spriteOutlineVariant: SpriteOutlineVariant =
     opts.team === 'player' ? 'player' : opts.team === 'ai' ? 'ai' : 'neutral';
@@ -1540,9 +1546,9 @@ export function drawCartoonUnit(
         def.id,
         evo,
         state,
-        t,
+        animationTime,
         opts.moveSpeed ?? def.moveSpeed,
-        opts.actionAnimDuration ?? 0.42,
+        actionDuration,
         opts.deathProgress,
         spriteOutlineVariant
       )
@@ -1551,8 +1557,8 @@ export function drawCartoonUnit(
   const pose = evaluateRigPose(
     def,
     state,
-    t,
-    opts.actionAnimDuration ?? 0.42,
+    animationTime,
+    actionDuration,
     opts.moveSpeed ?? def.moveSpeed,
     opts.deathProgress,
     opts.hitFlash ?? 0
@@ -1630,7 +1636,7 @@ export function drawCartoonUnit(
   ctx.scale(baseScale * facing, baseScale);
 
   const rosebudAtlasFrame = !opts.isSummon
-    ? getRosebudAtlasFrame(def.id, evo, state, t, opts.actionAnimDuration ?? 0.42)
+    ? getRosebudAtlasFrame(def.id, evo, state, animationTime, actionDuration)
     : null;
   const rosebudAtlasImage = rosebudAtlasFrame
     ? getRosebudSpriteImage(rosebudAtlasFrame.src, def.id)
@@ -1642,12 +1648,12 @@ export function drawCartoonUnit(
 
   if (rosebudImage) {
     const motion = def.spriteAttackMotion ?? { idleBob: 1.5, idleSway: 0.025, attackLunge: 4, attackLift: 2, attackRotation: 0.08, attackSquash: 0.06, recoil: 2.5, attackSpin: 0.1, deathTilt: 0.12 };
-    const duration = Math.max(0.22, opts.actionAnimDuration ?? 0.42);
+    const duration = Math.max(0.22, actionDuration);
     let dx = 0; let dy = 0; let rotation = 0; let sx = 1; let sy = 1;
     // Keep idle and walk sprites static for now; battlefield movement and
     // formation positioning remain handled by the combat engine.
     if (state === 'attack' || state === 'ability') {
-      const p = Math.max(0, Math.min(1, t / duration));
+      const p = Math.max(0, Math.min(1, animationTime / duration));
       const strike = Math.sin(p * Math.PI);
       const windup = p < 0.28 ? p / 0.28 : 0;
       dx = p < 0.28 ? -motion.attackLunge * 0.35 * windup : motion.attackLunge * strike;
