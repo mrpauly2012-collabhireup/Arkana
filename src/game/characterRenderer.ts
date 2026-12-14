@@ -1735,8 +1735,6 @@ export function drawCartoonUnit(
     const visibleBounds =
       arkanaAnimationImage && arkanaAnimationFrame
         ? {
-            x: arkanaAnimationFrame.x,
-            y: arkanaAnimationFrame.y,
             ...getArkanaFrameOpaqueBounds(arkanaAnimationImage, arkanaAnimationFrame),
           }
         : rosebudAtlasImage && rosebudAtlasFrame
