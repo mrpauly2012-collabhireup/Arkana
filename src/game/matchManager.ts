@@ -489,7 +489,7 @@ export function isRewardCardValidForArmy(
     if (!sq && !army.rosterIds?.includes(card.characterId)) return false;
     const count = sq?.unitLevels.length ?? 0;
     // Match the character's normal squad size, with a minimum +2 batch, reduced only by the remaining cap.
-    const expectedAdd = Math.min(Math.max(2, def.baseQuantity), Math.max(0, def.maxQuantity - count));
+    const expectedAdd = Math.min(def.baseQuantity === 1 ? 1 : Math.max(2, def.baseQuantity), Math.max(0, def.maxQuantity - count));
     const requested = card.effect?.addCount ?? card.amount ?? expectedAdd;
     return expectedAdd >= 1 && requested === expectedAdd;
   }
