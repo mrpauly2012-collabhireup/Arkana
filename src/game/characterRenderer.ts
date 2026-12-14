@@ -1529,7 +1529,15 @@ export function drawCartoonUnit(
   const evo = Math.max(1, Math.min(MAX_EVOLUTION_LEVEL, Math.round(evoLevel)));
   const tier = def.evolutions[evo - 1];
   const effectiveLevelScale = opts.normalizePortraitScale ? 1 : tier.scaleMult;
-  const baseScale = (opts.scale ?? 1) * effectiveLevelScale * (opts.isSummon ? 0.68 : 1);
+  const battlefieldSizeTrim = opts.normalizePortraitScale
+    ? 1
+    : (def.spriteScale ?? 1) >= 1.35
+      ? 0.88
+      : (def.spriteScale ?? 1) >= 1.18
+        ? 0.93
+        : 1;
+  const baseScale =
+    (opts.scale ?? 1) * effectiveLevelScale * battlefieldSizeTrim * (opts.isSummon ? 0.68 : 1);
   const t = opts.animTime ?? 0;
   const state = opts.animState ?? 'idle';
   const actionDuration = opts.actionAnimDuration ?? 0.42;
