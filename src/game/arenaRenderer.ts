@@ -2,7 +2,7 @@ import { CHARACTER_MAP, getLevelVisualScale } from './roster';
 import { drawCartoonUnit } from './characterRenderer';
 import { getApprovedVfxSprite } from './characterSprites';
 import { getArkanaAnimationDuration } from './arkanaCharacterAnimationManifest';
-import { CombatUnit, CosmeticId, FloatingText, Projectile, StoryRegionId, VisualEffect } from './types';
+import { ArenaModeId, CombatUnit, CosmeticId, FloatingText, Projectile, StoryRegionId, VisualEffect } from './types';
 
 export const ARENA_W = 640;
 export const ARENA_H = 920;
@@ -24,6 +24,7 @@ export interface BattleCanvasRenderOptions {
   biomeTheme?: ArenaBiomeTheme;
   isLiveCombat?: boolean;
   arenaEnvironment?: 'colosseum';
+  arenaMode?: ArenaModeId;
   landscapeView?: boolean;
 }
 
@@ -237,8 +238,10 @@ export function renderBattleCanvas(
   ctx.translate(tr.offsetX, tr.offsetY);
   ctx.scale(tr.scale, tr.scale);
 
-  // Arena runs use a purpose-built colosseum. Story battles retain their existing floating-island environment.
-  if (renderOpts?.arenaEnvironment === 'colosseum') {
+  // Arena modes use broad, straight-edged battlefields. Story battles keep their floating-island environment.
+  if (renderOpts?.arenaMode) {
+    drawArenaBattlefield(ctx, time, renderOpts.arenaMode, biomeTheme);
+  } else if (renderOpts?.arenaEnvironment === 'colosseum') {
     drawColosseumEnvironment(ctx, time);
   } else {
     drawFloatingIslandEnvironment(ctx, time);
@@ -417,6 +420,201 @@ function drawBiomeAmbientParticles(
     ctx.fill();
   }
   ctx.restore();
+}
+
+
+function drawArenaBattlefield(
+  ctx: CanvasRenderingContext2D,
+  time: number,
+  mode: ArenaModeId,
+  biome: ArenaBiomeTheme
+) {
+  const palettes: Record<ArenaModeId, { ground: string; light: string; dark: string; trim: string }> = {
+    endless_survival: { ground: '#78964d', light: '#b7cf79', dark: '#405d35', trim: '#e8d18a' },
+    boss_rush: { ground: '#9a7556', light: '#d6b58a', dark: '#594538', trim: '#f2c46d' },
+    elite_gauntlet: { ground: '#777b91', light: '#b7b9ca', dark: '#393e59', trim: '#d9c7ff' },
+    daily_challenge: { ground: '#6f9b6d', light: '#b7d49a', dark: '#3e674b', trim: '#f1df9b' },
+    mutator_clash: { ground: '#625b91', light: '#a69bd1', dark: '#302b59', trim: '#74e5ef' },
+    horde_mode: { ground: '#8b704b', light: '#c9a36b', dark: '#4e3b2d', trim: '#f0a34d' },
+    king_of_hill: { ground: '#8c8b78', light: '#c9c2a0', dark: '#4a4c45', trim: '#e5c56e' },
+    relic_hunt: { ground: '#a58a5b', light: '#dec58b', dark: '#655039', trim: '#f7df83' },
+    rift_defence: { ground: '#596c83', light: '#9eb3c8', dark: '#303c58', trim: '#8de6ef' },
+    mirror_match: { ground: '#668a9b', light: '#b1d1d8', dark: '#354f68', trim: '#f2e6bb' },
+  };
+  const p = palettes[mode];
+  const fieldX = 22;
+  const fieldY = 22;
+  const fieldW = ARENA_W - 44;
+  const fieldH = ARENA_H - 44;
+
+  // Large rectangular ground plane with a strong, straight-edged perimeter.
+  const ground = ctx.createLinearGradient(fieldX, fieldY, fieldX + fieldW, fieldY + fieldH);
+  ground.addColorStop(0, p.light);
+  ground.addColorStop(0.48, p.ground);
+  ground.addColorStop(1, p.dark);
+  ctx.fillStyle = '#342f36';
+  ctx.fillRect(fieldX - 10, fieldY - 10, fieldW + 20, fieldH + 20);
+  ctx.fillStyle = ground;
+  ctx.fillRect(fieldX, fieldY, fieldW, fieldH);
+
+  // Subtle terrain texture in broad, evenly spaced bands; the play area stays open.
+  ctx.save();
+  ctx.globalAlpha = 0.16;
+  ctx.strokeStyle = p.light;
+  ctx.lineWidth = 2;
+  for (let y = fieldY + 48; y < fieldY + fieldH - 24; y += 92) {
+    ctx.beginPath();
+    ctx.moveTo(fieldX + 8, y);
+    ctx.lineTo(fieldX + fieldW - 8, y);
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  // Straight boundary walls, reinforced corners and long side rails.
+  ctx.strokeStyle = '#292536';
+  ctx.lineWidth = 9;
+  ctx.strokeRect(fieldX, fieldY, fieldW, fieldH);
+  ctx.strokeStyle = p.trim;
+  ctx.lineWidth = 3;
+  ctx.strokeRect(fieldX + 8, fieldY + 8, fieldW - 16, fieldH - 16);
+  for (const x of [fieldX + 12, fieldX + fieldW - 12]) {
+    for (const y of [fieldY + 12, fieldY + fieldH - 12]) {
+      ctx.fillStyle = p.dark;
+      ctx.fillRect(x - 10, y - 10, 20, 20);
+      ctx.strokeStyle = p.trim;
+      ctx.lineWidth = 3;
+      ctx.strokeRect(x - 10, y - 10, 20, 20);
+    }
+  }
+
+  // A broad central marking and opposing deployment bands, not an enclosed arena.
+  ctx.strokeStyle = 'rgba(35, 31, 43, 0.25)';
+  ctx.lineWidth = 3;
+  ctx.setLineDash([12, 12]);
+  ctx.beginPath();
+  ctx.moveTo(fieldX + 18, ARENA_H / 2);
+  ctx.lineTo(fieldX + fieldW - 18, ARENA_H / 2);
+  ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle = 'rgba(255,255,255,0.08)';
+  ctx.fillRect(fieldX + 18, fieldY + 22, fieldW - 36, 96);
+  ctx.fillRect(fieldX + 18, fieldY + fieldH - 118, fieldW - 36, 96);
+
+  // Mode-specific landmarks sit against the perimeter so they never obstruct formations.
+  const drawBanner = (x: number, y: number, colour: string, flip = false) => {
+    ctx.save();
+    ctx.translate(x, y);
+    if (flip) ctx.scale(-1, 1);
+    ctx.fillStyle = '#493a32';
+    ctx.fillRect(-3, -20, 6, 48);
+    ctx.fillStyle = colour;
+    ctx.beginPath();
+    ctx.moveTo(0, -18);
+    ctx.lineTo(25, -12);
+    ctx.lineTo(22, 12);
+    ctx.lineTo(0, 7);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = '#292536';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.restore();
+  };
+  drawBanner(fieldX + 30, fieldY + 32, p.trim);
+  drawBanner(fieldX + fieldW - 30, fieldY + 32, p.trim, true);
+  drawBanner(fieldX + 30, fieldY + fieldH - 32, p.trim);
+  drawBanner(fieldX + fieldW - 30, fieldY + fieldH - 32, p.trim, true);
+
+  if (mode === 'king_of_hill') {
+    // Fortress approach: straight stone ramparts and gate markings at the far edge.
+    ctx.fillStyle = 'rgba(48, 47, 43, 0.58)';
+    ctx.fillRect(fieldX + 62, fieldY + 20, fieldW - 124, 18);
+    for (let x = fieldX + 78; x < fieldX + fieldW - 70; x += 54) {
+      ctx.fillRect(x, fieldY + 10, 24, 20);
+    }
+    ctx.strokeStyle = p.trim;
+    ctx.lineWidth = 5;
+    ctx.strokeRect(fieldX + 84, fieldY + 58, fieldW - 168, 42);
+  } else if (mode === 'relic_hunt') {
+    // Ancient ruin columns and a rectangular treasure dais at midfield.
+    ctx.fillStyle = 'rgba(77, 55, 35, 0.5)';
+    for (const x of [fieldX + 34, fieldX + fieldW - 46]) {
+      ctx.fillRect(x, ARENA_H / 2 - 88, 12, 176);
+      ctx.fillRect(x - 6, ARENA_H / 2 - 92, 24, 10);
+      ctx.fillRect(x - 6, ARENA_H / 2 + 82, 24, 10);
+    }
+    ctx.strokeStyle = p.trim;
+    ctx.lineWidth = 4;
+    ctx.strokeRect(ARENA_W / 2 - 58, ARENA_H / 2 - 42, 116, 84);
+  } else if (mode === 'rift_defence' || mode === 'mutator_clash') {
+    // Rift energy gates on the outer flanks; keep the centre lane clear.
+    for (const y of [ARENA_H * 0.34, ARENA_H * 0.66]) {
+      ctx.strokeStyle = p.trim;
+      ctx.lineWidth = 5;
+      ctx.strokeRect(fieldX + 16, y - 30, 22, 60);
+      ctx.strokeRect(fieldX + fieldW - 38, y - 30, 22, 60);
+      ctx.fillStyle = 'rgba(80, 220, 255, 0.22)';
+      ctx.fillRect(fieldX + 20, y - 24, 14, 48);
+      ctx.fillRect(fieldX + fieldW - 34, y - 24, 14, 48);
+    }
+  } else if (mode === 'horde_mode') {
+    // Horde barricades are placed beyond the deployment zones, not across the field.
+    ctx.fillStyle = 'rgba(57, 42, 31, 0.55)';
+    for (let i = 0; i < 5; i++) {
+      const x = fieldX + 76 + i * 104;
+      ctx.fillRect(x, fieldY + 54, 42, 8);
+      ctx.fillRect(x, fieldY + fieldH - 62, 42, 8);
+    }
+  } else if (mode === 'mirror_match') {
+    // Mirrored standards and perfectly symmetric deployment markings.
+    ctx.strokeStyle = p.trim;
+    ctx.lineWidth = 4;
+    ctx.strokeRect(fieldX + 54, fieldY + 132, fieldW - 108, 8);
+    ctx.strokeRect(fieldX + 54, fieldY + fieldH - 140, fieldW - 108, 8);
+  } else if (mode === 'boss_rush') {
+    // A broad champion's sigil at the centre, scaled to stay clear of unit sprites.
+    ctx.strokeStyle = 'rgba(255, 225, 150, 0.35)';
+    ctx.lineWidth = 6;
+    ctx.strokeRect(ARENA_W / 2 - 52, ARENA_H / 2 - 52, 104, 104);
+    ctx.beginPath();
+    ctx.moveTo(ARENA_W / 2 - 22, ARENA_H / 2);
+    ctx.lineTo(ARENA_W / 2 + 22, ARENA_H / 2);
+    ctx.moveTo(ARENA_W / 2, ARENA_H / 2 - 22);
+    ctx.lineTo(ARENA_W / 2, ARENA_H / 2 + 22);
+    ctx.stroke();
+  } else if (mode === 'elite_gauntlet') {
+    // Trial lanes are indicated by straight guide lines.
+    ctx.strokeStyle = 'rgba(235, 230, 255, 0.25)';
+    ctx.lineWidth = 3;
+    for (const x of [ARENA_W / 2 - 96, ARENA_W / 2 + 96]) {
+      ctx.beginPath();
+      ctx.moveTo(x, fieldY + 126);
+      ctx.lineTo(x, fieldY + fieldH - 126);
+      ctx.stroke();
+    }
+  } else if (mode === 'daily_challenge') {
+    // Daily challenge gets a simple ceremonial start/finish line.
+    ctx.fillStyle = 'rgba(255, 246, 190, 0.3)';
+    ctx.fillRect(fieldX + 24, fieldY + 132, fieldW - 48, 6);
+    ctx.fillRect(fieldX + 24, fieldY + fieldH - 138, fieldW - 48, 6);
+  } else {
+    // Endless survival gets long, open Realm-ground markings.
+    ctx.strokeStyle = 'rgba(255,255,255,0.18)';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(fieldX + 42, fieldY + 42, fieldW - 84, fieldH - 84);
+  }
+
+  // Light animated dust/magic flecks make the ground feel alive without clutter.
+  ctx.fillStyle = p.trim;
+  ctx.globalAlpha = 0.22;
+  for (let i = 0; i < 18; i++) {
+    const x = fieldX + 54 + ((i * 97 + time * (mode === 'rift_defence' ? 8 : 3)) % (fieldW - 108));
+    const y = fieldY + 150 + ((i * 137) % (fieldH - 300));
+    ctx.beginPath();
+    ctx.arc(x, y, 1.8 + (i % 3) * 0.6, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.globalAlpha = 1;
 }
 
 function drawColosseumEnvironment(ctx: CanvasRenderingContext2D, time: number) {
