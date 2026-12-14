@@ -1462,6 +1462,54 @@ interface RosebudOpaqueBounds {
 }
 
 const ROSEBUD_OPAQUE_BOUNDS = new WeakMap<HTMLImageElement, RosebudOpaqueBounds>();
+const ARKANA_FRAME_OPAQUE_BOUNDS = new WeakMap<HTMLImageElement, Map<string, RosebudOpaqueBounds>>();
+
+/** Trim transparent padding independently for each 256px exported animation frame. */
+function getArkanaFrameOpaqueBounds(
+  image: HTMLImageElement,
+  frame: { x: number; y: number; width: number; height: number }
+): RosebudOpaqueBounds {
+  const key = `${frame.x}:${frame.y}`;
+  const cache = ARKANA_FRAME_OPAQUE_BOUNDS.get(image) ?? new Map<string, RosebudOpaqueBounds>();
+  const cached = cache.get(key);
+  if (cached) return cached;
+
+  const full = { x: frame.x, y: frame.y, width: frame.width, height: frame.height };
+  if (typeof document === 'undefined' || !image.naturalWidth || !image.naturalHeight) return full;
+
+  try {
+    const scratch = document.createElement('canvas');
+    scratch.width = frame.width;
+    scratch.height = frame.height;
+    const scratchCtx = scratch.getContext('2d', { willReadFrequently: true });
+    if (!scratchCtx) return full;
+    scratchCtx.drawImage(image, frame.x, frame.y, frame.width, frame.height, 0, 0, frame.width, frame.height);
+    const pixels = scratchCtx.getImageData(0, 0, frame.width, frame.height).data;
+    let left = frame.width;
+    let top = frame.height;
+    let right = -1;
+    let bottom = -1;
+    for (let y = 0; y < frame.height; y++) {
+      for (let x = 0; x < frame.width; x++) {
+        if (pixels[(y * frame.width + x) * 4 + 3] > 8) {
+          if (x < left) left = x;
+          if (x > right) right = x;
+          if (y < top) top = y;
+          if (y > bottom) bottom = y;
+        }
+      }
+    }
+    const bounds = right >= left && bottom >= top
+      ? { x: frame.x + left, y: frame.y + top, width: right - left + 1, height: bottom - top + 1 }
+      : full;
+    cache.set(key, bounds);
+    ARKANA_FRAME_OPAQUE_BOUNDS.set(image, cache);
+    return bounds;
+  } catch {
+    return full;
+  }
+}
+
 
 /**
  * Imported sprites contain different amounts of transparent padding.
@@ -1689,8 +1737,7 @@ export function drawCartoonUnit(
         ? {
             x: arkanaAnimationFrame.x,
             y: arkanaAnimationFrame.y,
-            width: arkanaAnimationFrame.width,
-            height: arkanaAnimationFrame.height,
+            ...getArkanaFrameOpaqueBounds(arkanaAnimationImage, arkanaAnimationFrame),
           }
         : rosebudAtlasImage && rosebudAtlasFrame
           ? {
@@ -1719,8 +1766,12 @@ export function drawCartoonUnit(
       visibleBounds.y,
       visibleBounds.width,
       visibleBounds.height,
-      arkanaAnimationImage && arkanaAnimationFrame ? -width * arkanaAnimationFrame.anchorX : -width / 2,
-      arkanaAnimationImage && arkanaAnimationFrame ? 3 - height * arkanaAnimationFrame.anchorY : 3 - height,
+      arkanaAnimationImage && arkanaAnimationFrame
+        ? -(arkanaAnimationFrame.anchorX * arkanaAnimationFrame.width - (visibleBounds.x - arkanaAnimationFrame.x)) * height / visibleBounds.height
+        : -width / 2,
+      arkanaAnimationImage && arkanaAnimationFrame
+        ? 3 - (arkanaAnimationFrame.anchorY * arkanaAnimationFrame.height - (visibleBounds.y - arkanaAnimationFrame.y)) * height / visibleBounds.height
+        : 3 - height,
       width,
       height
     );
