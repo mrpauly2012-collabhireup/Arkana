@@ -1,5 +1,6 @@
 import { AnimationState, CharacterDef, CosmeticId, MAX_EVOLUTION_LEVEL } from './types';
 import { getRosebudSpriteImage } from './rosebudSpriteLoader';
+import { getRosebudAtlasFrame } from './rosebudAnimationManifest';
 import { drawLayeredCharacter } from './articulatedSpriteRig';
 import { getLayeredCharacterRig } from './articulatedSpriteRigs';
 import { evaluateRigPose, LimbPose } from './characterRig';
@@ -1628,7 +1629,15 @@ export function drawCartoonUnit(
   ctx.translate(0, flyHover);
   ctx.scale(baseScale * facing, baseScale);
 
-  const rosebudImage = def.spritePath ? getRosebudSpriteImage(def.spritePath, def.id) : null;
+  const rosebudAtlasFrame = !opts.isSummon
+    ? getRosebudAtlasFrame(def.id, evo, state, t, opts.actionAnimDuration ?? 0.42)
+    : null;
+  const rosebudAtlasImage = rosebudAtlasFrame
+    ? getRosebudSpriteImage(rosebudAtlasFrame.src, def.id)
+    : null;
+  const rosebudImage =
+    rosebudAtlasImage ??
+    (def.spritePath ? getRosebudSpriteImage(def.spritePath, def.id) : null);
   const layeredRig = !opts.normalizePortraitScale ? getLayeredCharacterRig(def.id) : null;
 
   if (rosebudImage) {
@@ -1662,9 +1671,17 @@ export function drawCartoonUnit(
       dy = p * 9;
       sx = 1 + p * 0.08; sy = 1 - p * 0.24;
     }
-    const visibleBounds = opts.normalizePortraitScale
-      ? { x: 0, y: 0, width: rosebudImage.naturalWidth, height: rosebudImage.naturalHeight }
-      : getRosebudOpaqueBounds(rosebudImage);
+    const visibleBounds =
+      rosebudAtlasImage && rosebudAtlasFrame
+        ? {
+            x: (rosebudAtlasFrame.column * rosebudAtlasImage.naturalWidth) / rosebudAtlasFrame.columns,
+            y: (rosebudAtlasFrame.row * rosebudAtlasImage.naturalHeight) / rosebudAtlasFrame.rows,
+            width: rosebudAtlasImage.naturalWidth / rosebudAtlasFrame.columns,
+            height: rosebudAtlasImage.naturalHeight / rosebudAtlasFrame.rows,
+          }
+        : opts.normalizePortraitScale
+          ? { x: 0, y: 0, width: rosebudImage.naturalWidth, height: rosebudImage.naturalHeight }
+          : getRosebudOpaqueBounds(rosebudImage);
     const aspectRatio = visibleBounds.width / Math.max(1, visibleBounds.height);
     const height = opts.normalizePortraitScale
       ? Math.min(39, 46 / Math.max(0.01, aspectRatio))
