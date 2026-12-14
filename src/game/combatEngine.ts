@@ -3837,9 +3837,9 @@ export function computeArmyRowFormationPositions(
     rearline: allRows.filter((row) => row.line === 'rearline'),
   };
   const lineDepth: Record<CombatLine, number> = {
-    frontline: 0.12,
+    frontline: 0.03,
     midline: 0.5,
-    rearline: 0.88,
+    rearline: 0.93,
   };
   const preferredRowGapY = mode === 'combat' ? 46 : 38;
   const maxLineSpread = availableDepth * 0.13;
