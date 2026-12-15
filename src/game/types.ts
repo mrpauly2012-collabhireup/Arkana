@@ -483,6 +483,20 @@ export interface FloatingText {
   isCrit?: boolean;
 }
 
+export interface RewardBreakdownLine {
+  base: number;
+  performance: number;
+  additional: number;
+  total: number;
+}
+
+export interface BattleRewardBreakdown {
+  gold: RewardBreakdownLine;
+  gems: RewardBreakdownLine;
+  essence: RewardBreakdownLine;
+  xp: RewardBreakdownLine;
+}
+
 export interface BattleStats {
   playerStartUnits: number;
   aiStartUnits: number;
