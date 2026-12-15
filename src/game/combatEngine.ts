@@ -2652,23 +2652,20 @@ export class CombatEngine {
 
   private performBasicAttack(u: CombatUnit, target: CombatUnit, overtimeMult: number) {
     const def = CHARACTER_MAP[u.characterId];
-    const isCrit = Math.random() < (u.critChance ?? 0.1);
-    const critMult = isCrit ? 1.55 : 1;
-    const dmg = Math.round(u.damage * u.buffDmgMult * overtimeMult * critMult);
+    // Approved combat rules: attacks use their normal calculated damage; no critical-hit rolls.
+    const dmg = Math.round(u.damage * u.buffDmgMult * overtimeMult);
 
     if (def.attackType === 'melee') {
-      this.applyDamage(u, target, dmg, isCrit);
+      this.applyDamage(u, target, dmg);
       const isHeavySlam = def.archetype === 'brute' || def.archetype === 'golem';
       const isBruiser = def.archetype === 'reaver' || def.archetype === 'paladin' || def.archetype === 'knight';
       const isIceClaw = def.archetype === 'wolf';
       // Crisp, controlled physical knockback & hit recoil scaled to weapon weight (never flings targets across screen)
       if (!target.dead && !target.isBossUnit) {
         if (isHeavySlam) {
-          this.applyKnockback(u, target, isCrit ? 92 : 58);
+          this.applyKnockback(u, target, 58);
         } else if (isBruiser) {
-          this.applyKnockback(u, target, isCrit ? 64 : 34);
-        } else if (isCrit) {
-          this.applyKnockback(u, target, 36);
+          this.applyKnockback(u, target, 34);
         }
       }
       const slashRadius = isHeavySlam ? 22 : isBruiser ? 17 : 13;
@@ -2755,7 +2752,7 @@ export class CombatEngine {
         poisonDps: kind === 'poison' ? Math.round(dmg * 0.34) : 0,
         chillDuration: def.id === 'ember_drake' || def.id === 'skybow' ? 1.4 : 0,
         alive: true,
-        isCrit,
+        isCrit: false,
         trail: [],
       });
       this.emitSfx(def.attackType === 'magic' || def.attackType === 'aoe' ? 'magic' : 'ranged');
@@ -3561,13 +3558,13 @@ export class CombatEngine {
       return;
     }
 
-    const armorPierce = p.kind === 'rail' ? 0.2 : 0;
+    // All attacks respect the target's full Defence; no armour penetration.
 
     if (p.aoeRadius > 0) {
       const enemies = this.units.filter((u) => u.team !== p.team && !u.dead && !u.vanished);
       for (const e of enemies) {
         if (Math.hypot(e.x - p.targetX, e.y - p.targetY) <= p.aoeRadius + e.radius) {
-          this.applyDamage(source ?? null, e, p.damage, Boolean(p.isCrit), armorPierce);
+          this.applyDamage(source ?? null, e, p.damage);
           if (p.poisonDps) {
             e.poisonTimer = 4.0;
             e.poisonDps = Math.max(e.poisonDps, p.poisonDps);
@@ -3594,7 +3591,7 @@ export class CombatEngine {
     } else {
       const tgt = this.units.find((u) => u.uid === p.targetUid && !u.dead && !u.vanished);
       if (tgt) {
-        this.applyDamage(source ?? null, tgt, p.damage, Boolean(p.isCrit), armorPierce);
+        this.applyDamage(source ?? null, tgt, p.damage);
         if (p.poisonDps) {
           tgt.poisonTimer = 3.5;
           tgt.poisonDps = Math.max(tgt.poisonDps, p.poisonDps);
@@ -3614,14 +3611,8 @@ export class CombatEngine {
     armorPiercePct = 0
   ) {
     if (target.dead || target.vanished) return;
-    const effectiveArmor = Math.max(0, (target.armor ?? 0) * (1 - armorPiercePct));
-    const armorFactor = 100 / (100 + effectiveArmor);
-    let dmg = Math.max(1, Math.round(rawDmg * armorFactor * (1 - target.damageReduction)));
-
-    // Acidic Brew / Poison armor-shred bonus
-    if (target.poisonTimer > 0) {
-      dmg = Math.round(dmg * 1.14);
-    }
+    const armorFactor = 100 / (100 + Math.max(0, target.armor ?? 0));
+    const dmg = Math.max(1, Math.round(rawDmg * armorFactor * (1 - target.damageReduction)));
 
     // Anti-one-shot boss burst protection: cap any single hit against a Boss to 6% (4.5% Enraged) of max HP
     if (target.isBossUnit) {
@@ -3646,28 +3637,14 @@ export class CombatEngine {
           this.damageDealtByAi += dmg;
         }
       }
-      if (isCrit) {
-        this.callbacks.onImpactEvent?.('crit');
-        this.effects.push({
-          id: this.nextId('fx'),
-          kind: 'crit_spark',
-          x: target.x + (Math.random() - 0.5) * 10,
-          y: target.y - 20,
-          radius: 15,
-          color: '#fef08a',
-          age: 0,
-          duration: 0.28,
-        });
-      }
       this.floatingTexts.push({
         id: this.nextId('ft'),
         x: target.x + (Math.random() - 0.5) * 14,
         y: target.y - 30,
-        text: isCrit ? `${dmg}!` : `${dmg}`,
-        color: isCrit ? '#fde047' : '#ffffff',
+        text: `${dmg}`,
+        color: '#ffffff',
         age: 0,
         duration: 0.65,
-        isCrit,
       });
     }
 
