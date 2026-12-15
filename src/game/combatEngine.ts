@@ -3146,7 +3146,7 @@ export class CombatEngine {
           x2: u.x + u.facing * 52,
           y2: u.y - 10,
           radius: 46,
-          color: bonus > 1 ? '#facc15' : '#ef4444',
+          color: bloodrageMultiplier > 1 ? '#facc15' : '#ef4444',
           age: 0,
           duration: 0.34,
         });
