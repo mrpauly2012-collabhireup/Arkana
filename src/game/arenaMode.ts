@@ -147,7 +147,7 @@ export const ARENA_MODES: ArenaModeMeta[] = [
     badge: 'FORTRESS BREAKER',
     description: 'Choose one character and fight one opposing character group at a time, using both characters’ normal base quantities. Choose 5, 10, 15, 20 rounds or Vs All. Your character stays selected, fully heals after each win, and there are no reward cards or artificial difficulty scaling.',
     rewardTag: 'Conqueror’s Tribute · Gold & Gems',
-    maxWaves: 8,
+    maxWaves: 5,
     accentGradient: 'from-amber-400 via-yellow-600 to-orange-700',
     borderHex: '#181026',
     allowCustomMutators: false,
@@ -792,35 +792,34 @@ export function generateArenaWave(
     };
   }
 
-  // 6. KING OF THE HILL — fortified formations built around durable frontline units.
+  // 6. KING OF THE HILL — one selected champion against one opponent at a time.
   if (mode === 'king_of_hill') {
-    const arch = WAVE_ARCHETYPES[(waveNumber + 1) % WAVE_ARCHETYPES.length];
-    const defensiveRoster = [...arch.roster].sort((a, b) => {
-      const roleA = CHARACTER_MAP[a]?.role;
-      const roleB = CHARACTER_MAP[b]?.role;
-      const score = (role: string | undefined) => role === 'Tank' || role === 'Frontline' ? 0 : role === 'Healer' || role === 'Support' ? 1 : 2;
-      return score(roleA) - score(roleB);
-    });
-    const aiArmy = buildArenaEnemyArmy(`Hill Keepers · ${arch.name}`, defensiveRoster, {
-      baseEvo: 1 + Math.floor(waveNumber / 3),
-      promoteCount: waveNumber + 1,
-      sizeScale: 0.82 + waveNumber * 0.055,
-      hpBonusPct: 12 + waveNumber * 7,
-      dmgBonusPct: 2 + waveNumber * 4,
-      startShield: 90 + waveNumber * 18,
-      unlockAbilities: true,
+    const selectedId = playerRosterIds.find((id) => CHARACTER_MAP[id]) ?? 'stoneguard';
+    const opponents = CHARACTERS.filter((character) => character.id !== selectedId);
+    const opponent = opponents[(waveNumber - 1) % Math.max(1, opponents.length)] ?? CHARACTERS[0];
+    const aiArmy = buildArenaEnemyArmy(`${opponent.name} Challenger`, [opponent.id], {
+      baseEvo: 1,
+      promoteCount: 0,
+      sizeScale: 1,
+      hpBonusPct: 0,
+      dmgBonusPct: 0,
+      startShield: 0,
+      unlockAbilities: false,
     });
     return {
-      waveNumber, totalWaves: 8,
-      title: `KING OF THE HILL ${waveNumber}/8`,
-      subtitle: 'Fortified defenders · Break the shield wall and seize the summit',
-      isElite: true, isBossWave: false, aiArmy,
-      rewardGold: Math.round((180 + waveNumber * 48) * rewardMult),
-      rewardGems: Math.round((14 + waveNumber * 4) * rewardMult),
-      rewardXp: Math.round((125 + waveNumber * 32) * rewardMult),
-      scoreValue: Math.round((540 + waveNumber * 155) * rewardMult),
-      previewRosterIds: defensiveRoster,
-      tacticalHint: 'Break through the armoured frontline, then focus the support units keeping it standing.',
+      waveNumber,
+      totalWaves: 5,
+      title: `KING OF THE HILL ${waveNumber}/5 · ${opponent.name}`,
+      subtitle: 'One champion versus one opposing character group · Normal base quantities',
+      isElite: false,
+      isBossWave: false,
+      aiArmy,
+      rewardGold: Math.round(180 * rewardMult),
+      rewardGems: Math.round(10 * rewardMult),
+      rewardXp: Math.round(100 * rewardMult),
+      scoreValue: 500,
+      previewRosterIds: [opponent.id],
+      tacticalHint: `Face ${opponent.name} using its normal base quantity and character stats. Your chosen champion remains the same throughout.`,
     };
   }
 
