@@ -95,11 +95,11 @@ export const ARENA_MODES: ArenaModeMeta[] = [
   {
     id: 'elite_gauntlet',
     title: 'Elite Gauntlet',
-    tagline: 'Counter Revealed Enemy Armies · Endless Trials',
-    badge: '6 TRIALS',
+    tagline: 'Counter Revealed Enemy Armies · Endless Gauntlet',
+    badge: 'ENDLESS TRIALS',
     description:
-      'Outsmart 6 curated tactical elite armies—Phalanx Bastion, Shadow Ambush, Glacial Artillery, Primal Stampede, Arcane Syndicate, and Shattered Vanguard.',
-    maxWaves: 6,
+      'Face a rotating series of tactical elite armies. Each enemy formation is revealed after the previous victory, giving you time to inspect its units and prepare a counter.',
+    maxWaves: null,
     accentGradient: 'from-violet-500 via-indigo-600 to-blue-700',
     borderHex: '#181026',
     allowCustomMutators: false,
@@ -606,25 +606,26 @@ export function generateArenaWave(
     };
   }
 
-  // 2. ELITE GAUNTLET (6 Hand-Crafted Elite Formations)
+  // 2. ELITE GAUNTLET — endless rotating tactical formations.
   if (mode === 'elite_gauntlet') {
-    const idx = Math.max(0, Math.min(ELITE_GAUNTLET_TRIALS.length - 1, waveNumber - 1));
+    const idx = (waveNumber - 1) % ELITE_GAUNTLET_TRIALS.length;
+    const cycle = Math.floor((waveNumber - 1) / ELITE_GAUNTLET_TRIALS.length);
     const trial = ELITE_GAUNTLET_TRIALS[idx];
     const aiArmy = buildArenaEnemyArmy(trial.title, trial.roster, {
-      baseEvo: trial.evo,
-      promoteCount: idx + 1,
-      sizeScale: trial.countMult,
-      hpBonusPct: trial.hpBonus,
-      dmgBonusPct: trial.dmgBonus,
-      startShield: trial.shield,
+      baseEvo: Math.min(MAX_EVOLUTION_LEVEL, trial.evo + Math.floor(cycle / 2)),
+      promoteCount: idx + 1 + cycle * 2,
+      sizeScale: Math.min(1.75, trial.countMult + cycle * 0.12),
+      hpBonusPct: Math.min(100, trial.hpBonus + cycle * 12),
+      dmgBonusPct: Math.min(85, trial.dmgBonus + cycle * 9),
+      startShield: Math.min(220, trial.shield + cycle * 22),
       unlockAbilities: true,
     });
 
     return {
       waveNumber,
-      totalWaves: ELITE_GAUNTLET_TRIALS.length,
-      title: `TRIAL ${waveNumber}/${ELITE_GAUNTLET_TRIALS.length}: ${trial.title}`,
-      subtitle: trial.subtitle,
+      totalWaves: null,
+      title: `TRIAL ${waveNumber}: ${trial.title}`,
+      subtitle: cycle > 0 ? `${trial.subtitle} · Gauntlet Cycle ${cycle + 1}` : trial.subtitle,
       isElite: true,
       isBossWave: false,
       aiArmy,
