@@ -685,6 +685,7 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
             {
               unlockedRareCards: isStory ? unlockedRareCardsRef.current : undefined,
               eligibleOwnedUnitIds: eligibleOwnedUnitIdsRef.current,
+              masteryLevels: masteryLevelsRef.current,
               recentRewardTypes: recentRewardTypesRef.current,
               allowReserveRecruit: false,
               maxActiveSquads: 6,
