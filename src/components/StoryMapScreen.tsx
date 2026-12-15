@@ -121,7 +121,7 @@ export const StoryMapScreen: React.FC<StoryMapScreenProps> = ({
   const equippedCosmetic = COSMETIC_MAP[progress.story.equippedCosmeticId] ?? CAMPAIGN_COSMETICS[0];
 
   return (
-    <div className="h-dvh w-full bg-slate-950 flex flex-col overflow-hidden">
+    <div className="arkana-ui-screen arkana-story-screen h-dvh w-full flex flex-col overflow-hidden">
       {/* Compact Top Campaign Header */}
       <header className="shrink-0 z-30 bg-slate-900/95 backdrop-blur-md text-white border-b-2 border-slate-700 px-2.5 sm:px-4 py-2">
         <div className="max-w-6xl mx-auto flex items-center justify-between gap-2">
