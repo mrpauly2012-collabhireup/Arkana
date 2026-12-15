@@ -921,6 +921,8 @@ export function applyRewardToArmy(
           characterId: def.id,
           unitLevels: Array.from({ length: add }, () => 1),
           cardLevel: next.rosterCardLevels?.[targetCharId] ?? 1,
+          masteryIds: [...(next.rosterMasteryIds?.[targetCharId] ?? [])],
+          statUpgrades: next.rosterStatUpgrades?.[targetCharId] ?? { health: 0, attack: 0, defence: 0 },
           abilityUnlocked: false,
           abilityRank: 1,
           bonusHpPct: 0,
