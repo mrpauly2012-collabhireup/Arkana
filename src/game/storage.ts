@@ -206,7 +206,7 @@ export function loadProgress(): PlayerProgress {
       return Number.isFinite(n) && val !== null && val !== '' ? Math.max(min, Math.round(n)) : fallback;
     };
     const validShopCosmeticIds: ShopCosmeticId[] = [
-      'frame_royal', 'frame_verdant', 'frame_astral', 'banner_kingdoms', 'banner_astral', 'victory_crown', 'victory_astral', 'deploy_sunburst', 'deploy_void', 'deploy_glacial', 'attack_solar', 'attack_arcane', 'attack_frost', 'attack_ember', 'theme_forest', 'theme_volcanic', 'theme_astral', 'theme_frost', 'castle_gilded', 'castle_astral', 'castle_verdant', 'portrait_crown', 'portrait_astral', 'portrait_frost', 'decorative_lanterns', 'decorative_runes',
+      'frame_royal', 'frame_verdant', 'frame_astral', 'banner_kingdoms', 'banner_astral', 'victory_crown', 'victory_astral', 'deploy_sunburst', 'deploy_void', 'deploy_glacial', 'attack_solar', 'attack_arcane', 'attack_frost', 'attack_ember', 'theme_forest', 'theme_volcanic', 'theme_astral', 'theme_frost', 'castle_gilded', 'castle_astral', 'castle_verdant', 'portrait_crown', 'portrait_astral', 'portrait_frost', 'portrait_dragon', 'portrait_colossus', 'portrait_grudgecleaver', 'portrait_forkflame', 'portrait_bubblebrine', 'decorative_lanterns', 'decorative_runes',
     ];
     const unlockedShopCosmetics = Array.from(new Set(
       (Array.isArray(parsed.shopCosmetics?.unlocked) ? parsed.shopCosmetics.unlocked : [])
