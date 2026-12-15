@@ -677,7 +677,7 @@ export const DraftScreen: React.FC<DraftScreenProps> = ({
           : 'READY FOR ROUND 1!';
 
   return (
-    <div className="relative h-dvh w-full overflow-hidden bg-sky-400 select-none">
+    <div className="arkana-battle-screen relative h-dvh w-full overflow-hidden bg-sky-400 select-none">
       {/* LIVE FLOATING ISLAND BATTLEFIELD CANVAS */}
       <canvas ref={canvasRef} className="block h-full w-full" />
 
