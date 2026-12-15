@@ -837,8 +837,20 @@ export function awardUnitBattleExp(
       1,
       contrib.kills
     );
+    const masteryXpGain = Math.round(
+      (15 + Math.min(24, contrib.kills * 4) + (contrib.survivorCount > 0 ? 15 : 0) +
+        (won ? 10 : 0) + Math.min(12, contrib.deployedCount * 3)) * modeBonusMult
+    );
+    const masteryXp = (existing.masteryXp ?? 0) + masteryXpGain;
+    const masteryLevel = getMasteryLevelFromXp(masteryXp);
+    const updatedWithMastery: UnitProgressionState = {
+      ...updated,
+      masteryXp,
+      masteryLevel,
+      masteryCosmeticLevels: getMasteryCosmeticLevels(masteryLevel),
+    };
 
-    nextProgression[contrib.characterId] = updated;
+    nextProgression[contrib.characterId] = updatedWithMastery;
     if ((nextDiscoveredEvos[contrib.characterId] ?? 1) < updated.level) {
       nextDiscoveredEvos[contrib.characterId] = updated.level;
     }
@@ -907,6 +919,55 @@ export function allocateUnitExp(
   };
   saveProgress(next);
   return { next, summary };
+}
+
+/** Adds purchased Mastery XP tokens to the shared bank for later character assignment. */
+export function addUnallocatedMasteryXp(prev: PlayerProgress, amount: number): PlayerProgress {
+  const safeAdd = Math.max(0, Math.round(amount));
+  if (safeAdd <= 0) return prev;
+  const next: PlayerProgress = {
+    ...prev,
+    unallocatedMasteryXp: (prev.unallocatedMasteryXp ?? 0) + safeAdd,
+  };
+  saveProgress(next);
+  return next;
+}
+
+/** Assigns banked token XP to one chosen character's separate Mastery progression. */
+export function allocateUnitMasteryXp(
+  prev: PlayerProgress,
+  characterId: string,
+  amount: number
+): { next: PlayerProgress; xpSpent: number; masteryLevel: number } {
+  if (!CHARACTER_MAP[characterId]) return { next: prev, xpSpent: 0, masteryLevel: 1 };
+  const existing = getUnitProgression(prev, characterId);
+  const currentXp = existing.masteryXp ?? 0;
+  const currentLevel = getMasteryLevelFromXp(currentXp);
+  if (currentLevel >= 5) return { next: prev, xpSpent: 0, masteryLevel: currentLevel };
+  const banked = prev.unallocatedMasteryXp ?? 0;
+  const xpSpent = Math.min(banked, Math.max(0, Math.round(amount)));
+  if (xpSpent <= 0) return { next: prev, xpSpent: 0, masteryLevel: currentLevel };
+
+  const masteryXp = currentXp + xpSpent;
+  const masteryLevel = getMasteryLevelFromXp(masteryXp);
+  const updated: UnitProgressionState = {
+    ...existing,
+    masteryXp,
+    masteryLevel,
+    masteryCosmeticLevels: getMasteryCosmeticLevels(masteryLevel),
+    upgradeHistory: [
+      ...existing.upgradeHistory,
+      { timestamp: new Date().toISOString(), note: `Allocated ${xpSpent} Mastery XP` },
+    ].slice(-20),
+  };
+  const next: PlayerProgress = {
+    ...prev,
+    unallocatedMasteryXp: Math.max(0, banked - xpSpent),
+    discoveredUnits: Array.from(new Set([...prev.discoveredUnits, characterId])),
+    unitProgression: { ...(prev.unitProgression ?? {}), [characterId]: updated },
+  };
+  saveProgress(next);
+  return { next, xpSpent, masteryLevel };
 }
 
 /**
