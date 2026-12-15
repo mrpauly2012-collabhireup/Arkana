@@ -249,6 +249,9 @@ export interface ArmyState {
   rosterIds?: string[];
   /** Permanent card levels for roster characters, including units recruited mid-battle. */
   rosterCardLevels?: Record<string, number>;
+  /** Saved permanent mastery selections and Essence upgrades for roster recruits. */
+  rosterMasteryIds?: Record<string, string[]>;
+  rosterStatUpgrades?: Record<string, UnitStatUpgrades>;
   squads: SquadState[];
   activeSynergyIds: string[];
   globalHpBonusPct: number;
