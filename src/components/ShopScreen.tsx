@@ -25,6 +25,8 @@ const ITEMS: ShopItem[] = [
   { id: 'frame_astral', slot: 'profile_frame', name: 'Astral Frame', description: 'An exclusive amethyst profile frame from the Astral Rift.', currency: 'gems', price: 70, accent: 'from-violet-300 to-fuchsia-800' },
   { id: 'banner_kingdoms', slot: 'player_banner', name: 'Kingdoms Banner', description: 'A royal blue and gold Commander banner.', currency: 'gold', price: 550, accent: 'from-blue-400 to-amber-500' },
   { id: 'banner_astral', slot: 'player_banner', name: 'Astral Banner', description: 'An exclusive cosmic Commander banner.', currency: 'gems', price: 100, accent: 'from-indigo-400 to-fuchsia-700' },
+  { id: 'victory_crown', slot: 'victory_animation', name: 'Crownflare Victory', description: 'A radiant gold-and-amber animated victory announcement.', currency: 'gold', price: 700, accent: 'from-yellow-300 to-orange-600' },
+  { id: 'victory_astral', slot: 'victory_animation', name: 'Astral Victory', description: 'A cosmic violet animated victory announcement.', currency: 'gems', price: 125, accent: 'from-violet-300 to-indigo-800' },
 ];
 
 interface ShopScreenProps {
@@ -134,7 +136,7 @@ export const ShopScreen: React.FC<ShopScreenProps> = ({ progress, onUpdateProgre
               <div className={`h-3 bg-gradient-to-r ${item.accent}`}/>
               <div className="p-4">
                 <div className={`mb-3 h-24 rounded-xl bg-gradient-to-br ${item.accent} flex items-center justify-center text-4xl font-black text-white drop-shadow-lg`}>✦</div>
-                <div className="mb-1 text-[9px] font-black uppercase tracking-widest text-violet-200">{item.slot === 'profile_frame' ? 'Profile Frame' : item.slot === 'player_banner' ? 'Player Banner' : isToken ? 'Progression Token' : 'Army Aura'}</div>
+                <div className="mb-1 text-[9px] font-black uppercase tracking-widest text-violet-200">{item.slot === 'profile_frame' ? 'Profile Frame' : item.slot === 'player_banner' ? 'Player Banner' : item.slot === 'victory_animation' ? 'Victory Animation' : isToken ? 'Progression Token' : 'Army Aura'}</div>
                 <div className="flex items-start justify-between gap-2"><h3 className="font-black text-lg">{item.name}</h3>{isOwned && <span className="text-emerald-300 text-xs font-black">OWNED</span>}</div>
                 <p className="min-h-10 text-sm text-slate-300">{item.description}</p>
                 <div className="mt-3 flex items-center justify-between gap-2">
