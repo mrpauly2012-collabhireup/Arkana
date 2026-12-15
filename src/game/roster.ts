@@ -510,7 +510,8 @@ export function getMilestoneMasteryForLevel(
 export function getUnitStatsForEvo(
   def: CharacterDef,
   evoLevel: number,
-  selectedMasteries?: string[]
+  selectedMasteries?: string[],
+  statUpgrades?: { health: number; attack: number; defence: number }
 ) {
   const clamped = Math.max(1, Math.min(MAX_EVOLUTION_LEVEL, Math.round(evoLevel)));
   const tier = def.evolutions[clamped - 1];
@@ -536,12 +537,12 @@ export function getUnitStatsForEvo(
 
   const cdrMult = Math.max(0.55, 1 - masteryCdrPct / 100);
   return {
-    hp: Math.round(def.baseHp * tuning.hpScale * tier.hpMult * (1 + masteryHpPct / 100)),
+    hp: Math.round(def.baseHp * tuning.hpScale * tier.hpMult * (1 + masteryHpPct / 100) * (1 + Math.max(0, statUpgrades?.health ?? 0) * 0.02)),
     damage: Math.max(
       6,
-      Math.round(def.baseDamage * tuning.dmgScale * tier.dmgMult * (1 + masteryDmgPct / 100))
+      Math.round(def.baseDamage * tuning.dmgScale * tier.dmgMult * (1 + masteryDmgPct / 100) * (1 + Math.max(0, statUpgrades?.attack ?? 0) * 0.02))
     ),
-    armor: def.baseArmor + tuning.armorBonus + evoArmorBonus + masteryArmor,
+    armor: def.baseArmor + tuning.armorBonus + evoArmorBonus + masteryArmor + Math.max(0, statUpgrades?.defence ?? 0),
     attackSpeed: Number((def.attackSpeed * (1 + masteryAtkSpdPct / 100)).toFixed(2)),
     moveSpeed: Math.round(def.moveSpeed * (1 + masteryMoveSpdPct / 100)),
     abilityCooldown: Number((def.abilityCooldown * tuning.cooldownScale * cdrMult).toFixed(2)),
