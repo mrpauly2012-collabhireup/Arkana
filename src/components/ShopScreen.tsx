@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { ArrowLeft, BookOpen, Check, Coins, Gem, ShoppingBag, Sparkles } from 'lucide-react';
+import { ArrowLeft, BookOpen, Check, Coins, Gem, Sparkles } from 'lucide-react';
 import { PlayerProgress, CosmeticId, ShopCosmeticCategory, ShopCosmeticId } from '../game/types';
 import { sound } from '../game/sound';
 
@@ -20,10 +20,10 @@ const ITEMS: ShopItem[] = [
   { id: 'glacial_frost', name: 'Glacial Aurora Aura', description: 'Crystalline frost halos and cyan snow-glint around your army.', currency: 'gems', price: 90, accent: 'from-cyan-200 to-blue-700' },
   { id: 'void_astral', name: 'Astral Void Aura', description: 'Orbiting amethyst starlight halos around your army.', currency: 'gems', price: 140, accent: 'from-violet-300 to-fuchsia-700' },
   { id: 'mastery_xp_token', name: 'Mastery XP Token', description: 'Adds 100 Mastery XP to your token bank. Assign it to any character in Collection.', currency: 'gems', price: 60, accent: 'from-fuchsia-300 to-violet-700' },
-  { id: 'frame_royal', slot: 'profile_frame', name: 'Royal Crest Frame', description: 'A gilded profile frame for your Commander badge.', currency: 'gold', price: 420, accent: 'from-amber-300 to-yellow-700' },
-  { id: 'frame_verdant', slot: 'profile_frame', name: 'Verdant Frame', description: 'An emerald profile frame inspired by the Whispering Wilds.', currency: 'gold', price: 480, accent: 'from-emerald-300 to-green-800' },
+  { id: 'frame_royal', slot: 'profile_frame', name: 'Royal Crest Frame', description: 'A gilded profile frame for your Commander badge.', currency: 'gems', price: 420, accent: 'from-amber-300 to-yellow-700' },
+  { id: 'frame_verdant', slot: 'profile_frame', name: 'Verdant Frame', description: 'An emerald profile frame inspired by the Whispering Wilds.', currency: 'gems', price: 480, accent: 'from-emerald-300 to-green-800' },
   { id: 'frame_astral', slot: 'profile_frame', name: 'Astral Frame', description: 'An exclusive amethyst profile frame from the Astral Rift.', currency: 'gems', price: 70, accent: 'from-violet-300 to-fuchsia-800' },
-  { id: 'banner_kingdoms', slot: 'player_banner', name: 'Kingdoms Banner', description: 'A royal blue and gold Commander banner.', currency: 'gold', price: 550, accent: 'from-blue-400 to-amber-500' },
+  { id: 'banner_kingdoms', slot: 'player_banner', name: 'Kingdoms Banner', description: 'A royal blue and gold Commander banner.', currency: 'gems', price: 550, accent: 'from-blue-400 to-amber-500' },
   { id: 'banner_astral', slot: 'player_banner', name: 'Astral Banner', description: 'An exclusive cosmic Commander banner.', currency: 'gems', price: 100, accent: 'from-indigo-400 to-fuchsia-700' },
   { id: 'victory_crown', slot: 'victory_animation', name: 'Crownflare Victory', description: 'A radiant gold-and-amber animated victory announcement.', currency: 'gold', price: 700, accent: 'from-yellow-300 to-orange-600' },
   { id: 'victory_astral', slot: 'victory_animation', name: 'Astral Victory', description: 'A cosmic violet animated victory announcement.', currency: 'gems', price: 125, accent: 'from-violet-300 to-indigo-800' },
@@ -34,17 +34,17 @@ const ITEMS: ShopItem[] = [
   { id: 'attack_arcane', slot: 'attack_effect', name: 'Arcane Impact', description: 'Violet arcane bursts on your army’s attacks and hits.', currency: 'gems', price: 100, accent: 'from-fuchsia-300 to-violet-800' },
   { id: 'attack_frost', slot: 'attack_effect', name: 'Frost Impact', description: 'Cyan frost bursts on your army’s attacks and hits.', currency: 'gems', price: 120, accent: 'from-cyan-200 to-sky-800' },
   { id: 'attack_ember', slot: 'attack_effect', name: 'Ember Impact', description: 'Fiery orange sparks on your army’s attacks and hits.', currency: 'gold', price: 650, accent: 'from-orange-300 to-red-700' },
-  { id: 'theme_forest', slot: 'battlefield_theme', name: 'Whispering Wilds', description: 'An emerald forest sky and drifting woodland particles across the battlefield.', currency: 'gold', price: 750, accent: 'from-emerald-300 to-green-900' },
-  { id: 'theme_volcanic', slot: 'battlefield_theme', name: 'Obsidian Crucible', description: 'A volcanic battlefield sky with glowing ember ambience.', currency: 'gold', price: 850, accent: 'from-orange-400 to-red-900' },
+  { id: 'theme_forest', slot: 'battlefield_theme', name: 'Whispering Wilds', description: 'An emerald forest sky and drifting woodland particles across the battlefield.', currency: 'gems', price: 750, accent: 'from-emerald-300 to-green-900' },
+  { id: 'theme_volcanic', slot: 'battlefield_theme', name: 'Obsidian Crucible', description: 'A volcanic battlefield sky with glowing ember ambience.', currency: 'gems', price: 850, accent: 'from-orange-400 to-red-900' },
   { id: 'theme_astral', slot: 'battlefield_theme', name: 'Astral Rift', description: 'A cosmic violet sky and drifting astral particles.', currency: 'gems', price: 145, accent: 'from-violet-300 to-indigo-950' },
   { id: 'theme_frost', slot: 'battlefield_theme', name: 'Frostspire Sanctum', description: 'A frozen battlefield sky with falling snow particles.', currency: 'gems', price: 135, accent: 'from-cyan-200 to-blue-900' },
   { id: 'castle_gilded', slot: 'castle_appearance', name: 'Gilded Citadel', description: 'A golden royal castle appearance for Horde Siege.', currency: 'gems', price: 110, accent: 'from-amber-200 to-yellow-800' },
   { id: 'castle_astral', slot: 'castle_appearance', name: 'Astral Fortress', description: 'A violet cosmic castle appearance for Horde Siege.', currency: 'gems', price: 135, accent: 'from-violet-300 to-indigo-950' },
   { id: 'castle_verdant', slot: 'castle_appearance', name: 'Verdant Keep', description: 'An emerald forest castle appearance for Horde Siege.', currency: 'gems', price: 120, accent: 'from-emerald-300 to-green-900' },
-  { id: 'portrait_crown', slot: 'commander_portrait', name: 'Royal Commander Portrait', description: 'A crowned royal portrait icon for your Commander profile.', currency: 'gold', price: 350, accent: 'from-amber-300 to-yellow-800' },
+  { id: 'portrait_crown', slot: 'commander_portrait', name: 'Royal Commander Portrait', description: 'A crowned royal portrait icon for your Commander profile.', currency: 'gems', price: 350, accent: 'from-amber-300 to-yellow-800' },
   { id: 'portrait_astral', slot: 'commander_portrait', name: 'Astral Commander Portrait', description: 'A cosmic star portrait icon for your Commander profile.', currency: 'gems', price: 65, accent: 'from-violet-300 to-indigo-900' },
   { id: 'portrait_frost', slot: 'commander_portrait', name: 'Frost Commander Portrait', description: 'A crystalline frost portrait icon for your Commander profile.', currency: 'gems', price: 65, accent: 'from-cyan-200 to-blue-800' },
-  { id: 'decorative_lanterns', slot: 'decorative_feature', name: 'Sky Lanterns', description: 'Decorative floating lanterns along the battlefield edges.', currency: 'gold', price: 500, accent: 'from-amber-200 to-orange-700' },
+  { id: 'decorative_lanterns', slot: 'decorative_feature', name: 'Sky Lanterns', description: 'Decorative floating lanterns along the battlefield edges.', currency: 'gems', price: 500, accent: 'from-amber-200 to-orange-700' },
   { id: 'decorative_runes', slot: 'decorative_feature', name: 'Ancient Runes', description: 'Glowing rune circles and arcane markings along the battlefield edges.', currency: 'gems', price: 90, accent: 'from-fuchsia-300 to-violet-900' },
 ];
 
@@ -135,7 +135,7 @@ export const ShopScreen: React.FC<ShopScreenProps> = ({ progress, onUpdateProgre
             <div><h2 className="text-xl font-black">{featured.name}</h2><p className="text-sm text-slate-200">{featured.description}</p></div>
             <span className="rounded-xl bg-slate-950/70 px-3 py-2 font-black">{featured.price} {featured.currency === 'gold' ? 'Gold' : 'Gems'}</span>
           </div>
-          <p className="mt-2 text-xs text-amber-100/80">Featured item changes daily. Standard shop prices remain available in their currency category.</p>
+          <p className="mt-2 text-xs text-amber-100/80">Featured item changes daily. Gold is reserved for standard army cosmetics and visual combat effects; Gems unlock rare and exclusive cosmetics.</p>
         </section>
 
         <nav className="mb-4 flex gap-2">
@@ -167,7 +167,7 @@ export const ShopScreen: React.FC<ShopScreenProps> = ({ progress, onUpdateProgre
           })}
         </div>
         {notice && <p role="status" className="mt-4 rounded-xl border border-amber-300 bg-amber-100 p-3 text-center font-bold text-amber-950">{notice}</p>}
-        <p className="mt-5 text-center text-xs text-slate-400">All cosmetics are visual only. Gold and Gems are separate currencies and cannot be exchanged. Essence and gameplay resources are not sold here. Mastery XP Tokens are the only Gem-purchased progression item.</p>
+        <p className="mt-5 text-center text-xs text-slate-400">All shop items are visual only and never change damage, attack speed, movement speed or battle performance. Gold and Gems are separate currencies and cannot be exchanged. Essence and equipment are not sold here.</p>
       </div>
     </div>
   );
