@@ -2360,13 +2360,20 @@ export class CombatEngine {
       }
     }
 
-    // Horde attackers push toward the keep, but nearby defenders can intercept them.
+    // Horde attackers push toward the keep. Nearby army defenders intercept first;
+    // once the immediate threat is clear, attackers can destroy defensive towers before the keep.
     if (u.team === 'ai') {
       const nearbyDefenders = enemies
-        .filter((enemy) => (!enemy.siegeStructure || enemy.siegeStructure === 'tower') && distTo(enemy) <= 122)
+        .filter((enemy) => !enemy.siegeStructure && distTo(enemy) <= 122)
         .sort((a, b) => distTo(a) - distTo(b));
       if (nearbyDefenders.length > 0) return nearbyDefenders[0];
-      const castle = living.find((ally) => ally.siegeStructure === 'castle' && !ally.dead);
+
+      const nearbyTowers = enemies
+        .filter((enemy) => enemy.siegeStructure === 'tower' && distTo(enemy) <= 240)
+        .sort((a, b) => distTo(a) - distTo(b));
+      if (nearbyTowers.length > 0) return nearbyTowers[0];
+
+      const castle = enemies.find((enemy) => enemy.siegeStructure === 'castle' && !enemy.dead);
       if (castle) return castle;
     }
 
