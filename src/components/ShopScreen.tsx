@@ -135,7 +135,7 @@ export const ShopScreen: React.FC<ShopScreenProps> = ({ progress, onUpdateProgre
   };
 
   return (
-    <div className="h-full w-full overflow-y-auto bg-gradient-to-b from-[#0f1d45] via-[#21154d] to-[#090d24] text-white p-3 sm:p-6">
+    <div className="arkana-ui-screen arkana-shop-screen h-full w-full overflow-y-auto text-white p-3 sm:p-6">
       <div className="mx-auto max-w-5xl">
         <header className="flex items-center justify-between gap-3 mb-5">
           <button onClick={onBack} className="rounded-xl border-2 border-slate-950 bg-indigo-700 px-3 py-2 font-bold flex items-center gap-2"><ArrowLeft size={18}/> Back</button>
