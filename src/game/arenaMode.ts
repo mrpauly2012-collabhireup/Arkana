@@ -611,7 +611,13 @@ export function generateArenaWave(
     const idx = (waveNumber - 1) % ELITE_GAUNTLET_TRIALS.length;
     const cycle = Math.floor((waveNumber - 1) / ELITE_GAUNTLET_TRIALS.length);
     const trial = ELITE_GAUNTLET_TRIALS[idx];
-    const aiArmy = buildArenaEnemyArmy(trial.title, trial.roster, {
+    const nextTrial = ELITE_GAUNTLET_TRIALS[(idx + 1) % ELITE_GAUNTLET_TRIALS.length];
+    const tacticalMixCount = Math.min(2, cycle);
+    const mixedRoster = [
+      ...trial.roster,
+      ...nextTrial.roster.filter((id) => !trial.roster.includes(id)).slice(0, tacticalMixCount),
+    ];
+    const aiArmy = buildArenaEnemyArmy(trial.title, mixedRoster, {
       baseEvo: Math.min(MAX_EVOLUTION_LEVEL, trial.evo + Math.floor(cycle / 2)),
       promoteCount: idx + 1 + cycle * 2,
       sizeScale: Math.min(1.75, trial.countMult + cycle * 0.12),
@@ -633,8 +639,10 @@ export function generateArenaWave(
       rewardGems: Math.round((12 + waveNumber * 3) * rewardMult),
       rewardXp: Math.round((125 + waveNumber * 30) * rewardMult),
       scoreValue: Math.round((500 + waveNumber * 140) * rewardMult),
-      previewRosterIds: trial.roster,
-      tacticalHint: trial.hint,
+      previewRosterIds: mixedRoster,
+      tacticalHint: cycle > 0
+        ? `${trial.hint} This cycle also combines ${tacticalMixCount} extra unit type${tacticalMixCount === 1 ? '' : 's'} from the next elite formation.`
+        : trial.hint,
     };
   }
 
