@@ -3610,7 +3610,7 @@ export class CombatEngine {
   ) {
     if (target.dead || target.vanished) return;
     const armorFactor = 100 / (100 + Math.max(0, target.armor ?? 0));
-    const dmg = Math.max(1, Math.round(rawDmg * armorFactor * (1 - target.damageReduction)));
+    let dmg = Math.max(1, Math.round(rawDmg * armorFactor * (1 - target.damageReduction)));
 
     // Anti-one-shot boss burst protection: cap any single hit against a Boss to 6% (4.5% Enraged) of max HP
     if (target.isBossUnit) {
