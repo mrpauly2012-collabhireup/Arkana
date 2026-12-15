@@ -128,7 +128,7 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
   };
 
   return (
-    <div className="h-dvh w-full bg-arkana-stars flex flex-col overflow-hidden text-white select-none">
+    <div className="arkana-ui-screen h-dvh w-full bg-arkana-stars flex flex-col overflow-hidden text-white select-none">
       {/* Approved Reference Crowned Header */}
       <header className="shrink-0 z-20 bg-[#251754]/90 backdrop-blur-md border-b-[3px] border-[#181026] shadow-[0_6px_18px_rgba(12,8,28,0.45)] px-3 sm:px-6 py-2.5">
         <div className="max-w-6xl mx-auto flex items-center justify-between gap-2 sm:gap-4">
