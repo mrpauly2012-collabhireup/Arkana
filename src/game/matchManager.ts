@@ -655,7 +655,7 @@ function buildValidRewardCandidates(
         masteryDesc: milestone?.description,
       };
       const description = milestone
-        ? `Lv.${fromEvo} → Lv.${nextPreview} · Unlocks ${milestone.name}: ${milestone.description}`
+        ? `Lv.${fromEvo} → Lv.${nextPreview} · Unlocks Combat Specialisation ${milestone.name}: ${milestone.description}`
         : `Evolve ${def.name} from Lv.${fromEvo} to Lv.${nextPreview} (${nextTierTitle}).`;
 
       candidates.push({
