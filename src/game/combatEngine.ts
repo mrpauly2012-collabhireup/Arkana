@@ -2274,6 +2274,16 @@ export class CombatEngine {
     const isInRangeOf = (cand: CombatUnit) =>
       distTo(cand) <= u.attackRange + cand.radius + u.radius * 0.7;
 
+    // Horde attackers push toward the keep, but nearby defenders can intercept them.
+    if (u.team === 'ai') {
+      const nearbyDefenders = enemies
+        .filter((enemy) => !enemy.siegeStructure && distTo(enemy) <= 122)
+        .sort((a, b) => distTo(a) - distTo(b));
+      if (nearbyDefenders.length > 0) return nearbyDefenders[0];
+      const castle = living.find((ally) => ally.siegeStructure === 'castle' && !ally.dead);
+      if (castle) return castle;
+    }
+
     // Healers check for wounded allies first — prioritizing allies ALREADY within heal range
     if (def?.targetPriority === 'lowest_hp_ally') {
       const woundedAllies = living.filter(
