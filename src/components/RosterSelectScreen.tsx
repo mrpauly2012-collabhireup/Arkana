@@ -302,7 +302,7 @@ export const RosterSelectScreen: React.FC<RosterSelectScreenProps> = ({
           <div className="text-xs font-bold text-[#e2d9ff] hidden sm:block">
             {ready
               ? arenaContext
-                ? arenaContext?.singleUnit ? 'Champion locked! Enter the Hill!' : '4 Arena squads locked! Deploy directly into Wave 1!''
+                ? arenaContext?.singleUnit ? 'Champion locked! Enter the Hill!' : '4 Arena squads locked! Deploy directly into Wave 1!'
                 : '4-unit team roster ready! Next, select your Round 1 starting formation.'
               : `Select ${requiredSelection - selectedIds.length} more ${requiredSelection - selectedIds.length === 1 ? 'unit' : 'units'} to continue.`}
           </div>
