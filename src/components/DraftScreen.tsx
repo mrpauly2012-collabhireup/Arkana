@@ -69,6 +69,7 @@ interface DraftScreenProps {
   unlockedAbilities?: string[];
   unlockedRareCards?: RareCampaignCardId[];
   eligibleOwnedUnitIds?: string[];
+  masteryLevels?: Record<string, number>;
   onCompletePreBattle: (finalPlayerArmy: ArmyState, finalAiArmy: ArmyState) => void;
   onCancelToHome: () => void;
 }
@@ -102,6 +103,7 @@ export const DraftScreen: React.FC<DraftScreenProps> = ({
   unlockedAbilities = [],
   unlockedRareCards = [],
   eligibleOwnedUnitIds = [],
+  masteryLevels = {},
   onCompletePreBattle,
   onCancelToHome,
 }) => {
@@ -554,6 +556,7 @@ export const DraftScreen: React.FC<DraftScreenProps> = ({
     const firstOffer = generateRewardOffer(workingPlayerArmy, 1, 0, used, {
       unlockedRareCards: storyBattle ? unlockedRareCards : undefined,
       eligibleOwnedUnitIds,
+      masteryLevels,
       recentRewardTypes: recentRewardTypesRef.current,
       allowReserveRecruit: false,
       maxActiveSquads: 6,
