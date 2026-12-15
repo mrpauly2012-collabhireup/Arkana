@@ -21,6 +21,8 @@ import {
   getActiveMasteriesForUnit,
   getExpRequiredForNextLevel,
   getMilestoneMasteryForLevel,
+  getMasteryLevelFromXp,
+  getMasteryCosmeticLevels,
   getUnitMasteriesForCharacter,
 } from './roster';
 
@@ -69,6 +71,7 @@ export const DEFAULT_PROGRESS: PlayerProgress = {
   discoveredEvolutions: {},
   unitProgression: {},
   unallocatedUnitExp: 0,
+  unallocatedMasteryXp: 0,
   story: {
     storyDifficulty: 'normal',
     completedBattleIds: [],
@@ -177,6 +180,9 @@ export function loadProgress(): PlayerProgress {
             attack: Math.max(0, Math.round(Number(existing.statUpgrades?.attack) || 0)),
             defence: Math.max(0, Math.round(Number(existing.statUpgrades?.defence) || 0)),
           },
+          masteryXp: Math.max(0, Math.round(Number(existing.masteryXp) || 0)),
+          masteryLevel: getMasteryLevelFromXp(Math.max(0, Math.round(Number(existing.masteryXp) || 0))),
+          masteryCosmeticLevels: getMasteryCosmeticLevels(getMasteryLevelFromXp(Math.max(0, Math.round(Number(existing.masteryXp) || 0)))),
           upgradeHistory: Array.isArray(existing.upgradeHistory)
             ? existing.upgradeHistory.slice(-20)
             : [],
@@ -208,6 +214,7 @@ export function loadProgress(): PlayerProgress {
       discoveredEvolutions: mergedEvos,
       unitProgression: mergedUnitProgression,
       unallocatedUnitExp: Math.max(0, Math.round(Number(parsed.unallocatedUnitExp) || 0)),
+      unallocatedMasteryXp: Math.max(0, Math.round(Number(parsed.unallocatedMasteryXp) || 0)),
       story: {
         ...DEFAULT_PROGRESS.story,
         ...(parsed.story ?? {}),
@@ -679,6 +686,9 @@ export function getUnitProgression(
     kills: 0,
     selectedMasteries: [],
     statUpgrades: { health: 0, attack: 0, defence: 0 },
+    masteryXp: 0,
+    masteryLevel: 1,
+    masteryCosmeticLevels: [],
     upgradeHistory: [],
   };
 }
@@ -770,6 +780,9 @@ function applyExpToUnitRecord(
     kills: record.kills + extraKills,
     selectedMasteries,
     statUpgrades: record.statUpgrades ?? { health: 0, attack: 0, defence: 0 },
+    masteryXp: record.masteryXp ?? 0,
+    masteryLevel: record.masteryLevel ?? 1,
+    masteryCosmeticLevels: record.masteryCosmeticLevels ?? [],
     upgradeHistory: nextHistory.slice(-20),
   };
 
