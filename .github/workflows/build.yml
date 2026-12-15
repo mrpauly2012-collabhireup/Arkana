@@ -2,7 +2,7 @@ name: Build and typecheck
 
 on:
   push:
-    branches: [main, feature/tight-squad-formations-small-unit-spawns]
+    branches: [main, feature/tight-squad-formations-small-unit-spawns, feature/arkana-shop-story-siege-implementation]
   pull_request:
     branches: [main]
 
