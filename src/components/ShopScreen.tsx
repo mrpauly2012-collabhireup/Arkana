@@ -1,10 +1,11 @@
 import React, { useMemo, useState } from 'react';
 import { ArrowLeft, BookOpen, Check, Coins, Gem, ShoppingBag, Sparkles } from 'lucide-react';
-import { PlayerProgress, CosmeticId } from '../game/types';
+import { PlayerProgress, CosmeticId, ShopCosmeticCategory, ShopCosmeticId } from '../game/types';
 import { sound } from '../game/sound';
 
 type ShopItem = {
-  id: CosmeticId | 'mastery_xp_token';
+  id: CosmeticId | ShopCosmeticId | 'mastery_xp_token';
+  slot?: ShopCosmeticCategory;
   name: string;
   description: string;
   currency: 'gold' | 'gems';
@@ -19,6 +20,11 @@ const ITEMS: ShopItem[] = [
   { id: 'glacial_frost', name: 'Glacial Aurora Aura', description: 'Crystalline frost halos and cyan snow-glint around your army.', currency: 'gems', price: 90, accent: 'from-cyan-200 to-blue-700' },
   { id: 'void_astral', name: 'Astral Void Aura', description: 'Orbiting amethyst starlight halos around your army.', currency: 'gems', price: 140, accent: 'from-violet-300 to-fuchsia-700' },
   { id: 'mastery_xp_token', name: 'Mastery XP Token', description: 'Adds 100 Mastery XP to your token bank. Assign it to any character in Collection.', currency: 'gems', price: 60, accent: 'from-fuchsia-300 to-violet-700' },
+  { id: 'frame_royal', slot: 'profile_frame', name: 'Royal Crest Frame', description: 'A gilded profile frame for your Commander badge.', currency: 'gold', price: 420, accent: 'from-amber-300 to-yellow-700' },
+  { id: 'frame_verdant', slot: 'profile_frame', name: 'Verdant Frame', description: 'An emerald profile frame inspired by the Whispering Wilds.', currency: 'gold', price: 480, accent: 'from-emerald-300 to-green-800' },
+  { id: 'frame_astral', slot: 'profile_frame', name: 'Astral Frame', description: 'An exclusive amethyst profile frame from the Astral Rift.', currency: 'gems', price: 70, accent: 'from-violet-300 to-fuchsia-800' },
+  { id: 'banner_kingdoms', slot: 'player_banner', name: 'Kingdoms Banner', description: 'A royal blue and gold Commander banner.', currency: 'gold', price: 550, accent: 'from-blue-400 to-amber-500' },
+  { id: 'banner_astral', slot: 'player_banner', name: 'Astral Banner', description: 'An exclusive cosmic Commander banner.', currency: 'gems', price: 100, accent: 'from-indigo-400 to-fuchsia-700' },
 ];
 
 interface ShopScreenProps {
@@ -40,7 +46,11 @@ export const ShopScreen: React.FC<ShopScreenProps> = ({ progress, onUpdateProgre
   const visibleItems = ITEMS.filter((item) => category === 'all' || item.currency === category);
 
   const purchase = (item: ShopItem) => {
-    if (item.id !== 'mastery_xp_token' && owned.includes(item.id)) {
+    const isToken = item.id === 'mastery_xp_token';
+    const isOwned = item.slot
+      ? (progress.shopCosmetics?.unlocked ?? []).includes(item.id as ShopCosmeticId)
+      : !isToken && owned.includes(item.id as CosmeticId);
+    if (!isToken && isOwned) {
       setNotice('You already own this cosmetic.');
       return;
     }
@@ -54,16 +64,34 @@ export const ShopScreen: React.FC<ShopScreenProps> = ({ progress, onUpdateProgre
       ...progress,
       gold: item.currency === 'gold' ? progress.gold - item.price : progress.gold,
       gems: item.currency === 'gems' ? progress.gems - item.price : progress.gems,
-      unallocatedMasteryXp: item.id === 'mastery_xp_token' ? (progress.unallocatedMasteryXp ?? 0) + 100 : (progress.unallocatedMasteryXp ?? 0),
-      story: item.id === 'mastery_xp_token' ? progress.story : { ...progress.story, unlockedCosmetics: [...owned, item.id] },
+      unallocatedMasteryXp: isToken ? (progress.unallocatedMasteryXp ?? 0) + 100 : (progress.unallocatedMasteryXp ?? 0),
+      story: isToken || item.slot
+        ? progress.story
+        : { ...progress.story, unlockedCosmetics: [...owned, item.id as CosmeticId] },
+      shopCosmetics: item.slot
+        ? {
+            unlocked: Array.from(new Set([...(progress.shopCosmetics?.unlocked ?? []), item.id as ShopCosmeticId])),
+            equipped: progress.shopCosmetics?.equipped ?? {},
+          }
+        : progress.shopCosmetics ?? { unlocked: [], equipped: {} },
     };
     onUpdateProgress(next);
-    setNotice(`${item.name} unlocked!`);
+    setNotice(isToken ? '100 Mastery XP added to your token bank.' : `${item.name} unlocked!`);
   };
 
-  const equip = (id: CosmeticId) => {
+  const equip = (item: ShopItem) => {
     sound.playClick();
-    onUpdateProgress({ ...progress, story: { ...progress.story, equippedCosmeticId: id } });
+    if (item.slot) {
+      onUpdateProgress({
+        ...progress,
+        shopCosmetics: {
+          unlocked: progress.shopCosmetics?.unlocked ?? [],
+          equipped: { ...(progress.shopCosmetics?.equipped ?? {}), [item.slot]: item.id as ShopCosmeticId },
+        },
+      });
+    } else if (item.id !== 'mastery_xp_token') {
+      onUpdateProgress({ ...progress, story: { ...progress.story, equippedCosmeticId: item.id as CosmeticId } });
+    }
     setNotice('Cosmetic equipped.');
   };
 
@@ -96,8 +124,12 @@ export const ShopScreen: React.FC<ShopScreenProps> = ({ progress, onUpdateProgre
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {visibleItems.map((item) => {
             const isToken = item.id === 'mastery_xp_token';
-            const isOwned = item.id !== 'mastery_xp_token' && owned.includes(item.id);
-            const isEquipped = progress.story.equippedCosmeticId === item.id;
+            const isOwned = item.slot
+              ? (progress.shopCosmetics?.unlocked ?? []).includes(item.id as ShopCosmeticId)
+              : !isToken && owned.includes(item.id as CosmeticId);
+            const isEquipped = item.slot
+              ? progress.shopCosmetics?.equipped?.[item.slot] === item.id
+              : !isToken && progress.story.equippedCosmeticId === item.id;
             return <article key={item.id} className="overflow-hidden rounded-2xl border-2 border-slate-900 bg-[#251754] shadow-[0_4px_0_#080b1c]">
               <div className={`h-3 bg-gradient-to-r ${item.accent}`}/>
               <div className="p-4">
@@ -106,7 +138,7 @@ export const ShopScreen: React.FC<ShopScreenProps> = ({ progress, onUpdateProgre
                 <p className="min-h-10 text-sm text-slate-300">{item.description}</p>
                 <div className="mt-3 flex items-center justify-between gap-2">
                   <span className={item.currency === 'gold' ? 'text-amber-300 font-black' : 'text-cyan-300 font-black'}>{item.price} {item.currency === 'gold' ? 'Gold' : 'Gems'}</span>
-                  {isToken ? <button onClick={() => purchase(item)} className="rounded-lg bg-fuchsia-400 px-3 py-2 text-sm font-black text-slate-950">Buy Token</button> : isOwned ? <button disabled={isEquipped} onClick={() => equip(item.id as CosmeticId)} className="rounded-lg bg-emerald-600 px-3 py-2 text-sm font-black disabled:opacity-60">{isEquipped ? <><Check size={14} className="inline"/> Equipped</> : 'Equip'}</button> : <button onClick={() => purchase(item)} className="rounded-lg bg-amber-400 px-3 py-2 text-sm font-black text-slate-950">Unlock</button>}
+                  {isToken ? <button onClick={() => purchase(item)} className="rounded-lg bg-fuchsia-400 px-3 py-2 text-sm font-black text-slate-950">Buy Token</button> : isOwned ? <button disabled={isEquipped} onClick={() => equip(item)} className="rounded-lg bg-emerald-600 px-3 py-2 text-sm font-black disabled:opacity-60">{isEquipped ? <><Check size={14} className="inline"/> Equipped</> : 'Equip'}</button> : <button onClick={() => purchase(item)} className="rounded-lg bg-amber-400 px-3 py-2 text-sm font-black text-slate-950">Unlock</button>}
                 </div>
               </div>
             </article>;
