@@ -689,6 +689,7 @@ export default function App() {
               goldEarned={matchSummary.goldEarned}
               gemsEarned={matchSummary.gemsEarned}
               essenceEarned={matchSummary.essenceEarned}
+              victoryAnimationId={progress.shopCosmetics?.equipped?.victory_animation}
               xpEarned={matchSummary.xpEarned}
               leveledUp={matchSummary.leveledUp}
               newLevel={progress.level}
