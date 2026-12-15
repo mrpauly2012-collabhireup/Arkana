@@ -12,6 +12,7 @@ import { sound } from './game/sound';
 import { CHARACTERS } from './game/roster';
 import {
   allocateUnitExp,
+  purchaseUnitStatUpgrade,
   ArenaRunRecordInput,
   awardMatchProgress,
   awardStoryBattleProgress,
@@ -38,6 +39,7 @@ import {
   RareCampaignCardId,
   StoryBattleNode,
   UnitExpGainSummary,
+  UnitStatUpgradeType,
 } from './game/types';
 
 const ArenaHubScreen = lazy(() =>
@@ -264,6 +266,10 @@ export default function App() {
       const { next } = allocateUnitExp(prev, characterId, amount);
       return next;
     });
+  }, []);
+
+  const handleUpgradeUnitStat = useCallback((characterId: string, stat: UnitStatUpgradeType) => {
+    setProgress((prev) => purchaseUnitStatUpgrade(prev, characterId, stat).next);
   }, []);
 
   const handleSelectUnitMastery = useCallback((characterId: string, masteryId: string) => {
@@ -622,6 +628,8 @@ export default function App() {
               discoveredEvolutions={progress.discoveredEvolutions}
               unitProgression={progress.unitProgression}
               unallocatedUnitExp={progress.unallocatedUnitExp ?? 0}
+              essence={progress.essence ?? 0}
+              onUpgradeStat={handleUpgradeUnitStat}
               onAllocateUnitExp={handleAllocateUnitExp}
               onSelectUnitMastery={handleSelectUnitMastery}
               onBack={() => setScreen('home')}
