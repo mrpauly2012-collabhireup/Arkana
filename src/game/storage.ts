@@ -107,9 +107,16 @@ export function loadProgress(): PlayerProgress {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return DEFAULT_PROGRESS;
     const parsed = JSON.parse(raw) as Partial<PlayerProgress>;
-    const discoveredUnits: string[] = [];
+    // Preserve the player's existing collection and discovered evolution tiers.
+    // These values must be migrated from the save rather than reset during loading.
+    const discoveredUnits: string[] = Array.isArray(parsed.discoveredUnits)
+      ? Array.from(new Set(parsed.discoveredUnits.filter((id): id is string => typeof id === 'string')))
+      : [];
 
-    const rawEvos: Record<string, number> = {};
+    const rawEvos: Record<string, number> =
+      parsed.discoveredEvolutions && typeof parsed.discoveredEvolutions === 'object'
+        ? parsed.discoveredEvolutions
+        : {};
     const mergedEvos: Record<string, number> = {};
     for (const [k, v] of Object.entries(rawEvos)) {
       mergedEvos[k] = Math.max(1, Math.min(MAX_EVOLUTION_LEVEL, Math.round(Number(v) || 1)));
