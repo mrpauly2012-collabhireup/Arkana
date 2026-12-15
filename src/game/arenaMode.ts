@@ -71,10 +71,10 @@ export const ARENA_MODES: ArenaModeMeta[] = [
   {
     id: 'endless_survival',
     title: 'Endless Wave Survival',
-    tagline: 'Infinite Escalation · Boss Every 5 Waves',
+    tagline: 'Continuous Combat · Reward Every 15 Seconds',
     badge: 'FEATURED MODE',
     description:
-      'Lead your squad through progressively fiercer enemy waves, Elite formations, and towering Realm Bosses every 5 waves. Pick between-wave upgrades, manage army vitality, and push your luck or claim loot safely!',
+      'Fight continuously against an endless invasion. Every 15 seconds, choose a reward while combat keeps running. Rewards add to your surviving army; fallen units stay dead and are never resurrected by a reward.',
     maxWaves: null,
     accentGradient: 'from-amber-400 via-orange-500 to-rose-600',
     borderHex: '#181026',
@@ -95,7 +95,7 @@ export const ARENA_MODES: ArenaModeMeta[] = [
   {
     id: 'elite_gauntlet',
     title: 'Elite Gauntlet',
-    tagline: '6 Hand-Crafted Tactical Armies',
+    tagline: 'Counter Revealed Enemy Armies · Endless Trials',
     badge: '6 TRIALS',
     description:
       'Outsmart 6 curated tactical elite armies—Phalanx Bastion, Shadow Ambush, Glacial Artillery, Primal Stampede, Arcane Syndicate, and Shattered Vanguard.',
@@ -131,9 +131,9 @@ export const ARENA_MODES: ArenaModeMeta[] = [
   {
     id: 'horde_mode',
     title: 'Horde Mode',
-    tagline: 'Endless Swarms · Boss Every 5 Waves',
+    tagline: 'Castle Siege · Rebuild, Repair & Upgrade',
     badge: 'SWARM SURVIVAL',
-    description: 'Face dense enemy swarms that grow every wave. There are no tactical camp breaks: survive on your remaining strength, with a Realm Boss leading the horde every fifth wave.',
+    description: 'Defend a fortress with independently destructible gates, walls, towers and a main keep. Towers attack automatically; earn resources from kills to repair during assaults and rebuild or upgrade between them. Hidden enemy routes vary from one to three per assault. Difficulty and enemy levels rise endlessly, with a major boss every 10 rounds.',
     rewardTag: 'Horde Bounties · Bonus Gold & XP',
     maxWaves: null,
     accentGradient: 'from-orange-500 via-red-600 to-rose-800',
@@ -143,9 +143,9 @@ export const ARENA_MODES: ArenaModeMeta[] = [
   {
     id: 'king_of_hill',
     title: 'King of the Hill',
-    tagline: 'Break the Fortress · 8 Defensive Trials',
+    tagline: 'One Character · 5 / 10 / 15 / 20 / Vs All',
     badge: 'FORTRESS BREAKER',
-    description: 'Break through heavily fortified enemy formations, shields and support lines. Each victory takes you deeper into the fortress.',
+    description: 'Choose one character and fight one opposing character group at a time, using both characters’ normal base quantities. Choose 5, 10, 15, 20 rounds or Vs All. Your character stays selected, fully heals after each win, and there are no reward cards or artificial difficulty scaling.',
     rewardTag: 'Conqueror’s Tribute · Gold & Gems',
     maxWaves: 8,
     accentGradient: 'from-amber-400 via-yellow-600 to-orange-700',
@@ -716,7 +716,7 @@ export function generateArenaWave(
       const entry = REALM_BOSS_CYCLE[bossSlot];
       const baseBoss = BOSS_ENTITIES[entry.bossKey];
       const aiArmy = buildArenaEnemyArmy(baseBoss.name, entry.guards, {
-        baseEvo: Math.min(4, 1 + Math.floor(waveNumber / 10)),
+        baseEvo: Math.min(MAX_EVOLUTION_LEVEL, 1 + Math.floor(waveNumber / 8)),
         promoteCount: Math.min(10, Math.floor(waveNumber / 2)),
         sizeScale: Math.min(1.65, 0.9 + loopIndex * 0.12),
         hpBonusPct: Math.min(95, loopIndex * 13),
@@ -727,7 +727,7 @@ export function generateArenaWave(
       return {
         waveNumber, totalWaves: null,
         title: `HORDE BOSS · ${baseBoss.name}`,
-        subtitle: 'The horde rallies behind a Realm Boss!',
+        subtitle: 'Major 10-round siege boss · Fortress under attack',
         isElite: true, isBossWave: true, aiArmy,
         bossEntity: buildScaledArenaBoss(baseBoss, waveNumber + 2, loopIndex),
         bossModifier: BOSS_MODIFIERS[entry.regionId],
@@ -741,7 +741,7 @@ export function generateArenaWave(
     }
     const arch = WAVE_ARCHETYPES[(waveNumber - 1) % WAVE_ARCHETYPES.length];
     const aiArmy = buildArenaEnemyArmy(`Horde · ${arch.name}`, arch.roster, {
-      baseEvo: waveNumber <= 4 ? 1 : waveNumber <= 10 ? 2 : 3,
+      baseEvo: Math.min(MAX_EVOLUTION_LEVEL, 1 + Math.floor(waveNumber / 8)),
       promoteCount: Math.floor(waveNumber * 0.8),
       sizeScale: Math.min(1.85, 0.92 + waveNumber * 0.065),
       hpBonusPct: Math.min(90, Math.max(-8, waveNumber * 5)),
@@ -752,7 +752,7 @@ export function generateArenaWave(
     return {
       waveNumber, totalWaves: null,
       title: `HORDE WAVE ${waveNumber} · ${arch.name}`,
-      subtitle: 'Enemy numbers rise relentlessly · Realm Boss every 5 waves',
+      subtitle: 'Enemy levels and pressure rise endlessly · Major boss every 10 rounds',
       isElite: waveNumber % 3 === 0, isBossWave: false, aiArmy,
       rewardGold: Math.round((125 + waveNumber * 34) * rewardMult),
       rewardGems: Math.round((7 + waveNumber * 1.5) * rewardMult),
