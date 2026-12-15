@@ -1,6 +1,7 @@
 import {
   ArenaModeId,
   ArenaProgress,
+  BattleRewardBreakdown,
   ArmyState,
   CosmeticId,
   MAX_EVOLUTION_LEVEL,
@@ -330,16 +331,53 @@ export function mergeEvolutionDiscoveries(
   return next;
 }
 
+function getPerformanceRewardBonuses(stats: Record<string, UnitBattleContribution> = {}) {
+  const totals = Object.values(stats).reduce(
+    (sum, unit) => ({
+      kills: sum.kills + Math.max(0, unit.kills),
+      damageDealt: sum.damageDealt + Math.max(0, unit.damageDealt),
+      healingDone: sum.healingDone + Math.max(0, unit.healingDone),
+      survivors: sum.survivors + Math.max(0, unit.survivorCount),
+    }),
+    { kills: 0, damageDealt: 0, healingDone: 0, survivors: 0 }
+  );
+  return {
+    gold: Math.min(200, totals.kills * 5 + Math.floor(totals.damageDealt / 500) + Math.floor(totals.healingDone / 500) + totals.survivors * 3),
+    essence: Math.min(25, Math.floor(totals.kills / 2) + Math.floor(totals.damageDealt / 1200) + Math.floor(totals.healingDone / 1000) + totals.survivors),
+    xp: Math.min(100, totals.kills * 3 + Math.floor(totals.damageDealt / 400) + Math.floor(totals.healingDone / 300) + totals.survivors * 2),
+  };
+}
+
+function makeRewardBreakdown(
+  base: number,
+  performance: number,
+  additional: number
+) {
+  return { base, performance, additional, total: base + performance + additional };
+}
+
 export function awardMatchProgress(
   prev: PlayerProgress,
   won: boolean,
   roundReached: number,
-  playerArmy: ArmyState
-): { next: PlayerProgress; goldEarned: number; xpEarned: number; gemsEarned: number; essenceEarned: number; leveledUp: boolean } {
-  const goldEarned = won ? 250 + roundReached * 40 : 90 + roundReached * 25;
-  const xpEarned = won ? 120 + roundReached * 20 : 50 + roundReached * 15;
-  const gemsEarned = won ? 15 : 5;
-  const essenceEarned = (won ? 25 : 10) + Math.max(1, roundReached) * (won ? 6 : 3);
+  playerArmy: ArmyState,
+  performanceStats: Record<string, UnitBattleContribution> = {}
+): { next: PlayerProgress; goldEarned: number; xpEarned: number; gemsEarned: number; essenceEarned: number; leveledUp: boolean; rewardBreakdown: BattleRewardBreakdown } {
+  const goldBase = won ? 250 + roundReached * 40 : 90 + roundReached * 25;
+  const xpBase = won ? 120 + roundReached * 20 : 50 + roundReached * 15;
+  const gemsBase = won ? 15 : 5;
+  const essenceBase = (won ? 25 : 10) + Math.max(1, roundReached) * (won ? 6 : 3);
+  const performance = getPerformanceRewardBonuses(performanceStats);
+  const goldEarned = goldBase + performance.gold;
+  const xpEarned = xpBase + performance.xp;
+  const gemsEarned = gemsBase;
+  const essenceEarned = essenceBase + performance.essence;
+  const rewardBreakdown: BattleRewardBreakdown = {
+    gold: makeRewardBreakdown(goldBase, performance.gold, 0),
+    gems: makeRewardBreakdown(gemsBase, 0, 0),
+    essence: makeRewardBreakdown(essenceBase, performance.essence, 0),
+    xp: makeRewardBreakdown(xpBase, performance.xp, 0),
+  };
 
   let xp = prev.xp + xpEarned;
   let level = prev.level;
@@ -369,7 +407,7 @@ export function awardMatchProgress(
   };
 
   saveProgress(next);
-  return { next, goldEarned, xpEarned, gemsEarned, essenceEarned, leveledUp };
+  return { next, goldEarned, xpEarned, gemsEarned, essenceEarned, leveledUp, rewardBreakdown };
 }
 
 export interface StoryAwardResult {
@@ -378,6 +416,7 @@ export interface StoryAwardResult {
   gemsEarned: number;
   essenceEarned: number;
   xpEarned: number;
+  rewardBreakdown: BattleRewardBreakdown;
   leveledUp: boolean;
   isFirstClear: boolean;
   regionJustCompleted: boolean;
@@ -401,26 +440,37 @@ export function awardStoryBattleProgress(
   region: StoryRegion,
   won: boolean,
   roundReached: number,
-  playerArmy: ArmyState
+  playerArmy: ArmyState,
+  performanceStats: Record<string, UnitBattleContribution> = {}
 ): StoryAwardResult {
   const alreadyCompleted = prev.story.completedBattleIds.includes(battle.id);
   const isFirstClear = won && !alreadyCompleted;
 
-  let goldEarned = won
+  const goldBase = won
     ? isFirstClear
       ? battle.rewards.gold
       : Math.round(battle.rewards.gold * 0.45)
     : 65 + roundReached * 15;
-  let gemsEarned = won && isFirstClear ? battle.rewards.gems : 0;
-  let essenceEarned = (won ? 25 : 10) + Math.max(1, roundReached) * (won ? 6 : 3);
-  essenceEarned += Math.max(0, battle.difficulty - 1) * 4;
-  if (won && isFirstClear) essenceEarned += battle.isBoss ? 30 : 15;
-  if (won && !isFirstClear) essenceEarned = 0;
-  let xpEarned = won
+  const gemsBase = won && isFirstClear ? battle.rewards.gems : 0;
+  let essenceBase = (won ? 25 : 10) + Math.max(1, roundReached) * (won ? 6 : 3);
+  let essenceAdditional = Math.max(0, battle.difficulty - 1) * 4;
+  if (won && isFirstClear) essenceAdditional += battle.isBoss ? 30 : 15;
+  if (won && !isFirstClear) {
+    essenceBase = 0;
+    essenceAdditional = 0;
+  }
+  const xpBase = won
     ? isFirstClear
       ? battle.rewards.xp
       : 0
     : 45 + roundReached * 12;
+  const performance = getPerformanceRewardBonuses(performanceStats);
+  const goldPerformance = performance.gold;
+  const essencePerformance = won && !isFirstClear ? 0 : performance.essence;
+  const xpPerformance = won && !isFirstClear ? 0 : performance.xp;
+  let goldAdditional = 0;
+  let gemsAdditional = 0;
+  let xpAdditional = 0;
 
   const completedBattleIds =
     won && !alreadyCompleted
@@ -441,11 +491,22 @@ export function awardStoryBattleProgress(
     : prev.story.completedRegionIds;
 
   if (regionJustCompleted) {
-    goldEarned += region.completionBonus.gold;
-    gemsEarned += region.completionBonus.gems;
-    essenceEarned += 40;
-    xpEarned += region.completionBonus.xp;
+    goldAdditional += region.completionBonus.gold;
+    gemsAdditional += region.completionBonus.gems;
+    essenceAdditional += 40;
+    xpAdditional += region.completionBonus.xp;
   }
+
+  const goldEarned = goldBase + goldPerformance + goldAdditional;
+  const gemsEarned = gemsBase + gemsAdditional;
+  const essenceEarned = essenceBase + essencePerformance + essenceAdditional;
+  const xpEarned = xpBase + xpPerformance + xpAdditional;
+  const rewardBreakdown: BattleRewardBreakdown = {
+    gold: makeRewardBreakdown(goldBase, goldPerformance, goldAdditional),
+    gems: makeRewardBreakdown(gemsBase, 0, gemsAdditional),
+    essence: makeRewardBreakdown(essenceBase, essencePerformance, essenceAdditional),
+    xp: makeRewardBreakdown(xpBase, xpPerformance, xpAdditional),
+  };
 
   // Recompute newly unlocked regions & newly revealed secret paths
   const unlockedRegionIds = computeUnlockedRegionIds(completedBattleIds);
@@ -566,6 +627,7 @@ export function awardStoryBattleProgress(
     gemsEarned,
     essenceEarned,
     xpEarned,
+    rewardBreakdown,
     leveledUp,
     isFirstClear,
     regionJustCompleted,
