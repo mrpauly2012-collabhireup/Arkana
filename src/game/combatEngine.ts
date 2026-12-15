@@ -189,7 +189,7 @@ export class CombatEngine {
       if (!def) continue;
       const existing = this.units
         .filter((unit) => unit.team === 'player' && unit.characterId === squad.characterId)
-        .sort((a, b) => a.uid.localeCompare(b.uid));
+        .sort((a, b) => Number(a.uid.split('_').pop()) - Number(b.uid.split('_').pop()));
       const isVanguardRole = def.role === 'Tank' || def.role === 'Frontline' || def.role === 'Melee';
       const isArcaneRole =
         def.role === 'Mage' || def.role === 'Archer' || def.role === 'Sniper' ||
@@ -234,7 +234,11 @@ export class CombatEngine {
         const firstNewUnitIndex = this.units.length;
         this.spawnArmy(partialArmy, 'player');
         for (const unit of this.units.slice(firstNewUnitIndex)) {
-          if (unit.team === 'player') unit.hp = unit.maxHp;
+          if (unit.team !== 'player') continue;
+          unit.hp = unit.maxHp;
+          unit.abilityUnlocked = squad.abilityUnlocked;
+          unit.abilityRank = Math.max(1, squad.abilityRank ?? 1);
+          unit.masteryIds = squad.masteryIds ? [...squad.masteryIds] : [];
         }
       }
     }
