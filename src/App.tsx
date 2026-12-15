@@ -363,6 +363,18 @@ export default function App() {
           Math.max(1, Math.min(5, progress.unitProgression?.[id]?.level ?? 1)),
         ])
       ),
+      rosterMasteryIds: Object.fromEntries(
+        (finalPlayerArmy.rosterIds ?? finalPlayerArmy.squads.map((sq) => sq.characterId)).map((id) => [
+          id,
+          [...(progress.unitProgression?.[id]?.selectedMasteries ?? [])],
+        ])
+      ),
+      rosterStatUpgrades: Object.fromEntries(
+        (finalPlayerArmy.rosterIds ?? finalPlayerArmy.squads.map((sq) => sq.characterId)).map((id) => [
+          id,
+          progress.unitProgression?.[id]?.statUpgrades ?? { health: 0, attack: 0, defence: 0 },
+        ])
+      ),
       squads: finalPlayerArmy.squads.map((sq) => {
         const savedMasteries = progress.unitProgression?.[sq.characterId]?.selectedMasteries ?? [];
         const merged = Array.from(new Set([...(sq.masteryIds ?? []), ...savedMasteries]));
