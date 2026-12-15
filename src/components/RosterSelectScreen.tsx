@@ -150,7 +150,7 @@ export const RosterSelectScreen: React.FC<RosterSelectScreenProps> = ({
               </span>
             </div>
             <h1 className="font-display font-black text-base sm:text-xl text-white text-stroke-cartoon leading-tight truncate">
-              {arenaContext ? '{arenaContext.singleUnit ? 'Select Your Champion' : 'Select Your 4 Starting Arena Squads'}' : 'Build Your 4-Unit Team Roster'}
+              {arenaContext ? (arenaContext.singleUnit ? 'Select Your Champion' : 'Select Your 4 Starting Arena Squads') : 'Build Your 4-Unit Team Roster'}
             </h1>
           </div>
         </div>
@@ -161,7 +161,7 @@ export const RosterSelectScreen: React.FC<RosterSelectScreenProps> = ({
           className="shrink-0 inline-flex items-center gap-1.5 rounded-2xl bg-gradient-to-b from-[#38bdf8] to-[#2563eb] hover:brightness-110 border-[2.5px] border-[#181026] px-3 py-1.5 font-display font-black text-xs sm:text-sm text-white text-stroke-cartoon shadow-[0_3px_0_#181026] cursor-pointer active:translate-y-0.5"
         >
           <Shuffle className="w-3.5 h-3.5 stroke-[2.8]" />
-          <span>Random 4</span>
+          <span>{arenaContext?.singleUnit ? 'Random Champion' : 'Random 4'}</span>
         </button>
       </header>
 
@@ -172,7 +172,7 @@ export const RosterSelectScreen: React.FC<RosterSelectScreenProps> = ({
             <div className="flex items-center gap-1.5 text-[#181026]">
               <Users className="w-4 h-4 stroke-[2.8]" />
               <span className="font-display font-black text-xs sm:text-sm">
-                {arenaContext.singleUnit ? 'SELECTED CHAMPION' : `AVAILABLE TEAM ROSTER (${selectedIds.length}/4)`}
+                {arenaContext?.singleUnit ? 'SELECTED CHAMPION' : `AVAILABLE TEAM ROSTER (${selectedIds.length}/4)`}
               </span>
             </div>
             <span className="text-[10.5px] sm:text-xs font-extrabold text-[#78350f] text-right">
@@ -302,9 +302,9 @@ export const RosterSelectScreen: React.FC<RosterSelectScreenProps> = ({
           <div className="text-xs font-bold text-[#e2d9ff] hidden sm:block">
             {ready
               ? arenaContext
-                ? 'arenaContext.singleUnit ? 'Champion locked! Enter the Hill!' : '4 Arena squads locked! Deploy directly into Wave 1!''
+                ? arenaContext?.singleUnit ? 'Champion locked! Enter the Hill!' : '4 Arena squads locked! Deploy directly into Wave 1!''
                 : '4-unit team roster ready! Next, select your Round 1 starting formation.'
-              : `Select ${4 - selectedIds.length} more ${4 - selectedIds.length === 1 ? 'unit' : 'units'} to complete your 4-unit roster.`}
+              : `Select ${requiredSelection - selectedIds.length} more ${requiredSelection - selectedIds.length === 1 ? 'unit' : 'units'} to continue.`}
           </div>
           <button
             type="button"
@@ -324,9 +324,9 @@ export const RosterSelectScreen: React.FC<RosterSelectScreenProps> = ({
             <span>
               {ready
                 ? arenaContext
-                  ? 'Enter Arena Wave 1 →'
+                  ? arenaContext?.singleUnit ? 'Enter the Hill →' : 'Enter Arena Wave 1 →'
                   : 'Choose Starting Team →'
-                : `Pick 4 Units (${selectedIds.length}/4)`}
+                : arenaContext?.singleUnit ? `Choose Champion (${selectedIds.length}/1)` : `Pick 4 Units (${selectedIds.length}/4)`}
             </span>
           </button>
         </div>
