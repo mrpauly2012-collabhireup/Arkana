@@ -761,6 +761,19 @@ export interface ArenaProgress {
   claimedWaveMilestones: number[];
 }
 
+export type ShopCosmeticCategory = 'profile_frame' | 'player_banner';
+export type ShopCosmeticId =
+  | 'frame_royal'
+  | 'frame_verdant'
+  | 'frame_astral'
+  | 'banner_kingdoms'
+  | 'banner_astral';
+
+export interface ShopCosmeticProgress {
+  unlocked: ShopCosmeticId[];
+  equipped: Partial<Record<ShopCosmeticCategory, ShopCosmeticId>>;
+}
+
 export interface PlayerProgress {
   playerName: string;
   level: number;
@@ -780,6 +793,8 @@ export interface PlayerProgress {
   unallocatedUnitExp?: number;
   /** Gem-purchased mastery XP tokens waiting to be assigned to a chosen character. */
   unallocatedMasteryXp?: number;
+  /** Owned and equipped visual-only profile frames and player banners from the shop. */
+  shopCosmetics?: ShopCosmeticProgress;
   story: StoryProgress;
   arena: ArenaProgress;
   offline: {
