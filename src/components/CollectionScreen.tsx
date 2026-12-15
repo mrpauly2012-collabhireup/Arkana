@@ -230,9 +230,13 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
                 footerExtra={
                   <div className="flex items-center justify-between gap-1 rounded-lg border-[1.5px] border-[#181026] bg-[#181026]/40 px-1.5 py-0.5 text-[9px] font-black text-white text-stroke-cartoon">
                     <span className="truncate text-[#fde68a]">{lineLabel}</span>
+                    <span className="text-fuchsia-200 shrink-0">M{prog.masteryLevel ?? 1}</span>
                     <span className="text-[#86efac] shrink-0">
                       Lv.{prog.level}/{MAX_EVOLUTION_LEVEL}
                     </span>
+                    {(prog.masteryCosmeticLevels ?? []).length > 0 && (
+                      <Sparkles className="w-3 h-3 text-amber-300 shrink-0" aria-label="Mastery crest cosmetic unlocked" />
+                    )}
                   </div>
                 }
               />
