@@ -80,7 +80,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
   );
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div className="arkana-settings-modal fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
       <div className="bg-white rounded-3xl game-card-frame max-w-md w-full overflow-hidden my-auto max-h-[92dvh] flex flex-col">
         <div className="shrink-0 bg-gradient-to-r from-sky-500 to-blue-600 px-5 py-3.5 text-white flex items-center justify-between">
           <h2 className="font-display font-bold text-2xl text-stroke-sm">Game Settings</h2>
