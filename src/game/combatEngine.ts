@@ -88,7 +88,7 @@ export interface CombatCallbacks {
   mutators?: ArenaMutatorId[];
   /** Optional starting HP ratio (0.25..1.0) for player units in multi-wave Arena carryover */
   playerInitialHpRatio?: number;
-  hordeSiege?: { castleHp: number; towerHp: number; towerLevel: number; towerCount: number };
+  hordeSiege?: { castleHp: number; castleMaxHp: number; towerHp: number; towerMaxHp: number; towerLevel: number; towerCount: number };
   onUnitDefeated?: (unit: CombatUnit) => void;
 }
 
@@ -178,14 +178,14 @@ export class CombatEngine {
     );
   }
 
-  private spawnHordeSiegeStructures(config: { castleHp: number; towerHp: number; towerLevel: number; towerCount: number }) {
-    const addStructure = (kind: 'castle' | 'tower', x: number, y: number, hp: number) => {
+  private spawnHordeSiegeStructures(config: { castleHp: number; castleMaxHp: number; towerHp: number; towerMaxHp: number; towerLevel: number; towerCount: number }) {
+    const addStructure = (kind: 'castle' | 'tower', x: number, y: number, hp: number, maxHp = hp) => {
       const tower = kind === 'tower';
       this.units.push({
         uid: this.nextId(tower ? 'SIEGE_TOWER' : 'SIEGE_CASTLE'),
         characterId: 'cogshot_hedgeguard', team: 'player', evoLevel: Math.max(1, Math.min(5, config.towerLevel)),
         combatLine: 'frontline', x, y, homeX: x, homeY: y, vx: 0, vy: 0, facing: 1,
-        hp, maxHp: hp, armor: tower ? 12 + config.towerLevel * 4 : 24, shield: 0,
+        hp: Math.min(hp, maxHp), maxHp, armor: tower ? 12 + config.towerLevel * 4 : 24, shield: 0,
         damage: tower ? 22 + config.towerLevel * 12 : 0,
         attackSpeed: tower ? 0.78 + config.towerLevel * 0.08 : 0, moveSpeed: 0,
         attackRange: tower ? 760 : 0, radius: tower ? 34 : 58,
@@ -198,13 +198,13 @@ export class CombatEngine {
         siegeStructure: kind, siegeTowerLevel: config.towerLevel,
       });
     };
-    addStructure('tower', 118, 782, config.towerHp);
-    addStructure('tower', 522, 782, config.towerHp);
+    addStructure('tower', 118, 782, config.towerHp, config.towerMaxHp / 2);
+    addStructure('tower', 522, 782, config.towerHp, config.towerMaxHp / 2);
     const towers = this.units.filter((unit) => unit.siegeStructure === 'tower');
     towers.forEach((tower, index) => {
       if (index >= config.towerCount) { tower.dead = true; tower.hp = 0; tower.deathTimer = 1; }
     });
-    addStructure('castle', 320, 850, config.castleHp);
+    addStructure('castle', 320, 850, config.castleHp, config.castleMaxHp);
   }
 
   getHordeSiegeSnapshot() {
