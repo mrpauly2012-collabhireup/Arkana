@@ -36,6 +36,7 @@ import {
 } from '../game/storyCampaign';
 import {
   ArmyState,
+  BattleRewardBreakdown,
   CosmeticId,
   MAX_EVOLUTION_LEVEL,
   PlayerProgress,
@@ -494,6 +495,7 @@ interface MatchEndScreenProps {
   goldEarned: number;
   gemsEarned: number;
   essenceEarned: number;
+  rewardBreakdown: BattleRewardBreakdown;
   victoryAnimationId?: ShopCosmeticId;
   xpEarned: number;
   leveledUp: boolean;
@@ -526,6 +528,7 @@ export const MatchEndScreen: React.FC<MatchEndScreenProps> = ({
   goldEarned,
   gemsEarned,
   essenceEarned,
+  rewardBreakdown,
   victoryAnimationId,
   xpEarned,
   leveledUp,
@@ -724,6 +727,27 @@ export const MatchEndScreen: React.FC<MatchEndScreenProps> = ({
                 <Sparkles className="w-4 h-4" /> +{xpEarned}
               </div>
             </div>
+          </div>
+
+          <div className="bg-white border-2 border-slate-200 rounded-2xl p-3 text-left">
+            <div className="text-[11px] font-display font-black uppercase tracking-wide text-slate-800 mb-2">Reward Breakdown</div>
+            <div className="grid grid-cols-[1fr_repeat(4,minmax(0,1fr))] gap-1 text-[9px] font-black uppercase text-slate-500 mb-1">
+              <span>Reward</span><span className="text-right">Base</span><span className="text-right">Performance</span><span className="text-right">Bonus</span><span className="text-right">Total</span>
+            </div>
+            {([
+              { label: 'Gold', line: rewardBreakdown.gold },
+              { label: 'Gems', line: rewardBreakdown.gems },
+              { label: 'Essence', line: rewardBreakdown.essence },
+              { label: 'Commander XP', line: rewardBreakdown.xp },
+            ] as const).map(({ label, line }) => (
+              <div key={label} className="grid grid-cols-[1fr_repeat(4,minmax(0,1fr))] gap-1 py-1.5 border-t border-slate-100 text-[10px]">
+                <span className="font-bold text-slate-700">{label}</span>
+                <span className="font-num text-right text-slate-700">{line.base.toLocaleString()}</span>
+                <span className="font-num text-right text-emerald-700">+{line.performance.toLocaleString()}</span>
+                <span className="font-num text-right text-amber-700">+{line.additional.toLocaleString()}</span>
+                <span className="font-num text-right font-black text-slate-950">{line.total.toLocaleString()}</span>
+              </div>
+            ))}
           </div>
 
           {leveledUp && (
