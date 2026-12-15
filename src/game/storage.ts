@@ -5,6 +5,8 @@ import {
   CosmeticId,
   MAX_EVOLUTION_LEVEL,
   PlayerProgress,
+  ShopCosmeticId,
+  ShopCosmeticProgress,
   RareCampaignCardId,
   StoryBattleNode,
   StoryRegion,
@@ -72,6 +74,7 @@ export const DEFAULT_PROGRESS: PlayerProgress = {
   unitProgression: {},
   unallocatedUnitExp: 0,
   unallocatedMasteryXp: 0,
+  shopCosmetics: { unlocked: [], equipped: {} },
   story: {
     storyDifficulty: 'normal',
     completedBattleIds: [],
@@ -194,6 +197,18 @@ export function loadProgress(): PlayerProgress {
       const n = Number(val);
       return Number.isFinite(n) && val !== null && val !== '' ? Math.max(min, Math.round(n)) : fallback;
     };
+    const validShopCosmeticIds: ShopCosmeticId[] = [
+      'frame_royal', 'frame_verdant', 'frame_astral', 'banner_kingdoms', 'banner_astral',
+    ];
+    const unlockedShopCosmetics = Array.from(new Set(
+      (Array.isArray(parsed.shopCosmetics?.unlocked) ? parsed.shopCosmetics.unlocked : [])
+        .filter((id: string) => validShopCosmeticIds.includes(id as ShopCosmeticId))
+    )) as ShopCosmeticId[];
+    const rawShopEquipped = parsed.shopCosmetics?.equipped ?? {};
+    const equippedShopCosmetics: ShopCosmeticProgress['equipped'] = {
+      profile_frame: validShopCosmeticIds.includes(rawShopEquipped.profile_frame) ? rawShopEquipped.profile_frame : undefined,
+      player_banner: validShopCosmeticIds.includes(rawShopEquipped.player_banner) ? rawShopEquipped.player_banner : undefined,
+    };
 
     return {
       ...DEFAULT_PROGRESS,
@@ -215,6 +230,7 @@ export function loadProgress(): PlayerProgress {
       unitProgression: mergedUnitProgression,
       unallocatedUnitExp: Math.max(0, Math.round(Number(parsed.unallocatedUnitExp) || 0)),
       unallocatedMasteryXp: Math.max(0, Math.round(Number(parsed.unallocatedMasteryXp) || 0)),
+      shopCosmetics: { unlocked: unlockedShopCosmetics, equipped: equippedShopCosmetics },
       story: {
         ...DEFAULT_PROGRESS.story,
         ...(parsed.story ?? {}),
