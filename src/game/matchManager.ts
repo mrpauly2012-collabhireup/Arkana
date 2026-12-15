@@ -23,6 +23,8 @@ export interface RewardOfferOptions {
   unlockedRareCards?: RareCampaignCardId[];
   /** Eligible owned unit IDs (retained for API compatibility) */
   eligibleOwnedUnitIds?: string[];
+  /** Per-character Mastery ranks; X2 and Evolve are only eligible at rank 3+. */
+  masteryLevels?: Record<string, number>;
   /** Reward types shown on the immediately preceding reward screen (anti-repeat control) */
   recentRewardTypes?: RewardType[];
   /** Retained for API compatibility; reserve recruitment is disabled */
@@ -605,7 +607,7 @@ function buildValidRewardCandidates(
     if (!sq) continue;
 
     // 2. SQUAD MULTIPLIER (strictly exact 2× doubling; NEVER offered if cap would truncate it)
-    if (def.baseQuantity !== 1 && count >= 1 && count * 2 <= def.maxQuantity) {
+    if (masteryLevel >= 3 && def.baseQuantity !== 1 && count >= 1 && count * 2 <= def.maxQuantity) {
       const gain = count;
       const effect: RewardEffect = {
         type: 'double_squad',
@@ -632,8 +634,9 @@ function buildValidRewardCandidates(
       });
     }
 
-    // 3. EVOLVE (evolve all current units by +1 up to Lv.5; clearly displays Lv.X → Lv.Y & unlocked Mastery!)
-    if (minEvo < MAX_EVOLUTION_LEVEL) {
+    // Evolve reward eligibility is character-specific and begins at Mastery Rank 3.
+    const masteryLevel = options?.masteryLevels?.[def.id] ?? 1;
+    if (minEvo < MAX_EVOLUTION_LEVEL && masteryLevel >= 3) {
       const fromEvo = maxEvo < MAX_EVOLUTION_LEVEL ? maxEvo : minEvo;
       const nextPreview = Math.min(MAX_EVOLUTION_LEVEL, fromEvo + 1);
       const nextTierTitle = def.evolutions[nextPreview - 1].title;
@@ -808,15 +811,19 @@ function generateSingleRewardSet(
     pool.find((c) => !chosen.some((x) => x.characterId && x.characterId === c.characterId)) ??
     pool[0];
 
-  // 1. Evolution (~42% roll, max 1 per lineup)
-  if (evolvePool.length > 0 && Math.random() < UPGRADE_CARD_APPEARANCE_CHANCE) {
+  // Mastery Rank 3 unlocks Evolve; higher ranks improve its random appearance chance.
+  const highestEvolveMastery = Math.max(1, ...evolvePool.map((card) => options?.masteryLevels?.[card.characterId ?? ''] ?? 1));
+  const evolveChance = Math.min(0.58, UPGRADE_CARD_APPEARANCE_CHANCE + Math.max(0, highestEvolveMastery - 3) * 0.08);
+  if (evolvePool.length > 0 && Math.random() < evolveChance) {
     tryAdd(pickDistinctFrom(evolvePool));
   }
 
   // 2. Squad ×2 (~22% chance, blocked on Round 1 step 0 & consecutive screens, strictly exact 2×)
+  const highestX2Mastery = Math.max(1, ...x2Pool.map((card) => options?.masteryLevels?.[card.characterId ?? ''] ?? 1));
+  const x2Chance = Math.min(0.38, X2_REWARD_APPEARANCE_CHANCE + Math.max(0, highestX2Mastery - 3) * 0.08);
   const allowX2Now =
     x2Pool.length > 0 && !(round <= 1 && setIdx === 0) && !recentSet.has('double_squad');
-  if (allowX2Now && chosen.length < 3 && Math.random() < X2_REWARD_APPEARANCE_CHANCE) {
+  if (allowX2Now && chosen.length < 3 && Math.random() < x2Chance) {
     tryAdd(pickDistinctFrom(x2Pool));
   }
 
