@@ -74,6 +74,7 @@ interface ArenaRunScreenProps {
   mode: ArenaModeId;
   mutators: ArenaMutatorId[];
   teamRosterIds: string[];
+  kingOfHillRounds: number | 'all';
   progress: PlayerProgress;
   onToggleSound: () => void;
   onUnitBattleExp?: (stats: BattleStats, won: boolean, waveNumber: number) => void;
@@ -113,6 +114,7 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
   mode,
   mutators,
   teamRosterIds,
+  kingOfHillRounds,
   progress,
   onToggleSound,
   onUnitBattleExp,
@@ -178,14 +180,14 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
   } | null>(null);
 
   const currentWave: ArenaWaveConfig = useMemo(
-    () => generateArenaWave(mode, waveNumber, mutators, dailyDateKey, teamRosterIds),
-    [mode, waveNumber, mutators, dailyDateKey, teamRosterIds]
+    () => generateArenaWave(mode, waveNumber, mutators, dailyDateKey, teamRosterIds, kingOfHillRounds),
+    [mode, waveNumber, mutators, dailyDateKey, teamRosterIds, kingOfHillRounds]
   );
 
   const nextWavePreview: ArenaWaveConfig | null = useMemo(() => {
-    if (modeMeta.maxWaves !== null && waveNumber >= modeMeta.maxWaves) return null;
-    return generateArenaWave(mode, waveNumber + 1, mutators, dailyDateKey, teamRosterIds);
-  }, [mode, modeMeta.maxWaves, waveNumber, mutators, dailyDateKey, teamRosterIds]);
+    if (currentWave.totalWaves !== null && waveNumber >= currentWave.totalWaves) return null;
+    return generateArenaWave(mode, waveNumber + 1, mutators, dailyDateKey, teamRosterIds, kingOfHillRounds);
+  }, [mode, currentWave.totalWaves, waveNumber, mutators, dailyDateKey, teamRosterIds, kingOfHillRounds]);
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const engineRef = useRef<CombatEngine | null>(null);
@@ -631,7 +633,7 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
             setArmyVitality(carriedVitality);
 
             // Check if finite mode (Boss Rush / Elite Gauntlet / Daily Challenge) is completely cleared!
-            if (modeMeta.maxWaves !== null && nextCleared >= modeMeta.maxWaves) {
+            if (wave.totalWaves !== null && nextCleared >= wave.totalWaves) {
               finalizeRun('victory', {
                 wavesCleared: nextCleared,
                 bossesSlain: nextBosses,
@@ -652,7 +654,7 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
             } else {
               // Enter Between-Wave Tactical Camp with 1-of-3 rebalanced Reward Offer!
               const currentArmy = playerArmyRef.current;
-              const previewNext = generateArenaWave(mode, wave.waveNumber + 1, mutators, dailyDateKey, teamRosterIds);
+              const previewNext = generateArenaWave(mode, wave.waveNumber + 1, mutators, dailyDateKey, teamRosterIds, kingOfHillRounds);
               stageRef.current = createLiveDraftStage(previewNext.aiArmy, currentArmy);
 
               const used = new Set<string>();
@@ -704,7 +706,7 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
       canvas.width = 0;
       canvas.height = 0;
     };
-  }, [waveNumber, phase, mode, modeMeta.maxWaves, mutators, dailyDateKey]);
+  }, [waveNumber, phase, mode, currentWave.totalWaves, mutators, dailyDateKey, kingOfHillRounds]);
 
   // Desktop keyboard shortcuts during live Arena wave combat (Space = Pause, 1/2/3 = Speed, M = Mute)
   useEffect(() => {
