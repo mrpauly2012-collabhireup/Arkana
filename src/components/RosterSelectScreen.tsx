@@ -182,7 +182,7 @@ export const RosterSelectScreen: React.FC<RosterSelectScreenProps> = ({
             </span>
           </div>
 
-          <div className="grid grid-cols-4 gap-2 sm:gap-3">
+          <div className={arenaContext?.singleUnit ? 'grid grid-cols-1 max-w-[150px] mx-auto gap-2' : 'grid grid-cols-4 gap-2 sm:gap-3'}>
             {Array.from({ length: requiredSelection }, (_, slotIdx) => slotIdx).map((slotIdx) => {
               const charId = selectedIds[slotIdx];
               const def = charId ? CHARACTER_MAP[charId] : null;
