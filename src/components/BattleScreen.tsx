@@ -70,6 +70,7 @@ interface BattleScreenProps {
   deploymentEffectId?: ShopCosmeticId;
   attackEffectId?: ShopCosmeticId;
   battlefieldThemeId?: ShopCosmeticId;
+  decorativeFeatureId?: ShopCosmeticId;
   unlockedRareCards?: RareCampaignCardId[];
   eligibleOwnedUnitIds?: string[];
   masteryLevels?: Record<string, number>;
@@ -107,6 +108,7 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
   deploymentEffectId,
   attackEffectId,
   battlefieldThemeId,
+  decorativeFeatureId,
   unlockedRareCards = [],
   eligibleOwnedUnitIds = [],
   masteryLevels = {},
@@ -363,7 +365,7 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
       clearTimeout(t3);
       clearTimeout(t4);
     };
-  }, [round, playerArmy, aiArmy, storyBattle, deploymentEffectId, attackEffectId, battlefieldThemeId]);
+  }, [round, playerArmy, aiArmy, storyBattle, deploymentEffectId, attackEffectId, battlefieldThemeId, decorativeFeatureId]);
 
   // Main 60fps simulation & HTML5 Canvas render loop (handles both live battle and live army-growth stage)
   useEffect(() => {
@@ -437,7 +439,7 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
           true,
           cosmeticRef.current,
           stageInsetsRef.current,
-          { biomeTheme, isLiveCombat: false }
+          { biomeTheme, isLiveCombat: false, decorativeFeatureId }
         );
         raf = requestAnimationFrame(tick);
         return;
@@ -557,7 +559,7 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
           damageNumRef.current,
           cosmeticRef.current,
           liveCombatInsetsRef.current,
-          { biomeTheme, isLiveCombat: true }
+          { biomeTheme, isLiveCombat: true, decorativeFeatureId }
         );
       }
 
