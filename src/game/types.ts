@@ -378,8 +378,6 @@ export interface CombatUnit {
   bossArchetype?: BossEntityKind;
   bossAbilityTimer?: number;
   bossEnraged?: boolean;
-  /** Role-based critical hit chance (0..1) */
-  critChance?: number;
   /** Specialist Assassin vanish -> reappear behind enemy back row state */
   assassinPhase?: 'ready' | 'vanished' | 'reappeared';
   assassinTimer?: number;
