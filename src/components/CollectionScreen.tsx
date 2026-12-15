@@ -347,7 +347,7 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
                         {selected.name}
                       </h2>
                       <div className="font-display font-black text-sm sm:text-base text-[#fef08a] text-stroke-cartoon mt-0.5">
-                        Lv.{previewEvo}: {tier.title} · Battlefield Size {visualScale}×
+                        Battle Evolution {previewEvo}: {tier.title} · Battlefield Size {visualScale}×
                       </div>
                       <p className="text-xs font-bold text-white drop-shadow-[0_1.5px_0_rgba(24,16,38,0.8)] mt-0.5">
                         {tier.visualNote}
@@ -384,7 +384,7 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
                     <div className="flex items-center justify-between gap-2 mb-1.5">
                       <div className="flex items-center gap-2">
                         <span className="font-display font-black text-sm text-[#181026]">
-                          Unit Level {prog.level}/{MAX_EVOLUTION_LEVEL}
+                          Unit Card Level {prog.level}/{MAX_EVOLUTION_LEVEL}
                         </span>
                         <span className="text-[11px] font-bold text-slate-500">
                           ({prog.battlesParticipated} fought · {prog.battlesSurvived ?? 0} survived · {prog.kills} kills)
@@ -511,15 +511,13 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
                   <div>
                     <div className="text-xs font-display font-black uppercase tracking-wide text-[#312e81] mb-2">
                       {APPROVED_MAPPED_SPRITES[selected.id]?.formCount === 1
-                        ? 'Upgrade Tiers Lv.1 – Lv.5 & Battlefield Size Scaling'
-                        : 'Evolution Tiers Lv.1 – Lv.5 & Battlefield Size Scaling'}
+                        ? 'Battle Upgrade Tiers · Lv.1 – Lv.5 & Battlefield Size Scaling'
+                        : 'Battle Evolution Tiers · Lv.1 – Lv.5 & Battlefield Size Scaling'}
                     </div>
                     <div className="grid grid-cols-5 gap-1.5 sm:gap-2">
                       {selected.evolutions.map((evoTier) => {
                         const active = previewEvo === evoTier.level;
-                        const reached =
-                          Math.max(prog.level, discoveredEvolutions[selected.id] ?? 1) >=
-                          evoTier.level;
+                        const reached = false; // Battle evolution resets to Lv.1 at the start of every battle.
                         return (
                           <button
                             key={evoTier.level}
