@@ -706,6 +706,7 @@ export function getUnitProgression(
     exp: 0,
     totalExp: 0,
     battlesParticipated: 0,
+    battlesSurvived: 0,
     kills: 0,
     selectedMasteries: [],
     statUpgrades: { health: 0, attack: 0, defence: 0 },
@@ -870,6 +871,7 @@ export function awardUnitBattleExp(
     const masteryLevel = getMasteryLevelFromXp(masteryXp);
     const updatedWithMastery: UnitProgressionState = {
       ...updated,
+      battlesSurvived: (existing.battlesSurvived ?? 0) + (contrib.survivorCount > 0 ? 1 : 0),
       masteryXp,
       masteryLevel,
       masteryCosmeticLevels: getMasteryCosmeticLevels(masteryLevel),
