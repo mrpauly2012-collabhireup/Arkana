@@ -134,6 +134,7 @@ export const ShopScreen: React.FC<ShopScreenProps> = ({ progress, onUpdateProgre
               <div className={`h-3 bg-gradient-to-r ${item.accent}`}/>
               <div className="p-4">
                 <div className={`mb-3 h-24 rounded-xl bg-gradient-to-br ${item.accent} flex items-center justify-center text-4xl font-black text-white drop-shadow-lg`}>✦</div>
+                <div className="mb-1 text-[9px] font-black uppercase tracking-widest text-violet-200">{item.slot === 'profile_frame' ? 'Profile Frame' : item.slot === 'player_banner' ? 'Player Banner' : isToken ? 'Progression Token' : 'Army Aura'}</div>
                 <div className="flex items-start justify-between gap-2"><h3 className="font-black text-lg">{item.name}</h3>{isOwned && <span className="text-emerald-300 text-xs font-black">OWNED</span>}</div>
                 <p className="min-h-10 text-sm text-slate-300">{item.description}</p>
                 <div className="mt-3 flex items-center justify-between gap-2">
@@ -145,7 +146,7 @@ export const ShopScreen: React.FC<ShopScreenProps> = ({ progress, onUpdateProgre
           })}
         </div>
         {notice && <p role="status" className="mt-4 rounded-xl border border-amber-300 bg-amber-100 p-3 text-center font-bold text-amber-950">{notice}</p>}
-        <p className="mt-5 text-center text-xs text-slate-400">Auras are visual only. Gold and Gems are separate currencies and cannot be exchanged. Essence and gameplay resources are not sold here. Mastery XP Tokens are the only Gem-purchased progression item.</p>
+        <p className="mt-5 text-center text-xs text-slate-400">All cosmetics are visual only. Gold and Gems are separate currencies and cannot be exchanged. Essence and gameplay resources are not sold here. Mastery XP Tokens are the only Gem-purchased progression item.</p>
       </div>
     </div>
   );
