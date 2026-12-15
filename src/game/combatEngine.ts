@@ -3657,6 +3657,29 @@ export class CombatEngine {
     this.emitSfx('death');
   }
 
+  /**
+   * Returns a persistent army containing only player units that survived this battle.
+   * Used by endless survival and Elite Gauntlet so fallen units cannot reappear next wave.
+   */
+  getSurvivingPlayerArmy(army: ArmyState): ArmyState {
+    const survivingUnits = this.units.filter(
+      (unit) => unit.team === 'player' && !unit.dead && unit.hp > 0
+    );
+    const squads = army.squads
+      .map((squad) => {
+        const unitLevels = survivingUnits
+          .filter((unit) => unit.characterId === squad.characterId)
+          .map((unit) => unit.evoLevel);
+        return { ...squad, unitLevels };
+      })
+      .filter((squad) => squad.unitLevels.length > 0);
+    return {
+      ...army,
+      squads,
+      rosterIds: squads.map((squad) => squad.characterId),
+    };
+  }
+
   getLivingCounts(): { player: number; ai: number } {
     let player = 0;
     let ai = 0;
