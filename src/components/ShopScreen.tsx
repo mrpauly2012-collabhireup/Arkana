@@ -27,6 +27,13 @@ const ITEMS: ShopItem[] = [
   { id: 'banner_astral', slot: 'player_banner', name: 'Astral Banner', description: 'An exclusive cosmic Commander banner.', currency: 'gems', price: 100, accent: 'from-indigo-400 to-fuchsia-700' },
   { id: 'victory_crown', slot: 'victory_animation', name: 'Crownflare Victory', description: 'A radiant gold-and-amber animated victory announcement.', currency: 'gold', price: 700, accent: 'from-yellow-300 to-orange-600' },
   { id: 'victory_astral', slot: 'victory_animation', name: 'Astral Victory', description: 'A cosmic violet animated victory announcement.', currency: 'gems', price: 125, accent: 'from-violet-300 to-indigo-800' },
+  { id: 'deploy_sunburst', slot: 'deployment_effect', name: 'Sunburst Arrival', description: 'A bright golden portal effect when your units deploy.', currency: 'gold', price: 500, accent: 'from-yellow-200 to-orange-600' },
+  { id: 'deploy_void', slot: 'deployment_effect', name: 'Void Arrival', description: 'A swirling violet portal effect when your units deploy.', currency: 'gems', price: 85, accent: 'from-purple-300 to-indigo-900' },
+  { id: 'deploy_glacial', slot: 'deployment_effect', name: 'Glacial Arrival', description: 'A cool crystalline frost effect when your units deploy.', currency: 'gems', price: 95, accent: 'from-cyan-200 to-blue-700' },
+  { id: 'attack_solar', slot: 'attack_effect', name: 'Solar Impact', description: 'Golden slash sparks on your army’s attacks and hits.', currency: 'gold', price: 600, accent: 'from-amber-200 to-yellow-700' },
+  { id: 'attack_arcane', slot: 'attack_effect', name: 'Arcane Impact', description: 'Violet arcane bursts on your army’s attacks and hits.', currency: 'gems', price: 100, accent: 'from-fuchsia-300 to-violet-800' },
+  { id: 'attack_frost', slot: 'attack_effect', name: 'Frost Impact', description: 'Cyan frost bursts on your army’s attacks and hits.', currency: 'gems', price: 120, accent: 'from-cyan-200 to-sky-800' },
+  { id: 'attack_ember', slot: 'attack_effect', name: 'Ember Impact', description: 'Fiery orange sparks on your army’s attacks and hits.', currency: 'gold', price: 650, accent: 'from-orange-300 to-red-700' },
 ];
 
 interface ShopScreenProps {
@@ -136,7 +143,7 @@ export const ShopScreen: React.FC<ShopScreenProps> = ({ progress, onUpdateProgre
               <div className={`h-3 bg-gradient-to-r ${item.accent}`}/>
               <div className="p-4">
                 <div className={`mb-3 h-24 rounded-xl bg-gradient-to-br ${item.accent} flex items-center justify-center text-4xl font-black text-white drop-shadow-lg`}>✦</div>
-                <div className="mb-1 text-[9px] font-black uppercase tracking-widest text-violet-200">{item.slot === 'profile_frame' ? 'Profile Frame' : item.slot === 'player_banner' ? 'Player Banner' : item.slot === 'victory_animation' ? 'Victory Animation' : isToken ? 'Progression Token' : 'Army Aura'}</div>
+                <div className="mb-1 text-[9px] font-black uppercase tracking-widest text-violet-200">{item.slot === 'profile_frame' ? 'Profile Frame' : item.slot === 'player_banner' ? 'Player Banner' : item.slot === 'victory_animation' ? 'Victory Animation' : item.slot === 'deployment_effect' ? 'Deployment Effect' : item.slot === 'attack_effect' ? 'Attack / Hit Effect' : isToken ? 'Progression Token' : 'Army Aura'}</div>
                 <div className="flex items-start justify-between gap-2"><h3 className="font-black text-lg">{item.name}</h3>{isOwned && <span className="text-emerald-300 text-xs font-black">OWNED</span>}</div>
                 <p className="min-h-10 text-sm text-slate-300">{item.description}</p>
                 <div className="mt-3 flex items-center justify-between gap-2">
