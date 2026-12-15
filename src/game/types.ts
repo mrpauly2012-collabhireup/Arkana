@@ -77,7 +77,6 @@ export interface UnitMasteryDef {
   armorBonus?: number;
   atkSpdBonusPct?: number;
   moveSpdBonusPct?: number;
-  critBonus?: number;
   cooldownReductionPct?: number;
   abilityPowerPct?: number;
 }
