@@ -462,10 +462,7 @@ export function awardStoryBattleProgress(
   let essenceBase = (won ? 25 : 10) + Math.max(1, roundReached) * (won ? 6 : 3);
   let essenceAdditional = Math.max(0, battle.difficulty - 1) * 4;
   if (won && isFirstClear) essenceAdditional += battle.isBoss ? 30 : 15;
-  if (won && !isFirstClear) {
-    essenceBase = 0;
-    essenceAdditional = 0;
-  }
+  // Repeat Story victories still award battle Essence; first-clear bonuses remain one-time only.
   const xpBase = won
     ? isFirstClear
       ? battle.rewards.xp
@@ -473,7 +470,7 @@ export function awardStoryBattleProgress(
     : 45 + roundReached * 12;
   const performance = getPerformanceRewardBonuses(performanceStats);
   const goldPerformance = performance.gold;
-  const essencePerformance = won && !isFirstClear ? 0 : performance.essence;
+  const essencePerformance = performance.essence;
   const xpPerformance = won && !isFirstClear ? 0 : performance.xp;
   let goldAdditional = 0;
   let gemsAdditional = 0;
