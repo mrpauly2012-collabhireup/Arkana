@@ -23,6 +23,7 @@ interface RosterSelectScreenProps {
   arenaContext?: {
     modeTitle: string;
     mutatorSummary?: string;
+    singleUnit?: boolean;
   } | null;
   onConfirmRoster: (rosterIds: string[]) => void;
   onBack: () => void;
@@ -58,8 +59,9 @@ export const RosterSelectScreen: React.FC<RosterSelectScreenProps> = ({
       if (prev.includes(charId)) {
         return prev.filter((id) => id !== charId);
       }
-      if (prev.length >= 4) {
-        return [...prev.slice(0, 3), charId];
+      const maxSelection = arenaContext?.singleUnit ? 1 : 4;
+      if (prev.length >= maxSelection) {
+        return [...prev.slice(0, maxSelection - 1), charId];
       }
       return [...prev, charId];
     });
@@ -77,6 +79,11 @@ export const RosterSelectScreen: React.FC<RosterSelectScreenProps> = ({
     );
     const supports = CHARACTERS.filter((c) => c.role === 'Healer' || c.role === 'Support');
     const pick = <T,>(arr: T[]) => arr[Math.floor(Math.random() * arr.length)];
+    if (arenaContext?.singleUnit) {
+      const randomUnit = CHARACTERS[Math.floor(Math.random() * CHARACTERS.length)];
+      setSelectedIds(randomUnit ? [randomUnit.id] : []);
+      return;
+    }
     const chosen: string[] = [];
     const addUnique = (id?: string) => {
       if (id && !chosen.includes(id)) chosen.push(id);
@@ -90,7 +97,8 @@ export const RosterSelectScreen: React.FC<RosterSelectScreenProps> = ({
     setSelectedIds(chosen.slice(0, 4));
   };
 
-  const ready = selectedIds.length === 4;
+  const requiredSelection = arenaContext?.singleUnit ? 1 : 4;
+  const ready = selectedIds.length === requiredSelection;
 
   if (CHARACTERS.length === 0) {
     return (
@@ -142,7 +150,7 @@ export const RosterSelectScreen: React.FC<RosterSelectScreenProps> = ({
               </span>
             </div>
             <h1 className="font-display font-black text-base sm:text-xl text-white text-stroke-cartoon leading-tight truncate">
-              {arenaContext ? 'Select Your 4 Starting Arena Squads' : 'Build Your 4-Unit Team Roster'}
+              {arenaContext ? '{arenaContext.singleUnit ? 'Select Your Champion' : 'Select Your 4 Starting Arena Squads'}' : 'Build Your 4-Unit Team Roster'}
             </h1>
           </div>
         </div>
@@ -164,18 +172,18 @@ export const RosterSelectScreen: React.FC<RosterSelectScreenProps> = ({
             <div className="flex items-center gap-1.5 text-[#181026]">
               <Users className="w-4 h-4 stroke-[2.8]" />
               <span className="font-display font-black text-xs sm:text-sm">
-                AVAILABLE TEAM ROSTER ({selectedIds.length}/4)
+                {arenaContext.singleUnit ? 'SELECTED CHAMPION' : `AVAILABLE TEAM ROSTER (${selectedIds.length}/4)`}
               </span>
             </div>
             <span className="text-[10.5px] sm:text-xs font-extrabold text-[#78350f] text-right">
               {arenaContext
-                ? 'Start Wave 1 with these 4 squads · Unlock reserves & upgrades between waves!'
+                ? arenaContext.singleUnit ? 'One champion · Normal base unit quantity' : 'Start Wave 1 with these 4 squads · Unlock reserves & upgrades between waves!'
                 : 'Next: Pick your Round 1 starting formation from these 4'}
             </span>
           </div>
 
           <div className="grid grid-cols-4 gap-2 sm:gap-3">
-            {[0, 1, 2, 3].map((slotIdx) => {
+            {Array.from({ length: requiredSelection }, (_, slotIdx) => slotIdx).map((slotIdx) => {
               const charId = selectedIds[slotIdx];
               const def = charId ? CHARACTER_MAP[charId] : null;
               if (!def) {
@@ -294,7 +302,7 @@ export const RosterSelectScreen: React.FC<RosterSelectScreenProps> = ({
           <div className="text-xs font-bold text-[#e2d9ff] hidden sm:block">
             {ready
               ? arenaContext
-                ? '4 Arena squads locked! Deploy directly into Wave 1!'
+                ? 'arenaContext.singleUnit ? 'Champion locked! Enter the Hill!' : '4 Arena squads locked! Deploy directly into Wave 1!''
                 : '4-unit team roster ready! Next, select your Round 1 starting formation.'
               : `Select ${4 - selectedIds.length} more ${4 - selectedIds.length === 1 ? 'unit' : 'units'} to complete your 4-unit roster.`}
           </div>
