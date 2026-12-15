@@ -719,7 +719,6 @@ export default function App() {
           {screen === 'collection' && (
             <CollectionScreen
               discoveredUnits={progress.discoveredUnits}
-              discoveredEvolutions={progress.discoveredEvolutions}
               unitProgression={progress.unitProgression}
               unallocatedUnitExp={progress.unallocatedUnitExp ?? 0}
               essence={progress.essence ?? 0}
