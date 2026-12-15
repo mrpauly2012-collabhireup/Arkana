@@ -736,6 +736,7 @@ export function generateArenaWave(
       });
       return {
         waveNumber, totalWaves: null,
+        siegeRouteCount: 1 + ((waveNumber * 7 + 3) % 3),
         title: `HORDE BOSS · ${baseBoss.name}`,
         subtitle: 'Major boss wave · The horde intensifies',
         isElite: true, isBossWave: true, aiArmy,
