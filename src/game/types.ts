@@ -95,6 +95,7 @@ export interface UnitProgressionState {
   exp: number;
   totalExp: number;
   battlesParticipated: number;
+  battlesSurvived?: number;
   kills: number;
   selectedMasteries: string[];
   statUpgrades?: UnitStatUpgrades;
@@ -111,6 +112,7 @@ export interface UnitBattleContribution {
   survivorCount: number;
   kills: number;
   damageDealt: number;
+  damageReceived: number;
   healingDone: number;
 }
 
