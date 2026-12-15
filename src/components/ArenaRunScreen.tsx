@@ -429,6 +429,7 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
           towerMaxHp: siegeSnapshotRef.current.towerMaxHp,
           towerLevel: siegeSnapshotRef.current.towerLevel,
           towerCount: siegeSnapshotRef.current.towerCount,
+          routeCount: currentWaveRef.current.siegeRouteCount ?? 1,
         },
         onUnitDefeated: (unit) => {
           const resourceGain = unit.isBossUnit ? 45 : Math.max(3, Math.round((unit.evoLevel || 1) * 2.5));
