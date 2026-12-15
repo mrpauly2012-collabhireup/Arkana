@@ -557,7 +557,7 @@ export function getDailyChallengeInfo(dateKey: string = getTodayDateKey()): {
  * Generates Arena waves for the original five modes plus five specialist challenges.
  * - Endless Wave Survival / Mutator Clash: Escalates smoothly forever with BOSS WAVES every 5 waves (5, 10, 15, ...).
  * - Boss Rush: All 8 Realm Bosses in progressive order (Waves 1–8).
- * - Elite Gauntlet: 6 curated tactical Elite armies (Waves 1–6).
+ * - Elite Gauntlet: six curated tactical formations cycling endlessly with escalating strength.
  * - Daily Challenge: Deterministic 4-wave trial capped by today's Boss on Wave 4.
  * - Horde, King of the Hill, Relic Hunt, Rift Defence and Mirror Match each use dedicated enemy lineups and reward curves.
  */
@@ -728,7 +728,7 @@ export function generateArenaWave(
       return {
         waveNumber, totalWaves: null,
         title: `HORDE BOSS · ${baseBoss.name}`,
-        subtitle: 'Major 10-round siege boss · Fortress under attack',
+        subtitle: 'Major boss wave · The horde intensifies',
         isElite: true, isBossWave: true, aiArmy,
         bossEntity: buildScaledArenaBoss(baseBoss, waveNumber + 2, loopIndex),
         bossModifier: BOSS_MODIFIERS[entry.regionId],
@@ -753,7 +753,7 @@ export function generateArenaWave(
     return {
       waveNumber, totalWaves: null,
       title: `HORDE WAVE ${waveNumber} · ${arch.name}`,
-      subtitle: 'Enemy levels and pressure rise endlessly · Major boss every 10 rounds',
+      subtitle: 'Enemy levels and pressure rise endlessly · Major boss every 5 waves',
       isElite: waveNumber % 3 === 0, isBossWave: false, aiArmy,
       rewardGold: Math.round((125 + waveNumber * 34) * rewardMult),
       rewardGems: Math.round((7 + waveNumber * 1.5) * rewardMult),
