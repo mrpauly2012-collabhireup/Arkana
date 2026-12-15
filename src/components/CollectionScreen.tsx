@@ -25,12 +25,14 @@ import {
   RARITY_META,
 } from '../game/roster';
 import { sound } from '../game/sound';
+import { getEssenceUpgradeCost } from '../game/storage';
 import {
   AnimationState,
   CharacterDef,
   FactionId,
   MAX_EVOLUTION_LEVEL,
   UnitProgressionState,
+  UnitStatUpgradeType,
 } from '../game/types';
 import {
   ArkanaEmblemLogo,
@@ -46,6 +48,8 @@ interface CollectionScreenProps {
   discoveredEvolutions: Record<string, number>;
   unitProgression?: Record<string, UnitProgressionState>;
   unallocatedUnitExp?: number;
+  essence: number;
+  onUpgradeStat: (characterId: string, stat: UnitStatUpgradeType) => void;
   onAllocateUnitExp?: (characterId: string, amount: number) => void;
   onSelectUnitMastery?: (characterId: string, masteryId: string) => void;
   onBack: () => void;
@@ -73,6 +77,8 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
   discoveredEvolutions,
   unitProgression = {},
   unallocatedUnitExp = 0,
+  essence,
+  onUpgradeStat,
   onAllocateUnitExp,
   onSelectUnitMastery,
   onBack,
@@ -398,6 +404,50 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
                           </button>
                         )}
                     </div>
+                  </div>
+
+                  {/* Permanent Essence-funded character stat upgrades */}
+                  <div className="rounded-2xl bg-white border-[2.5px] border-[#181026] shadow-[0_3px_0_rgba(24,16,38,0.18)] p-3">
+                    <div className="flex items-center justify-between gap-2 mb-2">
+                      <div>
+                        <div className="font-display font-black text-sm text-[#181026]">Essence Stat Upgrades</div>
+                        <div className="text-[10px] font-bold text-slate-500">Permanent bonuses for this character</div>
+                      </div>
+                      <div className="rounded-xl bg-violet-100 border border-violet-300 px-2 py-1 text-xs font-black text-violet-800">
+                        ✦ {essence} Essence
+                      </div>
+                    </div>
+                    {(() => {
+                      const upgrades = prog.statUpgrades ?? { health: 0, attack: 0, defence: 0 };
+                      const cost = getEssenceUpgradeCost(upgrades.health + upgrades.attack + upgrades.defence);
+                      const options: Array<{ id: UnitStatUpgradeType; label: string; detail: string; icon: React.ReactNode }> = [
+                        { id: 'health', label: 'Health', detail: `+2% HP · Level ${upgrades.health}`, icon: <Heart className="w-4 h-4 text-rose-600" /> },
+                        { id: 'attack', label: 'Attack', detail: `+2% damage · Level ${upgrades.attack}`, icon: <Swords className="w-4 h-4 text-amber-600" /> },
+                        { id: 'defence', label: 'Defence', detail: `+1 Defence · Level ${upgrades.defence}`, icon: <Shield className="w-4 h-4 text-indigo-600" /> },
+                      ];
+                      return (
+                        <>
+                          <div className="grid grid-cols-3 gap-2">
+                            {options.map((option) => (
+                              <button
+                                key={option.id}
+                                type="button"
+                                disabled={essence < cost}
+                                onClick={() => { sound.playClick(); onUpgradeStat(selected.id, option.id); }}
+                                className="rounded-xl border-2 border-[#181026] bg-gradient-to-b from-violet-50 to-indigo-100 p-2 text-left shadow-[0_2px_0_#181026] disabled:opacity-45 disabled:cursor-not-allowed"
+                              >
+                                <span className="flex items-center gap-1 font-display font-black text-[11px] text-[#181026]">{option.icon}{option.label}</span>
+                                <span className="block mt-1 text-[9px] font-bold text-slate-600">{option.detail}</span>
+                                <span className="block mt-1 text-[10px] font-black text-violet-800">Upgrade</span>
+                              </button>
+                            ))}
+                          </div>
+                          <div className="mt-2 text-center text-[10px] font-bold text-slate-600">
+                            Next upgrade costs {cost} Essence · Cost increases with every upgrade.
+                          </div>
+                        </>
+                      );
+                    })()}
                   </div>
 
                   {/* Lv.1 -> Lv.5 Evolution & Visual Scale Preview Strip */}
