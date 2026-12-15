@@ -1642,29 +1642,39 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
             </div>
           </div>
         </div>
+          );
+        })()
       )}
 
       {/* FINAL ARENA RUN SUMMARY MODAL */}
       {phase === 'run_summary' && summaryData && (
+        (() => {
+          const victoryStyle = summaryData.outcome === 'victory' ? progress.shopCosmetics?.equipped?.victory_animation : undefined;
+          const victoryAnimationClass = victoryStyle === 'victory_crown' ? 'animate-bounce' : victoryStyle === 'victory_astral' ? 'animate-pulse' : '';
+          return (
         <div className="fixed inset-0 z-50 h-dvh w-full bg-arkana-stars flex items-center justify-center p-3 sm:p-4 overflow-hidden">
           <div className="bg-white rounded-[26px] border-[4px] border-[#181026] shadow-[0_10px_0_#181026,0_20px_48px_rgba(0,0,0,0.65)] max-w-lg w-full max-h-full flex flex-col overflow-hidden text-center">
             <div
               className={`shrink-0 px-5 py-4 text-white border-b-[3px] border-[#181026] ${
                 summaryData.outcome === 'victory'
-                  ? 'bg-gradient-to-b from-[#a855f7] via-[#f59e0b] to-[#ea580c]'
+                  ? victoryStyle === 'victory_astral'
+                    ? 'bg-gradient-to-b from-[#c4b5fd] via-[#9333ea] to-[#312e81]'
+                    : victoryStyle === 'victory_crown'
+                      ? 'bg-gradient-to-b from-[#fef3c7] via-[#f59e0b] to-[#b45309]'
+                      : 'bg-gradient-to-b from-[#a855f7] via-[#f59e0b] to-[#ea580c]'
                   : summaryData.outcome === 'claimed'
                     ? 'bg-gradient-to-b from-[#34d399] via-[#10b981] to-[#059669]'
                     : 'bg-gradient-to-b from-[#4c3a8a] via-[#312266] to-[#1e1345]'
               }`}
             >
-              <div className="inline-flex items-center justify-center h-12 w-12 rounded-2xl bg-[#181026]/35 border-[2.5px] border-[#181026] mb-1.5">
+              <div className={`inline-flex items-center justify-center h-12 w-12 rounded-2xl bg-[#181026]/35 border-[2.5px] border-[#181026] mb-1.5 ${victoryAnimationClass}`}>
                 {summaryData.outcome === 'defeat' ? (
                   <Trophy className="w-7 h-7 text-sky-300" />
                 ) : (
                   <Crown className="w-7 h-7 text-amber-300 fill-amber-300" />
                 )}
               </div>
-              <h1 className="font-display font-black text-2xl sm:text-4xl text-stroke-cartoon leading-tight">
+              <h1 className={`font-display font-black text-2xl sm:text-4xl text-stroke-cartoon leading-tight ${victoryAnimationClass}`}>
                 {summaryData.outcome === 'victory'
                   ? 'ARENA CONQUERED!'
                   : summaryData.outcome === 'claimed'
