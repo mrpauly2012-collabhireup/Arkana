@@ -39,6 +39,7 @@ import {
   CosmeticId,
   PlayerProgress,
   StoryBattleNode,
+  StoryDifficulty,
   StoryRegion,
   StoryRegionId,
 } from '../game/types';
@@ -49,6 +50,7 @@ import { UnitPortrait } from './UnitPortrait';
 interface StoryMapScreenProps {
   progress: PlayerProgress;
   onStartStoryBattle: (battle: StoryBattleNode) => void;
+  onSetDifficulty: (difficulty: StoryDifficulty) => void;
   onEquipCosmetic: (cosmeticId: CosmeticId) => void;
   onMarkIntroSeen: () => void;
   onBack: () => void;
@@ -57,6 +59,7 @@ interface StoryMapScreenProps {
 export const StoryMapScreen: React.FC<StoryMapScreenProps> = ({
   progress,
   onStartStoryBattle,
+  onSetDifficulty,
   onEquipCosmetic,
   onMarkIntroSeen,
   onBack,
@@ -173,6 +176,19 @@ export const StoryMapScreen: React.FC<StoryMapScreenProps> = ({
               <span className="hidden sm:inline">Lore</span>
             </button>
           </div>
+        </div>
+        <div className="max-w-6xl mx-auto flex items-center justify-center gap-1.5 pt-2">
+          <span className="text-[10px] font-black uppercase tracking-wide text-slate-400 mr-1">Difficulty</span>
+          {(['easy', 'normal', 'hard', 'nightmare'] as const).map((difficulty) => (
+            <button
+              key={difficulty}
+              type="button"
+              onClick={() => { sound.playClick(); onSetDifficulty(difficulty); }}
+              className={`rounded-lg border px-2.5 py-1 text-[10px] sm:text-xs font-black capitalize transition-colors ${progress.story.storyDifficulty === difficulty ? 'border-amber-300 bg-amber-400 text-slate-950' : 'border-slate-600 bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
+            >
+              {difficulty}
+            </button>
+          ))}
         </div>
       </header>
 
