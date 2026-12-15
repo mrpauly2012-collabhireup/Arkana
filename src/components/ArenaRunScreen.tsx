@@ -411,6 +411,7 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
       disableSynergies: true,
       deploymentEffectId: progress.shopCosmetics?.equipped?.deployment_effect,
       attackEffectId: progress.shopCosmetics?.equipped?.attack_effect,
+      castleAppearanceId: progress.shopCosmetics?.equipped?.castle_appearance,
       mutators,
       playerInitialHpRatio: armyVitality,
       ...(mode === 'horde_mode' ? {
