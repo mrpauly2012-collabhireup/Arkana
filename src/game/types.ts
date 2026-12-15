@@ -81,6 +81,14 @@ export interface UnitMasteryDef {
   abilityPowerPct?: number;
 }
 
+export interface UnitStatUpgrades {
+  health: number;
+  attack: number;
+  defence: number;
+}
+
+export type UnitStatUpgradeType = keyof UnitStatUpgrades;
+
 export interface UnitProgressionState {
   characterId: string;
   level: number;
@@ -89,6 +97,7 @@ export interface UnitProgressionState {
   battlesParticipated: number;
   kills: number;
   selectedMasteries: string[];
+  statUpgrades?: UnitStatUpgrades;
   upgradeHistory: Array<{ timestamp: string; note: string }>;
 }
 
@@ -204,6 +213,8 @@ export interface SquadState {
   bonusHpPct: number;
   bonusDmgPct: number;
   bonusAtkSpdPct: number;
+  /** Permanent Essence-funded character stat upgrades, copied from saved progression at battle start. */
+  statUpgrades?: UnitStatUpgrades;
   /** Active mastery specialization IDs for this squad */
   masteryIds?: string[];
   /** Match-time EXP accumulated toward next unit level */
@@ -749,6 +760,7 @@ export interface PlayerProgress {
   xp: number;
   gold: number;
   gems: number;
+  essence: number;
   wins: number;
   matchesPlayed: number;
   highestRound: number;
