@@ -69,6 +69,7 @@ interface BattleScreenProps {
   playerCosmeticId?: CosmeticId;
   deploymentEffectId?: ShopCosmeticId;
   attackEffectId?: ShopCosmeticId;
+  battlefieldThemeId?: ShopCosmeticId;
   unlockedRareCards?: RareCampaignCardId[];
   eligibleOwnedUnitIds?: string[];
   masteryLevels?: Record<string, number>;
@@ -105,6 +106,7 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
   playerCosmeticId = 'none',
   deploymentEffectId,
   attackEffectId,
+  battlefieldThemeId,
   unlockedRareCards = [],
   eligibleOwnedUnitIds = [],
   masteryLevels = {},
@@ -361,7 +363,7 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
       clearTimeout(t3);
       clearTimeout(t4);
     };
-  }, [round, playerArmy, aiArmy, storyBattle, deploymentEffectId, attackEffectId]);
+  }, [round, playerArmy, aiArmy, storyBattle, deploymentEffectId, attackEffectId, battlefieldThemeId]);
 
   // Main 60fps simulation & HTML5 Canvas render loop (handles both live battle and live army-growth stage)
   useEffect(() => {
@@ -407,7 +409,16 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
       const parent = canvas.parentElement;
       const w = parent ? parent.clientWidth : window.innerWidth;
       const h = parent ? parent.clientHeight : window.innerHeight;
-      const biomeTheme: ArenaBiomeTheme = storyBattleRef.current?.regionId ?? 'kingdoms_realm';
+      const shopBiomeTheme: ArenaBiomeTheme | undefined = battlefieldThemeId === 'theme_forest'
+        ? 'forest_realm'
+        : battlefieldThemeId === 'theme_volcanic'
+          ? 'volcano_realm'
+          : battlefieldThemeId === 'theme_astral'
+            ? 'arcane_realm'
+            : battlefieldThemeId === 'theme_frost'
+              ? 'frozen_realm'
+              : undefined;
+      const biomeTheme: ArenaBiomeTheme = shopBiomeTheme ?? storyBattleRef.current?.regionId ?? 'kingdoms_realm';
 
       // Post-battle live dual-army staging, visible reward animations & Pre-Round Preview
       const stage = stageRef.current;
