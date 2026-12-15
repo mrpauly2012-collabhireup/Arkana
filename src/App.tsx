@@ -624,6 +624,7 @@ export default function App() {
               unlockedAbilities={progress.story.unlockedAbilities}
               unlockedRareCards={progress.story.unlockedRareCards}
               eligibleOwnedUnitIds={progress.discoveredUnits}
+              masteryLevels={Object.fromEntries(Object.entries(progress.unitProgression ?? {}).map(([id, unit]) => [id, unit.masteryLevel ?? 1]))}
               onCompletePreBattle={handleCompletePreBattle}
               onCancelToHome={() => setScreen(activeStoryBattle ? 'story_map' : 'home')}
             />
@@ -640,6 +641,7 @@ export default function App() {
               playerCosmeticId={progress.story.equippedCosmeticId}
               unlockedRareCards={progress.story.unlockedRareCards}
               eligibleOwnedUnitIds={progress.discoveredUnits}
+              masteryLevels={Object.fromEntries(Object.entries(progress.unitProgression ?? {}).map(([id, unit]) => [id, unit.masteryLevel ?? 1]))}
               initialSpeed={progress.settings.battleSpeed}
               soundEnabled={progress.settings.soundEnabled}
               showDamageNumbers={progress.settings.showDamageNumbers}
