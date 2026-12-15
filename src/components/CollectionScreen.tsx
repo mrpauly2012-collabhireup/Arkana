@@ -46,7 +46,6 @@ import { UnitPortrait } from './UnitPortrait';
 
 interface CollectionScreenProps {
   discoveredUnits: string[];
-  discoveredEvolutions: Record<string, number>;
   unitProgression?: Record<string, UnitProgressionState>;
   unallocatedUnitExp?: number;
   essence: number;
@@ -77,7 +76,6 @@ const ANIM_PREVIEW_STATES: AnimationState[] = [
 
 export const CollectionScreen: React.FC<CollectionScreenProps> = ({
   discoveredUnits,
-  discoveredEvolutions,
   unitProgression = {},
   unallocatedUnitExp = 0,
   essence,
