@@ -1122,7 +1122,7 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
               </div>
               <div className="mt-1.5 grid grid-cols-3 gap-1.5">
                 <button type="button" disabled={bankedGold < 100 || !siegeSnapshot.castleAlive || siegeSnapshot.castleHp >= siegeSnapshot.castleMaxHp} onClick={repairCastle} className="rounded-lg bg-emerald-700 disabled:opacity-40 border border-emerald-300/70 px-1.5 py-1 text-[9px] font-black text-white">Repair Keep · 100g</button>
-                <button type="button" disabled={bankedGold < 75 || siegeSnapshot.towerCount === 0 || siegeSnapshot.towerHp >= siegeSnapshot.towerMaxHp} onClick={repairTowers} className="rounded-lg bg-sky-700 disabled:opacity-40 border border-sky-300/70 px-1.5 py-1 text-[9px] font-black text-white">Repair Towers · 75g</button>
+                <button type="button" disabled={bankedGold < 75 || (siegeSnapshot.towerCount === 2 && siegeSnapshot.towerHp >= siegeSnapshot.towerMaxHp)} onClick={repairTowers} className="rounded-lg bg-sky-700 disabled:opacity-40 border border-sky-300/70 px-1.5 py-1 text-[9px] font-black text-white">Repair / Rebuild · 75g</button>
                 <button type="button" disabled={bankedGold < 180 || siegeSnapshot.towerCount === 0 || siegeSnapshot.towerLevel >= 5} onClick={upgradeTowers} className="rounded-lg bg-amber-700 disabled:opacity-40 border border-amber-300/70 px-1.5 py-1 text-[9px] font-black text-white">Upgrade Towers · 180g</button>
               </div>
               <div className="mt-1 text-[9px] font-bold text-amber-100/80">Earn gold from enemy kills. Routes this wave: {currentWave.siegeRouteCount ?? 1}.</div>
