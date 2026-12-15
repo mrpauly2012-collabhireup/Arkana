@@ -160,7 +160,7 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
                     : `${activeFactionLabel} - Unit Collection`}
                 </h1>
                 <p className="text-[10px] sm:text-[11px] text-[#f3e8ff] font-bold leading-none mt-0.5 truncate">
-                  {CHARACTERS.length} Units · {discoveredUnits.length} Drafted · Lv.1–Lv.5 Mastery
+                  {CHARACTERS.length} Units · {discoveredUnits.length} Drafted · Lv.1–Lv.5 Evolution
                 </p>
               </div>
             </div>
@@ -246,7 +246,7 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
         )}
       </main>
 
-      {/* Interactive 2D Cartoon Character, EXP Progression, Scale & Mastery Inspector Modal */}
+      {/* Interactive Character, EXP Progression, Scale & Progression Inspector Modal */}
       {selected &&
         (() => {
           const prog = getProg(selected.id);
@@ -376,7 +376,7 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
                   </div>
                 </div>
 
-                {/* Scrollable Body: Unit EXP, Lv.1–Lv.5 Scale Preview, Stats & Mastery Tree */}
+                {/* Scrollable Body: Unit EXP, Evolution Preview, Stats & Progression */}
                 <div className="flex-1 overflow-y-auto p-4 sm:p-5 bg-gradient-to-b from-[#eef2ff] to-[#e0e7ff] text-slate-900 space-y-4">
                   {/* Individual Unit Level & EXP Progression Bar */}
                   <div className="rounded-2xl bg-white border-[2.5px] border-[#181026] shadow-[0_3px_0_rgba(24,16,38,0.18)] p-3">
