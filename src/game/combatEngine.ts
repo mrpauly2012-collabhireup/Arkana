@@ -3131,11 +3131,11 @@ export class CombatEngine {
       }
 
       case 'cleave': {
-        // Dread Reaver — Ruin Cleave: wide crimson battleaxe arc + bloodrage crit below 60% HP
-        const bonus = u.abilityUnlocked && u.hp < u.maxHp * 0.6 ? 1.35 : 1;
+        // Dread Reaver — Ruin Cleave: consistent heavy cleave damage with a Bloodrage bonus below 60% HP.
+        const bloodrageMultiplier = u.abilityUnlocked && u.hp < u.maxHp * 0.6 ? 1.35 : 1;
         for (const e of enemies) {
           if (Math.hypot(e.x - u.x, e.y - u.y) < 64) {
-            this.applyDamage(u, e, Math.round(dmgBase * 1.28 * bonus), bonus > 1);
+            this.applyDamage(u, e, Math.round(dmgBase * 1.28 * bloodrageMultiplier));
           }
         }
         this.effects.push({
@@ -3332,7 +3332,8 @@ export class CombatEngine {
 
       case 'rail_pierce': {
         // Rail Vanguard — Rail Pierce: hyper-velocity piercing beam hitting primary + all enemies along line!
-        const critMult = u.abilityUnlocked && target.hp > target.maxHp * 0.5 ? 2.15 : 1.75;
+        // The unlocked trait strengthens the beam consistently; damage never depends on a critical-hit roll or target-health threshold.
+        const damageMultiplier = u.abilityUnlocked ? 2.15 : 1.75;
         const dx = target.x - u.x;
         const dy = target.y - u.y;
         const dLen = Math.hypot(dx, dy) || 1;
@@ -3342,7 +3343,7 @@ export class CombatEngine {
         const endX = clamp(u.x + dirX * beamLen, 20, ARENA_W - 20);
         const endY = clamp(u.y + dirY * beamLen, 20, ARENA_H - 20);
 
-        this.applyDamage(u, target, Math.round(dmgBase * critMult), true, 0.35);
+        this.applyDamage(u, target, Math.round(dmgBase * damageMultiplier));
         for (const e of enemies) {
           if (e.uid === target.uid) continue;
           const relX = e.x - u.x;
@@ -3351,7 +3352,7 @@ export class CombatEngine {
           if (proj > 12 && proj <= beamLen) {
             const perp = Math.abs(relX * -dirY + relY * dirX);
             if (perp <= e.radius + 16) {
-              this.applyDamage(u, e, Math.round(dmgBase * critMult * 0.65), false, 0.35);
+              this.applyDamage(u, e, Math.round(dmgBase * damageMultiplier * 0.65));
             }
           }
         }
