@@ -618,6 +618,7 @@ export const DraftScreen: React.FC<DraftScreenProps> = ({
             {
               unlockedRareCards: storyBattle ? unlockedRareCards : undefined,
               eligibleOwnedUnitIds,
+              masteryLevels,
               recentRewardTypes: recentRewardTypesRef.current,
               allowReserveRecruit: false,
               maxActiveSquads: 6,
