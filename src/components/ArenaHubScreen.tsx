@@ -293,7 +293,7 @@ export const ArenaHubScreen: React.FC<ArenaHubScreenProps> = ({
                       {eliteMeta.badge}
                     </span>
                     <span className="font-num text-xs font-extrabold text-sky-300">
-                      Best {arena.bestEliteGauntletCleared}/6
+                      Best Wave {arena.bestEliteGauntletCleared}
                     </span>
                   </div>
                   <h3 className="font-display font-black text-xl text-white text-stroke-cartoon mt-1">
