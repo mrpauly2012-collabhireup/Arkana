@@ -59,10 +59,21 @@ function dailyFeaturedItem(): ShopItem {
   return ITEMS[day % ITEMS.length];
 }
 
+function weeklyFeaturedItem(): ShopItem {
+  // Rotate at 00:00 UTC every Monday and keep the weekly feature distinct from today's item.
+  const mondayEpoch = Date.UTC(1970, 0, 5);
+  const week = Math.floor((Date.now() - mondayEpoch) / 604800000);
+  const day = Math.floor(Date.now() / 86400000);
+  const dailyIndex = day % ITEMS.length;
+  const weeklyIndex = (week * 7 + Math.floor(ITEMS.length / 2)) % ITEMS.length;
+  return ITEMS[weeklyIndex === dailyIndex ? (weeklyIndex + 1) % ITEMS.length : weeklyIndex];
+}
+
 export const ShopScreen: React.FC<ShopScreenProps> = ({ progress, onUpdateProgress, onBack }) => {
   const [category, setCategory] = useState<'all' | 'gold' | 'gems'>('all');
   const [notice, setNotice] = useState('');
   const featured = useMemo(dailyFeaturedItem, []);
+  const weeklyFeatured = useMemo(weeklyFeaturedItem, []);
   const owned = progress.story.unlockedCosmetics;
   const visibleItems = ITEMS.filter((item) => category === 'all' || item.currency === category);
 
@@ -129,13 +140,23 @@ export const ShopScreen: React.FC<ShopScreenProps> = ({ progress, onUpdateProgre
           </div>
         </header>
 
-        <section className="mb-5 rounded-2xl border-2 border-amber-300/70 bg-gradient-to-r from-amber-500/20 to-fuchsia-500/20 p-4">
-          <div className="flex items-center gap-2 text-amber-200 font-black text-xs tracking-widest"><Sparkles size={16}/> DAILY FEATURE</div>
-          <div className="mt-1 flex flex-wrap items-center justify-between gap-3">
-            <div><h2 className="text-xl font-black">{featured.name}</h2><p className="text-sm text-slate-200">{featured.description}</p></div>
-            <span className="rounded-xl bg-slate-950/70 px-3 py-2 font-black">{featured.price} {featured.currency === 'gold' ? 'Gold' : 'Gems'}</span>
+        <section className="mb-5 grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div className="rounded-2xl border-2 border-amber-300/70 bg-gradient-to-r from-amber-500/20 to-fuchsia-500/20 p-4">
+            <div className="flex items-center gap-2 text-amber-200 font-black text-xs tracking-widest"><Sparkles size={16}/> DAILY FEATURE</div>
+            <div className="mt-1 flex flex-wrap items-center justify-between gap-3">
+              <div><h2 className="text-xl font-black">{featured.name}</h2><p className="text-sm text-slate-200">{featured.description}</p></div>
+              <span className="rounded-xl bg-slate-950/70 px-3 py-2 font-black">{featured.price} {featured.currency === 'gold' ? 'Gold' : 'Gems'}</span>
+            </div>
+            <p className="mt-2 text-xs text-amber-100/80">Changes every day.</p>
           </div>
-          <p className="mt-2 text-xs text-amber-100/80">Featured item changes daily. Gold is reserved for standard army cosmetics and visual combat effects; Gems unlock rare and exclusive cosmetics.</p>
+          <div className="rounded-2xl border-2 border-violet-300/70 bg-gradient-to-r from-violet-500/20 to-cyan-500/20 p-4">
+            <div className="flex items-center gap-2 text-violet-200 font-black text-xs tracking-widest"><Sparkles size={16}/> WEEKLY FEATURE</div>
+            <div className="mt-1 flex flex-wrap items-center justify-between gap-3">
+              <div><h2 className="text-xl font-black">{weeklyFeatured.name}</h2><p className="text-sm text-slate-200">{weeklyFeatured.description}</p></div>
+              <span className="rounded-xl bg-slate-950/70 px-3 py-2 font-black">{weeklyFeatured.price} {weeklyFeatured.currency === 'gold' ? 'Gold' : 'Gems'}</span>
+            </div>
+            <p className="mt-2 text-xs text-violet-100/80">Changes every Monday (UTC).</p>
+          </div>
         </section>
 
         <nav className="mb-4 flex gap-2">
