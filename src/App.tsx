@@ -41,6 +41,7 @@ import {
   RareCampaignCardId,
   StoryBattleNode,
   StoryDifficulty,
+  UnitBattleContribution,
   UnitExpGainSummary,
   UnitStatUpgradeType,
 } from './game/types';
@@ -111,6 +112,7 @@ export default function App() {
 
   // Accumulated per-unit EXP gains across rounds of the active match
   const [matchUnitExpGains, setMatchUnitExpGains] = useState<UnitExpGainSummary[]>([]);
+  const [matchUnitCombatStats, setMatchUnitCombatStats] = useState<Record<string, UnitBattleContribution>>({});
 
   // Match Summary State
   const [matchSummary, setMatchSummary] = useState<{
@@ -121,6 +123,7 @@ export default function App() {
     xpEarned: number;
     leveledUp: boolean;
     unitExpGains?: UnitExpGainSummary[];
+    unitCombatStats?: Record<string, UnitBattleContribution>;
     storyContext?: {
       battle: StoryBattleNode;
       isFirstClear: boolean;
@@ -190,6 +193,7 @@ export default function App() {
     setPlayerLives(5);
     setAiLives(5);
     setMatchUnitExpGains([]);
+    setMatchUnitCombatStats({});
     setMatchSummary(null);
     setScreen('draft');
   };
@@ -239,6 +243,7 @@ export default function App() {
     setAiArmy(storyEnemy);
     setRound(1);
     setMatchUnitExpGains([]);
+    setMatchUnitCombatStats({});
     setMatchSummary(null);
     setScreen('roster_select');
   };
@@ -286,6 +291,30 @@ export default function App() {
       }
     }
     return Array.from(byId.values());
+  };
+
+  const mergeUnitCombatStats = (
+    previous: Record<string, UnitBattleContribution>,
+    incoming: Record<string, UnitBattleContribution>
+  ): Record<string, UnitBattleContribution> => {
+    const merged: Record<string, UnitBattleContribution> = { ...previous };
+    for (const [characterId, current] of Object.entries(incoming)) {
+      const existing = merged[characterId];
+      if (!existing) {
+        merged[characterId] = { ...current };
+      } else {
+        merged[characterId] = {
+          ...current,
+          deployedCount: existing.deployedCount + current.deployedCount,
+          survivorCount: existing.survivorCount + current.survivorCount,
+          kills: existing.kills + current.kills,
+          damageDealt: existing.damageDealt + current.damageDealt,
+          damageReceived: existing.damageReceived + current.damageReceived,
+          healingDone: existing.healingDone + current.healingDone,
+        };
+      }
+    }
+    return merged;
   };
 
   const handleAllocateUnitExp = useCallback((characterId: string, amount: number) => {
@@ -375,6 +404,7 @@ export default function App() {
     if (expAward.summaries.length > 0) {
       setMatchUnitExpGains((prev) => mergeUnitExpSummaries(prev, expAward.summaries));
     }
+    setMatchUnitCombatStats((prev) => mergeUnitCombatStats(prev, stats.unitCombatStats ?? {}));
 
     const mergedEvos = mergeEvolutionDiscoveries(
       expAward.next.discoveredEvolutions,
@@ -405,6 +435,8 @@ export default function App() {
       finalExpAward.summaries
     );
     setMatchUnitExpGains(totalMatchUnitExpGains);
+    const totalMatchUnitCombatStats = mergeUnitCombatStats(matchUnitCombatStats, stats.unitCombatStats ?? {});
+    setMatchUnitCombatStats(totalMatchUnitCombatStats);
 
     if (activeStoryBattle) {
       const region = STORY_REGION_MAP[activeStoryBattle.regionId];
@@ -429,6 +461,7 @@ export default function App() {
         xpEarned: awarded.xpEarned,
         leveledUp: awarded.leveledUp,
         unitExpGains: totalMatchUnitExpGains,
+        unitCombatStats: totalMatchUnitCombatStats,
         storyContext: {
           battle: activeStoryBattle,
           isFirstClear: awarded.isFirstClear,
@@ -454,6 +487,7 @@ export default function App() {
         xpEarned: awarded.xpEarned,
         leveledUp: awarded.leveledUp,
         unitExpGains: totalMatchUnitExpGains,
+        unitCombatStats: totalMatchUnitCombatStats,
         storyContext: null,
       });
     }
@@ -698,7 +732,7 @@ export default function App() {
               leveledUp={matchSummary.leveledUp}
               newLevel={progress.level}
               unitExpGains={matchSummary.unitExpGains}
-              unitCombatStats={matchSummary.stats.unitCombatStats ?? {}}
+              unitCombatStats={matchSummary.unitCombatStats ?? {}}
               storyContext={matchSummary.storyContext}
               onPlayAgain={() =>
                 activeStoryBattle ? startStoryBattle(activeStoryBattle) : startNewMatch()
