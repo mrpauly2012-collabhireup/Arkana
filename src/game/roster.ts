@@ -405,7 +405,7 @@ export function getUnitMasteriesForCharacter(def: CharacterDef): UnitMasteryDef[
       name: isHealer ? 'Radiant Surge' : 'Vanguard Edge',
       description: isHealer
         ? '+16% Heal Power & +6% Critical Mend chance.'
-        : '+16% Attack Damage & +6% Critical Hit chance.',
+        : '+16% Attack Damage &.',
       dmgBonusPct: 16,
     },
     {
@@ -523,7 +523,6 @@ export function getUnitStatsForEvo(
   let masteryArmor = 0;
   let masteryAtkSpdPct = 0;
   let masteryMoveSpdPct = 0;
-  let masteryCrit = 0;
   let masteryCdrPct = 0;
 
   for (const m of activeMasteries) {
