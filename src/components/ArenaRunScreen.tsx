@@ -223,6 +223,7 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
   const cosmeticRef = useRef<CosmeticId>(progress.story.equippedCosmeticId);
   const unlockedRareCardsRef = useRef<RareCampaignCardId[]>(progress.story.unlockedRareCards);
   const eligibleOwnedRef = useRef<string[]>(progress.discoveredUnits);
+  const masteryLevelsRef = useRef<Record<string, number>>(Object.fromEntries(Object.entries(progress.unitProgression ?? {}).map(([id, unit]) => [id, unit.masteryLevel ?? 1])));
   const playerArmyRef = useRef(playerArmy);
   const currentWaveRef = useRef(currentWave);
   const wavesClearedRef = useRef(wavesCleared);
@@ -240,6 +241,7 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
   cosmeticRef.current = progress.story.equippedCosmeticId;
   unlockedRareCardsRef.current = progress.story.unlockedRareCards;
   eligibleOwnedRef.current = progress.discoveredUnits;
+  masteryLevelsRef.current = Object.fromEntries(Object.entries(progress.unitProgression ?? {}).map(([id, unit]) => [id, unit.masteryLevel ?? 1]));
   playerArmyRef.current = playerArmy;
   currentWaveRef.current = currentWave;
   wavesClearedRef.current = wavesCleared;
@@ -628,6 +630,7 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
                   {
                     unlockedRareCards: unlockedRareCardsRef.current,
                     eligibleOwnedUnitIds: eligibleOwnedRef.current,
+                    masteryLevels: masteryLevelsRef.current,
                     recentRewardTypes: recentRewardTypesRef.current,
                     allowReserveRecruit: false,
                     allowRecovery: false,
@@ -768,6 +771,7 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
               const offer = generateRewardOffer(currentArmy, wave.waveNumber + 1, 0, used, {
                 unlockedRareCards: unlockedRareCardsRef.current,
                 eligibleOwnedUnitIds: eligibleOwnedRef.current,
+                masteryLevels: masteryLevelsRef.current,
                 recentRewardTypes: recentRewardTypesRef.current,
                 allowReserveRecruit: false,
                 allowRecovery: carriedVitality < 0.92,
