@@ -651,6 +651,16 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
               rewardLockRef.current = false;
               setWaveNumber(wave.waveNumber + 1);
               setPhase('fighting');
+            } else if (mode === 'king_of_hill') {
+              // King of the Hill restores the selected champion fully between duels.
+              // No reward cards, army upgrades, or extra difficulty scaling are applied.
+              setArmyVitality(1);
+              setRewardCards(null);
+              setCampActionTaken(null);
+              stageRef.current = null;
+              rewardLockRef.current = false;
+              setWaveNumber(wave.waveNumber + 1);
+              setPhase('fighting');
             } else {
               // Enter Between-Wave Tactical Camp with 1-of-3 rebalanced Reward Offer!
               const currentArmy = playerArmyRef.current;
