@@ -292,7 +292,8 @@ export default function App() {
       squads: finalPlayerArmy.squads.map((sq) => {
         const savedMasteries = progress.unitProgression?.[sq.characterId]?.selectedMasteries ?? [];
         const merged = Array.from(new Set([...(sq.masteryIds ?? []), ...savedMasteries]));
-        return { ...sq, masteryIds: merged };
+        const statUpgrades = progress.unitProgression?.[sq.characterId]?.statUpgrades ?? { health: 0, attack: 0, defence: 0 };
+        return { ...sq, masteryIds: merged, statUpgrades };
       }),
     };
     setPlayerArmy(seededPlayerArmy);
