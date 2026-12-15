@@ -100,6 +100,8 @@ function buildInitialArenaArmy(
   return {
     ...army,
     rosterCardLevels: Object.fromEntries(rosterIds.map((id) => [id, Math.max(1, Math.min(5, unitProgression?.[id]?.level ?? 1))])),
+    rosterMasteryIds: Object.fromEntries(rosterIds.map((id) => [id, [...(unitProgression?.[id]?.selectedMasteries ?? [])]])),
+    rosterStatUpgrades: Object.fromEntries(rosterIds.map((id) => [id, unitProgression?.[id]?.statUpgrades ?? { health: 0, attack: 0, defence: 0 }])),
     squads: army.squads.map((sq) => ({
       ...sq,
       abilityUnlocked: unlockedAbilities.includes(sq.characterId),
