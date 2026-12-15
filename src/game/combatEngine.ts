@@ -194,7 +194,7 @@ export class CombatEngine {
         targetUid: null, animState: 'idle', animTimer: 0, hitFlash: 0, deathTimer: 0, dead: false,
         poisonTimer: 0, poisonDps: 0, buffTimer: 0, buffAtkSpdMult: 1, buffDmgMult: 1,
         stunTimer: 0, knockbackVx: 0, knockbackVy: 0, damageReduction: 0,
-        damageReductionTimer: 0, critChance: 0.08, seed: tower ? x / 100 : 8.4,
+        damageReductionTimer: 0, seed: tower ? x / 100 : 8.4,
         siegeStructure: kind, siegeTowerLevel: config.towerLevel,
       });
     };
@@ -462,7 +462,6 @@ export class CombatEngine {
           knockbackVy: 0,
           damageReduction: 0,
           damageReductionTimer: 0,
-          critChance: stats.critChance,
           seed: Math.random() * 10,
           ...(isAssassinUnit(def.id)
             ? {
@@ -536,7 +535,6 @@ export class CombatEngine {
       knockbackVy: 0,
       damageReduction: 0.08,
       damageReductionTimer: 0,
-      critChance: 0.14,
       seed: 4.2,
       isBossUnit: true,
       bossName: boss.name,
@@ -2682,7 +2680,7 @@ export class CombatEngine {
       this.emitSfx('melee');
     } else if (def.id === 'thorn_weaver') {
       // Forest Druid: summons rising green vines directly from the ground beneath the target (no flying leaf projectile)
-      this.applyDamage(u, target, dmg, isCrit);
+      this.applyDamage(u, target, dmg);
       this.effects.push({
         id: this.nextId('fx'),
         kind: 'vine_eruption',
@@ -3607,8 +3605,8 @@ export class CombatEngine {
     source: CombatUnit | null,
     target: CombatUnit,
     rawDmg: number,
-    isCrit = false,
-    armorPiercePct = 0
+    _legacyIsCrit = false,
+    _legacyArmorPiercePct = 0
   ) {
     if (target.dead || target.vanished) return;
     const armorFactor = 100 / (100 + Math.max(0, target.armor ?? 0));
