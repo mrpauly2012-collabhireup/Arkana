@@ -40,6 +40,7 @@ import {
   MAX_EVOLUTION_LEVEL,
   PlayerProgress,
   RareCampaignCardId,
+  ShopCosmeticId,
   StoryBattleNode,
   UnitExpGainSummary,
 } from '../game/types';
@@ -492,6 +493,7 @@ interface MatchEndScreenProps {
   goldEarned: number;
   gemsEarned: number;
   essenceEarned: number;
+  victoryAnimationId?: ShopCosmeticId;
   xpEarned: number;
   leveledUp: boolean;
   newLevel: number;
@@ -522,6 +524,7 @@ export const MatchEndScreen: React.FC<MatchEndScreenProps> = ({
   goldEarned,
   gemsEarned,
   essenceEarned,
+  victoryAnimationId,
   xpEarned,
   leveledUp,
   newLevel,
@@ -538,6 +541,11 @@ export const MatchEndScreen: React.FC<MatchEndScreenProps> = ({
     Boolean(won && storyContext?.regionJustCompleted && storyBattle?.regionId === 'citadel_realm');
 
   const hasNextStoryBattle = Boolean(won && storyContext?.nextBattle && onNextStoryBattle);
+  const victoryAnimationClass = won && victoryAnimationId === 'victory_crown'
+    ? 'animate-bounce'
+    : won && victoryAnimationId === 'victory_astral'
+      ? 'animate-pulse'
+      : '';
   const isChapterOrRegionClear = Boolean(won && storyContext?.regionJustCompleted);
 
   return (
@@ -552,18 +560,22 @@ export const MatchEndScreen: React.FC<MatchEndScreenProps> = ({
             won
               ? storyContext?.regionJustCompleted
                 ? 'bg-gradient-to-b from-[#a855f7] via-[#f59e0b] to-[#ea580c]'
-                : 'bg-gradient-to-b from-[#fde047] via-[#fbbf24] to-[#f59e0b]'
+                : victoryAnimationId === 'victory_astral'
+                  ? 'bg-gradient-to-b from-[#c4b5fd] via-[#9333ea] to-[#312e81]'
+                  : victoryAnimationId === 'victory_crown'
+                    ? 'bg-gradient-to-b from-[#fef3c7] via-[#f59e0b] to-[#b45309]'
+                    : 'bg-gradient-to-b from-[#fde047] via-[#fbbf24] to-[#f59e0b]'
               : 'bg-gradient-to-b from-[#4c3a8a] via-[#312266] to-[#1e1345]'
           }`}
         >
-          <div className="inline-flex items-center justify-center h-12 w-12 sm:h-14 sm:w-14 rounded-2xl bg-[#181026]/35 border-[2.5px] border-[#181026] shadow-[0_3px_0_#181026] mb-1.5">
+          <div className={`inline-flex items-center justify-center h-12 w-12 sm:h-14 sm:w-14 rounded-2xl bg-[#181026]/35 border-[2.5px] border-[#181026] shadow-[0_3px_0_#181026] mb-1.5 ${victoryAnimationClass}`}>
             {won ? (
               <Crown className="w-7 h-7 sm:w-8 sm:h-8 text-[#fef08a] fill-[#fde047]" />
             ) : (
               <Trophy className="w-7 h-7 sm:w-8 sm:h-8 text-[#7dd3fc]" />
             )}
           </div>
-          <h1 className="font-display font-black text-2xl sm:text-4xl text-white text-stroke-cartoon leading-tight">
+          <h1 className={`font-display font-black text-2xl sm:text-4xl text-white text-stroke-cartoon leading-tight ${victoryAnimationClass}`}>
             {isFinalCampaignVictory
               ? 'REALMS RESTORED!'
               : storyContext?.regionJustCompleted && won
