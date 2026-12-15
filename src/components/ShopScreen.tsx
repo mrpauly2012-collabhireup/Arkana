@@ -189,7 +189,7 @@ export const ShopScreen: React.FC<ShopScreenProps> = ({ progress, onUpdateProgre
           })}
         </div>
         {notice && <p role="status" className="mt-4 rounded-xl border border-amber-300 bg-amber-100 p-3 text-center font-bold text-amber-950">{notice}</p>}
-        <p className="mt-5 text-center text-xs text-slate-400">All shop items are visual only and never change damage, attack speed, movement speed or battle performance. Gold and Gems are separate currencies and cannot be exchanged. Essence and equipment are not sold here.</p>
+        <p className="mt-5 text-center text-xs text-slate-400">Shop cosmetics are visual only and never change damage, attack speed, movement speed or battle performance. Mastery XP Tokens advance a character’s separate Mastery progression and can unlock special battlefield reward-card eligibility. Gold and Gems are separate currencies and cannot be exchanged. Essence and equipment are not sold here.</p>
       </div>
     </div>
   );
