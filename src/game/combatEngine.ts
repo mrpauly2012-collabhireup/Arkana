@@ -4635,7 +4635,7 @@ export function queueLiveRewardAnimation(
       stage.events.push({
         triggerAt: 0.14 + idx * interval,
         run: () => {
-          const stats = getUnitStatsForEvo(def, nextEvo);
+          const stats = getUnitStatsForEvo(def, nextEvo, sq.masteryIds, sq.statUpgrades, sq.cardLevel ?? 1);
           u.evoLevel = nextEvo;
           u.maxHp = Math.round(stats.hp * totalHpBonus * (1 + sq.bonusHpPct / 100));
           u.hp = u.maxHp;
