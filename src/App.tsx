@@ -649,6 +649,7 @@ export default function App() {
               masteryLevels={Object.fromEntries(Object.entries(progress.unitProgression ?? {}).map(([id, unit]) => [id, unit.masteryLevel ?? 1]))}
               deploymentEffectId={progress.shopCosmetics?.equipped?.deployment_effect}
               attackEffectId={progress.shopCosmetics?.equipped?.attack_effect}
+              battlefieldThemeId={progress.shopCosmetics?.equipped?.battlefield_theme}
               initialSpeed={progress.settings.battleSpeed}
               soundEnabled={progress.settings.soundEnabled}
               showDamageNumbers={progress.settings.showDamageNumbers}
