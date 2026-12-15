@@ -404,8 +404,8 @@ export function getUnitMasteriesForCharacter(def: CharacterDef): UnitMasteryDef[
       unlockLevel: 2,
       name: isHealer ? 'Radiant Surge' : 'Vanguard Edge',
       description: isHealer
-        ? '+16% Heal Power & +6% Critical Mend chance.'
-        : '+16% Attack Damage &.',
+        ? '+16% Heal Power.'
+        : '+16% Attack Damage.',
       dmgBonusPct: 16,
     },
     {
@@ -440,7 +440,7 @@ export function getUnitMasteriesForCharacter(def: CharacterDef): UnitMasteryDef[
       branch: 'ultimate',
       unlockLevel: 5,
       name: `${def.evolutions[2].title} Supremacy`,
-      description: '+22% Max HP, +22% Damage, +8% Crit & -12% Ability Cooldown.',
+      description: '+22% Max HP, +22% Damage & -12% Ability Cooldown.',
       hpBonusPct: 22,
       dmgBonusPct: 22,
       cooldownReductionPct: 12,
