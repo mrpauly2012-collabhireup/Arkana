@@ -175,6 +175,71 @@ export class CombatEngine {
     );
   }
 
+  /**
+   * Applies a live reward to the player side without rebuilding the battle.
+   * Existing fallen units stay dead; only genuinely added squad members spawn.
+   */
+  applyLivePlayerArmyUpdate(army: ArmyState): void {
+    const totalHpBonus = 1 + (army.globalHpBonusPct ?? 0) / 100;
+    const totalDmgBonus = 1 + (army.globalDmgBonusPct ?? 0) / 100;
+    const totalSpdBonus = 1 + (army.globalAtkSpdPct ?? 0) / 100;
+
+    for (const squad of army.squads) {
+      const def = CHARACTER_MAP[squad.characterId];
+      if (!def) continue;
+      const existing = this.units
+        .filter((unit) => unit.team === 'player' && unit.characterId === squad.characterId)
+        .sort((a, b) => a.uid.localeCompare(b.uid));
+      const isVanguardRole = def.role === 'Tank' || def.role === 'Frontline' || def.role === 'Melee';
+      const isArcaneRole =
+        def.role === 'Mage' || def.role === 'Archer' || def.role === 'Sniper' ||
+        def.role === 'Support' || def.role === 'Healer' || def.role === 'Engineer';
+      const damageMult =
+        (this.mutators.has('vanguard_might') && isVanguardRole ? 1.25 : 1) *
+        (this.mutators.has('arcane_surge') && isArcaneRole ? 1.25 : 1);
+      const armorBonus = this.mutators.has('vanguard_might') && isVanguardRole ? 10 : 0;
+      const cooldownMult = this.mutators.has('arcane_surge') && isArcaneRole ? 0.82 : 1;
+
+      for (let index = 0; index < Math.min(existing.length, squad.unitLevels.length); index++) {
+        const unit = existing[index];
+        if (unit.dead) continue;
+        const evoLevel = squad.unitLevels[index] ?? unit.evoLevel;
+        const stats = getUnitStatsForEvo(def, evoLevel, squad.masteryIds);
+        const hpRatio = unit.maxHp > 0 ? unit.hp / unit.maxHp : 1;
+        unit.evoLevel = evoLevel;
+        unit.masteryIds = squad.masteryIds ? [...squad.masteryIds] : [];
+        unit.maxHp = Math.round(stats.hp * totalHpBonus * (1 + (squad.bonusHpPct ?? 0) / 100));
+        unit.hp = Math.max(1, Math.min(unit.maxHp, Math.round(unit.maxHp * hpRatio)));
+        unit.damage = Math.max(4, Math.round(
+          stats.damage * 0.82 * totalDmgBonus *
+          (1 + (squad.bonusDmgPct ?? 0) / 100) * damageMult
+        ));
+        unit.armor = stats.armor + armorBonus;
+        unit.attackSpeed = stats.attackSpeed * 0.78 * totalSpdBonus *
+          (1 + (squad.bonusAtkSpdPct ?? 0) / 100);
+        unit.moveSpeed = stats.moveSpeed;
+        unit.attackRange = def.attackRange;
+        unit.radius = computeCombatCollisionRadius(def.radius, evoLevel);
+        unit.abilityUnlocked = squad.abilityUnlocked;
+        unit.abilityRank = Math.max(1, squad.abilityRank ?? 1);
+        unit.abilityMaxCooldown = Math.max(2.4, stats.abilityCooldown * cooldownMult);
+      }
+
+      if (squad.unitLevels.length > existing.length) {
+        const addedLevels = squad.unitLevels.slice(existing.length);
+        const partialArmy: ArmyState = {
+          ...army,
+          squads: [{ ...squad, unitLevels: addedLevels }],
+        };
+        const firstNewUnitIndex = this.units.length;
+        this.spawnArmy(partialArmy, 'player');
+        for (const unit of this.units.slice(firstNewUnitIndex)) {
+          if (unit.team === 'player') unit.hp = unit.maxHp;
+        }
+      }
+    }
+  }
+
   private nextId(prefix: string): string {
     return `${prefix}_${this.uidSeq++}`;
   }
