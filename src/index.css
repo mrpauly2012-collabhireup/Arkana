@@ -173,3 +173,91 @@ button:focus-visible {
   background: rgba(15, 23, 42, 0.28);
   border-radius: 999px;
 }
+
+
+/* ARKANA screen-wide visual system: flat illustrated colours, inked borders and tactile panels. */
+.arkana-ui-screen {
+  color: #fff;
+  background-color: #45248f;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(114, 224, 230, 0.28), transparent 58%),
+    radial-gradient(ellipse at 8% 88%, rgba(44, 194, 193, 0.22), transparent 48%),
+    linear-gradient(180deg, #5030a1 0%, #382079 58%, #28165d 100%);
+}
+.arkana-ui-screen header {
+  background-color: rgba(49, 31, 105, 0.97);
+  border-color: #181026;
+  box-shadow: 0 4px 0 rgba(24, 16, 38, 0.28);
+}
+.arkana-ui-screen footer {
+  background-color: rgba(37, 23, 84, 0.98);
+  border-color: #181026;
+}
+.arkana-ui-screen button {
+  border-radius: 14px;
+}
+.arkana-ui-screen button:disabled {
+  filter: saturate(.65);
+}
+.arkana-shop-screen {
+  background-color: #4b2b98;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(62, 211, 218, .28), transparent 58%),
+    linear-gradient(180deg, #5434a2 0%, #382079 62%, #28165d 100%);
+}
+.arkana-shop-screen > div {
+  max-width: 76rem;
+}
+.arkana-shop-screen article {
+  border: 3px solid #181026;
+  border-radius: 22px;
+  background: #38266f;
+  box-shadow: 0 5px 0 #181026;
+}
+.arkana-shop-screen article > div:last-child {
+  color: #fff;
+}
+.arkana-shop-screen article button {
+  border: 2px solid #181026;
+  border-radius: 12px;
+  box-shadow: 0 3px 0 #181026;
+  transition: transform .12s ease, filter .12s ease;
+}
+.arkana-shop-screen article button:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #181026;
+}
+.arkana-shop-screen nav button {
+  border: 2.5px solid #181026;
+  box-shadow: 0 3px 0 #181026;
+}
+.arkana-shop-screen header h1,
+.arkana-story-screen header h1 {
+  font-family: var(--font-display);
+  font-weight: 900;
+  letter-spacing: .035em;
+  color: #ffe58a;
+  text-shadow: 0 2px 0 #181026, 1px 0 #181026, -1px 0 #181026;
+}
+.arkana-story-screen {
+  background-color: #482796;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(74, 215, 215, .22), transparent 58%),
+    linear-gradient(180deg, #5130a0 0%, #382079 60%, #28165d 100%);
+}
+.arkana-story-screen header,
+.arkana-story-screen footer {
+  background-color: rgba(43, 27, 96, .98);
+  border-color: #181026;
+}
+.arkana-story-screen main {
+  scrollbar-color: #d7b85c #34206f;
+}
+.arkana-story-screen button {
+  border-color: #181026;
+}
+.arkana-ui-screen input,
+.arkana-ui-screen select {
+  border: 2px solid #181026;
+  border-radius: 12px;
+}
