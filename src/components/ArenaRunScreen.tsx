@@ -406,7 +406,9 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
       ...(mode === 'horde_mode' ? {
         hordeSiege: {
           castleHp: siegeSnapshotRef.current.castleHp,
+          castleMaxHp: siegeSnapshotRef.current.castleMaxHp,
           towerHp: siegeSnapshotRef.current.towerCount > 0 ? siegeSnapshotRef.current.towerHp / siegeSnapshotRef.current.towerCount : 700,
+          towerMaxHp: siegeSnapshotRef.current.towerMaxHp,
           towerLevel: siegeSnapshotRef.current.towerLevel,
           towerCount: siegeSnapshotRef.current.towerCount,
         },
