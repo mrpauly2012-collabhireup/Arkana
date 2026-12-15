@@ -88,6 +88,8 @@ export interface CombatCallbacks {
   mutators?: ArenaMutatorId[];
   /** Optional starting HP ratio (0.25..1.0) for player units in multi-wave Arena carryover */
   playerInitialHpRatio?: number;
+  hordeSiege?: { castleHp: number; towerHp: number; towerLevel: number };
+  onUnitDefeated?: (unit: CombatUnit) => void;
 }
 
 interface PendingBossTelegraph {
@@ -157,6 +159,7 @@ export class CombatEngine {
     if (callbacks.bossEntity) {
       this.spawnBossEntity(callbacks.bossEntity, aiArmy);
     }
+    if (callbacks.hordeSiege) this.spawnHordeSiegeStructures(callbacks.hordeSiege);
     if (callbacks.challenge?.reinforcement) {
       this.reinforcementTimer = callbacks.challenge.reinforcement.intervalSec;
     }
@@ -173,6 +176,77 @@ export class CombatEngine {
       1,
       aiUnits.reduce((sum, u) => sum + u.maxHp, 0)
     );
+  }
+
+  private spawnHordeSiegeStructures(config: { castleHp: number; towerHp: number; towerLevel: number }) {
+    const addStructure = (kind: 'castle' | 'tower', x: number, y: number, hp: number) => {
+      const tower = kind === 'tower';
+      this.units.push({
+        uid: this.nextId(tower ? 'SIEGE_TOWER' : 'SIEGE_CASTLE'),
+        characterId: 'cogshot_hedgeguard', team: 'player', evoLevel: Math.max(1, Math.min(5, config.towerLevel)),
+        combatLine: 'frontline', x, y, homeX: x, homeY: y, vx: 0, vy: 0, facing: 1,
+        hp, maxHp: hp, armor: tower ? 12 + config.towerLevel * 4 : 24, shield: 0,
+        damage: tower ? 22 + config.towerLevel * 12 : 0,
+        attackSpeed: tower ? 0.78 + config.towerLevel * 0.08 : 0, moveSpeed: 0,
+        attackRange: tower ? 760 : 0, radius: tower ? 34 : 58,
+        isFlying: false, isStationary: true, attackCooldown: tower ? 0.25 : 999,
+        abilityCooldown: 999, abilityMaxCooldown: 999, abilityUnlocked: false, abilityRank: 1,
+        targetUid: null, animState: 'idle', animTimer: 0, hitFlash: 0, deathTimer: 0, dead: false,
+        poisonTimer: 0, poisonDps: 0, buffTimer: 0, buffAtkSpdMult: 1, buffDmgMult: 1,
+        stunTimer: 0, knockbackVx: 0, knockbackVy: 0, damageReduction: 0,
+        damageReductionTimer: 0, critChance: 0.08, seed: tower ? x / 100 : 8.4,
+        siegeStructure: kind, siegeTowerLevel: config.towerLevel,
+      });
+    };
+    addStructure('tower', 118, 782, config.towerHp);
+    addStructure('tower', 522, 782, config.towerHp);
+    addStructure('castle', 320, 850, config.castleHp);
+  }
+
+  getHordeSiegeSnapshot() {
+    const castle = this.units.find((unit) => unit.siegeStructure === 'castle');
+    const towers = this.units.filter((unit) => unit.siegeStructure === 'tower');
+    return {
+      castleHp: Math.max(0, castle?.hp ?? 0), castleMaxHp: castle?.maxHp ?? 0,
+      castleAlive: Boolean(castle && !castle.dead),
+      towerHp: towers.reduce((sum, tower) => sum + Math.max(0, tower.hp), 0),
+      towerMaxHp: towers.reduce((sum, tower) => sum + tower.maxHp, 0),
+      towerCount: towers.filter((tower) => !tower.dead).length,
+      towerLevel: Math.max(1, ...towers.map((tower) => tower.siegeTowerLevel ?? 1)),
+    };
+  }
+
+  repairHordeSiegeCastle(amount: number) {
+    const castle = this.units.find((unit) => unit.siegeStructure === 'castle');
+    if (!castle || castle.dead || amount <= 0) return 0;
+    const restored = Math.min(amount, castle.maxHp - castle.hp);
+    castle.hp += restored;
+    return restored;
+  }
+
+  repairHordeSiegeTowers(amount: number) {
+    let remaining = Math.max(0, amount);
+    let restored = 0;
+    for (const tower of this.units.filter((unit) => unit.siegeStructure === 'tower' && !unit.dead)) {
+      const repair = Math.min(remaining, tower.maxHp - tower.hp);
+      tower.hp += repair; remaining -= repair; restored += repair;
+      if (remaining <= 0) break;
+    }
+    return restored;
+  }
+
+  upgradeHordeSiegeTowers() {
+    const towers = this.units.filter((unit) => unit.siegeStructure === 'tower' && !unit.dead);
+    if (towers.length === 0 || towers.some((tower) => (tower.siegeTowerLevel ?? 1) >= 5)) return false;
+    for (const tower of towers) {
+      tower.siegeTowerLevel = (tower.siegeTowerLevel ?? 1) + 1;
+      tower.evoLevel = tower.siegeTowerLevel;
+      tower.damage = Math.round(tower.damage * 1.28);
+      tower.attackSpeed *= 1.08;
+      tower.maxHp = Math.round(tower.maxHp * 1.12);
+      tower.hp = Math.min(tower.maxHp, Math.round(tower.hp + tower.maxHp * 0.12));
+    }
+    return true;
   }
 
   /**
@@ -2150,6 +2224,13 @@ export class CombatEngine {
       }
     }
 
+    const siegeCastleDestroyed = this.units.some((u) => u.siegeStructure === 'castle' && u.dead);
+    if (siegeCastleDestroyed) {
+      this.finished = true;
+      this.winner = 'ai';
+      return;
+    }
+
     if (!playerAlive || !aiAlive) {
       this.finished = true;
       if (playerAlive && !aiAlive) this.winner = 'player';
@@ -3603,6 +3684,7 @@ export class CombatEngine {
     u.dead = true;
     u.hp = 0;
     u.animState = 'death';
+    if (u.team === 'ai' && !u.isSummon && !u.isBossUnit) this.callbacks.onUnitDefeated?.(u);
     u.deathTimer = 0;
 
     // Hex Caller Twin Ritual: summoned wisps explode in dark violet magic on death!
