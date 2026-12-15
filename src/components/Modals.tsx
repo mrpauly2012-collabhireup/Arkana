@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   AlertTriangle,
   Atom,
@@ -541,6 +541,15 @@ export const MatchEndScreen: React.FC<MatchEndScreenProps> = ({
   onOpenStoryMap,
   onGoHome,
 }) => {
+  const [showBattleAnnouncement, setShowBattleAnnouncement] = useState(true);
+
+  useEffect(() => {
+    const announcementTimer = window.setTimeout(() => {
+      setShowBattleAnnouncement(false);
+    }, 1400);
+    return () => window.clearTimeout(announcementTimer);
+  }, []);
+
   const storyBattle = storyContext?.battle;
   const storyRegion = storyBattle ? STORY_REGION_MAP[storyBattle.regionId] : null;
   const isFinalCampaignVictory =
@@ -553,6 +562,30 @@ export const MatchEndScreen: React.FC<MatchEndScreenProps> = ({
       ? 'animate-pulse'
       : '';
   const isChapterOrRegionClear = Boolean(won && storyContext?.regionJustCompleted);
+
+  if (showBattleAnnouncement) {
+    return (
+      <div
+        data-testid="battle-announcement"
+        aria-live="assertive"
+        className="fixed inset-0 z-[70] h-dvh w-full bg-arkana-stars flex items-center justify-center p-4"
+      >
+        <div className="w-full max-w-xl rounded-[30px] border-[4px] border-[#181026] bg-gradient-to-b from-[#251754] to-[#120d2b] px-6 py-10 text-center shadow-[0_12px_0_#080617,0_24px_60px_rgba(0,0,0,0.7)]">
+          <div className={`mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-3xl border-[3px] border-[#181026] ${won ? 'bg-gradient-to-b from-amber-200 to-amber-500' : 'bg-gradient-to-b from-rose-300 to-rose-700'}`}>
+            {won
+              ? <Trophy className="h-11 w-11 text-[#3b2105]" />
+              : <AlertTriangle className="h-11 w-11 text-white" />}
+          </div>
+          <h1 className={`font-display text-5xl sm:text-7xl font-black tracking-wide text-white text-stroke-cartoon ${victoryAnimationClass}`}>
+            {won ? 'VICTORY!' : 'DEFEAT'}
+          </h1>
+          <p className="mt-3 text-sm sm:text-base font-bold text-violet-100">
+            {storyBattle ? storyBattle.title : 'Battle complete'}
+          </p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div
@@ -588,9 +621,7 @@ export const MatchEndScreen: React.FC<MatchEndScreenProps> = ({
                 ? 'REGION CONQUERED!'
                 : won
                   ? 'VICTORY!'
-                  : storyBattle
-                    ? 'DEFEAT'
-                    : 'MATCH OVER'}
+                  : 'DEFEAT'}
           </h1>
           <p className="font-semibold text-xs sm:text-sm text-white/95 mt-1 leading-snug">
             {storyBattle
