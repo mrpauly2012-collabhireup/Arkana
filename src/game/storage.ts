@@ -206,8 +206,8 @@ export function loadProgress(): PlayerProgress {
     )) as ShopCosmeticId[];
     const rawShopEquipped = parsed.shopCosmetics?.equipped ?? {};
     const equippedShopCosmetics: ShopCosmeticProgress['equipped'] = {
-      profile_frame: validShopCosmeticIds.includes(rawShopEquipped.profile_frame) ? rawShopEquipped.profile_frame : undefined,
-      player_banner: validShopCosmeticIds.includes(rawShopEquipped.player_banner) ? rawShopEquipped.player_banner : undefined,
+      profile_frame: rawShopEquipped.profile_frame && validShopCosmeticIds.includes(rawShopEquipped.profile_frame) ? rawShopEquipped.profile_frame : undefined,
+      player_banner: rawShopEquipped.player_banner && validShopCosmeticIds.includes(rawShopEquipped.player_banner) ? rawShopEquipped.player_banner : undefined,
     };
 
     return {
