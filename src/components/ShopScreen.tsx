@@ -136,7 +136,8 @@ export const ShopScreen: React.FC<ShopScreenProps> = ({ progress, onUpdateProgre
           <div className="flex gap-2 text-sm font-black">
             <span className="rounded-xl bg-slate-950/70 px-3 py-2 text-amber-300 flex items-center gap-1"><Coins size={16}/>{progress.gold}</span>
             <span className="rounded-xl bg-slate-950/70 px-3 py-2 text-cyan-300 flex items-center gap-1"><Gem size={16}/>{progress.gems}</span>
-            <span className="rounded-xl bg-slate-950/70 px-3 py-2 text-violet-300 flex items-center gap-1"><BookOpen size={16}/>{progress.unallocatedMasteryXp ?? 0} XP</span>
+            <span className="rounded-xl bg-slate-950/70 px-3 py-2 text-violet-300 flex items-center gap-1"><Sparkles size={16}/>{progress.essence} Essence</span>
+            <span className="rounded-xl bg-slate-950/70 px-3 py-2 text-fuchsia-200 flex items-center gap-1"><BookOpen size={16}/>{progress.unallocatedMasteryXp ?? 0} Mastery XP</span>
           </div>
         </header>
 
