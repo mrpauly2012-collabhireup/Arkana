@@ -385,6 +385,8 @@ export interface CombatUnit {
   assassinTimer?: number;
   assassinIndex?: number;
   vanished?: boolean;
+  siegeStructure?: 'castle' | 'tower';
+  siegeTowerLevel?: number;
 }
 
 export interface Projectile {
