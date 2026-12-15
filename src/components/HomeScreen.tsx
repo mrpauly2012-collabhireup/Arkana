@@ -263,249 +263,103 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
     <div className="relative h-full w-full overflow-hidden flex flex-col justify-between">
       <canvas ref={bgRef} className="absolute inset-0 h-full w-full pointer-events-none" />
 
-      {/* Top HUD Bar */}
-      <header className="relative z-10 w-full max-w-4xl mx-auto px-3 sm:px-6 pt-3 sm:pt-5 flex items-center justify-between gap-2">
-        {/* Player Profile Card */}
-        <button
-          onClick={() => {
-            sound.playClick();
-            onOpenSettings();
-          }}
-          className="flex items-center gap-2.5 bg-[#251754]/90 hover:bg-[#312266]/95 backdrop-blur-sm text-white rounded-2xl border-[2.5px] border-[#181026] pr-3.5 pl-1.5 py-1.5 shadow-[0_4px_0_#181026] transition-transform active:translate-y-0.5 cursor-pointer" style={playerBannerStyle}
-        >
-          <div className={`h-10 w-10 rounded-xl bg-gradient-to-b from-[#8be0ff] via-[#3da6ff] to-[#1769ed] border-[2.5px] ${profileFrameClass} flex items-center justify-center overflow-hidden shrink-0 shadow-inner`}>{commanderPortraitCharacterId[equippedCommanderPortrait ?? ''] ? <UnitPortrait characterId={commanderPortraitCharacterId[equippedCommanderPortrait ?? '']} size={48} animate={false} className="h-10 w-10" /> : <span className="font-black text-white">A</span>}</div>
-          <div className="text-left leading-tight">
-            <div className="font-display font-black text-sm sm:text-base tracking-wide text-white text-stroke-cartoon truncate max-w-[115px] sm:max-w-[160px]">
-              {progress.playerName}
-            </div>
-            <div className="flex items-center gap-2 text-[11px] text-[#e9d5ff] font-extrabold">
-              <span className="font-num">Lv.{progress.level}</span>
-              <span aria-hidden="true">·</span>
-              <span className="inline-flex items-center gap-0.5 text-[#fde047] font-num">
-                <Trophy className="w-3 h-3" /> {progress.wins}W
-              </span>
-            </div>
-            <div className="mt-0.5 h-1.5 w-24 bg-[#181026] rounded-full overflow-hidden border border-white/15">
-              <div className="h-full bg-gradient-to-r from-[#fde047] to-[#f59e0b] rounded-full" style={{ width: `${xpPct}%` }} />
-            </div>
-          </div>
-        </button>
-
-        {/* Resources & Settings */}
-        <div className="flex items-center gap-2 shrink-0">
-          <div className="flex items-center gap-3 bg-[#251754]/90 backdrop-blur-sm text-white rounded-2xl border-[2.5px] border-[#181026] px-3 py-2 shadow-[0_4px_0_#181026] text-xs sm:text-sm font-black font-num">
-            <span className="inline-flex items-center gap-1 text-[#fde047]">
-              <Coins className="w-4 h-4 text-[#fbbf24]" />
-              {progress.gold.toLocaleString()}
-            </span>
-            <span className="text-[#6d59a8]" aria-hidden="true">
-              |
-            </span>
-            <span className="inline-flex items-center gap-1 text-[#67e8f9]">
-              <Gem className="w-4 h-4 text-[#22d3ee]" />
-              {progress.gems.toLocaleString()}
-            </span>
-            <span className="text-[#6d59a8]" aria-hidden="true">|</span>
-            <span className="inline-flex items-center gap-1 text-violet-200">
-              <Atom className="w-4 h-4 text-violet-300" />
-              {(progress.essence ?? 0).toLocaleString()}
-            </span>
-          </div>
+      {/* Player identity and settings */}
+      <header className="relative z-10 w-full max-w-4xl mx-auto px-3 sm:px-6 pt-3 sm:pt-5">
+        <div className="flex items-center justify-between gap-2">
           <button
-            onClick={() => {
-              sound.playClick();
-              onOpenSettings();
-            }}
-            aria-label="Settings"
-            className="h-11 w-11 rounded-2xl bg-[#251754]/90 hover:bg-[#312266] border-[2.5px] border-[#181026] text-white flex items-center justify-center shadow-[0_4px_0_#181026] transition-transform active:translate-y-0.5 cursor-pointer"
+            onClick={() => { sound.playClick(); onOpenSettings(); }}
+            className="flex min-w-0 items-center gap-2.5 rounded-2xl border-[3px] border-[#181026] bg-[#38266f] py-1.5 pl-1.5 pr-3 text-white shadow-[0_4px_0_#181026] transition-transform active:translate-y-0.5"
+            style={playerBannerStyle}
           >
-            <Settings className="w-5 h-5" />
+            <div className={`flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border-[3px] ${profileFrameClass} bg-[#39bde0]`}>
+              {commanderPortraitCharacterId[equippedCommanderPortrait ?? '']
+                ? <UnitPortrait characterId={commanderPortraitCharacterId[equippedCommanderPortrait ?? '']} size={48} animate={false} className="h-11 w-11" />
+                : <span className="font-display text-xl font-black text-white">A</span>}
+            </div>
+            <div className="min-w-0 text-left leading-tight">
+              <div className="max-w-[145px] truncate font-display text-sm font-black tracking-wide text-white text-stroke-cartoon sm:text-base">{progress.playerName}</div>
+              <div className="mt-0.5 flex items-center gap-2 text-[11px] font-extrabold text-violet-100">
+                <span className="font-num">LEVEL {progress.level}</span>
+                <span className="inline-flex items-center gap-1 text-amber-200"><Trophy className="h-3 w-3" />{progress.wins} WINS</span>
+              </div>
+              <div className="mt-1 h-1.5 w-28 overflow-hidden rounded-full border border-white/20 bg-[#180f38]">
+                <div className="h-full rounded-full bg-[#facc15]" style={{ width: `${xpPct}%` }} />
+              </div>
+            </div>
           </button>
+          <button onClick={() => { sound.playClick(); onOpenSettings(); }} aria-label="Settings" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border-[3px] border-[#181026] bg-[#38266f] text-white shadow-[0_4px_0_#181026] transition-transform active:translate-y-0.5">
+            <Settings className="h-5 w-5" />
+          </button>
+        </div>
+        <div className="mt-2 grid grid-cols-3 gap-2" aria-label="Player resources">
+          <div className="flex min-w-0 items-center justify-center gap-1.5 rounded-xl border-[2.5px] border-[#181026] bg-[#60451c] px-1.5 py-2 text-[11px] font-black text-[#fff1a8] shadow-[0_3px_0_#181026] sm:text-sm">
+            <Coins className="h-4 w-4 shrink-0 text-[#ffdf55]" /><span className="truncate font-num">{progress.gold.toLocaleString()}</span>
+          </div>
+          <div className="flex min-w-0 items-center justify-center gap-1.5 rounded-xl border-[2.5px] border-[#181026] bg-[#15536a] px-1.5 py-2 text-[11px] font-black text-[#baf5ff] shadow-[0_3px_0_#181026] sm:text-sm">
+            <Gem className="h-4 w-4 shrink-0 text-[#67e8f9]" /><span className="truncate font-num">{progress.gems.toLocaleString()}</span>
+          </div>
+          <div className="flex min-w-0 items-center justify-center gap-1.5 rounded-xl border-[2.5px] border-[#181026] bg-[#49306f] px-1.5 py-2 text-[11px] font-black text-[#ead8ff] shadow-[0_3px_0_#181026] sm:text-sm">
+            <Atom className="h-4 w-4 shrink-0 text-[#d8b4fe]" /><span className="truncate font-num">{(progress.essence ?? 0).toLocaleString()}</span>
+          </div>
         </div>
       </header>
 
-      {/* Cartoon hero stage */}
-      <main className="relative z-10 flex-1 min-h-0 flex flex-col items-center justify-center px-3 sm:px-4 text-center">
-        <div className="mb-1 sm:mb-2">
-          <div className="inline-flex items-center gap-2 rounded-full border-[2.5px] border-[#181026] bg-gradient-to-b from-[#fff7ad] to-[#fbbf24] px-3 py-1 text-[10px] sm:text-xs font-black tracking-[0.16em] text-[#422006] shadow-[0_3px_0_#181026] -rotate-1">
-            <span aria-hidden="true">✦</span>
-            THE ADVENTURE BEGINS
-            <span aria-hidden="true">✦</span>
+      {/* Whimsical illustrated hero stage */}
+      <main className="relative z-10 flex min-h-0 flex-1 flex-col items-center justify-center px-3 py-2 text-center sm:px-4">
+        <div className="mb-2 shrink-0">
+          <div className="inline-flex items-center gap-2 rounded-full border-[2.5px] border-[#181026] bg-[#ffe58a] px-3 py-1 text-[10px] font-black tracking-[0.16em] text-[#422006] shadow-[0_3px_0_#181026] sm:text-xs">
+            <Sparkles className="h-3.5 w-3.5" /> YOUR NEXT GREAT ADVENTURE
           </div>
-          <div className="mt-2 drop-shadow-[0_5px_0_rgba(24,16,38,0.28)]">
-            <ArkanaEmblemLogo />
-          </div>
+          <div className="mt-1.5 drop-shadow-[0_4px_0_rgba(24,16,38,0.28)]"><ArkanaEmblemLogo /></div>
         </div>
 
-        <section className="relative w-full max-w-xl rounded-[28px] border-[3px] border-[#181026] bg-gradient-to-b from-[#38266f]/95 via-[#251754]/95 to-[#17103c]/95 px-3 pt-2.5 pb-3 shadow-[0_7px_0_#181026,0_15px_28px_rgba(24,16,38,0.32)]">
-          <div className="pointer-events-none absolute inset-[4px] rounded-[22px] border-2 border-white/15" aria-hidden="true" />
+        <section className="relative w-full max-w-xl overflow-hidden rounded-[26px] border-[3px] border-[#181026] bg-[#38266f]/95 px-3 pb-3 pt-2.5 shadow-[0_6px_0_#181026]">
+          <div className="pointer-events-none absolute inset-[5px] rounded-[19px] border-2 border-[#a78bfa]/45" aria-hidden="true" />
           <div className="relative z-10 flex items-center justify-center gap-2">
-            <span className="h-px w-8 bg-gradient-to-r from-transparent to-amber-300/80" />
-            <span className="rounded-full border border-amber-200/60 bg-amber-300/15 px-3 py-0.5 text-[10px] sm:text-[11px] font-black tracking-[0.18em] text-amber-200">
-              YOUR HEROES ARE READY
-            </span>
-            <span className="h-px w-8 bg-gradient-to-l from-transparent to-amber-300/80" />
+            <span className="h-[2px] w-7 bg-[#e9b949]" />
+            <span className="rounded-full border-2 border-[#e9b949] bg-[#4c347f] px-3 py-0.5 text-[10px] font-black tracking-[0.16em] text-[#ffe7a0] sm:text-[11px]">MEET YOUR HEROES</span>
+            <span className="h-[2px] w-7 bg-[#e9b949]" />
           </div>
-
-          <div
-            className="relative mt-1 w-full h-[126px] sm:h-[166px] flex items-end justify-center gap-1 sm:gap-3"
-            aria-label="Featured characters"
-          >
-            <div className="pointer-events-none absolute bottom-2 left-1/2 h-8 w-[78%] -translate-x-1/2 rounded-[50%] bg-cyan-300/20 blur-xl" />
+          <div className="relative mt-1 flex h-[clamp(108px,19vh,166px)] w-full items-end justify-center gap-1 sm:gap-3" aria-label="Featured characters">
+            <div className="pointer-events-none absolute bottom-2 left-1/2 h-7 w-[76%] -translate-x-1/2 rounded-[50%] bg-[#52d5d4]/30 blur-lg" />
             {featuredCharacters.map((character, index) => (
-              <div
-                key={character.id}
-                className={`relative flex flex-col items-center justify-end ${index === 1 ? 'z-10 -translate-y-2 sm:-translate-y-3' : 'z-0'}`}
-              >
-                <UnitPortrait
-                  characterId={character.id}
-                  size={144}
-                  animate
-                  className="drop-shadow-[0_8px_5px_rgba(0,0,0,0.55)]"
-                  responsiveClassName="w-[clamp(82px,25vw,142px)] h-[clamp(82px,25vw,142px)]"
-                />
-                <span className="max-w-[112px] -mt-1 rounded-full border-[2px] border-[#181026] bg-gradient-to-b from-[#fff7cc] to-[#fbbf24] px-2.5 py-0.5 text-[10px] sm:text-xs font-black text-[#422006] shadow-[0_2px_0_#181026] truncate">
-                  {character.name}
-                </span>
+              <div key={character.id} className={`relative flex flex-col items-center justify-end ${index === 1 ? 'z-10 -translate-y-2 sm:-translate-y-3' : 'z-0'}`}>
+                <UnitPortrait characterId={character.id} size={144} animate className="drop-shadow-[0_5px_2px_rgba(0,0,0,0.38)]" responsiveClassName="h-[clamp(76px,19vh,142px)] w-[clamp(76px,25vw,142px)]" />
+                <span className="max-w-[112px] -mt-1 truncate rounded-full border-[2px] border-[#181026] bg-[#ffe58a] px-2.5 py-0.5 text-[10px] font-black text-[#422006] shadow-[0_2px_0_#181026] sm:text-xs">{character.name}</span>
               </div>
             ))}
           </div>
-          <div className="relative z-10 mt-1 flex items-center justify-center gap-1.5 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wider text-violet-200">
-            <span className="text-amber-300">✦</span>
-            New heroes take the spotlight every few seconds
-            <span className="text-amber-300">✦</span>
-          </div>
+          <div className="relative z-10 mt-1 text-[9px] font-extrabold uppercase tracking-wider text-[#d9c9ff] sm:text-[10px]">A colourful world of heroes, monsters and adventure</div>
         </section>
-
-        {installNotice && (
-          <div className="mt-2 rounded-xl border-2 border-emerald-300 bg-emerald-600/95 px-3.5 py-1.5 text-xs font-bold text-white shadow-lg">
-            {installNotice}
-          </div>
-        )}
+        {installNotice && <div className="mt-2 rounded-xl border-2 border-[#181026] bg-[#16865c] px-3.5 py-1.5 text-xs font-bold text-white shadow-[0_3px_0_#181026]">{installNotice}</div>}
       </main>
 
-      {/* Bottom Action Dock */}
-      <footer className="relative z-10 w-full max-w-md mx-auto px-3 sm:px-4 pb-4 sm:pb-6 flex flex-col gap-2.5 rounded-t-[30px] border-t-[3px] border-x-[3px] border-[#181026] bg-gradient-to-b from-[#38266f]/95 via-[#251754]/95 to-[#17103c]/95 pt-3 shadow-[0_-5px_0_rgba(24,16,38,0.35),0_0_28px_rgba(24,16,38,0.28)]">
-        <div className="mb-0.5 flex items-center justify-center gap-2 text-[10px] font-black tracking-[0.2em] text-amber-200">
-          <span className="h-px w-8 bg-amber-300/50" />
-          CHOOSE YOUR ADVENTURE
-          <span className="h-px w-8 bg-amber-300/50" />
-        </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <button
-            type="button"
-            onClick={() => {
-              sound.playDraftPick();
-              if (!canPlayBattle) {
-                setBattleNotice('The character roster is being rebuilt. Battles will be available once the new characters are added.');
-                return;
-              }
-              setBattleNotice(null);
-              onPlayBattle();
-            }}
-            className="btn-game-gold w-full py-3.5 px-5 rounded-2xl flex items-center justify-center gap-2.5 text-slate-950 font-display font-bold text-xl sm:text-2xl tracking-wide cursor-pointer"
-          >
-            <Swords className="w-6 h-6 sm:w-7 sm:h-7 stroke-[2.6]" />
-            <span>PLAY BATTLE</span>
+      {/* Adventure selection and quick navigation */}
+      <footer className="relative z-10 mx-auto flex w-full max-w-xl shrink-0 flex-col gap-2 rounded-t-[26px] border-x-[3px] border-t-[3px] border-[#181026] bg-[#251754]/96 px-3 pb-3 pt-2.5 shadow-[0_-4px_0_rgba(24,16,38,0.25)] sm:gap-2.5 sm:px-4 sm:pb-5">
+        <div className="flex items-center justify-center gap-2 text-[10px] font-black tracking-[0.18em] text-[#ffe7a0]"><span className="h-[2px] w-7 bg-[#e9b949]" />CHOOSE YOUR ADVENTURE<span className="h-[2px] w-7 bg-[#e9b949]" /></div>
+        <div className="grid grid-cols-2 gap-2">
+          <button type="button" onClick={() => { sound.playDraftPick(); if (!canPlayBattle) { setBattleNotice('The character roster is being rebuilt. Battles will be available once the new characters are added.'); return; } setBattleNotice(null); onPlayBattle(); }} className="flex min-h-[58px] items-center justify-center gap-2 rounded-2xl border-[3px] border-[#5b3000] bg-[#f7b928] px-2 py-2 text-[#39200b] shadow-[0_4px_0_#181026] transition-transform active:translate-y-1 active:shadow-[0_1px_0_#181026]">
+            <Swords className="h-6 w-6 shrink-0 stroke-[2.6]" /><span className="font-display text-base font-black leading-tight sm:text-xl">PLAY BATTLE</span>
           </button>
-
-          <button
-            type="button"
-            onClick={() => {
-              sound.playDraftPick();
-              onOpenStoryMode();
-            }}
-            className="w-full py-3.5 px-5 rounded-2xl flex items-center justify-center gap-2.5 text-white font-display font-bold text-xl sm:text-2xl tracking-wide cursor-pointer bg-gradient-to-b from-purple-500 via-indigo-600 to-indigo-700 border-[3px] border-slate-900 shadow-[0_5px_0_#1e1b4b,0_10px_20px_rgba(30,27,75,0.35)] hover:brightness-105 active:translate-y-1 active:shadow-[0_2px_0_#1e1b4b] transition-all"
-          >
-            <Compass className="w-6 h-6 sm:w-7 sm:h-7 stroke-[2.5] text-amber-300" />
-            <span className="text-stroke-sm">STORY MODE</span>
-            <span className="ml-0.5 bg-slate-950/60 border border-amber-300/60 text-amber-200 font-num text-[11px] px-1.5 py-0.5 rounded-lg leading-none">
-              {progress.story.completedBattleIds.length}/{STORY_BATTLES.length}
-            </span>
+          <button type="button" onClick={() => { sound.playDraftPick(); onOpenStoryMode(); }} className="flex min-h-[58px] items-center justify-center gap-1.5 rounded-2xl border-[3px] border-[#181026] bg-[#6241a0] px-2 py-2 text-white shadow-[0_4px_0_#181026] transition-transform active:translate-y-1 active:shadow-[0_1px_0_#181026]">
+            <Compass className="h-6 w-6 shrink-0 text-[#ffe58a]" /><span className="font-display text-base font-black leading-tight sm:text-xl">STORY MODE</span>
+            <span className="rounded-lg border border-[#ffe58a] bg-[#38266f] px-1.5 py-0.5 text-[10px] font-black text-[#ffe58a]">{progress.story.completedBattleIds.length}/{STORY_BATTLES.length}</span>
           </button>
         </div>
-        {battleNotice && (
-          <p role="status" className="rounded-xl border-2 border-amber-300 bg-amber-100 px-3 py-2 text-center text-sm font-bold text-amber-950">
-            {battleNotice}
-          </p>
-        )}
-
-        <button
-          type="button"
-          onClick={() => {
-            sound.playDraftPick();
-            onOpenArena();
-          }}
-          className="w-full py-3 px-5 rounded-2xl flex items-center justify-center gap-2.5 text-white font-display font-bold text-lg sm:text-xl tracking-wide cursor-pointer bg-gradient-to-b from-orange-400 via-rose-500 to-red-700 border-[3px] border-slate-900 shadow-[0_5px_0_#450a0a,0_10px_20px_rgba(69,10,10,0.35)] hover:brightness-105 active:translate-y-1 active:shadow-[0_2px_0_#450a0a] transition-all"
-        >
-          <Flame className="w-5 h-5 sm:w-6 sm:h-6 stroke-[2.5] text-amber-200" />
-          <span className="text-stroke-sm">COLOSSEUM</span>
-          <span className="ml-0.5 bg-slate-950/60 border border-amber-300/75 text-amber-200 font-num text-[11px] px-2 py-0.5 rounded-lg leading-none">
-            {progress.arena.bestEndlessWave > 0
-              ? `Best Wave ${progress.arena.bestEndlessWave}`
-              : 'Grand Arena · Survival · Boss Rush'}
-          </span>
+        {battleNotice && <p role="status" className="rounded-xl border-2 border-[#181026] bg-[#ffe9a8] px-3 py-2 text-center text-xs font-bold text-[#422006]">{battleNotice}</p>}
+        <button type="button" onClick={() => { sound.playDraftPick(); onOpenArena(); }} className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl border-[3px] border-[#181026] bg-[#b94d43] px-3 py-2 text-white shadow-[0_4px_0_#181026] transition-transform active:translate-y-1 active:shadow-[0_1px_0_#181026]">
+          <Flame className="h-5 w-5 text-[#ffe58a]" /><span className="font-display text-base font-black tracking-wide">COLOSSEUM</span>
+          <span className="rounded-lg border border-[#ffe58a]/80 bg-[#762d39] px-2 py-0.5 text-[10px] font-black text-[#ffe58a]">{progress.arena.bestEndlessWave > 0 ? `BEST WAVE ${progress.arena.bestEndlessWave}` : 'SURVIVAL · BOSS RUSH'}</span>
         </button>
-
         <div className="grid grid-cols-4 gap-2">
-          <button
-            type="button"
-            onClick={() => {
-              sound.playClick();
-              onOpenCollection();
-            }}
-            className="btn-game-blue py-2.5 px-2.5 sm:px-3.5 rounded-2xl flex items-center justify-center gap-1.5 text-white font-display font-bold text-sm sm:text-base cursor-pointer"
-          >
-            <BookOpen className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
-            <span>Collection</span>
+          <button type="button" onClick={() => { sound.playClick(); onOpenCollection(); }} className="flex min-h-[43px] flex-col items-center justify-center gap-0.5 rounded-xl border-[2.5px] border-[#181026] bg-[#276e9a] px-1 py-1.5 text-white shadow-[0_3px_0_#181026]"><BookOpen className="h-4 w-4" /><span className="text-[10px] font-black sm:text-xs">COLLECTION</span></button>
+          <button type="button" onClick={() => { sound.playClick(); onOpenShop(); }} className="flex min-h-[43px] flex-col items-center justify-center gap-0.5 rounded-xl border-[2.5px] border-[#181026] bg-[#a66b24] px-1 py-1.5 text-white shadow-[0_3px_0_#181026]"><ShoppingBag className="h-4 w-4" /><span className="text-[10px] font-black sm:text-xs">SHOP</span></button>
+          <button type="button" onClick={handleDownloadClick} aria-label="Download Arkana" className={`flex min-h-[43px] flex-col items-center justify-center gap-0.5 rounded-xl border-[2.5px] border-[#181026] px-1 py-1.5 text-white shadow-[0_3px_0_#181026] ${offline.isStandalone ? 'bg-[#16865c]' : 'bg-[#167b9c]'}`}>
+            {offline.isStandalone ? <CheckCircle2 className="h-4 w-4" /> : <Download className="h-4 w-4" />}<span className="text-[10px] font-black sm:text-xs">{offline.isStandalone ? 'INSTALLED' : 'DOWNLOAD'}</span>
           </button>
-
-          <button
-            type="button"
-            onClick={() => {
-              sound.playClick();
-              onOpenShop();
-            }}
-            className="btn-game-gold py-2.5 px-2 rounded-2xl flex items-center justify-center gap-1 text-slate-950 font-display font-bold text-sm sm:text-base cursor-pointer"
-          >
-            <ShoppingBag className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
-            <span>Shop</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={handleDownloadClick}
-            aria-label="Download Arkana"
-            className={`py-2.5 px-2.5 sm:px-3.5 rounded-2xl flex items-center justify-center gap-1.5 text-white font-display font-bold text-sm sm:text-base cursor-pointer border-[3px] border-slate-900 transition-all active:translate-y-0.5 ${
-              offline.isStandalone
-                ? 'bg-gradient-to-b from-teal-500 to-emerald-700 shadow-[0_4px_0_#064e3b] hover:brightness-105'
-                : 'bg-gradient-to-b from-cyan-400 via-sky-500 to-blue-600 shadow-[0_4px_0_#1e3a8a] hover:brightness-105'
-            }`}
-          >
-            {offline.isStandalone ? (
-              <CheckCircle2 className="w-4 h-4 sm:w-5 sm:h-5 shrink-0 text-emerald-100" />
-            ) : (
-              <Download className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
-            )}
-            <span>{offline.isStandalone ? 'Installed' : 'Download'}</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => {
-              sound.playClick();
-              onOpenSettings();
-            }}
-            className="btn-game-emerald py-2.5 px-2.5 sm:px-3.5 rounded-2xl flex items-center justify-center gap-1.5 text-white font-display font-bold text-sm sm:text-base cursor-pointer"
-          >
-            <Settings className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
-            <span>Settings</span>
-          </button>
+          <button type="button" onClick={() => { sound.playClick(); onOpenSettings(); }} className="flex min-h-[43px] flex-col items-center justify-center gap-0.5 rounded-xl border-[2.5px] border-[#181026] bg-[#39784a] px-1 py-1.5 text-white shadow-[0_3px_0_#181026]"><Settings className="h-4 w-4" /><span className="text-[10px] font-black sm:text-xs">SETTINGS</span></button>
         </div>
-
-        <p className="text-center text-[10px] sm:text-xs font-bold text-violet-100/80">
-          Draft 4 squads · Individual unit combat · 3 Evolution Tiers
-        </p>
+        <p className="text-center text-[9px] font-bold text-[#cfc0f2] sm:text-[10px]">Draft 4 squads · Individual unit combat · 3 Evolution Tiers</p>
       </footer>
 
       {/* Download & Install PWA / Offline Assets Modal */}
