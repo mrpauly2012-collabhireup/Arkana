@@ -164,7 +164,7 @@ export class CombatEngine {
       this.reinforcementTimer = callbacks.challenge.reinforcement.intervalSec;
     }
 
-    const playerUnits = this.units.filter((u) => u.team === 'player');
+    const playerUnits = this.units.filter((u) => u.team === 'player' && !u.siegeStructure);
     const aiUnits = this.units.filter((u) => u.team === 'ai');
     this.playerStartUnits = playerUnits.length;
     this.playerStartingMaxHpSum = Math.max(
@@ -3790,7 +3790,7 @@ export class CombatEngine {
     let player = 0;
     let ai = 0;
     for (const u of this.units) {
-      if (!u.dead) {
+      if (!u.dead && !u.siegeStructure) {
         if (u.team === 'player') player++;
         else ai++;
       }
@@ -3802,7 +3802,7 @@ export class CombatEngine {
     let pHp = 0;
     let aHp = 0;
     for (const u of this.units) {
-      if (!u.dead) {
+      if (!u.dead && !u.siegeStructure) {
         if (u.team === 'player') pHp += Math.max(0, u.hp);
         else aHp += Math.max(0, u.hp);
       }
@@ -3873,7 +3873,7 @@ export class CombatEngine {
   getStats(): BattleStats {
     const alive = this.getLivingCounts();
     const survivingPlayerHp = this.units
-      .filter((u) => u.team === 'player' && !u.dead)
+      .filter((u) => u.team === 'player' && !u.dead && !u.siegeStructure)
       .reduce((sum, u) => sum + Math.max(0, u.hp), 0);
 
     // Finalize exact survivor counts for every deployed player unit (non-deployed units are NOT included)
