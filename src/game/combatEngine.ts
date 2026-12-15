@@ -4151,7 +4151,7 @@ function makeStageUnit(
 ): CombatUnit {
   const def = CHARACTER_MAP[sq.characterId];
   const { totalHpBonus, totalDmgBonus, totalSpdBonus } = computeArmyBuffMultipliers(army);
-  const stats = getUnitStatsForEvo(def, evoLevel, sq.masteryIds);
+  const stats = getUnitStatsForEvo(def, evoLevel, sq.masteryIds, sq.statUpgrades);
   const maxHp = Math.round(stats.hp * totalHpBonus * (1 + sq.bonusHpPct / 100));
   const damage = Math.round(stats.damage * totalDmgBonus * (1 + sq.bonusDmgPct / 100));
 
