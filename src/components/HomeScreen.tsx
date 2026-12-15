@@ -12,6 +12,7 @@ import {
   Settings,
   Smartphone,
   Swords,
+  ShoppingBag,
   Trophy,
   X,
 } from 'lucide-react';
@@ -32,6 +33,7 @@ interface HomeScreenProps {
   onOpenStoryMode: () => void;
   onOpenArena: () => void;
   onOpenCollection: () => void;
+  onOpenShop: () => void;
   onOpenSettings: () => void;
 }
 
@@ -58,6 +60,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   onOpenStoryMode,
   onOpenArena,
   onOpenCollection,
+  onOpenShop,
   onOpenSettings,
 }) => {
   const bgRef = useRef<HTMLCanvasElement | null>(null);
@@ -410,7 +413,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           </span>
         </button>
 
-        <div className="grid grid-cols-3 gap-2">
+        <div className="grid grid-cols-4 gap-2">
           <button
             type="button"
             onClick={() => {
@@ -421,6 +424,18 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           >
             <BookOpen className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
             <span>Collection</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              sound.playClick();
+              onOpenShop();
+            }}
+            className="btn-game-gold py-2.5 px-2 rounded-2xl flex items-center justify-center gap-1 text-slate-950 font-display font-bold text-sm sm:text-base cursor-pointer"
+          >
+            <ShoppingBag className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
+            <span>Shop</span>
           </button>
 
           <button
