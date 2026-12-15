@@ -868,9 +868,10 @@ function generateSingleRewardSet(
 
 function syncSquadMasteriesForLevel(sq: SquadState, def: CharacterDef, extraMasteryId?: string): void {
   const topEvo = Math.min(MAX_EVOLUTION_LEVEL, Math.max(1, ...sq.unitLevels));
+  const permanentCardLevel = Math.max(1, Math.min(MAX_EVOLUTION_LEVEL, sq.cardLevel ?? topEvo));
   const current = new Set(sq.masteryIds ?? []);
   if (extraMasteryId) current.add(extraMasteryId);
-  const resolved = getActiveMasteriesForUnit(def, topEvo, Array.from(current)).map((m) => m.id);
+  const resolved = getActiveMasteriesForUnit(def, permanentCardLevel, Array.from(current)).map((m) => m.id);
   sq.masteryIds = Array.from(new Set(resolved));
   if (topEvo >= 2) {
     sq.abilityUnlocked = true;
@@ -919,6 +920,7 @@ export function applyRewardToArmy(
         next.squads.push({
           characterId: def.id,
           unitLevels: Array.from({ length: add }, () => 1),
+          cardLevel: next.rosterCardLevels?.[targetCharId] ?? 1,
           abilityUnlocked: false,
           abilityRank: 1,
           bonusHpPct: 0,
