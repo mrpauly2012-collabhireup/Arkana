@@ -868,7 +868,7 @@ function generateSingleRewardSet(
 
 function syncSquadMasteriesForLevel(sq: SquadState, def: CharacterDef, extraMasteryId?: string): void {
   const topEvo = Math.min(MAX_EVOLUTION_LEVEL, Math.max(1, ...sq.unitLevels));
-  const permanentCardLevel = Math.max(1, Math.min(MAX_EVOLUTION_LEVEL, sq.cardLevel ?? topEvo));
+  const permanentCardLevel = Math.max(1, Math.min(MAX_EVOLUTION_LEVEL, sq.cardLevel ?? 1));
   const current = new Set(sq.masteryIds ?? []);
   if (extraMasteryId) current.add(extraMasteryId);
   const resolved = getActiveMasteriesForUnit(def, permanentCardLevel, Array.from(current)).map((m) => m.id);
