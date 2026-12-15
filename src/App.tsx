@@ -455,8 +455,9 @@ export default function App() {
   };
 
   const handleConfirmArenaRoster = (rosterIds: string[]) => {
-    if (CHARACTERS.length === 0 || rosterIds.length !== 4) return;
-    const clean = rosterIds.slice(0, 4);
+    const requiredRosterSize = arenaMode === 'king_of_hill' ? 1 : 4;
+    if (CHARACTERS.length === 0 || rosterIds.length !== requiredRosterSize) return;
+    const clean = rosterIds.slice(0, requiredRosterSize);
     setArenaTeamIds(clean);
     const mergedDiscovered = Array.from(new Set([...progress.discoveredUnits, ...clean]));
     if (mergedDiscovered.length !== progress.discoveredUnits.length) {
@@ -516,13 +517,14 @@ export default function App() {
                   arenaActiveMutators.length > 0
                     ? arenaActiveMutators.map((id) => ARENA_MUTATOR_MAP[id]?.name ?? id).join(', ')
                     : undefined,
+                singleUnit: arenaMode === 'king_of_hill',
               }}
               onConfirmRoster={handleConfirmArenaRoster}
               onBack={() => setScreen('arena_hub')}
             />
           )}
 
-          {screen === 'arena_run' && arenaTeamIds.length === 4 && (
+          {screen === 'arena_run' && arenaTeamIds.length >= 1 && (
             <ArenaRunScreen
               key={arenaRunKey}
               mode={arenaMode}
