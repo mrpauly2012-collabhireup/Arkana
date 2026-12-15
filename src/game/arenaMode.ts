@@ -50,6 +50,7 @@ export interface ArenaWaveConfig {
   scoreValue: number;
   previewRosterIds: string[];
   tacticalHint: string;
+  siegeRouteCount?: number;
 }
 
 export interface ArenaMilestoneDef {
@@ -760,7 +761,8 @@ export function generateArenaWave(
     });
     return {
       waveNumber, totalWaves: null,
-      title: `HORDE WAVE ${waveNumber} · ${arch.name}`,
+      siegeRouteCount: 1 + ((waveNumber * 7 + 3) % 3),
+      title: `CASTLE SIEGE · WAVE ${waveNumber} · ${arch.name}`,
       subtitle: 'Enemy levels and pressure rise endlessly · Major boss every 5 waves',
       isElite: waveNumber % 3 === 0, isBossWave: false, aiArmy,
       rewardGold: Math.round((125 + waveNumber * 34) * rewardMult),
@@ -768,7 +770,7 @@ export function generateArenaWave(
       rewardXp: Math.round((95 + waveNumber * 22) * rewardMult),
       scoreValue: Math.round((330 + waveNumber * 92) * rewardMult),
       previewRosterIds: arch.roster,
-      tacticalHint: `Survive the growing ${arch.name} swarm. Keep your frontline alive and protect your backline.`,
+      tacticalHint: `Defend the castle against the ${arch.name} assault. Towers cover ${1 + ((waveNumber * 7 + 3) % 3)} attack route${1 + ((waveNumber * 7 + 3) % 3) === 1 ? '' : 's'}.`,
     };
   }
 
