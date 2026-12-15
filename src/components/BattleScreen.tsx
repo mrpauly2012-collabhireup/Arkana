@@ -542,8 +542,18 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
             setAiRoundPicks([]);
             setAiRevealBanner(null);
             setRewardStep(1);
-            setRewardCards(firstSet);
-            setPostPhase('reward');
+            if (firstSet.length > 0) {
+              setRewardCards(firstSet);
+              setPostPhase('reward');
+            } else {
+              // A fully upgraded army may have no legal rewards left. Skip the empty
+              // reward overlay and continue through the normal pre-round countdown.
+              repositionStageToPreBattle(liveStage, currentArmy, currentAi);
+              setRewardCards(null);
+              setChangesDrawerOpen(false);
+              setPreviewCountdownMs(3800);
+              setPostPhase('pre_round_preview');
+            }
           }
         }
 
@@ -713,10 +723,21 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
           );
           freshSet.forEach((c) => usedSignaturesRef.current.add(getRewardCardSignature(c)));
           recentRewardTypesRef.current = freshSet.map((c) => c.type);
-          setRewardStep(nextStep);
-          setRewardCards(freshSet);
-          rewardLockRef.current = false;
-          setPostPhase('reward');
+          if (freshSet.length > 0) {
+            setRewardStep(nextStep);
+            setRewardCards(freshSet);
+            rewardLockRef.current = false;
+            setPostPhase('reward');
+          } else {
+            // No legal choices remain, so finish the reward sequence without blocking
+            // the battle behind an empty selection screen.
+            repositionStageToPreBattle(stage, updatedArmy, updatedAi);
+            setRewardCards(null);
+            setChangesDrawerOpen(false);
+            setPreviewCountdownMs(3800);
+            rewardLockRef.current = false;
+            setPostPhase('pre_round_preview');
+          }
         } else {
           // All 4 player & enemy rewards complete! Align BOTH upgraded armies face-to-face
           // for the recurring Pre-Round Preview before Round N+1's 3-2-1-FIGHT! begins.
