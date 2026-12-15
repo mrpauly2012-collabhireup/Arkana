@@ -458,7 +458,7 @@ export class CombatEngine {
           attackRange: def.attackRange,
           radius: computeCombatCollisionRadius(def.radius, evoLevel),
           isFlying: def.isFlying,
-          isStationary: def.isStationary,
+          isStationary: def.isStationary || def.role === 'Sniper',
           attackCooldown: 0.55 + Math.random() * 0.55,
           abilityCooldown: abilityMaxCd * (0.48 + Math.random() * 0.28),
           abilityMaxCooldown: abilityMaxCd,
@@ -1997,7 +1997,18 @@ export class CombatEngine {
               : friendlyFront
             : friendlyFront;
 
-        // Stationary units hold their assigned rear row while any protective screen stands
+        // Snipers are true stand-ground units: they never advance, even after their
+        // protective frontline or midline has been eliminated.
+        if (def.role === 'Sniper') {
+          u.vx = 0;
+          u.vy = 0;
+          if ((u.animState !== 'attack' && u.animState !== 'ability') || u.animTimer > (u.actionAnimDuration ?? 0.42)) {
+            u.animState = 'idle';
+          }
+          continue;
+        }
+
+        // Other stationary units hold their assigned rear row while any protective screen stands
         if (u.isStationary && protectiveScreen.length > 0) {
           u.vx = 0;
           u.vy = 0;
@@ -2357,213 +2368,51 @@ export class CombatEngine {
       (e) => this.getUnitLine(e) === 'rearline' && e.assassinPhase !== 'reappeared'
     );
 
-    // Count how many teammates are currently targeting each enemy so fighters spread naturally
-    const crowdCounts = new Map<string, number>();
-    for (const ally of living) {
-      if (
-        ally.team === u.team &&
-        !ally.dead &&
-        !ally.vanished &&
-        ally.uid !== u.uid &&
-        ally.targetUid
-      ) {
-        crowdCounts.set(ally.targetUid, (crowdCounts.get(ally.targetUid) ?? 0) + 1);
+    // Each unit acquires the nearest valid target and keeps attacking it until it is
+    // defeated or otherwise invalid. This prevents target switching and split damage.
+    const nearestWithRetention = (pool: CombatUnit[]): CombatUnit | null => {
+      if (pool.length === 0) return null;
+      if (u.targetUid) {
+        const currentTarget = pool.find((enemy) => enemy.uid === u.targetUid);
+        if (currentTarget) return currentTarget;
       }
-    }
-
-    const pickClosestWithSpread = (
-      pool: CombatUnit[],
-      crowdWeight: number,
-      lateralWeight: number
-    ): CombatUnit => {
-      let best = pool[0];
-      let bestScore = Infinity;
-      for (const cand of pool) {
-        const d = distTo(cand);
-        const crowd = crowdCounts.get(cand.uid) ?? 0;
-        const score = d + Math.abs(cand.x - u.x) * lateralWeight + crowd * crowdWeight;
-        if (score < bestScore) {
-          bestScore = score;
-          best = cand;
-        }
-      }
-      return best;
+      return pool.reduce((closest, candidate) =>
+        distTo(candidate) < distTo(closest) ? candidate : closest
+      );
     };
 
-    // Read the tactical intent already authored for each character in the roster.
-    // These preferences influence target choice without overriding immediate self-defence
-    // or the existing frontline protection rules.
-    const pickByTacticalIntent = (pool: CombatUnit[]): CombatUnit => {
-      if (pool.length <= 1) return pool[0];
-      const priority = def?.targetPriority;
-
-      if (priority === 'highest_hp_enemy') {
-        return [...pool].sort((a, b) => b.hp / Math.max(1, b.maxHp) - a.hp / Math.max(1, a.maxHp) || distTo(a) - distTo(b))[0];
-      }
-
-      if (priority === 'cluster' || def?.attackType === 'aoe') {
-        const clusterScore = (candidate: CombatUnit) =>
-          enemies.filter((other) =>
-            other.uid !== candidate.uid &&
-            Math.hypot(other.x - candidate.x, other.y - candidate.y) <= 118
-          ).length;
-        return [...pool].sort((a, b) =>
-          clusterScore(b) - clusterScore(a) ||
-          distTo(a) - distTo(b) ||
-          (crowdCounts.get(a.uid) ?? 0) - (crowdCounts.get(b.uid) ?? 0)
-        )[0];
-      }
-
-      return pickClosestWithSpread(pool, 6, 0.04);
-    };
-
-    // 1. SPECIALIST ASSASSINS (reappeared behind enemy back row):
-    // Attack enemy backline -> midline -> nearest remaining enemy from their specialist position
+    // Assassins that have reappeared behind the enemy formation hunt the rear line first,
+    // then the mid line, and only fall back to the nearest survivor when those lines are gone.
     if (isReappearedAssassin) {
-      const assassinPool =
+      const assassinTargets =
         enemyRearline.length > 0
           ? enemyRearline
           : enemyMidline.length > 0
-          ? enemyMidline
-          : enemies;
-      if (u.targetUid) {
-        const existing = assassinPool.find((e) => e.uid === u.targetUid);
-        if (existing && distTo(existing) <= u.attackRange + existing.radius + u.radius + 65) {
-          return existing;
-        }
-      }
-      return pickClosestWithSpread(assassinPool, 26, 0.08);
+            ? enemyMidline
+            : enemies;
+      return nearestWithRetention(assassinTargets);
     }
 
-    // 2. RANGED / MIDLINE / BACKLINE ATTACKERS:
-    // Must ALWAYS attack the closest valid enemy target (normally opposing frontline first;
-    // when frontline enemies are eliminated or unavailable, seamlessly target the next closest enemy).
-    if (isBacklineAttacker) {
-      // Immediate self-defense against close threats (e.g. an assassin who reappeared behind backline)
-      const closeThreats = enemies.filter((e) => distTo(e) <= 135);
-      if (closeThreats.length > 0) {
-        closeThreats.sort((a, b) => distTo(a) - distTo(b));
-        return closeThreats[0];
-      }
-
-      // Build closest-valid pool: opposing frontline first while alive, plus any exposed enemy strictly
-      // closer than every surviving frontline enemy; once frontline is eliminated, all remaining enemies.
-      let validPool: CombatUnit[];
-      if (enemyFrontline.length > 0) {
-        const minFrontDist = Math.min(...enemyFrontline.map(distTo));
-        const closerExposed = enemies.filter(
-          (e) => !enemyFrontline.includes(e) && distTo(e) + 12 < minFrontDist
-        );
-        validPool =
-          closerExposed.length > 0 ? [...closerExposed, ...enemyFrontline] : enemyFrontline;
-      } else {
-        validPool = enemies;
-      }
-
-      // Backline specialists look for a genuinely exposed rear target, but do not
-      // abandon the frontline to chase a protected enemy across the battlefield.
-      if (def?.targetPriority === 'backline' && enemyRearline.length > 0) {
-        const closestValidDistance = Math.min(...validPool.map(distTo));
-        const exposedRearline = enemyRearline.filter(
-          (candidate) => distTo(candidate) <= closestValidDistance + 92
-        );
-        if (exposedRearline.length > 0) {
-          validPool = exposedRearline;
-        }
-      }
-
-      // Compute the absolute closest valid enemy
-      let closestCand = validPool[0];
-      let closestDist = distTo(closestCand);
-      for (let i = 1; i < validPool.length; i++) {
-        const d = distTo(validPool[i]);
-        if (d < closestDist) {
-          closestDist = d;
-          closestCand = validPool[i];
-        }
-      }
-
-      // Light sticky retention ONLY if current valid target is still within 24px of closest valid enemy
-      if (u.targetUid) {
-        const existing = validPool.find((e) => e.uid === u.targetUid);
-        if (existing && isInRangeOf(existing) && distTo(existing) <= closestDist + 24) {
-          return existing;
-        }
-      }
-
-      // Pick the closest valid enemy (preferring already-in-range units only when practically equidistant)
-      const nearClosest = validPool.filter((e) => distTo(e) <= closestDist + 20);
-      return pickByTacticalIntent(nearClosest);
-    }
-
-    // 3. MELEE / FRONTLINE UNITS:
-    // Engage nearest available frontline enemies first, while seamlessly targeting enemies beyond
-    // the frontline when nearer enemies are eliminated, unavailable, or an enemy becomes exposed/reachable.
-    const formationPriorityPool = (() => {
-      const immediateThreat = enemies.filter(
-        (e) => distTo(e) <= u.attackRange + e.radius + u.radius + 24
+    // Snipers remain at the rear and focus the enemy back line. They only switch to
+    // mid/front line targets when no rear-line enemies remain.
+    if (def?.role === 'Sniper') {
+      const nearbyAssassins = enemies.filter(
+        (enemy) => enemy.assassinPhase === 'reappeared' && distTo(enemy) <= 135
       );
-      if (immediateThreat.length > 0) {
-        const frontlineThreat = immediateThreat.filter((e) => enemyFrontline.includes(e));
-        return frontlineThreat.length > 0 ? frontlineThreat : immediateThreat;
+      if (nearbyAssassins.length > 0) {
+        return nearestWithRetention(nearbyAssassins);
       }
-
-      if (enemyFrontline.length > 0) {
-        const minFrontDist = Math.min(...enemyFrontline.map(distTo));
-        // If a non-frontline enemy is physically exposed nearby while frontline is far away, allow engaging it
-        if (minFrontDist > 185) {
-          const exposedNearby = enemies.filter(
-            (e) => !enemyFrontline.includes(e) && distTo(e) <= 115
-          );
-          if (exposedNearby.length > 0) return exposedNearby;
-        }
-        return enemyFrontline;
-      }
-
-      if (enemyMidline.length > 0) return enemyMidline;
-      if (enemyRearline.length > 0) return enemyRearline;
-      return enemies;
-    })();
-
-    // Melee specialists with a backline-hunter priority may pressure exposed
-    // archers and mages, but only when they are close enough to be a realistic choice.
-    if (def?.targetPriority === 'backline' && enemyRearline.length > 0) {
-      const nearestFormationThreat = Math.min(...formationPriorityPool.map(distTo));
-      const exposedRearline = enemyRearline.filter(
-        (candidate) =>
-          distTo(candidate) <= nearestFormationThreat + 78 ||
-          isInRangeOf(candidate)
-      );
-      if (exposedRearline.length > 0) {
-        formationPriorityPool.splice(0, formationPriorityPool.length, ...exposedRearline);
-      }
+      const sniperTargets =
+        enemyRearline.length > 0
+          ? enemyRearline
+          : enemyMidline.length > 0
+            ? enemyMidline
+            : enemies;
+      return nearestWithRetention(sniperTargets);
     }
 
-    const allowedUids = new Set(formationPriorityPool.map((e) => e.uid));
-
-    // Sticky target retention prevents erratic ping-pong switching while reacting immediately to deaths/flanks
-    if (u.targetUid && allowedUids.has(u.targetUid)) {
-      const existing = enemies.find((e) => e.uid === u.targetUid);
-      if (existing) {
-        const dExisting = distTo(existing);
-        const existingCrowd = crowdCounts.get(existing.uid) ?? 0;
-        if (dExisting <= u.attackRange + existing.radius + u.radius * 0.75) {
-          return existing;
-        }
-        if (dExisting <= u.attackRange + 90 && existingCrowd < 3) {
-          return existing;
-        }
-      }
-    }
-
-    // Apply the character's authored tactical preference inside the valid formation pool.
-    // Tanks favour durable opponents, area attackers seek clusters, and ordinary melee
-    // fighters retain nearest-target behaviour with crowd-aware spreading.
-    if (def?.targetPriority === 'highest_hp_enemy' || def?.targetPriority === 'cluster' || def?.attackType === 'aoe') {
-      return pickByTacticalIntent(formationPriorityPool);
-    }
-
-    return pickClosestWithSpread(formationPriorityPool, 52, 0.14);
+    // All other fighters attack the closest enemy and stay committed until it is defeated.
+    return nearestWithRetention(enemies);
   }
 
   /**
