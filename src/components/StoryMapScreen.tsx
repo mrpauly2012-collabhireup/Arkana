@@ -819,14 +819,16 @@ export const StoryMapScreen: React.FC<StoryMapScreenProps> = ({
                     </span>
                     <span className="inline-flex items-center gap-1 bg-cyan-50 text-cyan-800 border border-cyan-200 px-2 py-0.5 rounded-lg font-num">
                       <Gem className="w-3.5 h-3.5 text-cyan-500" /> +
-                      {completedIds.includes(previewBattle.id) ? 5 : previewBattle.rewards.gems}
+                      {completedIds.includes(previewBattle.id) ? 0 : previewBattle.rewards.gems}
                     </span>
                     <span className="inline-flex items-center gap-1 bg-blue-50 text-blue-800 border border-blue-200 px-2 py-0.5 rounded-lg font-num">
                       <Sparkles className="w-3.5 h-3.5 text-blue-500" /> +
-                      {completedIds.includes(previewBattle.id)
-                        ? Math.round(previewBattle.rewards.xp * 0.5)
-                        : previewBattle.rewards.xp}{' '}
+                      {completedIds.includes(previewBattle.id) ? 0 : previewBattle.rewards.xp}{' '}
                       XP
+                    </span>
+                    <span className="inline-flex items-center gap-1 bg-violet-50 text-violet-800 border border-violet-200 px-2 py-0.5 rounded-lg font-num">
+                      <Sparkles className="w-3.5 h-3.5 text-violet-500" />
+                      Essence earned on victory
                     </span>
                     {!completedIds.includes(previewBattle.id) &&
                       previewBattle.rewards.unlockUnitId && (
