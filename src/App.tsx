@@ -698,6 +698,7 @@ export default function App() {
               leveledUp={matchSummary.leveledUp}
               newLevel={progress.level}
               unitExpGains={matchSummary.unitExpGains}
+              unitCombatStats={matchSummary.stats.unitCombatStats ?? {}}
               storyContext={matchSummary.storyContext}
               onPlayAgain={() =>
                 activeStoryBattle ? startStoryBattle(activeStoryBattle) : startNewMatch()
