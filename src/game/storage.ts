@@ -12,6 +12,7 @@ import {
   UnitBattleContribution,
   UnitExpGainSummary,
   UnitProgressionState,
+  UnitStatUpgradeType,
 } from './types';
 import { computeDiscoveredSecretIds, computeUnlockedRegionIds } from './storyCampaign';
 import {
@@ -670,6 +671,44 @@ export function getUnitProgression(
     statUpgrades: { health: 0, attack: 0, defence: 0 },
     upgradeHistory: [],
   };
+}
+
+
+/** Essence costs rise with every stat upgrade purchased for the selected character. */
+export function getEssenceUpgradeCost(upgradeCount: number): number {
+  const count = Math.max(0, Math.floor(upgradeCount));
+  return Math.min(Number.MAX_SAFE_INTEGER, Math.round(25 * Math.pow(1.2, count)));
+}
+
+/** Permanently upgrades one character stat. There is no fixed upgrade-level cap. */
+export function purchaseUnitStatUpgrade(
+  prev: PlayerProgress,
+  characterId: string,
+  stat: UnitStatUpgradeType
+): { next: PlayerProgress; cost: number; purchased: boolean } {
+  if (!CHARACTER_MAP[characterId]) return { next: prev, cost: 0, purchased: false };
+  const existing = getUnitProgression(prev, characterId);
+  const statUpgrades = existing.statUpgrades ?? { health: 0, attack: 0, defence: 0 };
+  const totalUpgrades = statUpgrades.health + statUpgrades.attack + statUpgrades.defence;
+  const cost = getEssenceUpgradeCost(totalUpgrades);
+  if ((prev.essence ?? 0) < cost) return { next: prev, cost, purchased: false };
+
+  const updated: UnitProgressionState = {
+    ...existing,
+    statUpgrades: { ...statUpgrades, [stat]: statUpgrades[stat] + 1 },
+    upgradeHistory: [
+      ...existing.upgradeHistory,
+      { timestamp: new Date().toISOString(), note: `Essence upgrade: +1 ${stat}` },
+    ].slice(-20),
+  };
+  const next: PlayerProgress = {
+    ...prev,
+    essence: (prev.essence ?? 0) - cost,
+    discoveredUnits: Array.from(new Set([...prev.discoveredUnits, characterId])),
+    unitProgression: { ...(prev.unitProgression ?? {}), [characterId]: updated },
+  };
+  saveProgress(next);
+  return { next, cost, purchased: true };
 }
 
 function applyExpToUnitRecord(
