@@ -28,6 +28,38 @@ export function getLevelVisualScale(level: number): number {
   return LEVEL_VISUAL_SCALES[clamped - 1];
 }
 
+export const MASTERY_XP_THRESHOLDS: readonly number[] = [0, 100, 250, 450, 700];
+export const MASTERY_COSMETIC_LEVELS: readonly number[] = [2, 4, 5];
+
+export function getMasteryLevelFromXp(totalXp: number): number {
+  const xp = Math.max(0, Math.floor(totalXp));
+  let level = 1;
+  for (let i = 1; i < MASTERY_XP_THRESHOLDS.length; i++) {
+    if (xp >= MASTERY_XP_THRESHOLDS[i]) level = i + 1;
+  }
+  return level;
+}
+
+export function getMasteryXpProgress(totalXp: number): {
+  level: number;
+  current: number;
+  required: number;
+  percentage: number;
+} {
+  const xp = Math.max(0, Math.floor(totalXp));
+  const level = getMasteryLevelFromXp(xp);
+  if (level >= 5) return { level, current: 0, required: 0, percentage: 100 };
+  const floor = MASTERY_XP_THRESHOLDS[level - 1];
+  const ceiling = MASTERY_XP_THRESHOLDS[level];
+  const current = Math.max(0, xp - floor);
+  const required = ceiling - floor;
+  return { level, current, required, percentage: Math.min(100, Math.round((current / required) * 100)) };
+}
+
+export function getMasteryCosmeticLevels(level: number): number[] {
+  return MASTERY_COSMETIC_LEVELS.filter((milestone) => level >= milestone);
+}
+
 export const UNIT_EXP_PER_LEVEL: readonly number[] = [120, 220, 360, 560, 0];
 
 export function getExpRequiredForNextLevel(level: number): number {
