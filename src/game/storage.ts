@@ -296,10 +296,11 @@ export function awardMatchProgress(
   won: boolean,
   roundReached: number,
   playerArmy: ArmyState
-): { next: PlayerProgress; goldEarned: number; xpEarned: number; gemsEarned: number; leveledUp: boolean } {
+): { next: PlayerProgress; goldEarned: number; xpEarned: number; gemsEarned: number; essenceEarned: number; leveledUp: boolean } {
   const goldEarned = won ? 250 + roundReached * 40 : 90 + roundReached * 25;
   const xpEarned = won ? 120 + roundReached * 20 : 50 + roundReached * 15;
   const gemsEarned = won ? 15 : 5;
+  const essenceEarned = (won ? 25 : 10) + Math.max(1, roundReached) * (won ? 6 : 3);
 
   let xp = prev.xp + xpEarned;
   let level = prev.level;
@@ -320,6 +321,7 @@ export function awardMatchProgress(
     xp,
     gold: prev.gold + goldEarned,
     gems: prev.gems + gemsEarned,
+    essence: (prev.essence ?? 0) + essenceEarned,
     wins: prev.wins + (won ? 1 : 0),
     matchesPlayed: prev.matchesPlayed + 1,
     highestRound: Math.max(prev.highestRound, roundReached),
@@ -328,13 +330,14 @@ export function awardMatchProgress(
   };
 
   saveProgress(next);
-  return { next, goldEarned, xpEarned, gemsEarned, leveledUp };
+  return { next, goldEarned, xpEarned, gemsEarned, essenceEarned, leveledUp };
 }
 
 export interface StoryAwardResult {
   next: PlayerProgress;
   goldEarned: number;
   gemsEarned: number;
+  essenceEarned: number;
   xpEarned: number;
   leveledUp: boolean;
   isFirstClear: boolean;
@@ -370,6 +373,8 @@ export function awardStoryBattleProgress(
       : Math.round(battle.rewards.gold * 0.45)
     : 65 + roundReached * 15;
   let gemsEarned = won ? (isFirstClear ? battle.rewards.gems : 6) : 0;
+  let essenceEarned = (won ? 25 : 10) + Math.max(1, roundReached) * (won ? 6 : 3);
+  if (won && isFirstClear) essenceEarned += battle.isBoss ? 30 : 15;
   let xpEarned = won
     ? isFirstClear
       ? battle.rewards.xp
@@ -397,6 +402,7 @@ export function awardStoryBattleProgress(
   if (regionJustCompleted) {
     goldEarned += region.completionBonus.gold;
     gemsEarned += region.completionBonus.gems;
+    essenceEarned += 40;
     xpEarned += region.completionBonus.xp;
   }
 
@@ -491,6 +497,7 @@ export function awardStoryBattleProgress(
     xp,
     gold: prev.gold + goldEarned,
     gems: prev.gems + gemsEarned,
+    essence: (prev.essence ?? 0) + essenceEarned,
     wins: prev.wins + (won ? 1 : 0),
     matchesPlayed: prev.matchesPlayed + 1,
     highestRound: Math.max(prev.highestRound, roundReached),
@@ -516,6 +523,7 @@ export function awardStoryBattleProgress(
     next,
     goldEarned,
     gemsEarned,
+    essenceEarned,
     xpEarned,
     leveledUp,
     isFirstClear,
@@ -548,6 +556,7 @@ export interface ArenaRunRecordResult {
   leveledUp: boolean;
   isNewBestWave: boolean;
   isNewBestScore: boolean;
+  essenceEarned: number;
 }
 
 /**
@@ -570,6 +579,7 @@ export function recordArenaRunResult(
   const discoveredSet = new Set([...prev.discoveredUnits, ...draftedIds]);
   const discoveredEvolutions = mergeEvolutionDiscoveries(prev.discoveredEvolutions, input.playerArmy);
 
+  const essenceEarned = Math.max(0, input.wavesCleared) * 5 + Math.max(0, input.bossesSlain) * 15 + 10;
   const prevArena = prev.arena ?? DEFAULT_ARENA_PROGRESS;
   const isNewBestWave =
     (input.mode === 'endless_survival' && input.wavesCleared > prevArena.bestEndlessWave) ||
@@ -627,6 +637,7 @@ export function recordArenaRunResult(
     xp,
     gold: prev.gold + input.goldEarned,
     gems: prev.gems + input.gemsEarned,
+    essence: (prev.essence ?? 0) + essenceEarned,
     wins: prev.wins + (input.wavesCleared > 0 ? 1 : 0),
     matchesPlayed: prev.matchesPlayed + 1,
     highestRound: Math.max(prev.highestRound, input.wavesCleared),
@@ -636,7 +647,7 @@ export function recordArenaRunResult(
   };
 
   saveProgress(next);
-  return { next, leveledUp, isNewBestWave, isNewBestScore };
+  return { next, leveledUp, isNewBestWave, isNewBestScore, essenceEarned };
 }
 
 /**
