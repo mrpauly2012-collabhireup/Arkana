@@ -3714,7 +3714,7 @@ export class CombatEngine {
     u.dead = true;
     u.hp = 0;
     u.animState = 'death';
-    if (u.team === 'ai' && !u.isSummon && !u.isBossUnit) this.callbacks.onUnitDefeated?.(u);
+    if (u.team === 'ai' && !u.isSummon) this.callbacks.onUnitDefeated?.(u);
     u.deathTimer = 0;
 
     // Hex Caller Twin Ritual: summoned wisps explode in dark violet magic on death!
