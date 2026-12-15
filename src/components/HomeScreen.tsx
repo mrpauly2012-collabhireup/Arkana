@@ -80,6 +80,20 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
 
   const xpNeeded = progress.level * 150;
   const xpPct = Math.min(100, Math.round((progress.xp / xpNeeded) * 100));
+  const equippedProfileFrame = progress.shopCosmetics?.equipped?.profile_frame;
+  const equippedPlayerBanner = progress.shopCosmetics?.equipped?.player_banner;
+  const profileFrameClass = equippedProfileFrame === 'frame_royal'
+    ? 'border-amber-300 ring-2 ring-amber-300'
+    : equippedProfileFrame === 'frame_verdant'
+      ? 'border-emerald-300 ring-2 ring-emerald-400'
+      : equippedProfileFrame === 'frame_astral'
+        ? 'border-violet-300 ring-2 ring-violet-400'
+        : 'border-[#181026]';
+  const playerBannerStyle = equippedPlayerBanner === 'banner_kingdoms'
+    ? { background: 'linear-gradient(110deg, #1e3a8a 0%, #312266 58%, #92400e 100%)' }
+    : equippedPlayerBanner === 'banner_astral'
+      ? { background: 'linear-gradient(110deg, #312e81 0%, #6b21a8 55%, #831843 100%)' }
+      : undefined;
 
   const handleDownloadClick = async () => {
     sound.playClick();
@@ -243,9 +257,9 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             sound.playClick();
             onOpenSettings();
           }}
-          className="flex items-center gap-2.5 bg-[#251754]/90 hover:bg-[#312266]/95 backdrop-blur-sm text-white rounded-2xl border-[2.5px] border-[#181026] pr-3.5 pl-1.5 py-1.5 shadow-[0_4px_0_#181026] transition-transform active:translate-y-0.5 cursor-pointer"
+          className="flex items-center gap-2.5 bg-[#251754]/90 hover:bg-[#312266]/95 backdrop-blur-sm text-white rounded-2xl border-[2.5px] border-[#181026] pr-3.5 pl-1.5 py-1.5 shadow-[0_4px_0_#181026] transition-transform active:translate-y-0.5 cursor-pointer" style={playerBannerStyle}
         >
-          <div className="h-10 w-10 rounded-xl bg-gradient-to-b from-[#8be0ff] via-[#3da6ff] to-[#1769ed] border-[2.5px] border-[#181026] flex items-center justify-center overflow-hidden shrink-0 shadow-inner"><span className="font-black text-white">A</span></div>
+          <div className={`h-10 w-10 rounded-xl bg-gradient-to-b from-[#8be0ff] via-[#3da6ff] to-[#1769ed] border-[2.5px] ${profileFrameClass} flex items-center justify-center overflow-hidden shrink-0 shadow-inner`}><span className="font-black text-white">A</span></div>
           <div className="text-left leading-tight">
             <div className="font-display font-black text-sm sm:text-base tracking-wide text-white text-stroke-cartoon truncate max-w-[115px] sm:max-w-[160px]">
               {progress.playerName}
