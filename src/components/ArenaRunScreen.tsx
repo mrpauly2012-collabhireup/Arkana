@@ -606,7 +606,7 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
           true,
           cosmeticRef.current,
           stageInsetsRef.current,
-          { biomeTheme: resolveArenaBiome(), isLiveCombat: false, arenaMode: mode, siegeRouteCount: currentWaveRef.current.siegeRouteCount }
+          { biomeTheme: resolveArenaBiome(), isLiveCombat: false, arenaMode: mode, siegeRouteCount: currentWaveRef.current.siegeRouteCount, decorativeFeatureId: progress.shopCosmetics?.equipped?.decorative_feature }
         );
         raf = requestAnimationFrame(tick);
         return;
@@ -809,7 +809,7 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
           damageNumRef.current,
           cosmeticRef.current,
           liveCombatInsetsRef.current,
-          { biomeTheme, isLiveCombat: true, arenaMode: mode, siegeRouteCount: currentWaveRef.current.siegeRouteCount }
+          { biomeTheme, isLiveCombat: true, arenaMode: mode, siegeRouteCount: currentWaveRef.current.siegeRouteCount, decorativeFeatureId: progress.shopCosmetics?.equipped?.decorative_feature }
         );
       }
 
