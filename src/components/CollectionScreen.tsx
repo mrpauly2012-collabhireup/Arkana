@@ -515,7 +515,7 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
                     <div className="grid grid-cols-5 gap-1.5 sm:gap-2">
                       {selected.evolutions.map((evoTier) => {
                         const active = previewEvo === evoTier.level;
-                        const reached = false; // Battle evolution resets to Lv.1 at the start of every battle.
+                        const reached = evoTier.level === 1; // Every battle begins at Evolution 1.
                         return (
                           <button
                             key={evoTier.level}
