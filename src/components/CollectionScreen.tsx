@@ -475,9 +475,9 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
                       </div>
                     </div>
                     <div>
-                      <div className="text-[10px] font-extrabold text-slate-500">CRIT</div>
+                      <div className="text-[10px] font-extrabold text-slate-500">MOVE SPD</div>
                       <div className="font-num font-black text-xs text-slate-800">
-                        {Math.round(st.critChance * 100)}%
+                        {st.moveSpeed}
                       </div>
                     </div>
                     <div>
