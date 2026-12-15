@@ -50,6 +50,7 @@ import {
   CosmeticId,
   RareCampaignCardId,
   RewardCard,
+  ShopCosmeticId,
   StoryBattleNode,
 } from '../game/types';
 import { ArmyOverviewModal } from './ArmyOverviewModal';
@@ -66,6 +67,8 @@ interface BattleScreenProps {
   aiLives: number;
   storyBattle?: StoryBattleNode | null;
   playerCosmeticId?: CosmeticId;
+  deploymentEffectId?: ShopCosmeticId;
+  attackEffectId?: ShopCosmeticId;
   unlockedRareCards?: RareCampaignCardId[];
   eligibleOwnedUnitIds?: string[];
   masteryLevels?: Record<string, number>;
@@ -100,6 +103,8 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
   aiLives,
   storyBattle,
   playerCosmeticId = 'none',
+  deploymentEffectId,
+  attackEffectId,
   unlockedRareCards = [],
   eligibleOwnedUnitIds = [],
   masteryLevels = {},
@@ -261,6 +266,8 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
       bossEntity: storyBattle?.bossEntity,
       challenge: storyBattle?.challenge,
       disableSynergies: Boolean(storyBattle),
+      deploymentEffectId,
+      attackEffectId,
     });
     engineRef.current = engine;
     stageRef.current = null;
@@ -354,7 +361,7 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
       clearTimeout(t3);
       clearTimeout(t4);
     };
-  }, [round, playerArmy, aiArmy, storyBattle]);
+  }, [round, playerArmy, aiArmy, storyBattle, deploymentEffectId, attackEffectId]);
 
   // Main 60fps simulation & HTML5 Canvas render loop (handles both live battle and live army-growth stage)
   useEffect(() => {
