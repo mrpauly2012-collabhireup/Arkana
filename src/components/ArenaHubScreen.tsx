@@ -59,7 +59,7 @@ export const ArenaHubScreen: React.FC<ArenaHubScreenProps> = ({
   const mutatorMeta = ARENA_MODES[4];
 
   return (
-    <div className="h-dvh w-full bg-arkana-stars flex flex-col overflow-hidden text-white select-none">
+    <div className="arkana-ui-screen h-dvh w-full bg-arkana-stars flex flex-col overflow-hidden text-white select-none">
       {/* Top Cartoon Header */}
       <header className="shrink-0 bg-[#251754]/94 border-b-[3px] border-[#181026] px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2 shadow-[0_4px_14px_rgba(12,8,28,0.45)]">
         <div className="flex items-center gap-2.5 min-w-0">
