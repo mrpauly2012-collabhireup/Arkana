@@ -567,7 +567,8 @@ export function generateArenaWave(
   waveNumber: number,
   mutators: ArenaMutatorId[] = [],
   dateKey?: string,
-  playerRosterIds: string[] = []
+  playerRosterIds: string[] = [],
+  kingOfHillRounds: number | 'all' = 5
 ): ArenaWaveConfig {
   const rewardMult = computeMutatorRewardMultiplier(mutators);
 
@@ -796,6 +797,7 @@ export function generateArenaWave(
   if (mode === 'king_of_hill') {
     const selectedId = playerRosterIds.find((id) => CHARACTER_MAP[id]) ?? 'stoneguard';
     const opponents = CHARACTERS.filter((character) => character.id !== selectedId);
+    const totalOpponents = kingOfHillRounds === 'all' ? opponents.length : Math.max(1, kingOfHillRounds);
     const opponent = opponents[(waveNumber - 1) % Math.max(1, opponents.length)] ?? CHARACTERS[0];
     const aiArmy = buildArenaEnemyArmy(`${opponent.name} Challenger`, [opponent.id], {
       baseEvo: 1,
@@ -808,15 +810,15 @@ export function generateArenaWave(
     });
     return {
       waveNumber,
-      totalWaves: 5,
-      title: `KING OF THE HILL ${waveNumber}/5 · ${opponent.name}`,
+      totalWaves: totalOpponents,
+      title: `KING OF THE HILL ${waveNumber}/${totalOpponents} · ${opponent.name}`,
       subtitle: 'One champion versus one opposing character group · Normal base quantities',
       isElite: false,
       isBossWave: false,
       aiArmy,
-      rewardGold: Math.round(180 * rewardMult),
-      rewardGems: Math.round(10 * rewardMult),
-      rewardXp: Math.round(100 * rewardMult),
+      rewardGold: 0,
+      rewardGems: 0,
+      rewardXp: 0,
       scoreValue: 500,
       previewRosterIds: [opponent.id],
       tacticalHint: `Face ${opponent.name} using its normal base quantity and character stats. Your chosen champion remains the same throughout.`,
