@@ -99,6 +99,7 @@ export default function App() {
   const [arenaActiveMutators, setArenaActiveMutators] = useState<ArenaMutatorId[]>([]);
   const [arenaTeamIds, setArenaTeamIds] = useState<string[]>([]);
   const [arenaRunKey, setArenaRunKey] = useState(1);
+  const [arenaKingOfHillRounds, setArenaKingOfHillRounds] = useState<number | 'all'>(5);
 
   // Accumulated per-unit EXP gains across rounds of the active match
   const [matchUnitExpGains, setMatchUnitExpGains] = useState<UnitExpGainSummary[]>([]);
@@ -447,10 +448,11 @@ export default function App() {
     );
   };
 
-  const handleSelectArenaMode = (mode: ArenaModeId, mutators: ArenaMutatorId[]) => {
+  const handleSelectArenaMode = (mode: ArenaModeId, mutators: ArenaMutatorId[], options?: { kingOfHillRounds?: number | 'all' }) => {
     if (CHARACTERS.length === 0) return;
     setArenaMode(mode);
     setArenaActiveMutators(mutators);
+    if (mode === 'king_of_hill') setArenaKingOfHillRounds(options?.kingOfHillRounds ?? 5);
     setScreen('arena_roster');
   };
 
@@ -530,6 +532,7 @@ export default function App() {
               mode={arenaMode}
               mutators={arenaActiveMutators}
               teamRosterIds={arenaTeamIds}
+              kingOfHillRounds={arenaKingOfHillRounds}
               progress={progress}
               onToggleSound={toggleSound}
               onUnitBattleExp={handleArenaWaveUnitExp}
