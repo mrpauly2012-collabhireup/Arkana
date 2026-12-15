@@ -13,11 +13,11 @@ type ShopItem = {
 };
 
 const ITEMS: ShopItem[] = [
-  { id: 'royal_gilded', name: 'Royal Gilded', description: 'A regal gold-trimmed character skin.', currency: 'gold', price: 650, accent: 'from-amber-300 to-yellow-600' },
-  { id: 'verdant_warden', name: 'Verdant Warden', description: 'A lush forest-inspired character skin.', currency: 'gold', price: 850, accent: 'from-lime-300 to-emerald-700' },
-  { id: 'volcanic_ember', name: 'Volcanic Ember', description: 'A fiery volcanic character skin.', currency: 'gold', price: 1000, accent: 'from-orange-400 to-red-700' },
-  { id: 'glacial_frost', name: 'Glacial Frost', description: 'An exclusive frost-themed character skin.', currency: 'gems', price: 90, accent: 'from-cyan-200 to-blue-700' },
-  { id: 'void_astral', name: 'Void Astral', description: 'An exclusive cosmic character skin.', currency: 'gems', price: 140, accent: 'from-violet-300 to-fuchsia-700' },
+  { id: 'royal_gilded', name: 'Sovereign Gold Aura', description: 'Golden royal rings and shimmering gilded motes around your army.', currency: 'gold', price: 650, accent: 'from-amber-300 to-yellow-600' },
+  { id: 'verdant_warden', name: 'Emerald Grove Aura', description: 'Glowing forest rings and verdant spore sparkles around your army.', currency: 'gold', price: 850, accent: 'from-lime-300 to-emerald-700' },
+  { id: 'volcanic_ember', name: 'Ashen Ember Aura', description: 'Molten rings and rising volcanic sparks around your army.', currency: 'gold', price: 1000, accent: 'from-orange-400 to-red-700' },
+  { id: 'glacial_frost', name: 'Glacial Aurora Aura', description: 'Crystalline frost halos and cyan snow-glint around your army.', currency: 'gems', price: 90, accent: 'from-cyan-200 to-blue-700' },
+  { id: 'void_astral', name: 'Astral Void Aura', description: 'Orbiting amethyst starlight halos around your army.', currency: 'gems', price: 140, accent: 'from-violet-300 to-fuchsia-700' },
   { id: 'mastery_xp_token', name: 'Mastery XP Token', description: 'Adds 100 Mastery XP to your token bank. Assign it to any character in Collection.', currency: 'gems', price: 60, accent: 'from-fuchsia-300 to-violet-700' },
 ];
 
@@ -113,7 +113,7 @@ export const ShopScreen: React.FC<ShopScreenProps> = ({ progress, onUpdateProgre
           })}
         </div>
         {notice && <p role="status" className="mt-4 rounded-xl border border-amber-300 bg-amber-100 p-3 text-center font-bold text-amber-950">{notice}</p>}
-        <p className="mt-5 text-center text-xs text-slate-400">Cosmetics are visual only. Gold and Gems are separate currencies and cannot be exchanged. Essence and gameplay resources are not sold here. Mastery XP Tokens are the only Gem-purchased progression item.</p>
+        <p className="mt-5 text-center text-xs text-slate-400">Auras are visual only. Gold and Gems are separate currencies and cannot be exchanged. Essence and gameplay resources are not sold here. Mastery XP Tokens are the only Gem-purchased progression item.</p>
       </div>
     </div>
   );
