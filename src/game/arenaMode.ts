@@ -719,6 +719,8 @@ export function generateArenaWave(
 
   // 4. HORDE MODE — dense swarms with a Realm Boss every fifth wave.
   if (mode === 'horde_mode') {
+    // Stable seeded variation gives each wave a fresh 1–3 route layout without preview/run mismatches.
+    const siegeRouteCount = 1 + Math.floor(createSeededRng(`castle-siege-route-${waveNumber}`)() * 3);
     const isBossWave = waveNumber % 5 === 0;
     const loopIndex = Math.floor((waveNumber - 1) / 5);
     if (isBossWave) {
@@ -736,7 +738,7 @@ export function generateArenaWave(
       });
       return {
         waveNumber, totalWaves: null,
-        siegeRouteCount: 1 + ((waveNumber * 7 + 3) % 3),
+        siegeRouteCount: siegeRouteCount,
         title: `HORDE BOSS · ${baseBoss.name}`,
         subtitle: 'Major boss wave · The horde intensifies',
         isElite: true, isBossWave: true, aiArmy,
@@ -762,7 +764,7 @@ export function generateArenaWave(
     });
     return {
       waveNumber, totalWaves: null,
-      siegeRouteCount: 1 + ((waveNumber * 7 + 3) % 3),
+      siegeRouteCount: siegeRouteCount,
       title: `CASTLE SIEGE · WAVE ${waveNumber} · ${arch.name}`,
       subtitle: 'Enemy levels and pressure rise endlessly · Major boss every 5 waves',
       isElite: waveNumber % 3 === 0, isBossWave: false, aiArmy,
@@ -771,7 +773,7 @@ export function generateArenaWave(
       rewardXp: Math.round((95 + waveNumber * 22) * rewardMult),
       scoreValue: Math.round((330 + waveNumber * 92) * rewardMult),
       previewRosterIds: arch.roster,
-      tacticalHint: `Defend the castle against the ${arch.name} assault. Towers cover ${1 + ((waveNumber * 7 + 3) % 3)} attack route${1 + ((waveNumber * 7 + 3) % 3) === 1 ? '' : 's'}.`,
+      tacticalHint: `Defend the castle against the ${arch.name} assault. Towers cover ${siegeRouteCount} attack route${siegeRouteCount === 1 ? '' : 's'}.`,
     };
   }
 
