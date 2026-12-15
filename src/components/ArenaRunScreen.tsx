@@ -907,6 +907,7 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
       abilityUnlocked: progress.story.unlockedAbilities.includes(replacement.id),
       abilityRank: 1,
       masteryIds: [...selectedMasteries],
+      statUpgrades: progress.unitProgression?.[replacement.id]?.statUpgrades ?? { health: 0, attack: 0, defence: 0 },
     };
     const squads = currentArmy.squads.map((squad) =>
       squad.characterId === replaceCharacterId ? replacementSquad : squad
