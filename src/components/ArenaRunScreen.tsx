@@ -592,6 +592,7 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
                 );
                 liveRewardPendingRef.current = Math.max(0, liveRewardPendingRef.current - 1);
                 if (offer.length > 0) {
+                  recentRewardTypesRef.current = offer.map((card) => card.type);
                   liveRewardCardsRef.current = offer;
                   setLiveRewardCards(offer);
                 }
@@ -1480,18 +1481,39 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
                   </div>
                 </div>
 
-                <div className="flex items-center gap-1.5 flex-wrap">
-                  {nextWavePreview.previewRosterIds.slice(0, 4).map((uid, idx) => (
-                    <div
-                      key={`${uid}_${idx}`}
-                      className="flex items-center gap-1 rounded-xl bg-white border border-slate-300 px-1.5 py-0.5"
-                    >
-                      <UnitPortrait characterId={uid} evoLevel={nextWavePreview.isBossWave ? 3 : 2} size={26} />
-                      <span className="text-[10px] font-bold text-slate-800">
-                        {CHARACTER_MAP[uid]?.name ?? uid}
-                      </span>
-                    </div>
-                  ))}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  {nextWavePreview.aiArmy.squads.map((squad) => {
+                    const def = CHARACTER_MAP[squad.characterId];
+                    if (!def) return null;
+                    const topEvolution = Math.max(1, ...squad.unitLevels);
+                    return (
+                      <div
+                        key={squad.characterId}
+                        className="flex items-start gap-2 rounded-xl bg-white border border-slate-300 p-2"
+                      >
+                        <UnitPortrait characterId={squad.characterId} evoLevel={topEvolution} size={38} />
+                        <div className="min-w-0">
+                          <div className="text-[11px] font-black text-slate-900 leading-tight">
+                            {def.name} · ×{squad.unitLevels.length}
+                          </div>
+                          <div className="text-[10px] font-bold text-indigo-700">
+                            {def.role} · Evolution {topEvolution}
+                          </div>
+                          <div className="text-[10px] font-black text-slate-700 mt-0.5">
+                            {def.abilityName}
+                          </div>
+                          <div className="text-[9px] leading-snug text-slate-600">
+                            {def.abilityDesc}
+                          </div>
+                          {squad.abilityUnlocked && (
+                            <div className="text-[9px] font-bold text-emerald-700 mt-0.5">
+                              Unlocked: {def.unlockAbilityName}
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
             </div>
