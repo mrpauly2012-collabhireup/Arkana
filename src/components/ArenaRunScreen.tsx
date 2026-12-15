@@ -406,8 +406,9 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
       ...(mode === 'horde_mode' ? {
         hordeSiege: {
           castleHp: siegeSnapshotRef.current.castleHp,
-          towerHp: siegeSnapshotRef.current.towerHp / 2,
+          towerHp: siegeSnapshotRef.current.towerCount > 0 ? siegeSnapshotRef.current.towerHp / siegeSnapshotRef.current.towerCount : 700,
           towerLevel: siegeSnapshotRef.current.towerLevel,
+          towerCount: siegeSnapshotRef.current.towerCount,
         },
         onUnitDefeated: (unit) => {
           const resourceGain = Math.max(3, Math.round((unit.evoLevel || 1) * 2.5));
