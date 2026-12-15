@@ -756,9 +756,8 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
                 bankedGems: nextGems,
                 bankedXp: nextXp,
               });
-            } else if (mode === 'horde_mode' || mode === 'endless_survival') {
-              // Horde Mode never pauses for a tactical camp: survivors carry straight into
-              // the next surge, and the commander must keep pushing until the army falls.
+            } else if (mode === 'endless_survival') {
+              // Endless Survival continues without a camp; its rewards are selected live during combat.
               setRewardCards(null);
               setCampActionTaken(null);
               stageRef.current = null;
