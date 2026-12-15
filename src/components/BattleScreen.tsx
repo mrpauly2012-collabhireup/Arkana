@@ -799,7 +799,7 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
   };
 
   return (
-    <div className="relative h-dvh w-full overflow-hidden bg-sky-400">
+    <div className="arkana-battle-screen relative h-dvh w-full overflow-hidden bg-sky-400">
       {/* Live Floating Island Battlefield Canvas with brief non-blocking countdown impact shake (never remounts canvas!) */}
       <motion.div animate={shakeControls} className="h-full w-full">
         <canvas ref={canvasRef} className="block h-full w-full" />
