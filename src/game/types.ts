@@ -761,13 +761,15 @@ export interface ArenaProgress {
   claimedWaveMilestones: number[];
 }
 
-export type ShopCosmeticCategory = 'profile_frame' | 'player_banner';
+export type ShopCosmeticCategory = 'profile_frame' | 'player_banner' | 'victory_animation';
 export type ShopCosmeticId =
   | 'frame_royal'
   | 'frame_verdant'
   | 'frame_astral'
   | 'banner_kingdoms'
-  | 'banner_astral';
+  | 'banner_astral'
+  | 'victory_crown'
+  | 'victory_astral';
 
 export interface ShopCosmeticProgress {
   unlocked: ShopCosmeticId[];
