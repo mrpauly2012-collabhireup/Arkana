@@ -612,7 +612,7 @@ export function generateArenaWave(
     const cycle = Math.floor((waveNumber - 1) / ELITE_GAUNTLET_TRIALS.length);
     const trial = ELITE_GAUNTLET_TRIALS[idx];
     const nextTrial = ELITE_GAUNTLET_TRIALS[(idx + 1) % ELITE_GAUNTLET_TRIALS.length];
-    const tacticalMixCount = Math.min(2, cycle);
+    const tacticalMixCount = Math.min(nextTrial.roster.length, cycle);
     const mixedRoster = [
       ...trial.roster,
       ...nextTrial.roster.filter((id) => !trial.roster.includes(id)).slice(0, tacticalMixCount),
