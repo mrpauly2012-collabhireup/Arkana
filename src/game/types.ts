@@ -219,6 +219,8 @@ export interface SquadState {
   bonusHpPct: number;
   bonusDmgPct: number;
   bonusAtkSpdPct: number;
+  /** Permanent unit-card progression level; independent of temporary battle evolution. */
+  cardLevel?: number;
   /** Permanent Essence-funded character stat upgrades, copied from saved progression at battle start. */
   statUpgrades?: UnitStatUpgrades;
   /** Active mastery specialization IDs for this squad */
@@ -245,6 +247,8 @@ export interface ArmyState {
   name: string;
   /** The 4 character IDs forming this team's available match roster (distinct from active deployed squads) */
   rosterIds?: string[];
+  /** Permanent card levels for roster characters, including units recruited mid-battle. */
+  rosterCardLevels?: Record<string, number>;
   squads: SquadState[];
   activeSynergyIds: string[];
   globalHpBonusPct: number;
