@@ -1668,7 +1668,7 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
                   <Crown className="w-7 h-7 text-amber-300 fill-amber-300" />
                 )}
               </div>
-              <h1 className={`font-display font-black text-2xl sm:text-4xl text-stroke-cartoon leading-tight ${victoryAnimationClass}`}>
+              <h1 className={`font-display font-black text-2xl sm:text-4xl text-stroke-cartoon leading-tight ${summaryData.outcome === 'victory' && progress.shopCosmetics?.equipped?.victory_animation === 'victory_crown' ? 'animate-bounce' : summaryData.outcome === 'victory' && progress.shopCosmetics?.equipped?.victory_animation === 'victory_astral' ? 'animate-pulse' : ''}`}>
                 {summaryData.outcome === 'victory'
                   ? 'ARENA CONQUERED!'
                   : summaryData.outcome === 'claimed'
