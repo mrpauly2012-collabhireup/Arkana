@@ -1,0 +1,116 @@
+import React, { useMemo, useState } from 'react';
+import { ArrowLeft, Check, Coins, Gem, ShoppingBag, Sparkles } from 'lucide-react';
+import { PlayerProgress, CosmeticId } from '../game/types';
+import { sound } from '../game/sound';
+
+type ShopItem = {
+  id: CosmeticId;
+  name: string;
+  description: string;
+  currency: 'gold' | 'gems';
+  price: number;
+  accent: string;
+};
+
+const ITEMS: ShopItem[] = [
+  { id: 'royal_gilded', name: 'Royal Gilded', description: 'A regal gold-trimmed character skin.', currency: 'gold', price: 650, accent: 'from-amber-300 to-yellow-600' },
+  { id: 'verdant_warden', name: 'Verdant Warden', description: 'A lush forest-inspired character skin.', currency: 'gold', price: 850, accent: 'from-lime-300 to-emerald-700' },
+  { id: 'volcanic_ember', name: 'Volcanic Ember', description: 'A fiery volcanic character skin.', currency: 'gold', price: 1000, accent: 'from-orange-400 to-red-700' },
+  { id: 'glacial_frost', name: 'Glacial Frost', description: 'An exclusive frost-themed character skin.', currency: 'gems', price: 90, accent: 'from-cyan-200 to-blue-700' },
+  { id: 'void_astral', name: 'Void Astral', description: 'An exclusive cosmic character skin.', currency: 'gems', price: 140, accent: 'from-violet-300 to-fuchsia-700' },
+];
+
+interface ShopScreenProps {
+  progress: PlayerProgress;
+  onUpdateProgress: (next: PlayerProgress) => void;
+  onBack: () => void;
+}
+
+function dailyFeaturedItem(): ShopItem {
+  const day = Math.floor(Date.now() / 86400000);
+  return ITEMS[day % ITEMS.length];
+}
+
+export const ShopScreen: React.FC<ShopScreenProps> = ({ progress, onUpdateProgress, onBack }) => {
+  const [category, setCategory] = useState<'all' | 'gold' | 'gems'>('all');
+  const [notice, setNotice] = useState('');
+  const featured = useMemo(dailyFeaturedItem, []);
+  const owned = progress.story.unlockedCosmetics;
+  const visibleItems = ITEMS.filter((item) => category === 'all' || item.currency === category);
+
+  const purchase = (item: ShopItem) => {
+    if (owned.includes(item.id)) {
+      setNotice('You already own this cosmetic.');
+      return;
+    }
+    const balance = item.currency === 'gold' ? progress.gold : progress.gems;
+    if (balance < item.price) {
+      setNotice(`You need ${item.price - balance} more ${item.currency === 'gold' ? 'Gold' : 'Gems'}.`);
+      return;
+    }
+    sound.playClick();
+    const next: PlayerProgress = {
+      ...progress,
+      gold: item.currency === 'gold' ? progress.gold - item.price : progress.gold,
+      gems: item.currency === 'gems' ? progress.gems - item.price : progress.gems,
+      story: { ...progress.story, unlockedCosmetics: [...owned, item.id] },
+    };
+    onUpdateProgress(next);
+    setNotice(`${item.name} unlocked!`);
+  };
+
+  const equip = (id: CosmeticId) => {
+    sound.playClick();
+    onUpdateProgress({ ...progress, story: { ...progress.story, equippedCosmeticId: id } });
+    setNotice('Cosmetic equipped.');
+  };
+
+  return (
+    <div className="h-full w-full overflow-y-auto bg-gradient-to-b from-[#0f1d45] via-[#21154d] to-[#090d24] text-white p-3 sm:p-6">
+      <div className="mx-auto max-w-5xl">
+        <header className="flex items-center justify-between gap-3 mb-5">
+          <button onClick={onBack} className="rounded-xl border-2 border-slate-950 bg-indigo-700 px-3 py-2 font-bold flex items-center gap-2"><ArrowLeft size={18}/> Back</button>
+          <h1 className="text-2xl sm:text-4xl font-black tracking-wide">THE SHOP</h1>
+          <div className="flex gap-2 text-sm font-black">
+            <span className="rounded-xl bg-slate-950/70 px-3 py-2 text-amber-300 flex items-center gap-1"><Coins size={16}/>{progress.gold}</span>
+            <span className="rounded-xl bg-slate-950/70 px-3 py-2 text-cyan-300 flex items-center gap-1"><Gem size={16}/>{progress.gems}</span>
+          </div>
+        </header>
+
+        <section className="mb-5 rounded-2xl border-2 border-amber-300/70 bg-gradient-to-r from-amber-500/20 to-fuchsia-500/20 p-4">
+          <div className="flex items-center gap-2 text-amber-200 font-black text-xs tracking-widest"><Sparkles size={16}/> DAILY FEATURE</div>
+          <div className="mt-1 flex flex-wrap items-center justify-between gap-3">
+            <div><h2 className="text-xl font-black">{featured.name}</h2><p className="text-sm text-slate-200">{featured.description}</p></div>
+            <span className="rounded-xl bg-slate-950/70 px-3 py-2 font-black">{featured.price} {featured.currency === 'gold' ? 'Gold' : 'Gems'}</span>
+          </div>
+          <p className="mt-2 text-xs text-amber-100/80">Featured item changes daily. Standard shop prices remain available in their currency category.</p>
+        </section>
+
+        <nav className="mb-4 flex gap-2">
+          {(['all', 'gold', 'gems'] as const).map((value) => <button key={value} onClick={() => setCategory(value)} className={`rounded-xl border-2 px-4 py-2 font-black capitalize ${category === value ? 'border-amber-300 bg-amber-400 text-slate-950' : 'border-slate-700 bg-slate-900/70'}`}>{value === 'all' ? 'All items' : value === 'gold' ? 'Gold shop' : 'Gem shop'}</button>)}
+        </nav>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          {visibleItems.map((item) => {
+            const isOwned = owned.includes(item.id);
+            const isEquipped = progress.story.equippedCosmeticId === item.id;
+            return <article key={item.id} className="overflow-hidden rounded-2xl border-2 border-slate-900 bg-[#251754] shadow-[0_4px_0_#080b1c]">
+              <div className={`h-3 bg-gradient-to-r ${item.accent}`}/>
+              <div className="p-4">
+                <div className={`mb-3 h-24 rounded-xl bg-gradient-to-br ${item.accent} flex items-center justify-center text-4xl font-black text-white drop-shadow-lg`}>✦</div>
+                <div className="flex items-start justify-between gap-2"><h3 className="font-black text-lg">{item.name}</h3>{isOwned && <span className="text-emerald-300 text-xs font-black">OWNED</span>}</div>
+                <p className="min-h-10 text-sm text-slate-300">{item.description}</p>
+                <div className="mt-3 flex items-center justify-between gap-2">
+                  <span className={item.currency === 'gold' ? 'text-amber-300 font-black' : 'text-cyan-300 font-black'}>{item.price} {item.currency === 'gold' ? 'Gold' : 'Gems'}</span>
+                  {isOwned ? <button disabled={isEquipped} onClick={() => equip(item.id)} className="rounded-lg bg-emerald-600 px-3 py-2 text-sm font-black disabled:opacity-60">{isEquipped ? <><Check size={14} className="inline"/> Equipped</> : 'Equip'}</button> : <button onClick={() => purchase(item)} className="rounded-lg bg-amber-400 px-3 py-2 text-sm font-black text-slate-950">Unlock</button>}
+                </div>
+              </div>
+            </article>;
+          })}
+        </div>
+        {notice && <p role="status" className="mt-4 rounded-xl border border-amber-300 bg-amber-100 p-3 text-center font-bold text-amber-950">{notice}</p>}
+        <p className="mt-5 text-center text-xs text-slate-400">Cosmetics are visual only. Gold and Gems are separate currencies and cannot be exchanged. Essence and gameplay resources are not sold here.</p>
+      </div>
+    </div>
+  );
+};
