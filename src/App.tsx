@@ -26,6 +26,7 @@ import {
 } from './game/storage';
 import {
   getNextCampaignStageAfter,
+  STORY_BATTLE_MAP,
   STORY_REGION_MAP,
 } from './game/storyCampaign';
 import {
@@ -197,6 +198,7 @@ export default function App() {
    * (un-deployed so they visibly pick alongside the player!) and opens RosterSelectScreen.
    */
   const startStoryBattle = (battle: StoryBattleNode) => {
+    const baseBattle = STORY_BATTLE_MAP[battle.id] ?? battle;
     const storyDifficulty = progress.story.storyDifficulty ?? 'normal';
     const difficultySettings = {
       easy: { enemyBonus: -15, smartness: -0.12, playerLives: 1, stageSteps: -1, rewardMult: 0.85 },
@@ -206,24 +208,24 @@ export default function App() {
     }[storyDifficulty];
     const scaleReward = (value: number) => Math.round(value * difficultySettings.rewardMult);
     const configuredBattle: StoryBattleNode = {
-      ...battle,
-      difficulty: Math.max(1, Math.min(8, battle.difficulty + difficultySettings.stageSteps)),
-      playerLives: Math.max(1, battle.playerLives + difficultySettings.playerLives),
-      enemyBonusHpPct: battle.enemyBonusHpPct + difficultySettings.enemyBonus,
-      enemyBonusDmgPct: battle.enemyBonusDmgPct + difficultySettings.enemyBonus,
-      enemyAiSmartness: Math.max(0.4, Math.min(1, battle.enemyAiSmartness + difficultySettings.smartness)),
+      ...baseBattle,
+      difficulty: Math.max(1, Math.min(8, baseBattle.difficulty + difficultySettings.stageSteps)),
+      playerLives: Math.max(1, baseBattle.playerLives + difficultySettings.playerLives),
+      enemyBonusHpPct: baseBattle.enemyBonusHpPct + difficultySettings.enemyBonus,
+      enemyBonusDmgPct: baseBattle.enemyBonusDmgPct + difficultySettings.enemyBonus,
+      enemyAiSmartness: Math.max(0.4, Math.min(1, baseBattle.enemyAiSmartness + difficultySettings.smartness)),
       rewards: {
-        ...battle.rewards,
-        gold: scaleReward(battle.rewards.gold),
-        gems: scaleReward(battle.rewards.gems),
-        xp: scaleReward(battle.rewards.xp),
+        ...baseBattle.rewards,
+        gold: scaleReward(baseBattle.rewards.gold),
+        gems: scaleReward(baseBattle.rewards.gems),
+        xp: scaleReward(baseBattle.rewards.xp),
       },
     };
     setActiveStoryBattle(configuredBattle);
     const storyEnemyRoster = [...configuredBattle.enemyRoster];
     const freshPlayer = createEmptyArmy('player', progress.playerName, []);
     const storyEnemy: ArmyState = {
-      ...createEmptyArmy('ai', battle.commanderName, storyEnemyRoster),
+      ...createEmptyArmy('ai', configuredBattle.commanderName, storyEnemyRoster),
       globalHpBonusPct: configuredBattle.enemyBonusHpPct,
       globalDmgBonusPct: configuredBattle.enemyBonusDmgPct,
       startShieldBonus: configuredBattle.enemyStartShield,
@@ -235,8 +237,6 @@ export default function App() {
     setPlayerArmy(freshPlayer);
     setAiArmy(storyEnemy);
     setRound(1);
-    setPlayerLives(battle.playerLives);
-    setAiLives(battle.enemyLives);
     setMatchUnitExpGains([]);
     setMatchSummary(null);
     setScreen('roster_select');
