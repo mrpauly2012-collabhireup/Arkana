@@ -70,6 +70,7 @@ export const DEFAULT_PROGRESS: PlayerProgress = {
   unitProgression: {},
   unallocatedUnitExp: 0,
   story: {
+    storyDifficulty: 'normal',
     completedBattleIds: [],
     completedRegionIds: [],
     unlockedRegionIds: ['kingdoms_realm'],
@@ -210,6 +211,9 @@ export function loadProgress(): PlayerProgress {
       story: {
         ...DEFAULT_PROGRESS.story,
         ...(parsed.story ?? {}),
+        storyDifficulty: ['easy', 'normal', 'hard', 'nightmare'].includes(parsed.story?.storyDifficulty)
+          ? parsed.story.storyDifficulty
+          : 'normal',
         completedBattleIds,
         completedRegionIds: migratedRegions,
         unlockedRegionIds,
