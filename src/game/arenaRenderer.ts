@@ -2,7 +2,7 @@ import { CHARACTER_MAP, getLevelVisualScale } from './roster';
 import { drawCartoonUnit } from './characterRenderer';
 import { getApprovedVfxSprite } from './characterSprites';
 import { getArkanaAnimationDuration } from './arkanaCharacterAnimationManifest';
-import { ArenaModeId, CombatUnit, CosmeticId, FloatingText, Projectile, StoryRegionId, VisualEffect } from './types';
+import { ArenaModeId, CombatUnit, CosmeticId, FloatingText, Projectile, ShopCosmeticId, StoryRegionId, VisualEffect } from './types';
 
 export const ARENA_W = 640;
 export const ARENA_H = 920;
@@ -27,6 +27,7 @@ export interface BattleCanvasRenderOptions {
   arenaMode?: ArenaModeId;
   landscapeView?: boolean;
   siegeRouteCount?: number;
+  decorativeFeatureId?: ShopCosmeticId;
 }
 
 interface BiomeSkyPalette {
@@ -247,6 +248,7 @@ export function renderBattleCanvas(
   } else {
     drawFloatingIslandEnvironment(ctx, time);
   }
+  drawShopDecorativeFeatures(ctx, time, renderOpts?.decorativeFeatureId);
 
   // 3. Ground-level effects (telegraphs, poison pools, quake rings, summon portals, frost novas)
   for (let i = 0; i < effects.length; i++) {
@@ -423,6 +425,54 @@ function drawBiomeAmbientParticles(
   ctx.restore();
 }
 
+
+function drawShopDecorativeFeatures(ctx: CanvasRenderingContext2D, time: number, featureId?: ShopCosmeticId) {
+  if (!featureId) return;
+  ctx.save();
+  if (featureId === 'decorative_lanterns') {
+    const lanterns = [
+      { x: 42, y: 255 }, { x: ARENA_W - 42, y: 330 },
+      { x: 42, y: 610 }, { x: ARENA_W - 42, y: 690 },
+    ];
+    lanterns.forEach((lantern, index) => {
+      const y = lantern.y + Math.sin(time * 0.8 + index * 1.7) * 7;
+      ctx.globalAlpha = 0.7;
+      const glow = ctx.createRadialGradient(lantern.x, y, 1, lantern.x, y, 25);
+      glow.addColorStop(0, 'rgba(255, 220, 130, 0.55)');
+      glow.addColorStop(1, 'rgba(255, 180, 70, 0)');
+      ctx.fillStyle = glow;
+      ctx.beginPath(); ctx.arc(lantern.x, y, 25, 0, Math.PI * 2); ctx.fill();
+      ctx.globalAlpha = 0.92;
+      ctx.fillStyle = '#fbbf24';
+      ctx.strokeStyle = '#78350f';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.roundRect(lantern.x - 5, y - 8, 10, 16, 3); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#fff7cc';
+      ctx.fillRect(lantern.x - 2, y - 5, 4, 10);
+    });
+  } else if (featureId === 'decorative_runes') {
+    for (const x of [34, ARENA_W - 34]) {
+      for (const y of [260, 460, 660]) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(time * 0.12);
+        ctx.globalAlpha = 0.42;
+        ctx.strokeStyle = '#c084fc';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(0, 0, 19, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.arc(0, 0, 12, Math.PI / 4, Math.PI * 1.65); ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(-8, 0); ctx.lineTo(8, 0);
+        ctx.moveTo(0, -8); ctx.lineTo(0, 8);
+        ctx.moveTo(-6, -6); ctx.lineTo(6, 6);
+        ctx.moveTo(6, -6); ctx.lineTo(-6, 6);
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+  }
+  ctx.restore();
+}
 
 function drawArenaBattlefield(
   ctx: CanvasRenderingContext2D,
