@@ -110,6 +110,7 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
       exp: 0,
       totalExp: 0,
       battlesParticipated: 0,
+      battlesSurvived: 0,
       kills: 0,
       selectedMasteries: [],
       statUpgrades: { health: 0, attack: 0, defence: 0 },
@@ -386,7 +387,7 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
                           Unit Level {prog.level}/{MAX_EVOLUTION_LEVEL}
                         </span>
                         <span className="text-[11px] font-bold text-slate-500">
-                          ({prog.battlesParticipated} battles fought)
+                          ({prog.battlesParticipated} fought · {prog.battlesSurvived ?? 0} survived · {prog.kills} kills)
                         </span>
                       </div>
                       <span className="font-num text-xs font-black text-sky-700">
