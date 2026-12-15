@@ -211,9 +211,13 @@ export function loadProgress(): PlayerProgress {
       story: {
         ...DEFAULT_PROGRESS.story,
         ...(parsed.story ?? {}),
-        storyDifficulty: ['easy', 'normal', 'hard', 'nightmare'].includes(parsed.story?.storyDifficulty)
-          ? parsed.story.storyDifficulty
-          : 'normal',
+        storyDifficulty: parsed.story?.storyDifficulty === 'easy'
+          ? 'easy'
+          : parsed.story?.storyDifficulty === 'hard'
+            ? 'hard'
+            : parsed.story?.storyDifficulty === 'nightmare'
+              ? 'nightmare'
+              : 'normal',
         completedBattleIds,
         completedRegionIds: migratedRegions,
         unlockedRegionIds,
