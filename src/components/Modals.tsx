@@ -42,6 +42,7 @@ import {
   RareCampaignCardId,
   ShopCosmeticId,
   StoryBattleNode,
+  UnitBattleContribution,
   UnitExpGainSummary,
 } from '../game/types';
 import { GoldDiamondsBar, RoleCartoonIcon, StarLevelBadge } from './CartoonUnitCard';
@@ -498,6 +499,7 @@ interface MatchEndScreenProps {
   leveledUp: boolean;
   newLevel: number;
   unitExpGains?: UnitExpGainSummary[];
+  unitCombatStats?: Record<string, UnitBattleContribution>;
   storyContext?: {
     battle: StoryBattleNode;
     isFirstClear: boolean;
@@ -529,6 +531,7 @@ export const MatchEndScreen: React.FC<MatchEndScreenProps> = ({
   leveledUp,
   newLevel,
   unitExpGains = [],
+  unitCombatStats = {},
   storyContext,
   onPlayAgain,
   onNextStoryBattle,
@@ -768,6 +771,49 @@ export const MatchEndScreen: React.FC<MatchEndScreenProps> = ({
                               Lv.{g.fromLevel}→Lv.{g.toLevel}!
                             </span>
                           )}
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          {/* Individual deployed character battle statistics; no ranking or MVP */}
+          {Object.keys(unitCombatStats).length > 0 && (
+            <div className="bg-indigo-50 border-2 border-indigo-200 rounded-2xl p-3 text-left">
+              <div className="text-[11px] font-display font-black uppercase tracking-wide text-indigo-950 mb-2">
+                Deployed Character Battle Statistics
+              </div>
+              <div className="space-y-1.5">
+                {playerArmy.squads.filter((sq) => unitCombatStats[sq.characterId]).map((sq) => {
+                  const def = CHARACTER_MAP[sq.characterId];
+                  const stat = unitCombatStats[sq.characterId];
+                  if (!def) return null;
+                  return (
+                    <div key={sq.characterId} className="rounded-xl bg-white border border-indigo-200 px-2.5 py-2">
+                      <div className="flex items-center gap-2 mb-1.5">
+                        <UnitPortrait characterId={sq.characterId} evoLevel={Math.max(1, ...sq.unitLevels)} size={30} />
+                        <span className="font-display font-bold text-xs text-slate-900 flex-1">{def.name}</span>
+                        <span className="text-[9px] font-black text-indigo-700">{stat.survivorCount > 0 ? 'SURVIVED' : 'DEFEATED'}</span>
+                      </div>
+                      <div className="grid grid-cols-4 gap-1 text-center">
+                        <div className="rounded-lg bg-slate-50 py-1">
+                          <div className="text-[9px] font-bold text-slate-500">Kills</div>
+                          <div className="font-num text-xs font-black text-slate-900">{stat.kills}</div>
+                        </div>
+                        <div className="rounded-lg bg-slate-50 py-1">
+                          <div className="text-[9px] font-bold text-slate-500">Damage dealt</div>
+                          <div className="font-num text-xs font-black text-slate-900">{Math.round(stat.damageDealt).toLocaleString()}</div>
+                        </div>
+                        <div className="rounded-lg bg-slate-50 py-1">
+                          <div className="text-[9px] font-bold text-slate-500">Damage received</div>
+                          <div className="font-num text-xs font-black text-slate-900">{Math.round(stat.damageReceived).toLocaleString()}</div>
+                        </div>
+                        <div className="rounded-lg bg-slate-50 py-1">
+                          <div className="text-[9px] font-bold text-slate-500">Survived</div>
+                          <div className="font-num text-xs font-black text-slate-900">{stat.survivorCount}/{stat.deployedCount}</div>
                         </div>
                       </div>
                     </div>
