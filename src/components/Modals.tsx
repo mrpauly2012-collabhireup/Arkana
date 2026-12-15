@@ -590,7 +590,7 @@ export const MatchEndScreen: React.FC<MatchEndScreenProps> = ({
   return (
     <div
       data-testid="match-end-screen"
-      className="fixed inset-0 z-40 h-dvh w-full bg-arkana-stars flex items-center justify-center p-2.5 sm:p-4 overflow-hidden"
+      className="arkana-ui-screen fixed inset-0 z-40 h-dvh w-full bg-arkana-stars flex items-center justify-center p-2.5 sm:p-4 overflow-hidden"
     >
       <div className="bg-white rounded-[24px] sm:rounded-[28px] border-[4px] border-[#181026] shadow-[0_10px_0_#181026,0_20px_48px_rgba(0,0,0,0.65)] max-w-lg w-full max-h-full flex flex-col overflow-hidden text-center">
         {/* Zone 1: Non-Scrolling Result Header */}
