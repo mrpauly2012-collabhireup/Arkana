@@ -606,6 +606,9 @@ function buildValidRewardCandidates(
     // Undeployed roster characters can be brought into the active army via Reinforce.
     if (!sq) continue;
 
+    // Mastery rank is tracked separately from unit evolution and combat specialisations.
+    const masteryLevel = options?.masteryLevels?.[def.id] ?? 1;
+
     // 2. SQUAD MULTIPLIER (strictly exact 2× doubling; NEVER offered if cap would truncate it)
     if (masteryLevel >= 3 && def.baseQuantity !== 1 && count >= 1 && count * 2 <= def.maxQuantity) {
       const gain = count;
@@ -635,7 +638,6 @@ function buildValidRewardCandidates(
     }
 
     // Evolve reward eligibility is character-specific and begins at Mastery Rank 3.
-    const masteryLevel = options?.masteryLevels?.[def.id] ?? 1;
     if (minEvo < MAX_EVOLUTION_LEVEL && masteryLevel >= 3) {
       const fromEvo = maxEvo < MAX_EVOLUTION_LEVEL ? maxEvo : minEvo;
       const nextPreview = Math.min(MAX_EVOLUTION_LEVEL, fromEvo + 1);
