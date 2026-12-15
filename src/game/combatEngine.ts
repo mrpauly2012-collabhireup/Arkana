@@ -188,7 +188,7 @@ export class CombatEngine {
       const def = CHARACTER_MAP[squad.characterId];
       if (!def) continue;
       const existing = this.units
-        .filter((unit) => unit.team === 'player' && unit.characterId === squad.characterId)
+        .filter((unit) => unit.team === 'player' && !unit.isSummon && !unit.isBossUnit && unit.characterId === squad.characterId)
         .sort((a, b) => Number(a.uid.split('_').pop()) - Number(b.uid.split('_').pop()));
       const isVanguardRole = def.role === 'Tank' || def.role === 'Frontline' || def.role === 'Melee';
       const isArcaneRole =
@@ -3667,7 +3667,7 @@ export class CombatEngine {
    */
   getSurvivingPlayerArmy(army: ArmyState): ArmyState {
     const survivingUnits = this.units.filter(
-      (unit) => unit.team === 'player' && !unit.dead && unit.hp > 0
+      (unit) => unit.team === 'player' && !unit.isSummon && !unit.isBossUnit && !unit.dead && unit.hp > 0
     );
     const squads = army.squads
       .map((squad) => {
