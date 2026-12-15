@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { ArrowLeft, BookOpen, Check, Coins, Gem, Sparkles } from 'lucide-react';
 import { PlayerProgress, CosmeticId, ShopCosmeticCategory, ShopCosmeticId } from '../game/types';
 import { sound } from '../game/sound';
+import { UnitPortrait } from './UnitPortrait';
 
 type ShopItem = {
   id: CosmeticId | ShopCosmeticId | 'mastery_xp_token';
@@ -11,6 +12,7 @@ type ShopItem = {
   currency: 'gold' | 'gems';
   price: number;
   accent: string;
+  portraitCharacterId?: string;
 };
 
 const ITEMS: ShopItem[] = [
@@ -41,9 +43,14 @@ const ITEMS: ShopItem[] = [
   { id: 'castle_gilded', slot: 'castle_appearance', name: 'Gilded Citadel', description: 'A golden royal castle appearance for Horde Siege.', currency: 'gems', price: 110, accent: 'from-amber-200 to-yellow-800' },
   { id: 'castle_astral', slot: 'castle_appearance', name: 'Astral Fortress', description: 'A violet cosmic castle appearance for Horde Siege.', currency: 'gems', price: 135, accent: 'from-violet-300 to-indigo-950' },
   { id: 'castle_verdant', slot: 'castle_appearance', name: 'Verdant Keep', description: 'An emerald forest castle appearance for Horde Siege.', currency: 'gems', price: 120, accent: 'from-emerald-300 to-green-900' },
-  { id: 'portrait_crown', slot: 'commander_portrait', name: 'Royal Commander Portrait', description: 'A crowned royal portrait icon for your Commander profile.', currency: 'gold', price: 350, accent: 'from-amber-300 to-yellow-800' },
-  { id: 'portrait_astral', slot: 'commander_portrait', name: 'Astral Commander Portrait', description: 'A cosmic star portrait icon for your Commander profile.', currency: 'gems', price: 65, accent: 'from-violet-300 to-indigo-900' },
-  { id: 'portrait_frost', slot: 'commander_portrait', name: 'Frost Commander Portrait', description: 'A crystalline frost portrait icon for your Commander profile.', currency: 'gems', price: 65, accent: 'from-cyan-200 to-blue-800' },
+  { id: 'portrait_crown', slot: 'commander_portrait', name: 'Starshield Squire Portrait', description: 'A brave Kingdoms defender for your Commander profile.', currency: 'gold', price: 350, accent: 'from-amber-300 to-yellow-800', portraitCharacterId: 'starshield_squire' },
+  { id: 'portrait_astral', slot: 'commander_portrait', name: 'Gloamclaw Portrait', description: 'A shadow-stalking Chaos champion for your Commander profile.', currency: 'gems', price: 65, accent: 'from-violet-300 to-indigo-900', portraitCharacterId: 'gloamclaw' },
+  { id: 'portrait_frost', slot: 'commander_portrait', name: 'Bramble Deadeye Portrait', description: 'A sharp-eyed woodland archer for your Commander profile.', currency: 'gems', price: 65, accent: 'from-cyan-200 to-blue-800', portraitCharacterId: 'bramble_deadeye' },
+  { id: 'portrait_dragon', slot: 'commander_portrait', name: 'Cinderwing Portrait', description: 'A fiery dragon champion for your Commander profile.', currency: 'gold', price: 420, accent: 'from-orange-300 to-red-800', portraitCharacterId: 'cinderwing' },
+  { id: 'portrait_colossus', slot: 'commander_portrait', name: 'Mosswall Colossus Portrait', description: 'An ancient forest giant for your Commander profile.', currency: 'gems', price: 85, accent: 'from-emerald-300 to-green-900', portraitCharacterId: 'mosswall_colossus' },
+  { id: 'portrait_grudgecleaver', slot: 'commander_portrait', name: 'Grudgecleaver Portrait', description: 'A fearsome heavy-armoured warrior for your Commander profile.', currency: 'gold', price: 390, accent: 'from-slate-300 to-stone-800', portraitCharacterId: 'grudgecleaver' },
+  { id: 'portrait_forkflame', slot: 'commander_portrait', name: 'Forkflame Portrait', description: 'A fierce trident-wielding imp for your Commander profile.', currency: 'gold', price: 320, accent: 'from-red-300 to-orange-800', portraitCharacterId: 'forkflame' },
+  { id: 'portrait_bubblebrine', slot: 'commander_portrait', name: 'Bubblebrine Portrait', description: 'A bubbling monster mascot for your Commander profile.', currency: 'gems', price: 55, accent: 'from-teal-200 to-cyan-800', portraitCharacterId: 'bubblebrine' },
   { id: 'decorative_lanterns', slot: 'decorative_feature', name: 'Sky Lanterns', description: 'Decorative floating lanterns along the battlefield edges.', currency: 'gold', price: 500, accent: 'from-amber-200 to-orange-700' },
   { id: 'decorative_runes', slot: 'decorative_feature', name: 'Ancient Runes', description: 'Glowing rune circles and arcane markings along the battlefield edges.', currency: 'gems', price: 90, accent: 'from-fuchsia-300 to-violet-900' },
 ];
@@ -176,7 +183,7 @@ export const ShopScreen: React.FC<ShopScreenProps> = ({ progress, onUpdateProgre
             return <article key={item.id} className="overflow-hidden rounded-2xl border-2 border-slate-900 bg-[#251754] shadow-[0_4px_0_#080b1c]">
               <div className={`h-3 bg-gradient-to-r ${item.accent}`}/>
               <div className="p-4">
-                <div className={`mb-3 h-24 rounded-xl bg-gradient-to-br ${item.accent} flex items-center justify-center text-4xl font-black text-white drop-shadow-lg`}>✦</div>
+                <div className={`mb-3 h-28 rounded-xl bg-gradient-to-br ${item.accent} flex items-center justify-center overflow-hidden text-4xl font-black text-white drop-shadow-lg`}>{item.portraitCharacterId ? <UnitPortrait characterId={item.portraitCharacterId} size={112} animate={false} className="drop-shadow-xl" /> : <span aria-hidden="true">✦</span>}</div>
                 <div className="mb-1 text-[9px] font-black uppercase tracking-widest text-violet-200">{item.slot === 'profile_frame' ? 'Profile Frame' : item.slot === 'player_banner' ? 'Player Banner' : item.slot === 'victory_animation' ? 'Victory Animation' : item.slot === 'deployment_effect' ? 'Deployment Effect' : item.slot === 'attack_effect' ? 'Attack / Hit Effect' : item.slot === 'battlefield_theme' ? 'Battlefield Theme' : item.slot === 'castle_appearance' ? 'Castle Appearance' : item.slot === 'commander_portrait' ? 'Commander Portrait' : item.slot === 'decorative_feature' ? 'Decorative Feature' : isToken ? 'Progression Token' : 'Army Aura'}</div>
                 <div className="flex items-start justify-between gap-2"><h3 className="font-black text-lg">{item.name}</h3>{isOwned && <span className="text-emerald-300 text-xs font-black">OWNED</span>}</div>
                 <p className="min-h-10 text-sm text-slate-300">{item.description}</p>
