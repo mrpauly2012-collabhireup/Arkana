@@ -333,36 +333,35 @@ export function getRoleCombatTuning(def: CharacterDef): {
   hpScale: number;
   dmgScale: number;
   armorBonus: number;
-  critChance: number;
   cooldownScale: number;
 } {
   switch (def.role) {
     // Reduced excess health and slightly stronger attacks shorten drawn-out battles
     // while preserving the relative durability of each role.
     case 'Tank':
-      return { hpScale: 1.7, dmgScale: 1.06, armorBonus: 4, critChance: 0.08, cooldownScale: 1.0 };
+      return { hpScale: 1.7, dmgScale: 1.06, armorBonus: 4, cooldownScale: 1.0 };
     case 'Frontline':
-      return { hpScale: 1.68, dmgScale: 1.07, armorBonus: 3, critChance: 0.12, cooldownScale: 1.0 };
+      return { hpScale: 1.68, dmgScale: 1.07, armorBonus: 3, cooldownScale: 1.0 };
     case 'Melee':
-      return { hpScale: 1.64, dmgScale: 1.08, armorBonus: 2, critChance: 0.16, cooldownScale: 1.0 };
+      return { hpScale: 1.64, dmgScale: 1.08, armorBonus: 2, cooldownScale: 1.0 };
     case 'Swarm':
-      return { hpScale: 1.62, dmgScale: 1.08, armorBonus: 1, critChance: 0.18, cooldownScale: 1.0 };
+      return { hpScale: 1.62, dmgScale: 1.08, armorBonus: 1, cooldownScale: 1.0 };
     case 'Flying':
-      return { hpScale: 1.64, dmgScale: 1.08, armorBonus: 2, critChance: 0.16, cooldownScale: 1.0 };
+      return { hpScale: 1.64, dmgScale: 1.08, armorBonus: 2, cooldownScale: 1.0 };
     case 'Healer':
-      return { hpScale: 1.62, dmgScale: 0.96, armorBonus: 2, critChance: 0.06, cooldownScale: 1.05 };
+      return { hpScale: 1.62, dmgScale: 0.96, armorBonus: 2, cooldownScale: 1.05 };
     case 'Support':
-      return { hpScale: 1.64, dmgScale: 1.05, armorBonus: 2, critChance: 0.1, cooldownScale: 1.0 };
+      return { hpScale: 1.64, dmgScale: 1.05, armorBonus: 2, cooldownScale: 1.0 };
     case 'Summoner':
-      return { hpScale: 1.62, dmgScale: 1.06, armorBonus: 2, critChance: 0.12, cooldownScale: 1.05 };
+      return { hpScale: 1.62, dmgScale: 1.06, armorBonus: 2, cooldownScale: 1.05 };
     case 'Engineer':
-      return { hpScale: 1.66, dmgScale: 1.07, armorBonus: 4, critChance: 0.14, cooldownScale: 1.0 };
+      return { hpScale: 1.66, dmgScale: 1.07, armorBonus: 4, cooldownScale: 1.0 };
     case 'Mage':
-      return { hpScale: 1.6, dmgScale: 1.09, armorBonus: 0, critChance: 0.15, cooldownScale: 1.0 };
+      return { hpScale: 1.6, dmgScale: 1.09, armorBonus: 0, cooldownScale: 1.0 };
     case 'Archer':
     case 'Sniper':
     default:
-      return { hpScale: 1.58, dmgScale: 1.09, armorBonus: 0, critChance: 0.2, cooldownScale: 1.0 };
+      return { hpScale: 1.58, dmgScale: 1.09, armorBonus: 0, cooldownScale: 1.0 };
   }
 }
 
@@ -408,7 +407,6 @@ export function getUnitMasteriesForCharacter(def: CharacterDef): UnitMasteryDef[
         ? '+16% Heal Power & +6% Critical Mend chance.'
         : '+16% Attack Damage & +6% Critical Hit chance.',
       dmgBonusPct: 16,
-      critBonus: 0.06,
     },
     {
       id: `${def.id}_defense`,
@@ -445,7 +443,6 @@ export function getUnitMasteriesForCharacter(def: CharacterDef): UnitMasteryDef[
       description: '+22% Max HP, +22% Damage, +8% Crit & -12% Ability Cooldown.',
       hpBonusPct: 22,
       dmgBonusPct: 22,
-      critBonus: 0.08,
       cooldownReductionPct: 12,
     },
   ];
@@ -535,7 +532,6 @@ export function getUnitStatsForEvo(
     masteryArmor += m.armorBonus ?? 0;
     masteryAtkSpdPct += m.atkSpdBonusPct ?? 0;
     masteryMoveSpdPct += m.moveSpdBonusPct ?? 0;
-    masteryCrit += m.critBonus ?? 0;
     masteryCdrPct += m.cooldownReductionPct ?? 0;
   }
 
@@ -549,7 +545,6 @@ export function getUnitStatsForEvo(
     armor: def.baseArmor + tuning.armorBonus + evoArmorBonus + masteryArmor,
     attackSpeed: Number((def.attackSpeed * (1 + masteryAtkSpdPct / 100)).toFixed(2)),
     moveSpeed: Math.round(def.moveSpeed * (1 + masteryMoveSpdPct / 100)),
-    critChance: Math.min(0.65, tuning.critChance + (clamped - 1) * 0.025 + masteryCrit),
     abilityCooldown: Number((def.abilityCooldown * tuning.cooldownScale * cdrMult).toFixed(2)),
     scale: tier.scaleMult,
     title: tier.title,
