@@ -245,7 +245,7 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
               ? 100
               : Math.min(100, Math.round((prog.exp / Math.max(1, expReq)) * 100));
           const allMasteries = getUnitMasteriesForCharacter(selected);
-          const st = getUnitStatsForEvo(selected, previewEvo, prog.selectedMasteries);
+          const st = getUnitStatsForEvo(selected, previewEvo, prog.selectedMasteries, prog.statUpgrades);
           const tier =
             selected.evolutions[
               Math.min(MAX_EVOLUTION_LEVEL - 1, Math.max(0, previewEvo - 1))
