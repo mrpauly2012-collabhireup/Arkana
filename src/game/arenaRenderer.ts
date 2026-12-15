@@ -26,6 +26,7 @@ export interface BattleCanvasRenderOptions {
   arenaEnvironment?: 'colosseum';
   arenaMode?: ArenaModeId;
   landscapeView?: boolean;
+  siegeRouteCount?: number;
 }
 
 interface BiomeSkyPalette {
@@ -240,7 +241,7 @@ export function renderBattleCanvas(
 
   // Arena modes use broad, straight-edged battlefields. Story battles keep their floating-island environment.
   if (renderOpts?.arenaMode) {
-    drawArenaBattlefield(ctx, time, renderOpts.arenaMode, biomeTheme);
+    drawArenaBattlefield(ctx, time, renderOpts.arenaMode, biomeTheme, renderOpts.siegeRouteCount);
   } else if (renderOpts?.arenaEnvironment === 'colosseum') {
     drawColosseumEnvironment(ctx, time);
   } else {
@@ -427,7 +428,8 @@ function drawArenaBattlefield(
   ctx: CanvasRenderingContext2D,
   time: number,
   mode: ArenaModeId,
-  biome: ArenaBiomeTheme
+  biome: ArenaBiomeTheme,
+  siegeRouteCount = 1
 ) {
   const palettes: Record<ArenaModeId, { ground: string; light: string; dark: string; trim: string }> = {
     endless_survival: { ground: '#78964d', light: '#b7cf79', dark: '#405d35', trim: '#e8d18a' },
@@ -469,6 +471,32 @@ function drawArenaBattlefield(
     ctx.stroke();
   }
   ctx.restore();
+
+  if (mode === 'horde_mode') {
+    const routes = Math.max(1, Math.min(3, siegeRouteCount));
+    const starts = routes === 1 ? [320] : routes === 2 ? [116, 524] : [92, 320, 548];
+    ctx.save();
+    ctx.strokeStyle = 'rgba(120, 55, 25, 0.42)';
+    ctx.lineWidth = 26;
+    ctx.lineCap = 'round';
+    ctx.setLineDash([16, 12]);
+    for (const startX of starts) {
+      ctx.beginPath();
+      ctx.moveTo(startX, fieldY + 10);
+      ctx.bezierCurveTo(startX, 300, 320 + (startX - 320) * 0.45, 520, 320, 790);
+      ctx.stroke();
+    }
+    ctx.setLineDash([]);
+    ctx.strokeStyle = 'rgba(255, 226, 160, 0.62)';
+    ctx.lineWidth = 3;
+    for (const startX of starts) {
+      ctx.beginPath();
+      ctx.moveTo(startX, fieldY + 10);
+      ctx.bezierCurveTo(startX, 300, 320 + (startX - 320) * 0.45, 520, 320, 790);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
 
   // Straight boundary walls, reinforced corners and long side rails.
   ctx.strokeStyle = '#292536';
@@ -1744,6 +1772,10 @@ function drawCombatUnitWithHud(
   isLiveCombat = false
 ) {
   if (u.vanished) return;
+  if (u.siegeStructure) {
+    drawHordeSiegeStructure(ctx, u, time);
+    return;
+  }
   const def = CHARACTER_MAP[u.characterId];
   if (!def) return;
 
@@ -1878,6 +1910,84 @@ function drawCombatUnitWithHud(
   }
 
   if (u.dead || dropH > 12) return;
+}
+
+function drawHordeSiegeStructure(ctx: CanvasRenderingContext2D, u: CombatUnit, time: number) {
+  ctx.save();
+  const damaged = u.hp / Math.max(1, u.maxHp) < 0.35;
+  if (u.siegeStructure === 'castle') {
+    const x = u.x, y = u.y;
+    if (u.dead) {
+      ctx.fillStyle = '#51433b';
+      ctx.fillRect(x - 66, y - 16, 132, 24);
+      ctx.fillStyle = '#76604b';
+      ctx.fillRect(x - 48, y - 31, 30, 18);
+      ctx.fillRect(x + 14, y - 28, 38, 15);
+      ctx.strokeStyle = '#292536'; ctx.lineWidth = 4;
+      ctx.strokeRect(x - 66, y - 16, 132, 24);
+    } else {
+      const pulse = 0.92 + Math.sin(time * 2.2) * 0.035;
+      ctx.fillStyle = '#45352e';
+      ctx.fillRect(x - 72, y - 40, 144, 42);
+      ctx.fillStyle = damaged ? '#956047' : '#d5b477';
+      ctx.fillRect(x - 62, y - 54, 124, 50);
+      ctx.fillStyle = '#ead39a';
+      ctx.fillRect(x - 54, y - 48, 108, 7);
+      ctx.fillStyle = '#8b5e3c';
+      ctx.fillRect(x - 19, y - 42, 38, 38);
+      ctx.fillStyle = '#2b2330';
+      ctx.beginPath(); ctx.arc(x, y - 21, 17, Math.PI, 0); ctx.fill();
+      ctx.fillStyle = '#b98a54';
+      ctx.fillRect(x - 68, y - 78, 34, 42);
+      ctx.fillRect(x + 34, y - 78, 34, 42);
+      ctx.fillStyle = '#e6c98a';
+      for (const bx of [x - 68, x + 34]) {
+        ctx.fillRect(bx - 2, y - 87, 10, 12);
+        ctx.fillRect(bx + 12, y - 87, 10, 12);
+        ctx.fillRect(bx + 26, y - 87, 10, 12);
+      }
+      ctx.fillStyle = '#8f302c';
+      ctx.beginPath(); ctx.moveTo(x - 75, y - 79); ctx.lineTo(x - 51, y - 104); ctx.lineTo(x - 27, y - 79); ctx.closePath(); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(x + 27, y - 79); ctx.lineTo(x + 51, y - 104); ctx.lineTo(x + 75, y - 79); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = '#292536'; ctx.lineWidth = 5; ctx.strokeRect(x - 72, y - 40, 144, 42);
+      ctx.strokeRect(x - 62, y - 54, 124, 50);
+      ctx.fillStyle = '#facc15'; ctx.fillRect(x - 2, y - 132, 4, 30);
+      ctx.fillStyle = '#dc2626'; ctx.beginPath(); ctx.moveTo(x + 2, y - 130); ctx.lineTo(x + 29, y - 122); ctx.lineTo(x + 2, y - 113); ctx.closePath(); ctx.fill();
+      if (damaged) {
+        ctx.strokeStyle = '#3f2d2a'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.moveTo(x - 45, y - 49); ctx.lineTo(x - 31, y - 29); ctx.lineTo(x - 39, y - 8); ctx.stroke();
+      }
+      ctx.globalAlpha = pulse;
+    }
+  } else {
+    const x = u.x, y = u.y;
+    if (u.dead) {
+      ctx.fillStyle = '#51433b'; ctx.fillRect(x - 27, y - 8, 54, 15);
+      ctx.fillStyle = '#8a6a4c'; ctx.fillRect(x - 17, y - 19, 34, 12);
+    } else {
+      ctx.fillStyle = '#45352e'; ctx.fillRect(x - 29, y - 4, 58, 12);
+      ctx.fillStyle = damaged ? '#9a5941' : '#c7a16b';
+      ctx.fillRect(x - 21, y - 42, 42, 42);
+      ctx.fillStyle = '#e7c98e'; ctx.fillRect(x - 16, y - 36, 32, 5);
+      ctx.fillStyle = '#8b5e3c'; ctx.fillRect(x - 8, y - 28, 16, 28);
+      ctx.fillStyle = '#5a3c31'; ctx.fillRect(x - 26, y - 47, 52, 9);
+      ctx.fillStyle = '#e8c987'; ctx.fillRect(x - 22, y - 53, 9, 12); ctx.fillRect(x + 13, y - 53, 9, 12);
+      ctx.fillStyle = '#64748b'; ctx.fillRect(x - 7, y - 63, 14, 16);
+      ctx.fillStyle = '#334155'; ctx.fillRect(x - 4, y - 75, 8, 14);
+      ctx.strokeStyle = '#292536'; ctx.lineWidth = 3; ctx.strokeRect(x - 21, y - 42, 42, 42);
+    }
+  }
+  if (!u.dead) {
+    const width = u.siegeStructure === 'castle' ? 124 : 52;
+    const ratio = Math.max(0, u.hp / Math.max(1, u.maxHp));
+    const barY = u.y - (u.siegeStructure === 'castle' ? 145 : 88);
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.9)';
+    ctx.fillRect(u.x - width / 2 - 2, barY - 2, width + 4, 9);
+    ctx.fillStyle = '#7f1d1d'; ctx.fillRect(u.x - width / 2, barY, width, 5);
+    ctx.fillStyle = ratio > 0.55 ? '#22c55e' : ratio > 0.25 ? '#f59e0b' : '#ef4444';
+    ctx.fillRect(u.x - width / 2, barY, width * ratio, 5);
+  }
+  ctx.restore();
 }
 
 function drawProjectile(ctx: CanvasRenderingContext2D, p: Projectile) {
