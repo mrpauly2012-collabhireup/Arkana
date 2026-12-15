@@ -1915,6 +1915,7 @@ function drawCombatUnitWithHud(
 function drawHordeSiegeStructure(ctx: CanvasRenderingContext2D, u: CombatUnit, time: number) {
   ctx.save();
   const damaged = u.hp / Math.max(1, u.maxHp) < 0.35;
+  const appearanceAccent = u.bossAccentColor ?? '#dc2626';
   if (u.siegeStructure === 'castle') {
     const x = u.x, y = u.y;
     if (u.dead) {
@@ -1946,13 +1947,13 @@ function drawHordeSiegeStructure(ctx: CanvasRenderingContext2D, u: CombatUnit, t
         ctx.fillRect(bx + 12, y - 87, 10, 12);
         ctx.fillRect(bx + 26, y - 87, 10, 12);
       }
-      ctx.fillStyle = '#8f302c';
+      ctx.fillStyle = appearanceAccent;
       ctx.beginPath(); ctx.moveTo(x - 75, y - 79); ctx.lineTo(x - 51, y - 104); ctx.lineTo(x - 27, y - 79); ctx.closePath(); ctx.fill();
       ctx.beginPath(); ctx.moveTo(x + 27, y - 79); ctx.lineTo(x + 51, y - 104); ctx.lineTo(x + 75, y - 79); ctx.closePath(); ctx.fill();
       ctx.strokeStyle = '#292536'; ctx.lineWidth = 5; ctx.strokeRect(x - 72, y - 40, 144, 42);
       ctx.strokeRect(x - 62, y - 54, 124, 50);
       ctx.fillStyle = '#facc15'; ctx.fillRect(x - 2, y - 132, 4, 30);
-      ctx.fillStyle = '#dc2626'; ctx.beginPath(); ctx.moveTo(x + 2, y - 130); ctx.lineTo(x + 29, y - 122); ctx.lineTo(x + 2, y - 113); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = appearanceAccent; ctx.beginPath(); ctx.moveTo(x + 2, y - 130); ctx.lineTo(x + 29, y - 122); ctx.lineTo(x + 2, y - 113); ctx.closePath(); ctx.fill();
       if (damaged) {
         ctx.strokeStyle = '#3f2d2a'; ctx.lineWidth = 4;
         ctx.beginPath(); ctx.moveTo(x - 45, y - 49); ctx.lineTo(x - 31, y - 29); ctx.lineTo(x - 39, y - 8); ctx.stroke();
