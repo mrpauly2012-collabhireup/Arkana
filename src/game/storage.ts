@@ -373,13 +373,15 @@ export function awardStoryBattleProgress(
       ? battle.rewards.gold
       : Math.round(battle.rewards.gold * 0.45)
     : 65 + roundReached * 15;
-  let gemsEarned = won ? (isFirstClear ? battle.rewards.gems : 6) : 0;
+  let gemsEarned = won && isFirstClear ? battle.rewards.gems : 0;
   let essenceEarned = (won ? 25 : 10) + Math.max(1, roundReached) * (won ? 6 : 3);
+  essenceEarned += Math.max(0, battle.difficulty - 1) * 4;
   if (won && isFirstClear) essenceEarned += battle.isBoss ? 30 : 15;
+  if (won && !isFirstClear) essenceEarned = 0;
   let xpEarned = won
     ? isFirstClear
       ? battle.rewards.xp
-      : Math.round(battle.rewards.xp * 0.5)
+      : 0
     : 45 + roundReached * 12;
 
   const completedBattleIds =
