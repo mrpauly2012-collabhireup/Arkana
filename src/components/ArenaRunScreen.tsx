@@ -989,7 +989,7 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
   const nextMilestone = ARENA_WAVE_MILESTONES.find((m) => m.wave > wavesCleared);
 
   return (
-    <div className="relative h-dvh w-full overflow-hidden bg-sky-400">
+    <div className="arkana-battle-screen relative h-dvh w-full overflow-hidden bg-sky-400">
       {/* Live Arena Canvas */}
       <motion.div animate={shakeControls} className="h-full w-full">
         <canvas ref={canvasRef} className="block h-full w-full" />
