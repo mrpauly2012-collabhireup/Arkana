@@ -198,7 +198,7 @@ export function loadProgress(): PlayerProgress {
       return Number.isFinite(n) && val !== null && val !== '' ? Math.max(min, Math.round(n)) : fallback;
     };
     const validShopCosmeticIds: ShopCosmeticId[] = [
-      'frame_royal', 'frame_verdant', 'frame_astral', 'banner_kingdoms', 'banner_astral', 'victory_crown', 'victory_astral', 'deploy_sunburst', 'deploy_void', 'deploy_glacial', 'attack_solar', 'attack_arcane', 'attack_frost', 'attack_ember', 'theme_forest', 'theme_volcanic', 'theme_astral', 'theme_frost',
+      'frame_royal', 'frame_verdant', 'frame_astral', 'banner_kingdoms', 'banner_astral', 'victory_crown', 'victory_astral', 'deploy_sunburst', 'deploy_void', 'deploy_glacial', 'attack_solar', 'attack_arcane', 'attack_frost', 'attack_ember', 'theme_forest', 'theme_volcanic', 'theme_astral', 'theme_frost', 'castle_gilded', 'castle_astral', 'castle_verdant',
     ];
     const unlockedShopCosmetics = Array.from(new Set(
       (Array.isArray(parsed.shopCosmetics?.unlocked) ? parsed.shopCosmetics.unlocked : [])
@@ -212,6 +212,7 @@ export function loadProgress(): PlayerProgress {
       deployment_effect: rawShopEquipped.deployment_effect && validShopCosmeticIds.includes(rawShopEquipped.deployment_effect) ? rawShopEquipped.deployment_effect : undefined,
       attack_effect: rawShopEquipped.attack_effect && validShopCosmeticIds.includes(rawShopEquipped.attack_effect) ? rawShopEquipped.attack_effect : undefined,
       battlefield_theme: rawShopEquipped.battlefield_theme && validShopCosmeticIds.includes(rawShopEquipped.battlefield_theme) ? rawShopEquipped.battlefield_theme : undefined,
+      castle_appearance: rawShopEquipped.castle_appearance && validShopCosmeticIds.includes(rawShopEquipped.castle_appearance) ? rawShopEquipped.castle_appearance : undefined,
     };
 
     return {
