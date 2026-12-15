@@ -427,6 +427,7 @@ export class CombatEngine {
             survivorCount: 0,
             kills: 0,
             damageDealt: 0,
+            damageReceived: 0,
             healingDone: 0,
           };
           existingStat.deployedCount += 1;
@@ -3662,6 +3663,10 @@ export class CombatEngine {
     if (dmg > 0) {
       target.hp -= dmg;
       target.hitFlash = 1;
+      if (target.team === 'player' && !target.isSummon) {
+        const targetStat = this.playerUnitStats.get(target.characterId);
+        if (targetStat) targetStat.damageReceived += dmg;
+      }
       if (source?.team === 'player' && this.attackEffectId) {
         let kind: VisualEffect['kind'] = 'slash';
         let color = '#facc15';
@@ -3937,6 +3942,7 @@ export class CombatEngine {
         ...rec,
         survivorCount: survivors,
         damageDealt: Math.round(rec.damageDealt),
+        damageReceived: Math.round(rec.damageReceived),
       };
     }
 
