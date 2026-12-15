@@ -98,6 +98,10 @@ export interface UnitProgressionState {
   kills: number;
   selectedMasteries: string[];
   statUpgrades?: UnitStatUpgrades;
+  /** Separate battlefield mastery progression; never contributes combat stats. */
+  masteryXp?: number;
+  masteryLevel?: number;
+  masteryCosmeticLevels?: number[];
   upgradeHistory: Array<{ timestamp: string; note: string }>;
 }
 
@@ -774,6 +778,8 @@ export interface PlayerProgress {
   unitProgression?: Record<string, UnitProgressionState>;
   /** Banked EXP earned from EXP Tome rewards that the player can allocate to any unit */
   unallocatedUnitExp?: number;
+  /** Gem-purchased mastery XP tokens waiting to be assigned to a chosen character. */
+  unallocatedMasteryXp?: number;
   story: StoryProgress;
   arena: ArenaProgress;
   offline: {
