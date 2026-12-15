@@ -96,7 +96,7 @@ export const ShopScreen: React.FC<ShopScreenProps> = ({ progress, onUpdateProgre
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {visibleItems.map((item) => {
             const isToken = item.id === 'mastery_xp_token';
-            const isOwned = !isToken && owned.includes(item.id);
+            const isOwned = item.id !== 'mastery_xp_token' && owned.includes(item.id);
             const isEquipped = progress.story.equippedCosmeticId === item.id;
             return <article key={item.id} className="overflow-hidden rounded-2xl border-2 border-slate-900 bg-[#251754] shadow-[0_4px_0_#080b1c]">
               <div className={`h-3 bg-gradient-to-r ${item.accent}`}/>
