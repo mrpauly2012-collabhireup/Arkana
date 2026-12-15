@@ -106,6 +106,7 @@ function buildInitialArenaArmy(
       masteryIds: unitProgression?.[sq.characterId]?.selectedMasteries
         ? [...unitProgression[sq.characterId].selectedMasteries]
         : [],
+      statUpgrades: unitProgression?.[sq.characterId]?.statUpgrades ?? { health: 0, attack: 0, defence: 0 },
     })),
   };
 }
