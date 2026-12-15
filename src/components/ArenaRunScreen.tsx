@@ -165,6 +165,9 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
   const [growthInfo, setGrowthInfo] = useState<GrowthProgressInfo | null>(null);
   const [campActionTaken, setCampActionTaken] = useState<CampActionId | null>(null);
   const [gauntletSwapUsed, setGauntletSwapUsed] = useState(false);
+  const [siegeSnapshot, setSiegeSnapshot] = useState({ castleHp: 2500, castleMaxHp: 2500, castleAlive: true, towerHp: 1400, towerMaxHp: 1400, towerCount: 2, towerLevel: 1 });
+  const siegeSnapshotRef = useRef(siegeSnapshot);
+  siegeSnapshotRef.current = siegeSnapshot;
 
   const [summaryData, setSummaryData] = useState<{
     outcome: 'victory' | 'claimed' | 'defeat';
@@ -251,6 +254,23 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
   const liveCombatInsetsRef = useRef<ArenaViewportInsets | undefined>(undefined);
   liveCombatInsetsRef.current =
     bossHud && bossHud.alive ? { top: 162, bottom: 64 } : undefined;
+
+  const spendSiegeGold = (cost: number, action: () => void) => {
+    if (mode !== 'horde_mode' || bankedGoldRef.current < cost) return;
+    const engine = engineRef.current;
+    if (!engine) return;
+    bankedGoldRef.current -= cost;
+    setBankedGold(bankedGoldRef.current);
+    action();
+    const next = engine.getHordeSiegeSnapshot();
+    siegeSnapshotRef.current = next;
+    setSiegeSnapshot(next);
+    sound.playDraftPick();
+  };
+
+  const repairCastle = () => spendSiegeGold(100, () => engineRef.current?.repairHordeSiegeCastle(500));
+  const repairTowers = () => spendSiegeGold(75, () => engineRef.current?.repairHordeSiegeTowers(400));
+  const upgradeTowers = () => spendSiegeGold(180, () => engineRef.current?.upgradeHordeSiegeTowers());
 
   const finalizeRun = (
     outcome: 'victory' | 'claimed' | 'defeat',
@@ -383,6 +403,21 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
       disableSynergies: true,
       mutators,
       playerInitialHpRatio: armyVitality,
+      ...(mode === 'horde_mode' ? {
+        hordeSiege: {
+          castleHp: siegeSnapshotRef.current.castleHp,
+          towerHp: siegeSnapshotRef.current.towerHp / 2,
+          towerLevel: siegeSnapshotRef.current.towerLevel,
+        },
+        onUnitDefeated: (unit) => {
+          const resourceGain = Math.max(3, Math.round((unit.evoLevel || 1) * 2.5));
+          setBankedGold((current) => {
+            const next = current + resourceGain;
+            bankedGoldRef.current = next;
+            return next;
+          });
+        },
+      } : {}),
     });
 
     engineRef.current = engine;
@@ -552,7 +587,7 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
           true,
           cosmeticRef.current,
           stageInsetsRef.current,
-          { biomeTheme: resolveArenaBiome(), isLiveCombat: false, arenaMode: mode }
+          { biomeTheme: resolveArenaBiome(), isLiveCombat: false, arenaMode: mode, siegeRouteCount: currentWaveRef.current.siegeRouteCount }
         );
         raf = requestAnimationFrame(tick);
         return;
@@ -617,6 +652,15 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
               ? prev
               : nextMom
           );
+          if (mode === 'horde_mode') {
+            const nextSiege = engine.getHordeSiegeSnapshot();
+            siegeSnapshotRef.current = nextSiege;
+            setSiegeSnapshot((prev) =>
+              prev.castleHp === nextSiege.castleHp && prev.towerHp === nextSiege.towerHp &&
+              prev.towerCount === nextSiege.towerCount && prev.towerLevel === nextSiege.towerLevel
+                ? prev : nextSiege
+            );
+          }
           const nextBoss = engine.getBossHudState();
           setBossHud((prev) => {
             if (!prev && !nextBoss) return prev;
@@ -744,7 +788,7 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
           damageNumRef.current,
           cosmeticRef.current,
           liveCombatInsetsRef.current,
-          { biomeTheme, isLiveCombat: true, arenaMode: mode }
+          { biomeTheme, isLiveCombat: true, arenaMode: mode, siegeRouteCount: currentWaveRef.current.siegeRouteCount }
         );
       }
 
@@ -1063,6 +1107,27 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
               ))}
             </div>
           </div>
+
+          {mode === 'horde_mode' && phase === 'fighting' && (
+            <div className="mt-1.5 w-full max-w-xl rounded-2xl border-2 border-amber-300/80 bg-slate-950/90 px-2.5 py-2 shadow-[0_4px_14px_rgba(15,23,42,0.65)]">
+              <div className="flex items-center justify-between gap-2 text-[10px] font-black uppercase tracking-wide">
+                <span className="inline-flex items-center gap-1 text-amber-200"><Home className="w-3.5 h-3.5" /> Castle Keep</span>
+                <span className={siegeSnapshot.castleHp / Math.max(1, siegeSnapshot.castleMaxHp) < 0.35 ? 'text-rose-300' : 'text-emerald-300'}>
+                  {Math.ceil(siegeSnapshot.castleHp).toLocaleString()} / {siegeSnapshot.castleMaxHp.toLocaleString()} HP
+                </span>
+                <span className="text-sky-200">Towers {siegeSnapshot.towerCount}/2 · Lv.{siegeSnapshot.towerLevel}</span>
+              </div>
+              <div className="mt-1 h-2 rounded-full bg-slate-800 overflow-hidden border border-slate-600">
+                <div className="h-full bg-emerald-500 transition-all" style={{ width: `${Math.max(0, siegeSnapshot.castleHp / Math.max(1, siegeSnapshot.castleMaxHp) * 100)}%` }} />
+              </div>
+              <div className="mt-1.5 grid grid-cols-3 gap-1.5">
+                <button type="button" disabled={bankedGold < 100 || !siegeSnapshot.castleAlive || siegeSnapshot.castleHp >= siegeSnapshot.castleMaxHp} onClick={repairCastle} className="rounded-lg bg-emerald-700 disabled:opacity-40 border border-emerald-300/70 px-1.5 py-1 text-[9px] font-black text-white">Repair Keep · 100g</button>
+                <button type="button" disabled={bankedGold < 75 || siegeSnapshot.towerCount === 0 || siegeSnapshot.towerHp >= siegeSnapshot.towerMaxHp} onClick={repairTowers} className="rounded-lg bg-sky-700 disabled:opacity-40 border border-sky-300/70 px-1.5 py-1 text-[9px] font-black text-white">Repair Towers · 75g</button>
+                <button type="button" disabled={bankedGold < 180 || siegeSnapshot.towerCount === 0 || siegeSnapshot.towerLevel >= 5} onClick={upgradeTowers} className="rounded-lg bg-amber-700 disabled:opacity-40 border border-amber-300/70 px-1.5 py-1 text-[9px] font-black text-white">Upgrade Towers · 180g</button>
+              </div>
+              <div className="mt-1 text-[9px] font-bold text-amber-100/80">Earn gold from enemy kills. Routes this wave: {currentWave.siegeRouteCount ?? 1}.</div>
+            </div>
+          )}
 
           {/* LIVE BOSS HEALTH, PHASE, ENRAGE & TELEGRAPH BAR */}
           {phase === 'fighting' && bossHud && bossHud.alive && (
