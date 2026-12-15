@@ -782,6 +782,7 @@ export type AppScreen =
   | 'draft'
   | 'battle'
   | 'collection'
+  | 'shop'
   | 'match_end'
   | 'arena_hub'
   | 'arena_roster'
