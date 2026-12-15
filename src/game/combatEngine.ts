@@ -3665,7 +3665,7 @@ export class CombatEngine {
           color = '#7dd3fc';
           radius = 20;
         } else if (this.attackEffectId === 'attack_ember') {
-          kind = 'flame_cone';
+          kind = 'explosion';
           color = '#fb923c';
           radius = 18;
         }
