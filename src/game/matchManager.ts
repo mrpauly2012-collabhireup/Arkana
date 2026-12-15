@@ -928,7 +928,6 @@ export function applyRewardToArmy(
           bonusHpPct: 0,
           bonusDmgPct: 0,
           bonusAtkSpdPct: 0,
-          masteryIds: [],
           unitExp: 0,
         });
       }
