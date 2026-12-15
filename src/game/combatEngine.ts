@@ -88,7 +88,7 @@ export interface CombatCallbacks {
   mutators?: ArenaMutatorId[];
   /** Optional starting HP ratio (0.25..1.0) for player units in multi-wave Arena carryover */
   playerInitialHpRatio?: number;
-  hordeSiege?: { castleHp: number; towerHp: number; towerLevel: number };
+  hordeSiege?: { castleHp: number; towerHp: number; towerLevel: number; towerCount: number };
   onUnitDefeated?: (unit: CombatUnit) => void;
 }
 
@@ -178,7 +178,7 @@ export class CombatEngine {
     );
   }
 
-  private spawnHordeSiegeStructures(config: { castleHp: number; towerHp: number; towerLevel: number }) {
+  private spawnHordeSiegeStructures(config: { castleHp: number; towerHp: number; towerLevel: number; towerCount: number }) {
     const addStructure = (kind: 'castle' | 'tower', x: number, y: number, hp: number) => {
       const tower = kind === 'tower';
       this.units.push({
@@ -200,6 +200,10 @@ export class CombatEngine {
     };
     addStructure('tower', 118, 782, config.towerHp);
     addStructure('tower', 522, 782, config.towerHp);
+    const towers = this.units.filter((unit) => unit.siegeStructure === 'tower');
+    towers.forEach((tower, index) => {
+      if (index >= config.towerCount) { tower.dead = true; tower.hp = 0; tower.deathTimer = 1; }
+    });
     addStructure('castle', 320, 850, config.castleHp);
   }
 
