@@ -1184,7 +1184,7 @@ export function computeSquadEffectiveStats(army: ArmyState, sq: SquadState): {
   }
 
   const topEvo = Math.min(MAX_EVOLUTION_LEVEL, Math.max(1, ...sq.unitLevels));
-  const stats = getUnitStatsForEvo(def, topEvo, sq.masteryIds);
+  const stats = getUnitStatsForEvo(def, topEvo, sq.masteryIds, sq.statUpgrades, sq.cardLevel ?? 1);
   const hp = Math.round(
     stats.hp * (1 + army.globalHpBonusPct / 100) * (1 + sq.bonusHpPct / 100)
   );
