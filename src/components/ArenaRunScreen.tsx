@@ -166,6 +166,9 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
   const [campActionTaken, setCampActionTaken] = useState<CampActionId | null>(null);
   const [gauntletSwapUsed, setGauntletSwapUsed] = useState(false);
   const [siegeSnapshot, setSiegeSnapshot] = useState({ castleHp: 2500, castleMaxHp: 2500, castleAlive: true, towerHp: 1400, towerMaxHp: 1400, towerCount: 2, towerLevel: 1 });
+  const [siegeSupplies, setSiegeSupplies] = useState(0);
+  const siegeSuppliesRef = useRef(0);
+  siegeSuppliesRef.current = siegeSupplies;
   const siegeSnapshotRef = useRef(siegeSnapshot);
   siegeSnapshotRef.current = siegeSnapshot;
 
@@ -255,12 +258,12 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
   liveCombatInsetsRef.current =
     bossHud && bossHud.alive ? { top: 162, bottom: 64 } : undefined;
 
-  const spendSiegeGold = (cost: number, action: () => void) => {
-    if (mode !== 'horde_mode' || bankedGoldRef.current < cost) return;
+  const spendSiegeSupplies = (cost: number, action: () => void) => {
+    if (mode !== 'horde_mode' || siegeSuppliesRef.current < cost) return;
     const engine = engineRef.current;
     if (!engine) return;
-    bankedGoldRef.current -= cost;
-    setBankedGold(bankedGoldRef.current);
+    siegeSuppliesRef.current -= cost;
+    setSiegeSupplies(siegeSuppliesRef.current);
     action();
     const next = engine.getHordeSiegeSnapshot();
     siegeSnapshotRef.current = next;
@@ -268,9 +271,9 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
     sound.playDraftPick();
   };
 
-  const repairCastle = () => spendSiegeGold(100, () => engineRef.current?.repairHordeSiegeCastle(500));
-  const repairTowers = () => spendSiegeGold(75, () => engineRef.current?.repairHordeSiegeTowers(400));
-  const upgradeTowers = () => spendSiegeGold(180, () => engineRef.current?.upgradeHordeSiegeTowers());
+  const repairCastle = () => spendSiegeSupplies(100, () => engineRef.current?.repairHordeSiegeCastle(500));
+  const repairTowers = () => spendSiegeSupplies(75, () => engineRef.current?.repairHordeSiegeTowers(400));
+  const upgradeTowers = () => spendSiegeSupplies(180, () => engineRef.current?.upgradeHordeSiegeTowers());
 
   const finalizeRun = (
     outcome: 'victory' | 'claimed' | 'defeat',
@@ -413,10 +416,10 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
           towerCount: siegeSnapshotRef.current.towerCount,
         },
         onUnitDefeated: (unit) => {
-          const resourceGain = Math.max(3, Math.round((unit.evoLevel || 1) * 2.5));
-          setBankedGold((current) => {
+          const resourceGain = unit.isBossUnit ? 45 : Math.max(3, Math.round((unit.evoLevel || 1) * 2.5));
+          setSiegeSupplies((current) => {
             const next = current + resourceGain;
-            bankedGoldRef.current = next;
+            siegeSuppliesRef.current = next;
             return next;
           });
         },
@@ -1124,11 +1127,11 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
                 <div className="h-full bg-emerald-500 transition-all" style={{ width: `${Math.max(0, siegeSnapshot.castleHp / Math.max(1, siegeSnapshot.castleMaxHp) * 100)}%` }} />
               </div>
               <div className="mt-1.5 grid grid-cols-3 gap-1.5">
-                <button type="button" disabled={bankedGold < 100 || !siegeSnapshot.castleAlive || siegeSnapshot.castleHp >= siegeSnapshot.castleMaxHp} onClick={repairCastle} className="rounded-lg bg-emerald-700 disabled:opacity-40 border border-emerald-300/70 px-1.5 py-1 text-[9px] font-black text-white">Repair Keep · 100g</button>
-                <button type="button" disabled={bankedGold < 75 || (siegeSnapshot.towerCount === 2 && siegeSnapshot.towerHp >= siegeSnapshot.towerMaxHp)} onClick={repairTowers} className="rounded-lg bg-sky-700 disabled:opacity-40 border border-sky-300/70 px-1.5 py-1 text-[9px] font-black text-white">Repair / Rebuild · 75g</button>
-                <button type="button" disabled={bankedGold < 180 || siegeSnapshot.towerCount === 0 || siegeSnapshot.towerLevel >= 5} onClick={upgradeTowers} className="rounded-lg bg-amber-700 disabled:opacity-40 border border-amber-300/70 px-1.5 py-1 text-[9px] font-black text-white">Upgrade Towers · 180g</button>
+                <button type="button" disabled={siegeSupplies < 100 || !siegeSnapshot.castleAlive || siegeSnapshot.castleHp >= siegeSnapshot.castleMaxHp} onClick={repairCastle} className="rounded-lg bg-emerald-700 disabled:opacity-40 border border-emerald-300/70 px-1.5 py-1 text-[9px] font-black text-white">Repair Keep · 100g</button>
+                <button type="button" disabled={siegeSupplies < 75 || (siegeSnapshot.towerCount === 2 && siegeSnapshot.towerHp >= siegeSnapshot.towerMaxHp)} onClick={repairTowers} className="rounded-lg bg-sky-700 disabled:opacity-40 border border-sky-300/70 px-1.5 py-1 text-[9px] font-black text-white">Repair / Rebuild · 75g</button>
+                <button type="button" disabled={siegeSupplies < 180 || siegeSnapshot.towerCount === 0 || siegeSnapshot.towerLevel >= 5} onClick={upgradeTowers} className="rounded-lg bg-amber-700 disabled:opacity-40 border border-amber-300/70 px-1.5 py-1 text-[9px] font-black text-white">Upgrade Towers · 180g</button>
               </div>
-              <div className="mt-1 text-[9px] font-bold text-amber-100/80">Earn gold from enemy kills. Routes this wave: {currentWave.siegeRouteCount ?? 1}.</div>
+              <div className="mt-1 flex items-center justify-between gap-2 text-[9px] font-bold text-amber-100/80"><span>Kill supplies: <strong className="text-amber-300">{siegeSupplies}</strong> · Used only for defences</span><span>Routes: {currentWave.siegeRouteCount ?? 1}</span></div>
             </div>
           )}
 
