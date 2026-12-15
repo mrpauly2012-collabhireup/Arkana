@@ -817,7 +817,7 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
   const handleSelectLiveReward = (card: RewardCard, targetCharacterId?: string) => {
     if (liveRewardLockRef.current || !liveRewardCardsRef.current) return;
     const engine = engineRef.current;
-    if (!engine || engine.finished) return;
+    if (!engine) return;
     liveRewardLockRef.current = true;
     const updatedArmy = applyRewardToArmy(playerArmyRef.current, card, targetCharacterId);
     playerArmyRef.current = updatedArmy;
