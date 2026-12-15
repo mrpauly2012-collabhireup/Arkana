@@ -68,6 +68,7 @@ interface BattleScreenProps {
   playerCosmeticId?: CosmeticId;
   unlockedRareCards?: RareCampaignCardId[];
   eligibleOwnedUnitIds?: string[];
+  masteryLevels?: Record<string, number>;
   initialSpeed: 1 | 2 | 3;
   soundEnabled: boolean;
   showDamageNumbers: boolean;
@@ -101,6 +102,7 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
   playerCosmeticId = 'none',
   unlockedRareCards = [],
   eligibleOwnedUnitIds = [],
+  masteryLevels = {},
   initialSpeed,
   soundEnabled,
   showDamageNumbers,
@@ -171,6 +173,7 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
   const storyBattleRef = useRef(storyBattle);
   const unlockedRareCardsRef = useRef(unlockedRareCards);
   const eligibleOwnedUnitIdsRef = useRef(eligibleOwnedUnitIds);
+  const masteryLevelsRef = useRef(masteryLevels);
 
   pausedRef.current = paused;
   speedRef.current = speed;
@@ -188,6 +191,7 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
   storyBattleRef.current = storyBattle;
   unlockedRareCardsRef.current = unlockedRareCards;
   eligibleOwnedUnitIdsRef.current = eligibleOwnedUnitIds;
+  masteryLevelsRef.current = masteryLevels;
 
   // Safe vertical camera insets during between-round rewards, Pre-Round Preview, and live combat
   // (including extra top clearance whenever a Giant Boss HP bar is active).
@@ -500,6 +504,7 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
             const firstSet = generateRewardOffer(currentArmy, roundRef.current, 0, used, {
               unlockedRareCards: isStory ? unlockedRareCardsRef.current : undefined,
               eligibleOwnedUnitIds: eligibleOwnedUnitIdsRef.current,
+              masteryLevels: masteryLevelsRef.current,
               recentRewardTypes: recentRewardTypesRef.current,
               allowReserveRecruit: false,
               maxActiveSquads: 6,
