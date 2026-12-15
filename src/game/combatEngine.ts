@@ -4117,7 +4117,7 @@ function makeStageUnit(
 ): CombatUnit {
   const def = CHARACTER_MAP[sq.characterId];
   const { totalHpBonus, totalDmgBonus, totalSpdBonus } = computeArmyBuffMultipliers(army);
-  const stats = getUnitStatsForEvo(def, evoLevel, sq.masteryIds, sq.statUpgrades);
+  const stats = getUnitStatsForEvo(def, evoLevel, sq.masteryIds, sq.statUpgrades, sq.cardLevel ?? 1);
   const maxHp = Math.round(stats.hp * totalHpBonus * (1 + sq.bonusHpPct / 100));
   const damage = Math.round(stats.damage * totalDmgBonus * (1 + sq.bonusDmgPct / 100));
 
@@ -4422,7 +4422,7 @@ export function queueLiveRewardAnimation(
         stage.events.push({
           triggerAt: 0.16 + idx * interval,
           run: () => {
-            const stats = getUnitStatsForEvo(def, nextEvo, sq.masteryIds, sq.statUpgrades);
+            const stats = getUnitStatsForEvo(def, nextEvo, sq.masteryIds, sq.statUpgrades, sq.cardLevel ?? 1);
             u.evoLevel = nextEvo;
             u.masteryIds = sq.masteryIds ? [...sq.masteryIds] : [];
             u.maxHp = Math.round(stats.hp * totalHpBonus * (1 + sq.bonusHpPct / 100));
@@ -4738,7 +4738,7 @@ export function queueLiveRewardAnimation(
         const sq = updatedArmy.squads.find((s) => s.characterId === u.characterId);
         const def = CHARACTER_MAP[u.characterId];
         if (sq && def) {
-          const stats = getUnitStatsForEvo(def, u.evoLevel, sq.masteryIds, sq.statUpgrades);
+          const stats = getUnitStatsForEvo(def, u.evoLevel, sq.masteryIds, sq.statUpgrades, sq.cardLevel ?? 1);
           const hpRatio = Math.max(0, Math.min(1, u.hp / Math.max(1, u.maxHp)));
           u.maxHp = Math.round(stats.hp * totalHpBonus * (1 + sq.bonusHpPct / 100));
           u.hp = Math.max(1, Math.round(u.maxHp * hpRatio));
