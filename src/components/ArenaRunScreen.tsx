@@ -538,6 +538,11 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
     }
 
     const resolveArenaBiome = (): ArenaBiomeTheme => {
+      const equippedTheme = progress.shopCosmetics?.equipped?.battlefield_theme;
+      if (equippedTheme === 'theme_forest') return 'forest_realm';
+      if (equippedTheme === 'theme_volcanic') return 'volcano_realm';
+      if (equippedTheme === 'theme_astral') return 'arcane_realm';
+      if (equippedTheme === 'theme_frost') return 'frozen_realm';
       const wave = currentWaveRef.current;
       const arch = wave.bossEntity?.archetype;
       // Boss arenas stay tied to their Realm. Endless waves rotate through all eight
@@ -818,7 +823,7 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
       canvas.width = 0;
       canvas.height = 0;
     };
-  }, [waveNumber, phase, mode, currentWave.totalWaves, mutators, dailyDateKey, kingOfHillRounds]);
+  }, [waveNumber, phase, mode, currentWave.totalWaves, mutators, dailyDateKey, kingOfHillRounds, progress.shopCosmetics?.equipped?.battlefield_theme]);
 
   // Desktop keyboard shortcuts during live Arena wave combat (Space = Pause, 1/2/3 = Speed, M = Mute)
   useEffect(() => {
