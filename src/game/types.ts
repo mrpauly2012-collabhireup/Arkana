@@ -761,7 +761,7 @@ export interface ArenaProgress {
   claimedWaveMilestones: number[];
 }
 
-export type ShopCosmeticCategory = 'profile_frame' | 'player_banner' | 'victory_animation' | 'deployment_effect' | 'attack_effect' | 'battlefield_theme';
+export type ShopCosmeticCategory = 'profile_frame' | 'player_banner' | 'victory_animation' | 'deployment_effect' | 'attack_effect' | 'battlefield_theme' | 'castle_appearance';
 export type ShopCosmeticId =
   | 'frame_royal'
   | 'frame_verdant'
@@ -780,7 +780,10 @@ export type ShopCosmeticId =
   | 'theme_forest'
   | 'theme_volcanic'
   | 'theme_astral'
-  | 'theme_frost';
+  | 'theme_frost'
+  | 'castle_gilded'
+  | 'castle_astral'
+  | 'castle_verdant';
 
 export interface ShopCosmeticProgress {
   unlocked: ShopCosmeticId[];
