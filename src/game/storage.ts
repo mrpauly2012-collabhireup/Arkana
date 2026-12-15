@@ -60,6 +60,7 @@ export const DEFAULT_PROGRESS: PlayerProgress = {
   xp: 0,
   gold: 500,
   gems: 120,
+  essence: 0,
   wins: 0,
   matchesPlayed: 0,
   highestRound: 1,
@@ -169,6 +170,11 @@ export function loadProgress(): PlayerProgress {
           selectedMasteries: Array.isArray(existing.selectedMasteries)
             ? existing.selectedMasteries
             : [],
+          statUpgrades: {
+            health: Math.max(0, Math.round(Number(existing.statUpgrades?.health) || 0)),
+            attack: Math.max(0, Math.round(Number(existing.statUpgrades?.attack) || 0)),
+            defence: Math.max(0, Math.round(Number(existing.statUpgrades?.defence) || 0)),
+          },
           upgradeHistory: Array.isArray(existing.upgradeHistory)
             ? existing.upgradeHistory.slice(-20)
             : [],
@@ -192,6 +198,7 @@ export function loadProgress(): PlayerProgress {
       xp: safeNum(parsed.xp, DEFAULT_PROGRESS.xp, 0),
       gold: safeNum(parsed.gold, DEFAULT_PROGRESS.gold, 0),
       gems: safeNum(parsed.gems, DEFAULT_PROGRESS.gems, 0),
+      essence: safeNum(parsed.essence, DEFAULT_PROGRESS.essence, 0),
       wins: safeNum(parsed.wins, DEFAULT_PROGRESS.wins, 0),
       matchesPlayed: safeNum(parsed.matchesPlayed, DEFAULT_PROGRESS.matchesPlayed, 0),
       highestRound: safeNum(parsed.highestRound, DEFAULT_PROGRESS.highestRound, 1),
@@ -649,6 +656,7 @@ export function getUnitProgression(
     battlesParticipated: 0,
     kills: 0,
     selectedMasteries: [],
+    statUpgrades: { health: 0, attack: 0, defence: 0 },
     upgradeHistory: [],
   };
 }
@@ -701,6 +709,7 @@ function applyExpToUnitRecord(
     battlesParticipated: record.battlesParticipated + extraBattles,
     kills: record.kills + extraKills,
     selectedMasteries,
+    statUpgrades: record.statUpgrades ?? { health: 0, attack: 0, defence: 0 },
     upgradeHistory: nextHistory.slice(-20),
   };
 
