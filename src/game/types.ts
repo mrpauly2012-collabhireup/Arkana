@@ -400,6 +400,8 @@ export interface CombatUnit {
   assassinIndex?: number;
   vanished?: boolean;
   siegeStructure?: 'castle' | 'tower';
+  /** Assigned Horde Mode attack lane used while advancing on the keep. */
+  siegeRouteStartX?: number;
   siegeTowerLevel?: number;
 }
 
