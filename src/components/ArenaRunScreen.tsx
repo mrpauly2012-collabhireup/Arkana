@@ -262,13 +262,20 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
   liveCombatInsetsRef.current =
     bossHud && bossHud.alive ? { top: 162, bottom: 64 } : undefined;
 
-  const spendSiegeSupplies = (cost: number, action: () => void) => {
+  const spendSiegeSupplies = (
+    cost: number,
+    action: () => number | boolean | undefined
+  ) => {
     if (mode !== 'horde_mode' || siegeSuppliesRef.current < cost) return;
     const engine = engineRef.current;
     if (!engine) return;
+
+    // Only charge supplies when the requested repair, rebuild, or upgrade succeeds.
+    const result = action();
+    if (result === false || result === 0 || result === undefined) return;
+
     siegeSuppliesRef.current -= cost;
     setSiegeSupplies(siegeSuppliesRef.current);
-    action();
     const next = engine.getHordeSiegeSnapshot();
     siegeSnapshotRef.current = next;
     setSiegeSnapshot(next);
