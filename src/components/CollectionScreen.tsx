@@ -25,6 +25,7 @@ import {
   RARITY_META,
 } from '../game/roster';
 import { sound } from '../game/sound';
+import { getMasteryXpProgress } from '../game/roster';
 import { getEssenceUpgradeCost } from '../game/storage';
 import {
   AnimationState,
@@ -49,6 +50,8 @@ interface CollectionScreenProps {
   unitProgression?: Record<string, UnitProgressionState>;
   unallocatedUnitExp?: number;
   essence: number;
+  unallocatedMasteryXp: number;
+  onAllocateMasteryXp: (characterId: string, amount: number) => void;
   onUpgradeStat: (characterId: string, stat: UnitStatUpgradeType) => void;
   onAllocateUnitExp?: (characterId: string, amount: number) => void;
   onSelectUnitMastery?: (characterId: string, masteryId: string) => void;
@@ -78,6 +81,8 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
   unitProgression = {},
   unallocatedUnitExp = 0,
   essence,
+  unallocatedMasteryXp,
+  onAllocateMasteryXp,
   onUpgradeStat,
   onAllocateUnitExp,
   onSelectUnitMastery,
@@ -107,6 +112,10 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
       battlesParticipated: 0,
       kills: 0,
       selectedMasteries: [],
+      statUpgrades: { health: 0, attack: 0, defence: 0 },
+      masteryXp: 0,
+      masteryLevel: 1,
+      masteryCosmeticLevels: [],
       upgradeHistory: [],
     };
   };
@@ -252,6 +261,8 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
             ];
           const visualScale = getLevelVisualScale(previewEvo);
           const investChunk = Math.min(unallocatedUnitExp, 60);
+          const masteryProgress = getMasteryXpProgress(prog.masteryXp ?? 0);
+          const masteryInvestChunk = Math.min(unallocatedMasteryXp, 100);
 
           const lv2Options = allMasteries.filter((m) => m.unlockLevel === 2);
           const chosenLv2 =
@@ -450,6 +461,47 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
                     })()}
                   </div>
 
+                  {/* Separate battlefield Mastery progression: cosmetic crests and reward-card eligibility only */}
+                  <div className="rounded-2xl bg-white border-[2.5px] border-[#181026] shadow-[0_3px_0_rgba(24,16,38,0.18)] p-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <div>
+                        <div className="font-display font-black text-sm text-[#181026]">Battle Mastery · Rank {masteryProgress.level}/5</div>
+                        <div className="text-[10px] font-bold text-slate-500">Earned through deployment, kills, survival and battle completion</div>
+                      </div>
+                      <span className="rounded-xl bg-fuchsia-100 border border-fuchsia-300 px-2 py-1 text-xs font-black text-fuchsia-800">
+                        {prog.masteryXp ?? 0} Mastery XP
+                      </span>
+                    </div>
+                    <div className="mt-2 h-2.5 w-full rounded-full bg-slate-200 border border-slate-300 overflow-hidden">
+                      <div className="h-full bg-gradient-to-r from-fuchsia-500 to-violet-600" style={{ width: `${masteryProgress.percentage}%` }} />
+                    </div>
+                    <div className="mt-1 flex items-center justify-between text-[10px] font-bold text-slate-500">
+                      <span>{masteryProgress.level >= 5 ? 'MAX MASTERY RANK' : `${masteryProgress.current} / ${masteryProgress.required} XP to next rank`}</span>
+                      <span>{unallocatedMasteryXp} banked XP</span>
+                    </div>
+                    <div className="mt-2 rounded-xl bg-violet-50 border border-violet-200 p-2 text-[10px] font-bold text-violet-900">
+                      {masteryProgress.level >= 3 ? 'X2 and Evolve reward cards are unlocked for this character.' : `Reach Mastery Rank 3 to unlock X2 and Evolve cards for this character (Rank 3+).`}
+                    </div>
+                    {(prog.masteryCosmeticLevels ?? []).length > 0 && (
+                      <div className="mt-2 flex flex-wrap gap-1.5">
+                        {(prog.masteryCosmeticLevels ?? []).map((level) => (
+                          <span key={level} className="rounded-lg bg-amber-100 border border-amber-300 px-2 py-1 text-[9px] font-black text-amber-900">
+                            <Sparkles className="inline w-3 h-3 mr-0.5" /> Mastery Crest {level}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                    {unallocatedMasteryXp > 0 && masteryProgress.level < 5 && (
+                      <button
+                        type="button"
+                        onClick={() => { sound.playClick(); onAllocateMasteryXp(selected.id, masteryInvestChunk); }}
+                        className="mt-2 w-full rounded-xl border-[2px] border-[#181026] bg-gradient-to-b from-fuchsia-300 to-violet-400 px-3 py-2 text-xs font-display font-black text-[#181026] shadow-[0_2px_0_#181026]"
+                      >
+                        Assign +{masteryInvestChunk} Mastery XP to this character
+                      </button>
+                    )}
+                  </div>
+
                   {/* Lv.1 -> Lv.5 Evolution & Visual Scale Preview Strip */}
                   <div>
                     <div className="text-xs font-display font-black uppercase tracking-wide text-[#312e81] mb-2">
@@ -550,10 +602,10 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
                     </div>
                   </div>
 
-                  {/* Unit Mastery Specializations (Lv.2 Choice + Lv.3–Lv.5 Milestones) */}
+                  {/* Combat Specialisations (separate from Battle Mastery progression) */}
                   <div className="space-y-2">
                     <div className="text-xs font-display font-black uppercase tracking-wide text-[#312e81]">
-                      Mastery Specializations (Lv.2 Branch Choice + Lv.3–Lv.5 Milestones)
+                      Combat Specialisations (Evolution-based combat bonuses)
                     </div>
 
                     {/* Lv.2 Offensive vs Defensive Mastery Selector */}
