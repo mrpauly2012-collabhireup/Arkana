@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import {
   AlertTriangle,
+  Atom,
   CheckCircle2,
   Coins,
   Compass,
@@ -490,6 +491,7 @@ interface MatchEndScreenProps {
   playerArmy: ArmyState;
   goldEarned: number;
   gemsEarned: number;
+  essenceEarned: number;
   xpEarned: number;
   leveledUp: boolean;
   newLevel: number;
@@ -519,6 +521,7 @@ export const MatchEndScreen: React.FC<MatchEndScreenProps> = ({
   playerArmy,
   goldEarned,
   gemsEarned,
+  essenceEarned,
   xpEarned,
   leveledUp,
   newLevel,
@@ -681,7 +684,7 @@ export const MatchEndScreen: React.FC<MatchEndScreenProps> = ({
             )}
 
           {/* Rewards Earned */}
-          <div className="grid grid-cols-3 gap-2">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
             <div className="bg-white border border-slate-200 rounded-2xl p-2.5">
               <div className="text-[11px] font-bold text-slate-500">Gold</div>
               <div className="mt-0.5 font-num font-bold text-lg text-amber-600 inline-flex items-center gap-1">
@@ -692,6 +695,12 @@ export const MatchEndScreen: React.FC<MatchEndScreenProps> = ({
               <div className="text-[11px] font-bold text-slate-500">Gems</div>
               <div className="mt-0.5 font-num font-bold text-lg text-cyan-600 inline-flex items-center gap-1">
                 <Gem className="w-4 h-4" /> +{gemsEarned}
+              </div>
+            </div>
+            <div className="bg-white border border-slate-200 rounded-2xl p-2.5">
+              <div className="text-[11px] font-bold text-slate-500">Essence</div>
+              <div className="mt-0.5 font-num font-bold text-lg text-violet-700 inline-flex items-center gap-1">
+                <Atom className="w-4 h-4" /> +{essenceEarned}
               </div>
             </div>
             <div className="bg-white border border-slate-200 rounded-2xl p-2.5">
