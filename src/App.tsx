@@ -420,6 +420,7 @@ export default function App() {
         won,
         goldEarned: awarded.goldEarned,
         gemsEarned: awarded.gemsEarned,
+        essenceEarned: awarded.essenceEarned,
         xpEarned: awarded.xpEarned,
         leveledUp: awarded.leveledUp,
         unitExpGains: totalMatchUnitExpGains,
