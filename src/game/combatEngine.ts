@@ -21,6 +21,7 @@ import {
   RewardCard,
   SquadState,
   StageChallengeConfig,
+  ShopCosmeticId,
   UnitBattleContribution,
   VisualEffect,
 } from './types';
@@ -90,6 +91,8 @@ export interface CombatCallbacks {
   playerInitialHpRatio?: number;
   hordeSiege?: { castleHp: number; castleMaxHp: number; towerHp: number; towerMaxHp: number; towerLevel: number; towerCount: number };
   onUnitDefeated?: (unit: CombatUnit) => void;
+  deploymentEffectId?: ShopCosmeticId;
+  attackEffectId?: ShopCosmeticId;
 }
 
 interface PendingBossTelegraph {
@@ -135,6 +138,8 @@ export class CombatEngine {
   private bossDefeated = false;
   private mutators: Set<ArenaMutatorId>;
   private playerInitialHpRatio = 1;
+  private deploymentEffectId?: ShopCosmeticId;
+  private attackEffectId?: ShopCosmeticId;
   private playerStartingMaxHpSum = 1;
   private aiStartingMaxHpSum = 1;
   private overtimeAnnounced = false;
@@ -152,6 +157,8 @@ export class CombatEngine {
     this.disableSynergies = Boolean(callbacks.disableSynergies);
     this.mutators = new Set(callbacks.mutators ?? []);
     this.playerInitialHpRatio = clamp(callbacks.playerInitialHpRatio ?? 1, 0.25, 1);
+    this.deploymentEffectId = callbacks.deploymentEffectId;
+    this.attackEffectId = callbacks.attackEffectId;
     this.aiArmyRef = aiArmy;
 
     this.spawnArmy(playerArmy, 'player');
@@ -472,6 +479,27 @@ export class CombatEngine {
               }
             : {}),
         });
+        if (team === 'player' && this.deploymentEffectId) {
+          let kind: VisualEffect['kind'] = 'level_glow';
+          let color = '#facc15';
+          if (this.deploymentEffectId === 'deploy_void') {
+            kind = 'summon_portal';
+            color = '#c084fc';
+          } else if (this.deploymentEffectId === 'deploy_glacial') {
+            kind = 'smoke_poof';
+            color = '#7dd3fc';
+          }
+          this.effects.push({
+            id: this.nextId('fx'),
+            kind,
+            x,
+            y: y - 8,
+            radius: 28,
+            color,
+            age: 0,
+            duration: 0.48,
+          });
+        }
       });
     }
   }
@@ -3624,6 +3652,34 @@ export class CombatEngine {
     if (dmg > 0) {
       target.hp -= dmg;
       target.hitFlash = 1;
+      if (source?.team === 'player' && this.attackEffectId) {
+        let kind: VisualEffect['kind'] = 'slash';
+        let color = '#facc15';
+        let radius = 14;
+        if (this.attackEffectId === 'attack_arcane') {
+          kind = 'explosion';
+          color = '#c084fc';
+          radius = 20;
+        } else if (this.attackEffectId === 'attack_frost') {
+          kind = 'frost_nova';
+          color = '#7dd3fc';
+          radius = 20;
+        } else if (this.attackEffectId === 'attack_ember') {
+          kind = 'flame_cone';
+          color = '#fb923c';
+          radius = 18;
+        }
+        this.effects.push({
+          id: this.nextId('fx'),
+          kind,
+          x: target.x,
+          y: target.y - 8,
+          radius,
+          color,
+          age: 0,
+          duration: 0.2,
+        });
+      }
       if (source) {
         if (source.team === 'player') {
           this.damageDealtByPlayer += dmg;
