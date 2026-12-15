@@ -4,6 +4,7 @@ import {
   Atom,
   CheckCircle2,
   Coins,
+  Crown,
   Compass,
   Download,
   Flame,
@@ -11,6 +12,8 @@ import {
   HardDriveDownload,
   RefreshCw,
   Settings,
+  Snowflake,
+  Sparkles,
   Smartphone,
   Swords,
   ShoppingBag,
@@ -82,6 +85,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   const xpPct = Math.min(100, Math.round((progress.xp / xpNeeded) * 100));
   const equippedProfileFrame = progress.shopCosmetics?.equipped?.profile_frame;
   const equippedPlayerBanner = progress.shopCosmetics?.equipped?.player_banner;
+  const equippedCommanderPortrait = progress.shopCosmetics?.equipped?.commander_portrait;
   const profileFrameClass = equippedProfileFrame === 'frame_royal'
     ? 'border-amber-300 ring-2 ring-amber-300'
     : equippedProfileFrame === 'frame_verdant'
@@ -259,7 +263,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           }}
           className="flex items-center gap-2.5 bg-[#251754]/90 hover:bg-[#312266]/95 backdrop-blur-sm text-white rounded-2xl border-[2.5px] border-[#181026] pr-3.5 pl-1.5 py-1.5 shadow-[0_4px_0_#181026] transition-transform active:translate-y-0.5 cursor-pointer" style={playerBannerStyle}
         >
-          <div className={`h-10 w-10 rounded-xl bg-gradient-to-b from-[#8be0ff] via-[#3da6ff] to-[#1769ed] border-[2.5px] ${profileFrameClass} flex items-center justify-center overflow-hidden shrink-0 shadow-inner`}><span className="font-black text-white">A</span></div>
+          <div className={`h-10 w-10 rounded-xl bg-gradient-to-b from-[#8be0ff] via-[#3da6ff] to-[#1769ed] border-[2.5px] ${profileFrameClass} flex items-center justify-center overflow-hidden shrink-0 shadow-inner`}>{equippedCommanderPortrait === 'portrait_crown' ? <Crown className="w-6 h-6 text-amber-200 fill-amber-300" /> : equippedCommanderPortrait === 'portrait_astral' ? <Sparkles className="w-6 h-6 text-violet-100" /> : equippedCommanderPortrait === 'portrait_frost' ? <Snowflake className="w-6 h-6 text-cyan-100" /> : <span className="font-black text-white">A</span>}</div>
           <div className="text-left leading-tight">
             <div className="font-display font-black text-sm sm:text-base tracking-wide text-white text-stroke-cartoon truncate max-w-[115px] sm:max-w-[160px]">
               {progress.playerName}
