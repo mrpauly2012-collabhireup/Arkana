@@ -650,6 +650,7 @@ export default function App() {
               deploymentEffectId={progress.shopCosmetics?.equipped?.deployment_effect}
               attackEffectId={progress.shopCosmetics?.equipped?.attack_effect}
               battlefieldThemeId={progress.shopCosmetics?.equipped?.battlefield_theme}
+              decorativeFeatureId={progress.shopCosmetics?.equipped?.decorative_feature}
               initialSpeed={progress.settings.battleSpeed}
               soundEnabled={progress.settings.soundEnabled}
               showDamageNumbers={progress.settings.showDamageNumbers}
