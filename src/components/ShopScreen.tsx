@@ -1,10 +1,10 @@
 import React, { useMemo, useState } from 'react';
-import { ArrowLeft, Check, Coins, Gem, ShoppingBag, Sparkles } from 'lucide-react';
+import { ArrowLeft, BookOpen, Check, Coins, Gem, ShoppingBag, Sparkles } from 'lucide-react';
 import { PlayerProgress, CosmeticId } from '../game/types';
 import { sound } from '../game/sound';
 
 type ShopItem = {
-  id: CosmeticId;
+  id: CosmeticId | 'mastery_xp_token';
   name: string;
   description: string;
   currency: 'gold' | 'gems';
@@ -18,6 +18,7 @@ const ITEMS: ShopItem[] = [
   { id: 'volcanic_ember', name: 'Volcanic Ember', description: 'A fiery volcanic character skin.', currency: 'gold', price: 1000, accent: 'from-orange-400 to-red-700' },
   { id: 'glacial_frost', name: 'Glacial Frost', description: 'An exclusive frost-themed character skin.', currency: 'gems', price: 90, accent: 'from-cyan-200 to-blue-700' },
   { id: 'void_astral', name: 'Void Astral', description: 'An exclusive cosmic character skin.', currency: 'gems', price: 140, accent: 'from-violet-300 to-fuchsia-700' },
+  { id: 'mastery_xp_token', name: 'Mastery XP Token', description: 'Adds 100 Mastery XP to your token bank. Assign it to any character in Collection.', currency: 'gems', price: 60, accent: 'from-fuchsia-300 to-violet-700' },
 ];
 
 interface ShopScreenProps {
@@ -39,7 +40,7 @@ export const ShopScreen: React.FC<ShopScreenProps> = ({ progress, onUpdateProgre
   const visibleItems = ITEMS.filter((item) => category === 'all' || item.currency === category);
 
   const purchase = (item: ShopItem) => {
-    if (owned.includes(item.id)) {
+    if (item.id !== 'mastery_xp_token' && owned.includes(item.id)) {
       setNotice('You already own this cosmetic.');
       return;
     }
@@ -53,7 +54,8 @@ export const ShopScreen: React.FC<ShopScreenProps> = ({ progress, onUpdateProgre
       ...progress,
       gold: item.currency === 'gold' ? progress.gold - item.price : progress.gold,
       gems: item.currency === 'gems' ? progress.gems - item.price : progress.gems,
-      story: { ...progress.story, unlockedCosmetics: [...owned, item.id] },
+      unallocatedMasteryXp: item.id === 'mastery_xp_token' ? (progress.unallocatedMasteryXp ?? 0) + 100 : (progress.unallocatedMasteryXp ?? 0),
+      story: item.id === 'mastery_xp_token' ? progress.story : { ...progress.story, unlockedCosmetics: [...owned, item.id] },
     };
     onUpdateProgress(next);
     setNotice(`${item.name} unlocked!`);
@@ -74,6 +76,7 @@ export const ShopScreen: React.FC<ShopScreenProps> = ({ progress, onUpdateProgre
           <div className="flex gap-2 text-sm font-black">
             <span className="rounded-xl bg-slate-950/70 px-3 py-2 text-amber-300 flex items-center gap-1"><Coins size={16}/>{progress.gold}</span>
             <span className="rounded-xl bg-slate-950/70 px-3 py-2 text-cyan-300 flex items-center gap-1"><Gem size={16}/>{progress.gems}</span>
+            <span className="rounded-xl bg-slate-950/70 px-3 py-2 text-violet-300 flex items-center gap-1"><BookOpen size={16}/>{progress.unallocatedMasteryXp ?? 0} XP</span>
           </div>
         </header>
 
@@ -92,7 +95,8 @@ export const ShopScreen: React.FC<ShopScreenProps> = ({ progress, onUpdateProgre
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {visibleItems.map((item) => {
-            const isOwned = owned.includes(item.id);
+            const isToken = item.id === 'mastery_xp_token';
+            const isOwned = !isToken && owned.includes(item.id);
             const isEquipped = progress.story.equippedCosmeticId === item.id;
             return <article key={item.id} className="overflow-hidden rounded-2xl border-2 border-slate-900 bg-[#251754] shadow-[0_4px_0_#080b1c]">
               <div className={`h-3 bg-gradient-to-r ${item.accent}`}/>
@@ -102,14 +106,14 @@ export const ShopScreen: React.FC<ShopScreenProps> = ({ progress, onUpdateProgre
                 <p className="min-h-10 text-sm text-slate-300">{item.description}</p>
                 <div className="mt-3 flex items-center justify-between gap-2">
                   <span className={item.currency === 'gold' ? 'text-amber-300 font-black' : 'text-cyan-300 font-black'}>{item.price} {item.currency === 'gold' ? 'Gold' : 'Gems'}</span>
-                  {isOwned ? <button disabled={isEquipped} onClick={() => equip(item.id)} className="rounded-lg bg-emerald-600 px-3 py-2 text-sm font-black disabled:opacity-60">{isEquipped ? <><Check size={14} className="inline"/> Equipped</> : 'Equip'}</button> : <button onClick={() => purchase(item)} className="rounded-lg bg-amber-400 px-3 py-2 text-sm font-black text-slate-950">Unlock</button>}
+                  {isToken ? <button onClick={() => purchase(item)} className="rounded-lg bg-fuchsia-400 px-3 py-2 text-sm font-black text-slate-950">Buy Token</button> : isOwned ? <button disabled={isEquipped} onClick={() => equip(item.id as CosmeticId)} className="rounded-lg bg-emerald-600 px-3 py-2 text-sm font-black disabled:opacity-60">{isEquipped ? <><Check size={14} className="inline"/> Equipped</> : 'Equip'}</button> : <button onClick={() => purchase(item)} className="rounded-lg bg-amber-400 px-3 py-2 text-sm font-black text-slate-950">Unlock</button>}
                 </div>
               </div>
             </article>;
           })}
         </div>
         {notice && <p role="status" className="mt-4 rounded-xl border border-amber-300 bg-amber-100 p-3 text-center font-bold text-amber-950">{notice}</p>}
-        <p className="mt-5 text-center text-xs text-slate-400">Cosmetics are visual only. Gold and Gems are separate currencies and cannot be exchanged. Essence and gameplay resources are not sold here.</p>
+        <p className="mt-5 text-center text-xs text-slate-400">Cosmetics are visual only. Gold and Gems are separate currencies and cannot be exchanged. Essence and gameplay resources are not sold here. Mastery XP Tokens are the only Gem-purchased progression item.</p>
       </div>
     </div>
   );
