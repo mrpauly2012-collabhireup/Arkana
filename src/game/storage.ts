@@ -837,9 +837,11 @@ export function awardUnitBattleExp(
       1,
       contrib.kills
     );
+    const performanceBonus = Math.min(15, Math.floor(Math.max(0, contrib.damageDealt) / 250)) +
+      Math.min(10, Math.floor(Math.max(0, contrib.healingDone) / 150));
     const masteryXpGain = Math.round(
       (15 + Math.min(24, contrib.kills * 4) + (contrib.survivorCount > 0 ? 15 : 0) +
-        (won ? 10 : 0) + Math.min(12, contrib.deployedCount * 3)) * modeBonusMult
+        (won ? 10 : 0) + Math.min(12, contrib.deployedCount * 3) + performanceBonus) * modeBonusMult
     );
     const masteryXp = (existing.masteryXp ?? 0) + masteryXpGain;
     const masteryLevel = getMasteryLevelFromXp(masteryXp);
