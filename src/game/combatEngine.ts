@@ -227,9 +227,25 @@ export class CombatEngine {
   repairHordeSiegeTowers(amount: number) {
     let remaining = Math.max(0, amount);
     let restored = 0;
-    for (const tower of this.units.filter((unit) => unit.siegeStructure === 'tower' && !unit.dead)) {
-      const repair = Math.min(remaining, tower.maxHp - tower.hp);
-      tower.hp += repair; remaining -= repair; restored += repair;
+    const towers = this.units.filter((unit) => unit.siegeStructure === 'tower');
+    for (const tower of towers) {
+      if (tower.dead && remaining > 0) {
+        const rebuildHp = Math.min(tower.maxHp, Math.round(tower.maxHp * 0.55));
+        if (remaining < rebuildHp) continue;
+        tower.dead = false;
+        tower.deathTimer = 0;
+        tower.animState = 'idle';
+        tower.animTimer = 0;
+        tower.hp = rebuildHp;
+        remaining -= rebuildHp;
+        restored += rebuildHp;
+      }
+      if (!tower.dead && remaining > 0) {
+        const repair = Math.min(remaining, tower.maxHp - tower.hp);
+        tower.hp += repair;
+        remaining -= repair;
+        restored += repair;
+      }
       if (remaining <= 0) break;
     }
     return restored;
