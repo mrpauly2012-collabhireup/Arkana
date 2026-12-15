@@ -89,7 +89,7 @@ export interface CombatCallbacks {
   mutators?: ArenaMutatorId[];
   /** Optional starting HP ratio (0.25..1.0) for player units in multi-wave Arena carryover */
   playerInitialHpRatio?: number;
-  hordeSiege?: { castleHp: number; castleMaxHp: number; towerHp: number; towerMaxHp: number; towerLevel: number; towerCount: number };
+  hordeSiege?: { castleHp: number; castleMaxHp: number; towerHp: number; towerMaxHp: number; towerLevel: number; towerCount: number; routeCount: number };
   onUnitDefeated?: (unit: CombatUnit) => void;
   deploymentEffectId?: ShopCosmeticId;
   attackEffectId?: ShopCosmeticId;
@@ -142,6 +142,7 @@ export class CombatEngine {
   private deploymentEffectId?: ShopCosmeticId;
   private attackEffectId?: ShopCosmeticId;
   private castleAppearanceId?: ShopCosmeticId;
+  private hordeSiegeRouteCount = 0;
   private playerStartingMaxHpSum = 1;
   private aiStartingMaxHpSum = 1;
   private overtimeAnnounced = false;
@@ -162,6 +163,9 @@ export class CombatEngine {
     this.deploymentEffectId = callbacks.deploymentEffectId;
     this.attackEffectId = callbacks.attackEffectId;
     this.castleAppearanceId = callbacks.castleAppearanceId;
+    this.hordeSiegeRouteCount = callbacks.hordeSiege
+      ? clamp(Math.floor(callbacks.hordeSiege.routeCount || 1), 1, 3)
+      : 0;
     this.aiArmyRef = aiArmy;
 
     this.spawnArmy(playerArmy, 'player');
@@ -378,6 +382,11 @@ export class CombatEngine {
     const startShield = 0;
 
     const formationPositions = computeArmyRowFormationPositions(army, team, 'combat');
+    let siegeSpawnIndex = 0;
+    const siegeRouteStarts =
+      this.hordeSiegeRouteCount === 1 ? [320]
+        : this.hordeSiegeRouteCount === 2 ? [116, 524]
+          : [92, 320, 548];
 
     for (const sq of army.squads) {
       const def = CHARACTER_MAP[sq.characterId];
@@ -389,7 +398,17 @@ export class CombatEngine {
           x: ARENA_W * 0.5,
           y: team === 'player' ? ARENA_H - 180 : 180,
         };
-        const x = clamp(slot.x, 54, ARENA_W - 54);
+        const siegeRouteStartX =
+          team === 'ai' && this.hordeSiegeRouteCount > 0
+            ? siegeRouteStarts[siegeSpawnIndex++ % this.hordeSiegeRouteCount]
+            : undefined;
+        const x = clamp(
+          siegeRouteStartX === undefined
+            ? slot.x
+            : siegeRouteStartX + (slot.x - ARENA_W * 0.5) * 0.18,
+          54,
+          ARENA_W - 54
+        );
         const y = clamp(slot.y, 102, ARENA_H - 42);
         const stats = getUnitStatsForEvo(def, evoLevel, sq.masteryIds, sq.statUpgrades);
         const combatLine = getUnitCombatLine(def);
@@ -481,6 +500,7 @@ export class CombatEngine {
           damageReduction: 0,
           damageReductionTimer: 0,
           seed: Math.random() * 10,
+          ...(siegeRouteStartX !== undefined ? { siegeRouteStartX } : {}),
           ...(isAssassinUnit(def.id)
             ? {
                 assassinPhase: 'ready' as const,
@@ -2343,7 +2363,7 @@ export class CombatEngine {
     // Horde attackers push toward the keep, but nearby defenders can intercept them.
     if (u.team === 'ai') {
       const nearbyDefenders = enemies
-        .filter((enemy) => !enemy.siegeStructure && distTo(enemy) <= 122)
+        .filter((enemy) => (!enemy.siegeStructure || enemy.siegeStructure === 'tower') && distTo(enemy) <= 122)
         .sort((a, b) => distTo(a) - distTo(b));
       if (nearbyDefenders.length > 0) return nearbyDefenders[0];
       const castle = living.find((ally) => ally.siegeStructure === 'castle' && !ally.dead);
@@ -2487,6 +2507,25 @@ export class CombatEngine {
           goalY = clamp(target.y + Math.sin(angle) * ringR, 42, ARENA_H - 42);
         }
       }
+    }
+
+    // Horde attackers follow their assigned curved lane while advancing on the keep.
+    // Nearby defenders and towers can still intercept them through normal target selection.
+    if (u.team === 'ai' && target.siegeStructure === 'castle' && u.siegeRouteStartX !== undefined) {
+      const startX = u.siegeRouteStartX;
+      const middleX = 320 + (startX - 320) * 0.45;
+      const routeXAt = (routeY: number) => {
+        if (routeY <= 300) return startX;
+        if (routeY <= 520) {
+          const t = (routeY - 300) / 220;
+          return startX + (middleX - startX) * t;
+        }
+        const t = clamp((routeY - 520) / 270, 0, 1);
+        return middleX + (320 - middleX) * t;
+      };
+      const waypointY = Math.min(790, u.y + 105);
+      goalX = routeXAt(waypointY);
+      goalY = waypointY;
     }
 
     const dx = goalX - u.x;
