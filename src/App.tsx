@@ -49,6 +49,9 @@ const ArenaRunScreen = lazy(() =>
 const BattleScreen = lazy(() =>
   import('./components/BattleScreen').then((m) => ({ default: m.BattleScreen }))
 );
+const ShopScreen = lazy(() =>
+  import('./components/ShopScreen').then((m) => ({ default: m.ShopScreen }))
+);
 const CollectionScreen = lazy(() =>
   import('./components/CollectionScreen').then((m) => ({ default: m.CollectionScreen }))
 );
@@ -493,6 +496,7 @@ export default function App() {
             if (CHARACTERS.length > 0) setScreen('arena_hub');
           }}
           onOpenCollection={() => setScreen('collection')}
+          onOpenShop={() => setScreen('shop')}
           onOpenSettings={() => setSettingsOpen(true)}
         />
       )}
@@ -600,6 +604,14 @@ export default function App() {
               onCompleteRewardsAfterBattle={handleCompleteRewardsAfterBattle}
               onMatchEnded={handleMatchEnded}
               onExitToHome={() => setScreen(activeStoryBattle ? 'story_map' : 'home')}
+            />
+          )}
+
+          {screen === 'shop' && (
+            <ShopScreen
+              progress={progress}
+              onUpdateProgress={handleUpdateProgress}
+              onBack={() => setScreen('home')}
             />
           )}
 
