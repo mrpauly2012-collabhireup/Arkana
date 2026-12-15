@@ -812,6 +812,11 @@ export type ShopCosmeticId =
   | 'portrait_crown'
   | 'portrait_astral'
   | 'portrait_frost'
+  | 'portrait_dragon'
+  | 'portrait_colossus'
+  | 'portrait_grudgecleaver'
+  | 'portrait_forkflame'
+  | 'portrait_bubblebrine'
   | 'decorative_lanterns'
   | 'decorative_runes';
 
