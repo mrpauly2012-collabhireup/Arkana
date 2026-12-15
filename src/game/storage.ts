@@ -198,7 +198,7 @@ export function loadProgress(): PlayerProgress {
       return Number.isFinite(n) && val !== null && val !== '' ? Math.max(min, Math.round(n)) : fallback;
     };
     const validShopCosmeticIds: ShopCosmeticId[] = [
-      'frame_royal', 'frame_verdant', 'frame_astral', 'banner_kingdoms', 'banner_astral',
+      'frame_royal', 'frame_verdant', 'frame_astral', 'banner_kingdoms', 'banner_astral', 'victory_crown', 'victory_astral',
     ];
     const unlockedShopCosmetics = Array.from(new Set(
       (Array.isArray(parsed.shopCosmetics?.unlocked) ? parsed.shopCosmetics.unlocked : [])
@@ -208,6 +208,7 @@ export function loadProgress(): PlayerProgress {
     const equippedShopCosmetics: ShopCosmeticProgress['equipped'] = {
       profile_frame: rawShopEquipped.profile_frame && validShopCosmeticIds.includes(rawShopEquipped.profile_frame) ? rawShopEquipped.profile_frame : undefined,
       player_banner: rawShopEquipped.player_banner && validShopCosmeticIds.includes(rawShopEquipped.player_banner) ? rawShopEquipped.player_banner : undefined,
+      victory_animation: rawShopEquipped.victory_animation && validShopCosmeticIds.includes(rawShopEquipped.victory_animation) ? rawShopEquipped.victory_animation : undefined,
     };
 
     return {
