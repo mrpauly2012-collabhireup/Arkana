@@ -99,10 +99,12 @@ function buildInitialArenaArmy(
   }
   return {
     ...army,
+    rosterCardLevels: Object.fromEntries(rosterIds.map((id) => [id, Math.max(1, Math.min(5, unitProgression?.[id]?.level ?? 1))])),
     squads: army.squads.map((sq) => ({
       ...sq,
       abilityUnlocked: unlockedAbilities.includes(sq.characterId),
       abilityRank: 1,
+      cardLevel: Math.max(1, Math.min(5, unitProgression?.[sq.characterId]?.level ?? 1)),
       masteryIds: unitProgression?.[sq.characterId]?.selectedMasteries
         ? [...unitProgression[sq.characterId].selectedMasteries]
         : [],
@@ -932,6 +934,7 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
       ...baseSquad,
       abilityUnlocked: progress.story.unlockedAbilities.includes(replacement.id),
       abilityRank: 1,
+      cardLevel: Math.max(1, Math.min(5, progress.unitProgression?.[replacement.id]?.level ?? 1)),
       masteryIds: [...selectedMasteries],
       statUpgrades: progress.unitProgression?.[replacement.id]?.statUpgrades ?? { health: 0, attack: 0, defence: 0 },
     };
