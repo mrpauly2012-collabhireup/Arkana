@@ -12,6 +12,7 @@ import { sound } from './game/sound';
 import { CHARACTERS } from './game/roster';
 import {
   allocateUnitExp,
+  allocateUnitMasteryXp,
   purchaseUnitStatUpgrade,
   ArenaRunRecordInput,
   awardMatchProgress,
@@ -292,6 +293,10 @@ export default function App() {
       const { next } = allocateUnitExp(prev, characterId, amount);
       return next;
     });
+  }, []);
+
+  const handleAllocateUnitMasteryXp = useCallback((characterId: string, amount: number) => {
+    setProgress((prev) => allocateUnitMasteryXp(prev, characterId, amount).next);
   }, []);
 
   const handleUpgradeUnitStat = useCallback((characterId: string, stat: UnitStatUpgradeType) => {
@@ -667,6 +672,8 @@ export default function App() {
               unitProgression={progress.unitProgression}
               unallocatedUnitExp={progress.unallocatedUnitExp ?? 0}
               essence={progress.essence ?? 0}
+              unallocatedMasteryXp={progress.unallocatedMasteryXp ?? 0}
+              onAllocateMasteryXp={handleAllocateUnitMasteryXp}
               onUpgradeStat={handleUpgradeUnitStat}
               onAllocateUnitExp={handleAllocateUnitExp}
               onSelectUnitMastery={handleSelectUnitMastery}
