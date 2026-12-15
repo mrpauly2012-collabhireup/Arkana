@@ -234,7 +234,7 @@ export class CombatEngine {
     const towers = this.units.filter((unit) => unit.siegeStructure === 'tower');
     for (const tower of towers) {
       if (tower.dead && remaining > 0) {
-        const rebuildHp = Math.min(tower.maxHp, Math.round(tower.maxHp * 0.55));
+        const rebuildHp = Math.min(tower.maxHp, Math.round(tower.maxHp * 0.35));
         if (remaining < rebuildHp) continue;
         tower.dead = false;
         tower.deathTimer = 0;
