@@ -114,6 +114,7 @@ export default function App() {
     won: boolean;
     goldEarned: number;
     gemsEarned: number;
+    essenceEarned: number;
     xpEarned: number;
     leveledUp: boolean;
     unitExpGains?: UnitExpGainSummary[];
@@ -394,6 +395,7 @@ export default function App() {
         won,
         goldEarned: awarded.goldEarned,
         gemsEarned: awarded.gemsEarned,
+        essenceEarned: awarded.essenceEarned,
         xpEarned: awarded.xpEarned,
         leveledUp: awarded.leveledUp,
         unitExpGains: totalMatchUnitExpGains,
@@ -643,6 +645,7 @@ export default function App() {
               playerArmy={playerArmy}
               goldEarned={matchSummary.goldEarned}
               gemsEarned={matchSummary.gemsEarned}
+              essenceEarned={matchSummary.essenceEarned}
               xpEarned={matchSummary.xpEarned}
               leveledUp={matchSummary.leveledUp}
               newLevel={progress.level}
