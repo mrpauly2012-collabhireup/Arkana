@@ -2,7 +2,7 @@ name: Build and typecheck
 
 on:
   push:
-    branches: [main]
+    branches: [main, feature/tight-squad-formations-small-unit-spawns]
   pull_request:
     branches: [main]
 
