@@ -161,7 +161,7 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
   const [lastWaveStats, setLastWaveStats] = useState<BattleStats | null>(null);
   const [rewardCards, setRewardCards] = useState<RewardCard[] | null>(null);
   const [liveRewardCards, setLiveRewardCards] = useState<RewardCard[] | null>(null);
-  const [liveRewardStep, setLiveRewardStep] = useState(0);
+  const liveRewardStepRef = useRef(0);
   const [growthInfo, setGrowthInfo] = useState<GrowthProgressInfo | null>(null);
   const [campActionTaken, setCampActionTaken] = useState<CampActionId | null>(null);
 
@@ -578,7 +578,7 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
                 const offer = generateRewardOffer(
                   army,
                   waveNumber,
-                  liveRewardStep + 1,
+                  liveRewardStepRef.current + 1,
                   new Set(),
                   {
                     unlockedRareCards: unlockedRareCardsRef.current,
@@ -589,8 +589,8 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
                     maxActiveSquads: maxSquads,
                   }
                 );
+                liveRewardPendingRef.current = Math.max(0, liveRewardPendingRef.current - 1);
                 if (offer.length > 0) {
-                  liveRewardPendingRef.current -= 1;
                   liveRewardCardsRef.current = offer;
                   setLiveRewardCards(offer);
                 }
@@ -651,6 +651,11 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
             const nextBosses = bossesSlainRef.current + (wave.isBossWave ? 1 : 0);
             const vitalityBonusScore = Math.round((stats.playerHpRemainingRatio ?? 0.5) * 180);
             const nextScore = scoreRef.current + wave.scoreValue + vitalityBonusScore;
+            if (mode === 'endless_survival' || mode === 'elite_gauntlet') {
+              const survivingArmy = engine.getSurvivingPlayerArmy(playerArmyRef.current);
+              playerArmyRef.current = survivingArmy;
+              setPlayerArmy(survivingArmy);
+            }
             const nextGold = bankedGoldRef.current + wave.rewardGold;
             const nextGems = bankedGemsRef.current + wave.rewardGems;
             const nextXp = bankedXpRef.current + wave.rewardXp;
@@ -678,7 +683,7 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
                 bankedGems: nextGems,
                 bankedXp: nextXp,
               });
-            } else if (mode === 'horde_mode') {
+            } else if (mode === 'horde_mode' || mode === 'endless_survival') {
               // Horde Mode never pauses for a tactical camp: survivors carry straight into
               // the next surge, and the commander must keep pushing until the army falls.
               setRewardCards(null);
@@ -818,7 +823,7 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
     engine.applyLivePlayerArmyUpdate(updatedArmy);
     liveRewardCardsRef.current = null;
     setLiveRewardCards(null);
-    setLiveRewardStep((step) => step + 1);
+    liveRewardStepRef.current += 1;
     liveRewardLockRef.current = false;
   };
 
