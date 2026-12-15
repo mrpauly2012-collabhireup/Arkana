@@ -221,7 +221,7 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
               <CartoonUnitCard
                 key={char.id}
                 char={char}
-                evoLevel={prog.level}
+                evoLevel={1}
                 badgeValue={`L${prog.level}`}
                 compact
                 portraitSize={90}
@@ -613,7 +613,7 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                       {lv2Options.map((m) => {
                         const isSelected = chosenLv2?.id === m.id;
-                        const unlocked = previewEvo >= 2 || prog.level >= 2;
+                        const unlocked = prog.level >= 2;
                         return (
                           <button
                             key={m.id}
@@ -653,7 +653,7 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
                             </p>
                             {!unlocked && (
                               <div className="mt-1 inline-flex items-center gap-1 text-[10px] font-bold text-slate-500">
-                                <Lock className="w-2.5 h-2.5" /> Activates at Lv.2
+                                <Lock className="w-2.5 h-2.5" /> Unlocks at Card Lv.2
                               </div>
                             )}
                           </button>
@@ -664,7 +664,7 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
                     {/* Lv.3 Tactical, Lv.4 Special, Lv.5 Ultimate */}
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                       {upperMasteries.map((m) => {
-                        const activeAtPreview = previewEvo >= m.unlockLevel;
+                        const activeAtPreview = prog.level >= m.unlockLevel;
                         return (
                           <div
                             key={m.id}
