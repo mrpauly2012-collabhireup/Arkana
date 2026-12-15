@@ -52,7 +52,7 @@ import {
   getRewardCardSignature,
   getTotalUnitCount,
 } from '../game/matchManager';
-import { CHARACTER_MAP, RARITY_META } from '../game/roster';
+import { CHARACTERS, CHARACTER_MAP, RARITY_META } from '../game/roster';
 import { sound } from '../game/sound';
 import { ArenaRunRecordInput, ArenaRunRecordResult } from '../game/storage';
 import {
@@ -164,6 +164,7 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
   const liveRewardStepRef = useRef(0);
   const [growthInfo, setGrowthInfo] = useState<GrowthProgressInfo | null>(null);
   const [campActionTaken, setCampActionTaken] = useState<CampActionId | null>(null);
+  const [gauntletSwapUsed, setGauntletSwapUsed] = useState(false);
 
   const [summaryData, setSummaryData] = useState<{
     outcome: 'victory' | 'claimed' | 'defeat';
@@ -827,6 +828,49 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
     liveRewardLockRef.current = false;
   };
 
+  const handleGauntletUnitSwap = (replaceCharacterId: string) => {
+    if (mode !== 'elite_gauntlet' || gauntletSwapUsed || !nextWavePreview) return;
+    const currentArmy = playerArmyRef.current;
+    const currentIds = currentArmy.squads.map((squad) => squad.characterId);
+    const replacementPool = CHARACTERS.filter(
+      (character) => !currentIds.includes(character.id)
+    );
+    if (replacementPool.length === 0) return;
+
+    const replacement = replacementPool[Math.floor(Math.random() * replacementPool.length)];
+    const replacementArmy = addDraftedCharacter(
+      createEmptyArmy('player', currentArmy.name, []),
+      replacement.id,
+      progress.story.unlockedAbilities
+    );
+    const baseSquad = replacementArmy.squads[0];
+    if (!baseSquad) return;
+
+    const selectedMasteries =
+      progress.unitProgression?.[replacement.id]?.selectedMasteries ?? [];
+    const replacementSquad = {
+      ...baseSquad,
+      abilityUnlocked: progress.story.unlockedAbilities.includes(replacement.id),
+      abilityRank: 1,
+      masteryIds: [...selectedMasteries],
+    };
+    const squads = currentArmy.squads.map((squad) =>
+      squad.characterId === replaceCharacterId ? replacementSquad : squad
+    );
+    if (!squads.some((squad) => squad.characterId === replacement.id)) return;
+
+    const updatedArmy: ArmyState = {
+      ...currentArmy,
+      squads,
+      rosterIds: squads.map((squad) => squad.characterId),
+    };
+    playerArmyRef.current = updatedArmy;
+    setPlayerArmy(updatedArmy);
+    stageRef.current = createLiveDraftStage(nextWavePreview.aiArmy, updatedArmy);
+    setGauntletSwapUsed(true);
+    sound.playDraftPick();
+  };
+
   const handleCampAction = (action: CampActionId) => {
     if (campActionTaken) return;
     sound.playDraftPick();
@@ -1310,6 +1354,31 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
                   </div>
                 </div>
               </div>
+
+              {mode === 'elite_gauntlet' && !gauntletSwapUsed && (
+                <section className="rounded-2xl border-2 border-violet-300 bg-violet-50 p-3 space-y-2">
+                  <div>
+                    <div className="font-display font-black text-sm text-violet-950">
+                      One-Time Random Unit Swap
+                    </div>
+                    <p className="text-[11px] font-semibold text-violet-800">
+                      Replace one selected character with a random new character at its normal base quantity. This can only be used once per run.
+                    </p>
+                  </div>
+                  <div className="grid grid-cols-2 gap-2">
+                    {playerArmy.squads.map((squad) => (
+                      <button
+                        key={squad.characterId}
+                        type="button"
+                        onClick={() => handleGauntletUnitSwap(squad.characterId)}
+                        className="rounded-xl border-2 border-violet-300 bg-white px-2.5 py-2 text-left text-xs font-black text-violet-950 hover:bg-violet-100 cursor-pointer"
+                      >
+                        Swap {CHARACTER_MAP[squad.characterId]?.name ?? squad.characterId}
+                      </button>
+                    ))}
+                  </div>
+                </section>
+              )}
 
               {/* Free Camp Action (Pick 1) */}
               <div className="space-y-1.5">
