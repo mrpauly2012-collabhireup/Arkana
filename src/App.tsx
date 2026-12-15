@@ -357,11 +357,19 @@ export default function App() {
   const handleCompletePreBattle = (finalPlayerArmy: ArmyState, finalAiArmy: ArmyState) => {
     const seededPlayerArmy: ArmyState = {
       ...finalPlayerArmy,
+      rosterCardLevels: Object.fromEntries(
+        (finalPlayerArmy.rosterIds ?? finalPlayerArmy.squads.map((sq) => sq.characterId)).map((id) => [
+          id,
+          Math.max(1, Math.min(5, progress.unitProgression?.[id]?.level ?? 1)),
+        ])
+      ),
       squads: finalPlayerArmy.squads.map((sq) => {
         const savedMasteries = progress.unitProgression?.[sq.characterId]?.selectedMasteries ?? [];
         const merged = Array.from(new Set([...(sq.masteryIds ?? []), ...savedMasteries]));
-        const statUpgrades = progress.unitProgression?.[sq.characterId]?.statUpgrades ?? { health: 0, attack: 0, defence: 0 };
-        return { ...sq, masteryIds: merged, statUpgrades };
+        const unitProgression = progress.unitProgression?.[sq.characterId];
+        const statUpgrades = unitProgression?.statUpgrades ?? { health: 0, attack: 0, defence: 0 };
+        const cardLevel = Math.max(1, Math.min(5, unitProgression?.level ?? 1));
+        return { ...sq, cardLevel, masteryIds: merged, statUpgrades };
       }),
     };
     setPlayerArmy(seededPlayerArmy);
