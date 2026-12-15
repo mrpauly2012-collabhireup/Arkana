@@ -1075,7 +1075,7 @@ export class CombatEngine {
             const pUnits = live.filter((o) => o.team === 'player' && !o.dead);
             for (const p of pUnits) {
               if (Math.hypot(p.x - tx, p.y - ty) <= 92) {
-                this.applyDamage(boss, p, baseDmg, true);
+                this.applyDamage(boss, p, baseDmg);
                 this.applyKnockback(boss, p, 145);
               }
             }
@@ -1108,7 +1108,7 @@ export class CombatEngine {
             const pUnits = live.filter((o) => o.team === 'player' && !o.dead);
             for (const p of pUnits) {
               if (Math.hypot(p.x - boss.x, p.y - boss.y) <= 125) {
-                this.applyDamage(boss, p, baseDmg, true);
+                this.applyDamage(boss, p, baseDmg);
                 this.applyKnockback(boss, p, 170);
                 p.stunTimer = Math.max(p.stunTimer, 0.75);
               }
@@ -1180,7 +1180,7 @@ export class CombatEngine {
             for (const pt of targets) {
               for (const p of pUnits) {
                 if (Math.hypot(p.x - pt.x, p.y - pt.y) <= 76) {
-                  this.applyDamage(boss, p, Math.round(baseDmg * 0.9), true);
+                  this.applyDamage(boss, p, Math.round(baseDmg * 0.9));
                 }
               }
               this.effects.push(
@@ -1231,7 +1231,7 @@ export class CombatEngine {
             for (const pt of targets) {
               for (const p of pUnits) {
                 if (Math.hypot(p.x - pt.x, p.y - pt.y) <= 84) {
-                  this.applyDamage(boss, p, Math.round(baseDmg * 0.92), true);
+                  this.applyDamage(boss, p, Math.round(baseDmg * 0.92));
                   this.applyKnockback(boss, p, 125);
                 }
               }
@@ -1269,7 +1269,7 @@ export class CombatEngine {
               const pa = Math.atan2(p.y - boss.y, p.x - boss.x);
               const diff = Math.abs(Math.atan2(Math.sin(pa - ang), Math.cos(pa - ang)));
               if (d <= 215 && diff <= 0.72) {
-                this.applyDamage(boss, p, Math.round(baseDmg * 0.95), true);
+                this.applyDamage(boss, p, Math.round(baseDmg * 0.95));
                 p.stunTimer = Math.max(p.stunTimer, boss.bossPhase === 3 ? 0.95 : 0.65);
                 p.chillTimer = Math.max(p.chillTimer ?? 0, 3.2);
               }
@@ -1309,7 +1309,7 @@ export class CombatEngine {
             let px = boss.x;
             let py = boss.y - 26;
             chain.forEach((ct, idx) => {
-              this.applyDamage(boss, ct, Math.round(baseDmg * (0.95 - idx * 0.12)), idx === 0);
+              this.applyDamage(boss, ct, Math.round(baseDmg * (0.95 - idx * 0.12)));
               this.effects.push({
                 id: this.nextId('fx'),
                 kind: 'lightning_arc',
@@ -1362,7 +1362,7 @@ export class CombatEngine {
             for (const pt of pts) {
               for (const p of pUnits) {
                 if (Math.hypot(p.x - pt.x, p.y - pt.y) <= 90) {
-                  this.applyDamage(boss, p, Math.round(baseDmg * 0.94), true);
+                  this.applyDamage(boss, p, Math.round(baseDmg * 0.94));
                 }
               }
               this.effects.push(
@@ -2805,7 +2805,7 @@ export class CombatEngine {
         for (let i = 0; i < strikeCount; i++) {
           const t = targets[i % targets.length];
           if (!t || t.dead) continue;
-          this.applyDamage(u, t, strikeDmg, i === strikeCount - 1);
+          this.applyDamage(u, t, strikeDmg);
           this.effects.push({
             id: this.nextId('fx'),
             kind: 'slash',
@@ -2905,7 +2905,7 @@ export class CombatEngine {
 
       case 'radiant_smite': {
         // Sunblade — Radiant Smite: towering golden pillar of light + self-heal + ally ward
-        this.applyDamage(u, target, Math.round(dmgBase * 1.55), true);
+        this.applyDamage(u, target, Math.round(dmgBase * 1.55));
         const selfHeal = Math.round(u.maxHp * 0.18 * rankMult);
         this.applyHeal(u, selfHeal);
         this.effects.push(
@@ -3045,7 +3045,7 @@ export class CombatEngine {
         const ang = Math.atan2(target.y - u.y, target.x - u.x);
         u.x = clamp(target.x - Math.cos(ang) * 24, 34, ARENA_W - 34);
         u.y = clamp(target.y - Math.sin(ang) * 24, 36, ARENA_H - 36);
-        this.applyDamage(u, target, Math.round(dmgBase * 1.55), true);
+        this.applyDamage(u, target, Math.round(dmgBase * 1.55));
         this.effects.push(
           {
             id: this.nextId('fx'),
@@ -3258,7 +3258,7 @@ export class CombatEngine {
         // Obsidian Brute — Magma Slam: lava-cracked shockwave + stun + knockback
         for (const e of enemies) {
           if (Math.hypot(e.x - u.x, e.y - u.y) < 84) {
-            this.applyDamage(u, e, Math.round(dmgBase * 1.25), true);
+            this.applyDamage(u, e, Math.round(dmgBase * 1.25));
             this.applyKnockback(u, e, 195);
             e.stunTimer = Math.max(e.stunTimer, 0.75);
           }
@@ -3308,7 +3308,7 @@ export class CombatEngine {
           const ea = Math.atan2(e.y - u.y, e.x - u.x);
           const diff = Math.abs(Math.atan2(Math.sin(ea - ang), Math.cos(ea - ang)));
           if (d < 142 && diff < 0.68) {
-            this.applyDamage(u, e, Math.round(dmgBase * 1.32), true);
+            this.applyDamage(u, e, Math.round(dmgBase * 1.32));
             e.chillTimer = Math.max(e.chillTimer ?? 0, 2.2);
             this.applyKnockback(u, e, 105);
           }
@@ -3379,7 +3379,7 @@ export class CombatEngine {
         let prevX = u.x;
         let prevY = u.y - 24;
         chainTargets.forEach((ct, i) => {
-          this.applyDamage(u, ct, Math.round(dmgBase * (1.15 - i * 0.18)), i === 0);
+          this.applyDamage(u, ct, Math.round(dmgBase * (1.15 - i * 0.18)));
           if (i === 0 && u.abilityUnlocked) {
             ct.stunTimer = Math.max(ct.stunTimer, 0.7);
           }
@@ -3493,9 +3493,7 @@ export class CombatEngine {
   private applyDamage(
     source: CombatUnit | null,
     target: CombatUnit,
-    rawDmg: number,
-    _legacyIsCrit = false,
-    _legacyArmorPiercePct = 0
+    rawDmg: number
   ) {
     if (target.dead || target.vanished) return;
     const armorFactor = 100 / (100 + Math.max(0, target.armor ?? 0));
@@ -3618,7 +3616,7 @@ export class CombatEngine {
       const blastDmg = Math.max(12, Math.round(u.damage * 1.4));
       for (const foe of this.units) {
         if (!foe.dead && foe.team !== u.team && Math.hypot(foe.x - u.x, foe.y - u.y) <= 58) {
-          this.applyDamage(u, foe, blastDmg, true);
+          this.applyDamage(u, foe, blastDmg);
         }
       }
       this.effects.push({
