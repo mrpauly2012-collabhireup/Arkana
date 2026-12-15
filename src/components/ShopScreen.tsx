@@ -38,6 +38,9 @@ const ITEMS: ShopItem[] = [
   { id: 'theme_volcanic', slot: 'battlefield_theme', name: 'Obsidian Crucible', description: 'A volcanic battlefield sky with glowing ember ambience.', currency: 'gold', price: 850, accent: 'from-orange-400 to-red-900' },
   { id: 'theme_astral', slot: 'battlefield_theme', name: 'Astral Rift', description: 'A cosmic violet sky and drifting astral particles.', currency: 'gems', price: 145, accent: 'from-violet-300 to-indigo-950' },
   { id: 'theme_frost', slot: 'battlefield_theme', name: 'Frostspire Sanctum', description: 'A frozen battlefield sky with falling snow particles.', currency: 'gems', price: 135, accent: 'from-cyan-200 to-blue-900' },
+  { id: 'castle_gilded', slot: 'castle_appearance', name: 'Gilded Citadel', description: 'A golden royal castle appearance for Horde Siege.', currency: 'gems', price: 110, accent: 'from-amber-200 to-yellow-800' },
+  { id: 'castle_astral', slot: 'castle_appearance', name: 'Astral Fortress', description: 'A violet cosmic castle appearance for Horde Siege.', currency: 'gems', price: 135, accent: 'from-violet-300 to-indigo-950' },
+  { id: 'castle_verdant', slot: 'castle_appearance', name: 'Verdant Keep', description: 'An emerald forest castle appearance for Horde Siege.', currency: 'gems', price: 120, accent: 'from-emerald-300 to-green-900' },
 ];
 
 interface ShopScreenProps {
@@ -147,7 +150,7 @@ export const ShopScreen: React.FC<ShopScreenProps> = ({ progress, onUpdateProgre
               <div className={`h-3 bg-gradient-to-r ${item.accent}`}/>
               <div className="p-4">
                 <div className={`mb-3 h-24 rounded-xl bg-gradient-to-br ${item.accent} flex items-center justify-center text-4xl font-black text-white drop-shadow-lg`}>✦</div>
-                <div className="mb-1 text-[9px] font-black uppercase tracking-widest text-violet-200">{item.slot === 'profile_frame' ? 'Profile Frame' : item.slot === 'player_banner' ? 'Player Banner' : item.slot === 'victory_animation' ? 'Victory Animation' : item.slot === 'deployment_effect' ? 'Deployment Effect' : item.slot === 'attack_effect' ? 'Attack / Hit Effect' : item.slot === 'battlefield_theme' ? 'Battlefield Theme' : isToken ? 'Progression Token' : 'Army Aura'}</div>
+                <div className="mb-1 text-[9px] font-black uppercase tracking-widest text-violet-200">{item.slot === 'profile_frame' ? 'Profile Frame' : item.slot === 'player_banner' ? 'Player Banner' : item.slot === 'victory_animation' ? 'Victory Animation' : item.slot === 'deployment_effect' ? 'Deployment Effect' : item.slot === 'attack_effect' ? 'Attack / Hit Effect' : item.slot === 'battlefield_theme' ? 'Battlefield Theme' : item.slot === 'castle_appearance' ? 'Castle Appearance' : isToken ? 'Progression Token' : 'Army Aura'}</div>
                 <div className="flex items-start justify-between gap-2"><h3 className="font-black text-lg">{item.name}</h3>{isOwned && <span className="text-emerald-300 text-xs font-black">OWNED</span>}</div>
                 <p className="min-h-10 text-sm text-slate-300">{item.description}</p>
                 <div className="mt-3 flex items-center justify-between gap-2">
