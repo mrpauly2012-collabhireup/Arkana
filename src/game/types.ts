@@ -706,7 +706,10 @@ export interface StoryRegion {
   };
 }
 
+export type StoryDifficulty = 'easy' | 'normal' | 'hard' | 'nightmare';
+
 export interface StoryProgress {
+  storyDifficulty: StoryDifficulty;
   completedBattleIds: string[];
   completedRegionIds: StoryRegionId[];
   unlockedRegionIds: StoryRegionId[];
