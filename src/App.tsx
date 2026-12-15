@@ -36,6 +36,7 @@ import {
   ArenaMutatorId,
   ArmyState,
   BattleStats,
+  BattleRewardBreakdown,
   CosmeticId,
   PlayerProgress,
   RareCampaignCardId,
@@ -120,6 +121,7 @@ export default function App() {
     goldEarned: number;
     gemsEarned: number;
     essenceEarned: number;
+    rewardBreakdown: BattleRewardBreakdown;
     xpEarned: number;
     leveledUp: boolean;
     unitExpGains?: UnitExpGainSummary[];
@@ -446,7 +448,8 @@ export default function App() {
         region,
         won,
         round,
-        playerArmy
+        playerArmy,
+        totalMatchUnitCombatStats
       );
       setProgress(awarded.next);
       const nextNode = won
@@ -458,6 +461,7 @@ export default function App() {
         goldEarned: awarded.goldEarned,
         gemsEarned: awarded.gemsEarned,
         essenceEarned: awarded.essenceEarned,
+        rewardBreakdown: awarded.rewardBreakdown,
         xpEarned: awarded.xpEarned,
         leveledUp: awarded.leveledUp,
         unitExpGains: totalMatchUnitExpGains,
@@ -477,7 +481,7 @@ export default function App() {
         },
       });
     } else {
-      const awarded = awardMatchProgress(finalExpAward.next, won, round, playerArmy);
+      const awarded = awardMatchProgress(finalExpAward.next, won, round, playerArmy, totalMatchUnitCombatStats);
       setProgress(awarded.next);
       setMatchSummary({
         won,
@@ -727,6 +731,7 @@ export default function App() {
               goldEarned={matchSummary.goldEarned}
               gemsEarned={matchSummary.gemsEarned}
               essenceEarned={matchSummary.essenceEarned}
+              rewardBreakdown={matchSummary.rewardBreakdown}
               victoryAnimationId={progress.shopCosmetics?.equipped?.victory_animation}
               xpEarned={matchSummary.xpEarned}
               leveledUp={matchSummary.leveledUp}
