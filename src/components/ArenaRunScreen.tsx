@@ -176,6 +176,7 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
     outcome: 'victory' | 'claimed' | 'defeat';
     finalGold: number;
     finalGems: number;
+    finalEssence: number;
     finalXp: number;
     milestoneGold: number;
     milestoneGems: number;
@@ -327,6 +328,7 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
       outcome,
       finalGold: payout.finalGold,
       finalGems: payout.finalGems,
+      finalEssence: recorded.essenceEarned,
       finalXp: payout.finalXp,
       milestoneGold: payout.milestoneGold,
       milestoneGems: payout.milestoneGems,
@@ -1699,7 +1701,7 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
               )}
 
               {/* Rewards Grid */}
-              <div className="grid grid-cols-4 gap-2">
+              <div className="grid grid-cols-5 gap-2">
                 <div className="bg-white border border-slate-200 rounded-2xl p-2">
                   <div className="text-[10px] font-bold text-slate-500">Score</div>
                   <div className="font-num font-black text-sm sm:text-base text-purple-700 mt-0.5">
@@ -1716,6 +1718,12 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
                   <div className="text-[10px] font-bold text-slate-500">Gems</div>
                   <div className="font-num font-black text-sm sm:text-base text-cyan-600 mt-0.5">
                     +{summaryData.finalGems}
+                  </div>
+                </div>
+                <div className="bg-white border border-slate-200 rounded-2xl p-2">
+                  <div className="text-[10px] font-bold text-slate-500">Essence</div>
+                  <div className="font-num font-black text-sm sm:text-base text-violet-700 mt-0.5">
+                    +{summaryData.finalEssence}
                   </div>
                 </div>
                 <div className="bg-white border border-slate-200 rounded-2xl p-2">
