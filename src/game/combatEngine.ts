@@ -93,6 +93,7 @@ export interface CombatCallbacks {
   onUnitDefeated?: (unit: CombatUnit) => void;
   deploymentEffectId?: ShopCosmeticId;
   attackEffectId?: ShopCosmeticId;
+  castleAppearanceId?: ShopCosmeticId;
 }
 
 interface PendingBossTelegraph {
@@ -140,6 +141,7 @@ export class CombatEngine {
   private playerInitialHpRatio = 1;
   private deploymentEffectId?: ShopCosmeticId;
   private attackEffectId?: ShopCosmeticId;
+  private castleAppearanceId?: ShopCosmeticId;
   private playerStartingMaxHpSum = 1;
   private aiStartingMaxHpSum = 1;
   private overtimeAnnounced = false;
@@ -159,6 +161,7 @@ export class CombatEngine {
     this.playerInitialHpRatio = clamp(callbacks.playerInitialHpRatio ?? 1, 0.25, 1);
     this.deploymentEffectId = callbacks.deploymentEffectId;
     this.attackEffectId = callbacks.attackEffectId;
+    this.castleAppearanceId = callbacks.castleAppearanceId;
     this.aiArmyRef = aiArmy;
 
     this.spawnArmy(playerArmy, 'player');
@@ -203,6 +206,13 @@ export class CombatEngine {
         stunTimer: 0, knockbackVx: 0, knockbackVy: 0, damageReduction: 0,
         damageReductionTimer: 0, seed: tower ? x / 100 : 8.4,
         siegeStructure: kind, siegeTowerLevel: config.towerLevel,
+        bossAccentColor: this.castleAppearanceId === 'castle_astral'
+          ? '#a78bfa'
+          : this.castleAppearanceId === 'castle_verdant'
+            ? '#34d399'
+            : this.castleAppearanceId === 'castle_gilded'
+              ? '#facc15'
+              : '#dc2626',
       });
     };
     addStructure('tower', 118, 782, config.towerHp, config.towerMaxHp / 2);
