@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
   BookOpen,
+  Atom,
   CheckCircle2,
   Coins,
   Compass,
@@ -275,6 +276,11 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             <span className="inline-flex items-center gap-1 text-[#67e8f9]">
               <Gem className="w-4 h-4 text-[#22d3ee]" />
               {progress.gems.toLocaleString()}
+            </span>
+            <span className="text-[#6d59a8]" aria-hidden="true">|</span>
+            <span className="inline-flex items-center gap-1 text-violet-200">
+              <Atom className="w-4 h-4 text-violet-300" />
+              {(progress.essence ?? 0).toLocaleString()}
             </span>
           </div>
           <button
