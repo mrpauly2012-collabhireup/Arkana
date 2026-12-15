@@ -793,10 +793,17 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
                 maxActiveSquads: maxSquads,
               });
               recentRewardTypesRef.current = offer.map((c) => c.type);
-              setRewardCards(offer);
               setCampActionTaken(null);
               rewardLockRef.current = false;
-              setPhase('camp_reward');
+              if (offer.length > 0) {
+                setRewardCards(offer);
+                setPhase('camp_reward');
+              } else {
+                // A fully upgraded army can exhaust every legal card. Keep the
+                // between-wave camp accessible instead of displaying an empty tray.
+                setRewardCards(null);
+                setPhase('camp_decision');
+              }
             }
           } else {
             sound.playDefeat();
