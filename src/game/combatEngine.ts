@@ -319,7 +319,7 @@ export class CombatEngine {
         const unit = existing[index];
         if (unit.dead) continue;
         const evoLevel = squad.unitLevels[index] ?? unit.evoLevel;
-        const stats = getUnitStatsForEvo(def, evoLevel, squad.masteryIds, squad.statUpgrades);
+        const stats = getUnitStatsForEvo(def, evoLevel, squad.masteryIds, squad.statUpgrades, squad.cardLevel ?? 1);
         const hpRatio = unit.maxHp > 0 ? unit.hp / unit.maxHp : 1;
         unit.evoLevel = evoLevel;
         unit.masteryIds = squad.masteryIds ? [...squad.masteryIds] : [];
@@ -410,7 +410,7 @@ export class CombatEngine {
           ARENA_W - 54
         );
         const y = clamp(slot.y, 102, ARENA_H - 42);
-        const stats = getUnitStatsForEvo(def, evoLevel, sq.masteryIds, sq.statUpgrades);
+        const stats = getUnitStatsForEvo(def, evoLevel, sq.masteryIds, sq.statUpgrades, sq.cardLevel ?? 1);
         const combatLine = getUnitCombatLine(def);
         const isVanguardRole = def.role === 'Tank' || def.role === 'Frontline' || def.role === 'Melee';
         const isArcaneRole =
