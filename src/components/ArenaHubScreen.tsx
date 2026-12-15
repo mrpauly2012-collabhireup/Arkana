@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   ArrowLeft,
   Calendar,
@@ -30,7 +30,7 @@ interface ArenaHubScreenProps {
   progress: PlayerProgress;
   selectedMutators: ArenaMutatorId[];
   onToggleMutator: (id: ArenaMutatorId) => void;
-  onSelectMode: (mode: ArenaModeId, mutators: ArenaMutatorId[]) => void;
+  onSelectMode: (mode: ArenaModeId, mutators: ArenaMutatorId[], options?: { kingOfHillRounds?: number | 'all' }) => void;
   onBack: () => void;
 }
 
@@ -42,6 +42,7 @@ export const ArenaHubScreen: React.FC<ArenaHubScreenProps> = ({
   onBack,
 }) => {
   const arena = progress.arena;
+  const [kingOfHillRounds, setKingOfHillRounds] = useState<number | 'all'>(5);
   const todayKey = useMemo(() => getTodayDateKey(), []);
   const dailyInfo = useMemo(() => getDailyChallengeInfo(todayKey), [todayKey]);
   const dailyClearedToday = arena.lastDailyCompletedDate === todayKey;
@@ -480,15 +481,31 @@ export const ArenaHubScreen: React.FC<ArenaHubScreenProps> = ({
                       {mode.rewardTag}
                     </div>
                   )}
+                  {mode.id === 'king_of_hill' && (
+                    <div className="flex flex-wrap gap-1.5">
+                      {[5, 10, 15, 20].map((rounds) => (
+                        <button key={rounds} type="button" onClick={() => setKingOfHillRounds(rounds)}
+                          className={`px-3 py-1.5 rounded-lg border-2 border-[#181026] text-xs font-black ${kingOfHillRounds === rounds ? 'bg-amber-300 text-[#181026]' : 'bg-[#181026]/65 text-white'}`}>
+                          {rounds} Rounds
+                        </button>
+                      ))}
+                      <button type="button" onClick={() => setKingOfHillRounds('all')}
+                        className={`px-3 py-1.5 rounded-lg border-2 border-[#181026] text-xs font-black ${kingOfHillRounds === 'all' ? 'bg-amber-300 text-[#181026]' : 'bg-[#181026]/65 text-white'}`}>
+                        Vs All
+                      </button>
+                    </div>
+                  )}
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-[10px] font-black uppercase text-white/85">
-                      {mode.maxWaves === null ? 'Endless challenge' : `${mode.maxWaves} battles · Complete the run`}
+                      {mode.id === 'king_of_hill'
+                        ? kingOfHillRounds === 'all' ? 'Every opposing character' : `${kingOfHillRounds} opponents · No reward cards`
+                        : mode.maxWaves === null ? 'Endless challenge' : `${mode.maxWaves} battles · Complete the run`}
                     </span>
                     <button
                       type="button"
                       onClick={() => {
                         sound.playDraftPick();
-                        onSelectMode(mode.id, []);
+                        onSelectMode(mode.id, [], mode.id === 'king_of_hill' ? { kingOfHillRounds } : undefined);
                       }}
                       className="shrink-0 px-4 py-2 rounded-xl bg-gradient-to-b from-amber-300 to-orange-500 border-[2px] border-[#181026] shadow-[0_3px_0_#181026] text-[#181026] font-display font-black text-xs cursor-pointer active:translate-y-0.5"
                     >
