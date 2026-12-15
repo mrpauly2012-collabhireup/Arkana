@@ -647,6 +647,8 @@ export default function App() {
               unlockedRareCards={progress.story.unlockedRareCards}
               eligibleOwnedUnitIds={progress.discoveredUnits}
               masteryLevels={Object.fromEntries(Object.entries(progress.unitProgression ?? {}).map(([id, unit]) => [id, unit.masteryLevel ?? 1]))}
+              deploymentEffectId={progress.shopCosmetics?.equipped?.deployment_effect}
+              attackEffectId={progress.shopCosmetics?.equipped?.attack_effect}
               initialSpeed={progress.settings.battleSpeed}
               soundEnabled={progress.settings.soundEnabled}
               showDamageNumbers={progress.settings.showDamageNumbers}
