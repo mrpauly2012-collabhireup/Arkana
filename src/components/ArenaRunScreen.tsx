@@ -409,6 +409,8 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
       bossEntity: currentWave.bossEntity,
       bossModifier: currentWave.bossModifier,
       disableSynergies: true,
+      deploymentEffectId: progress.shopCosmetics?.equipped?.deployment_effect,
+      attackEffectId: progress.shopCosmetics?.equipped?.attack_effect,
       mutators,
       playerInitialHpRatio: armyVitality,
       ...(mode === 'horde_mode' ? {
