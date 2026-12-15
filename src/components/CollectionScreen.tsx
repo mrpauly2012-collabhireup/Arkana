@@ -125,7 +125,7 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
     sound.playClick();
     const prog = getProg(char.id);
     setSelected(char);
-    setPreviewEvo(Math.max(1, Math.min(MAX_EVOLUTION_LEVEL, prog.level)));
+    setPreviewEvo(1);
     setPreviewAnim('idle');
   };
 
