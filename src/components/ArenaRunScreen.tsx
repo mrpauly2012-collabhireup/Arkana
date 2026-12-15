@@ -160,6 +160,8 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
   const [bossHud, setBossHud] = useState<BossHudSnapshot | null>(null);
   const [lastWaveStats, setLastWaveStats] = useState<BattleStats | null>(null);
   const [rewardCards, setRewardCards] = useState<RewardCard[] | null>(null);
+  const [liveRewardCards, setLiveRewardCards] = useState<RewardCard[] | null>(null);
+  const [liveRewardStep, setLiveRewardStep] = useState(0);
   const [growthInfo, setGrowthInfo] = useState<GrowthProgressInfo | null>(null);
   const [campActionTaken, setCampActionTaken] = useState<CampActionId | null>(null);
 
@@ -194,6 +196,10 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
   const stageRef = useRef<LiveArmyStage | null>(null);
   const recentRewardTypesRef = useRef<RewardCard['type'][]>([]);
   const rewardLockRef = useRef(false);
+  const liveRewardCardsRef = useRef<RewardCard[] | null>(null);
+  const liveRewardTimerRef = useRef(0);
+  const liveRewardPendingRef = useRef(0);
+  const liveRewardLockRef = useRef(false);
   const runPersistedRef = useRef(false);
 
   const shakeControls = useAnimationControls();
@@ -560,6 +566,36 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
             for (let i = 0; i < steps; i++) {
               engine.step(rawDt);
             }
+            if (mode === 'endless_survival') {
+              liveRewardTimerRef.current += rawDt;
+              while (liveRewardTimerRef.current >= 15) {
+                liveRewardTimerRef.current -= 15;
+                liveRewardPendingRef.current += 1;
+              }
+              if (liveRewardPendingRef.current > 0 && !liveRewardCardsRef.current) {
+                const army = playerArmyRef.current;
+                const maxSquads = mutators.includes('compact_squad') ? 4 : 6;
+                const offer = generateRewardOffer(
+                  army,
+                  waveNumber,
+                  liveRewardStep + 1,
+                  new Set(),
+                  {
+                    unlockedRareCards: unlockedRareCardsRef.current,
+                    eligibleOwnedUnitIds: eligibleOwnedRef.current,
+                    recentRewardTypes: recentRewardTypesRef.current,
+                    allowReserveRecruit: false,
+                    allowRecovery: false,
+                    maxActiveSquads: maxSquads,
+                  }
+                );
+                if (offer.length > 0) {
+                  liveRewardPendingRef.current -= 1;
+                  liveRewardCardsRef.current = offer;
+                  setLiveRewardCards(offer);
+                }
+              }
+            }
           }
         }
 
@@ -769,6 +805,21 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
         setPhase('camp_decision');
       },
     });
+  };
+
+  const handleSelectLiveReward = (card: RewardCard, targetCharacterId?: string) => {
+    if (liveRewardLockRef.current || !liveRewardCardsRef.current) return;
+    const engine = engineRef.current;
+    if (!engine || engine.finished) return;
+    liveRewardLockRef.current = true;
+    const updatedArmy = applyRewardToArmy(playerArmyRef.current, card, targetCharacterId);
+    playerArmyRef.current = updatedArmy;
+    setPlayerArmy(updatedArmy);
+    engine.applyLivePlayerArmyUpdate(updatedArmy);
+    liveRewardCardsRef.current = null;
+    setLiveRewardCards(null);
+    setLiveRewardStep((step) => step + 1);
+    liveRewardLockRef.current = false;
   };
 
   const handleCampAction = (action: CampActionId) => {
@@ -1155,6 +1206,24 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
           </div>
         </div>
       )}
+
+      {/* ENDLESS SURVIVAL LIVE REWARD — combat continues behind the selectable cards. */}
+      <AnimatePresence>
+        {mode === 'endless_survival' && phase === 'fighting' && liveRewardCards && (
+          <RewardScreen
+            round={waveNumber}
+            rewardStep={1}
+            totalSteps={1}
+            phaseLabel="ENDLESS SURVIVAL · 15-SECOND REWARD"
+            cards={liveRewardCards}
+            playerArmy={playerArmy}
+            aiName={currentWave.aiArmy.name}
+            locked={liveRewardLockRef.current}
+            topSafeOffset={118}
+            onSelectReward={handleSelectLiveReward}
+          />
+        )}
+      </AnimatePresence>
 
       {/* BETWEEN-WAVE STEP 1: PICK 1-OF-3 REBALANCED REWARD CARD */}
       <AnimatePresence>
