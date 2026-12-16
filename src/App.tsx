@@ -763,6 +763,7 @@ export default function App() {
               discoveredUnits={progress.discoveredUnits}
               unitProgression={progress.unitProgression}
               mainHeroProgress={progress.mainHeroProgress}
+              mainHeroWeaponInventory={progress.mainHeroWeaponInventory}
               selectedMainHeroId={progress.selectedMainHeroId}
               initialTab={screen === 'heroes' ? 'heroes' : 'units'}
               onSelectMainHero={(heroId) => handleUpdateProgress({ ...progress, selectedMainHeroId: heroId })}
