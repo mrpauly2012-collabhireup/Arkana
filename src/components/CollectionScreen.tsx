@@ -34,6 +34,7 @@ import {
   MAX_EVOLUTION_LEVEL,
   UnitProgressionState,
   UnitStatUpgradeType,
+  MainHeroProgressState,
 } from '../game/types';
 import {
   ArkanaEmblemLogo,
@@ -43,10 +44,12 @@ import {
   StarLevelBadge,
 } from './CartoonUnitCard';
 import { UnitPortrait } from './UnitPortrait';
+import { MAIN_HEROES } from '../game/mainHeroRoster';
 
 interface CollectionScreenProps {
   discoveredUnits: string[];
   unitProgression?: Record<string, UnitProgressionState>;
+  mainHeroProgress?: Record<string, MainHeroProgressState>;
   unallocatedUnitExp?: number;
   essence: number;
   unallocatedMasteryXp: number;
@@ -77,6 +80,7 @@ const ANIM_PREVIEW_STATES: AnimationState[] = [
 export const CollectionScreen: React.FC<CollectionScreenProps> = ({
   discoveredUnits,
   unitProgression = {},
+  mainHeroProgress = {},
   unallocatedUnitExp = 0,
   essence,
   unallocatedMasteryXp,
@@ -86,6 +90,8 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
   onSelectUnitMastery,
   onBack,
 }) => {
+  const [collectionTab, setCollectionTab] = useState<'units' | 'heroes'>('units');
+  const [selectedMainHeroId, setSelectedMainHeroId] = useState<string>(MAIN_HEROES[0].id);
   const [factionFilter, setFactionFilter] = useState<'all' | FactionId>('all');
   const [selected, setSelected] = useState<CharacterDef | null>(null);
   const [previewEvo, setPreviewEvo] = useState<number>(1);
@@ -180,8 +186,32 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
           </div>
         </div>
 
+        <div className="max-w-6xl mx-auto mt-2.5 flex items-center gap-2 px-1">
+          {([
+            { id: 'units' as const, label: 'Units' },
+            { id: 'heroes' as const, label: `Main Heroes (${MAIN_HEROES.length})` },
+          ]).map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => {
+                sound.playClick();
+                setCollectionTab(tab.id);
+                setSelected(null);
+              }}
+              className={`px-4 py-1.5 rounded-2xl border-[2.5px] border-[#181026] text-xs sm:text-sm font-display font-black whitespace-nowrap transition-all cursor-pointer active:translate-y-0.5 ${
+                collectionTab === tab.id
+                  ? 'bg-gradient-to-b from-[#fde047] via-[#fbbf24] to-[#f59e0b] text-white text-stroke-cartoon shadow-[0_3px_0_#181026]'
+                  : 'bg-gradient-to-b from-[#4c3a8a] to-[#312266] text-[#e2d9ff] hover:brightness-110 shadow-[0_3px_0_#181026]'
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
         {/* Bold Cartoon Faction Filter Tabs */}
-        <div className="max-w-6xl mx-auto mt-2.5 flex items-center gap-1.5 overflow-x-auto pb-0.5">
+        {collectionTab === 'units' && <div className="max-w-6xl mx-auto mt-2.5 flex items-center gap-1.5 overflow-x-auto pb-0.5">
           {FACTION_TABS.map((tab) => {
             const active = factionFilter === tab.id;
             return (
@@ -202,11 +232,103 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
               </button>
             );
           })}
-        </div>
+        </div>}
       </header>
 
-      {/* Empty roster state: no character entries remain. */}
+      {/* Main Hero collection: real roster data, persistent progression and inventory-ready empty hands. */}
       <main className="flex-1 overflow-y-auto w-full max-w-6xl mx-auto px-2.5 sm:px-5 pt-5 pb-8">
+        {collectionTab === 'heroes' ? (
+          <div className="space-y-5">
+            <section className="rounded-3xl border-[2.5px] border-[#181026] bg-gradient-to-br from-[#46317f] via-[#302263] to-[#211744] p-4 sm:p-5 shadow-[0_5px_0_#181026]">
+              <div className="flex items-center gap-2">
+                <Crown className="h-6 w-6 text-amber-300" />
+                <h2 className="font-display text-xl font-black text-white">Main Heroes</h2>
+              </div>
+              <p className="mt-2 max-w-3xl text-sm font-semibold leading-relaxed text-violet-100">
+                Your boss-sized Main Heroes have their own collection and persistent progression. Hero artwork and final combat values will be added when approved.
+              </p>
+              <p className="mt-2 text-xs font-black uppercase tracking-wide text-amber-200">
+                Weapons are separate inventory equipment · Heroes start with empty hands
+              </p>
+            </section>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              {MAIN_HEROES.map((hero) => {
+                const progress = mainHeroProgress[hero.id];
+                const level = progress?.level ?? 1;
+                const exp = progress?.exp ?? 0;
+                const selectedHero = selectedMainHeroId === hero.id;
+                return (
+                  <button
+                    key={hero.id}
+                    type="button"
+                    onClick={() => {
+                      sound.playClick();
+                      setSelectedMainHeroId(hero.id);
+                    }}
+                    className={`rounded-2xl border-[2.5px] p-3 text-left shadow-[0_3px_0_#181026] transition-all ${
+                      selectedHero
+                        ? 'border-amber-300 bg-[#59418e]'
+                        : 'border-[#181026] bg-[#302263] hover:bg-[#423078]'
+                    }`}
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="flex items-center gap-2">
+                        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border-2 border-[#181026] bg-gradient-to-br from-amber-300 to-orange-500 text-[#251754]">
+                          <Crown className="h-6 w-6" />
+                        </div>
+                        <div>
+                          <h3 className="font-display text-base font-black text-white">{hero.name}</h3>
+                          <p className="text-xs font-bold text-amber-200">{hero.category}</p>
+                        </div>
+                      </div>
+                      <span className="rounded-lg border border-white/20 bg-black/20 px-2 py-1 text-[10px] font-black text-violet-100">LV {level}</span>
+                    </div>
+                    <p className="mt-3 min-h-[54px] text-xs font-semibold leading-relaxed text-violet-100">{hero.concept}</p>
+                    <div className="mt-3 flex items-center justify-between gap-2 border-t border-white/15 pt-2 text-[10px] font-black">
+                      <span className="text-emerald-200">XP {exp}</span>
+                      <span className="text-amber-200">No weapon equipped</span>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+
+            {(() => {
+              const hero = MAIN_HEROES.find((entry) => entry.id === selectedMainHeroId) ?? MAIN_HEROES[0];
+              const progress = mainHeroProgress[hero.id];
+              return (
+                <section className="rounded-3xl border-[2.5px] border-[#181026] bg-[#251754]/90 p-4 sm:p-5 shadow-[0_4px_0_#181026]">
+                  <div className="flex flex-wrap items-start justify-between gap-3">
+                    <div>
+                      <p className="text-[10px] font-black uppercase tracking-[0.18em] text-amber-300">Main Hero profile</p>
+                      <h3 className="mt-1 font-display text-2xl font-black text-white">{hero.name}</h3>
+                      <p className="text-sm font-bold text-violet-200">{hero.category}</p>
+                    </div>
+                    <div className="rounded-xl border border-amber-300/40 bg-amber-300/10 px-3 py-2 text-right">
+                      <p className="text-[10px] font-black uppercase text-amber-200">Level</p>
+                      <p className="font-display text-xl font-black text-white">{progress?.level ?? 1}</p>
+                      <p className="text-[10px] font-bold text-violet-200">{progress?.exp ?? 0} XP</p>
+                    </div>
+                  </div>
+                  <p className="mt-3 text-sm leading-relaxed text-violet-100">{hero.concept}</p>
+                  <div className="mt-4 rounded-2xl border border-white/15 bg-black/20 p-3">
+                    <p className="text-xs font-black uppercase tracking-wide text-amber-200">Ability concept</p>
+                    <p className="mt-1 text-sm leading-relaxed text-white">{hero.abilityConcept}</p>
+                    {hero.abilityStatus === 'undecided' && (
+                      <p className="mt-2 text-[10px] font-black uppercase tracking-wide text-orange-200">Ability not decided yet</p>
+                    )}
+                  </div>
+                  <div className="mt-3 flex flex-wrap gap-2 text-[10px] font-black uppercase tracking-wide">
+                    <span className="rounded-lg border border-white/15 bg-white/5 px-2 py-1 text-violet-200">Artwork to create</span>
+                    <span className="rounded-lg border border-white/15 bg-white/5 px-2 py-1 text-violet-200">Combat values to define</span>
+                    <span className="rounded-lg border border-emerald-300/20 bg-emerald-300/10 px-2 py-1 text-emerald-200">Empty hands · inventory-ready</span>
+                  </div>
+                </section>
+              );
+            })()}
+          </div>
+        ) : (
         {filtered.length === 0 ? (
           <div className="mx-auto mt-12 max-w-lg rounded-3xl border-2 border-white/20 bg-[#251754]/80 p-8 text-center shadow-xl">
             <h2 className="font-display text-xl font-black text-white">No units in the collection</h2>
@@ -242,6 +364,7 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
             );
           })}
         </div>
+        )}
         )}
       </main>
 
