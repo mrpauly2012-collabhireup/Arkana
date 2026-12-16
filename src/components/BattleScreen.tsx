@@ -521,7 +521,10 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
               prev.every((hero, index) =>
                 hero.heroId === nextMainHeroHuds[index]?.heroId &&
                 hero.hp === nextMainHeroHuds[index]?.hp &&
-                hero.alive === nextMainHeroHuds[index]?.alive
+                hero.alive === nextMainHeroHuds[index]?.alive &&
+                hero.active1Cooldown === nextMainHeroHuds[index]?.active1Cooldown &&
+                hero.active2Cooldown === nextMainHeroHuds[index]?.active2Cooldown &&
+                hero.ultimateUsesRemaining === nextMainHeroHuds[index]?.ultimateUsesRemaining
               )
             ) return prev;
             return nextMainHeroHuds;
