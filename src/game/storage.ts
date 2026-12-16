@@ -18,7 +18,7 @@ import {
   UnitStatUpgradeType,
 } from './types';
 import { computeDiscoveredSecretIds, computeUnlockedRegionIds } from './storyCampaign';
-import { DEFAULT_MAIN_HERO_PROGRESS } from './mainHeroRoster';
+import { DEFAULT_MAIN_HERO_PROGRESS, MAIN_HEROES } from './mainHeroRoster';
 import {
   CHARACTER_MAP,
   CHARACTERS,
@@ -75,6 +75,7 @@ export const DEFAULT_PROGRESS: PlayerProgress = {
   discoveredEvolutions: {},
   unitProgression: {},
   mainHeroProgress: DEFAULT_MAIN_HERO_PROGRESS,
+  selectedMainHeroId: null,
   unallocatedUnitExp: 0,
   unallocatedMasteryXp: 0,
   shopCosmetics: { unlocked: [], equipped: {} },
@@ -269,6 +270,10 @@ export function loadProgress(): PlayerProgress {
       discoveredEvolutions: mergedEvos,
       unitProgression: mergedUnitProgression,
       mainHeroProgress,
+      selectedMainHeroId:
+        typeof parsed.selectedMainHeroId === 'string' && MAIN_HEROES.some((hero) => hero.id === parsed.selectedMainHeroId)
+          ? parsed.selectedMainHeroId
+          : null,
       unallocatedUnitExp: Math.max(0, Math.round(Number(parsed.unallocatedUnitExp) || 0)),
       unallocatedMasteryXp: Math.max(0, Math.round(Number(parsed.unallocatedMasteryXp) || 0)),
       shopCosmetics: { unlocked: unlockedShopCosmetics, equipped: equippedShopCosmetics },
