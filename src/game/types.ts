@@ -329,9 +329,29 @@ export interface RewardCard {
 
 export type AnimationState = 'idle' | 'walk' | 'attack' | 'ability' | 'hit' | 'death';
 
+export interface MainHeroCombatStats {
+  hp: number;
+  damage: number;
+  armor: number;
+  attackSpeed: number;
+  moveSpeed: number;
+  attackRange: number;
+  radius: number;
+  attackType: AttackType;
+  /** Fractional damage reduction by incoming attack type, e.g. 0.15 = 15%. */
+  attackResistances: Partial<Record<AttackType, number>>;
+  /** Fractional resistance to knockback, e.g. 0.2 = 20%. */
+  knockbackResistance: number;
+}
+
 export interface CombatUnit {
   uid: string;
   characterId: string;
+  /** Present only on the additional Main Hero combat entity. */
+  mainHeroId?: string;
+  mainHeroAttackType?: AttackType;
+  mainHeroResistances?: Partial<Record<AttackType, number>>;
+  knockbackResistance?: number;
   team: 'player' | 'ai';
   evoLevel: number;
   combatLine?: CombatLine;
