@@ -363,6 +363,9 @@ export interface CombatUnit {
   mainHeroAttackType?: AttackType;
   mainHeroResistances?: Partial<Record<AttackType, number>>;
   knockbackResistance?: number;
+  /** Second active ability has its own cooldown; ultimate has a fixed two-use battle allowance. */
+  mainHeroActive2Cooldown?: number;
+  mainHeroUltimateUsesRemaining?: number;
   team: 'player' | 'ai';
   evoLevel: number;
   combatLine?: CombatLine;
