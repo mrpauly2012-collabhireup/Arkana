@@ -737,7 +737,7 @@ export default function App() {
               unlockedRareCards={progress.story.unlockedRareCards}
               eligibleOwnedUnitIds={progress.discoveredUnits}
               masteryLevels={Object.fromEntries(Object.entries(progress.unitProgression ?? {}).map(([id, unit]) => [id, unit.masteryLevel ?? 1]))}
-              playerMainHeroConfig={progress.selectedMainHeroId ? getMainHeroDeploymentConfig(progress.selectedMainHeroId, (progress.mainHeroProgress?.[progress.selectedMainHeroId]?.equippedWeaponIds ?? []).filter((weaponId) => (progress.mainHeroWeaponInventory ?? []).includes(weaponId))) : null}
+              playerMainHeroConfig={progress.selectedMainHeroId ? getMainHeroDeploymentConfig(progress.selectedMainHeroId, (progress.mainHeroProgress?.[progress.selectedMainHeroId]?.equippedWeaponIds ?? []).filter((weaponId) => (progress.mainHeroWeaponInventory ?? []).includes(weaponId)), progress.mainHeroProgress?.[progress.selectedMainHeroId]?.level ?? 1) : null}
               deploymentEffectId={progress.shopCosmetics?.equipped?.deployment_effect}
               attackEffectId={progress.shopCosmetics?.equipped?.attack_effect}
               battlefieldThemeId={progress.shopCosmetics?.equipped?.battlefield_theme}
