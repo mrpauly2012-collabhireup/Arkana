@@ -4031,6 +4031,9 @@ export class CombatEngine {
         hp: Math.max(0, Math.round(unit.hp)),
         maxHp: Math.max(1, unit.maxHp),
         alive: !unit.dead,
+        active1Cooldown: Math.max(0, unit.abilityCooldown),
+        active2Cooldown: Math.max(0, unit.mainHeroActive2Cooldown ?? 0),
+        ultimateUsesRemaining: Math.max(0, unit.mainHeroUltimateUsesRemaining ?? 0),
       }));
   }
 
