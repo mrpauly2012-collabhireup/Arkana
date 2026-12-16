@@ -340,6 +340,22 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
                       <p className="mt-2 text-[10px] font-black uppercase tracking-wide text-orange-200">Ability not decided yet</p>
                     )}
                   </div>
+                  <div className="mt-3 grid grid-cols-2 sm:grid-cols-4 gap-2">
+                    {([
+                      ['Passive', progress?.abilityRanks?.passive ?? 1],
+                      ['Active 1', progress?.abilityRanks?.active1 ?? 1],
+                      ['Active 2', progress?.abilityRanks?.active2 ?? 1],
+                      ['Ultimate', progress?.abilityRanks?.ultimate ?? 1],
+                    ] as const).map(([label, rank]) => (
+                      <div key={label} className="rounded-xl border border-white/10 bg-white/5 px-2 py-2 text-center">
+                        <p className="text-[10px] font-black uppercase text-violet-200">{label}</p>
+                        <p className="mt-0.5 font-display text-lg font-black text-white">R{rank}</p>
+                      </div>
+                    ))}
+                  </div>
+                  <p className="mt-2 text-[10px] font-bold text-violet-300">
+                    Unlocked visual effects: {progress?.unlockedVisualEffectIds?.length ?? 0}
+                  </p>
                   <div className="mt-3 rounded-2xl border border-amber-300/25 bg-amber-300/5 p-3">
                     <div className="flex items-center justify-between gap-3">
                       <p className="text-xs font-black uppercase tracking-wide text-amber-200">Weapon inventory slot</p>
