@@ -51,6 +51,8 @@ interface CollectionScreenProps {
   unitProgression?: Record<string, UnitProgressionState>;
   mainHeroProgress?: Record<string, MainHeroProgressState>;
   mainHeroWeaponInventory?: string[];
+  onEquipMainHeroWeapon?: (heroId: string, weaponId: string) => void;
+  onUnequipMainHeroWeapon?: (heroId: string, weaponId: string) => void;
   selectedMainHeroId?: string | null;
   initialTab?: 'units' | 'heroes';
   onSelectMainHero?: (heroId: string) => void;
@@ -86,6 +88,8 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
   unitProgression = {},
   mainHeroProgress = {},
   mainHeroWeaponInventory = [],
+  onEquipMainHeroWeapon,
+  onUnequipMainHeroWeapon,
   selectedMainHeroId = null,
   initialTab = 'units',
   onSelectMainHero,
@@ -389,6 +393,33 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
                     <p className="mt-2 text-[10px] font-black uppercase text-violet-200">
                       Owned Main Hero weapons: {mainHeroWeaponInventory.length}
                     </p>
+                    {mainHeroWeaponInventory.length === 0 ? (
+                      <p className="mt-1 text-[10px] font-semibold text-violet-300">No weapon items have been added to inventory yet.</p>
+                    ) : (
+                      <div className="mt-2 flex flex-wrap gap-2">
+                        {mainHeroWeaponInventory.map((weaponId) => {
+                          const equipped = progress?.equippedWeaponIds?.includes(weaponId) ?? false;
+                          return (
+                            <button
+                              key={weaponId}
+                              type="button"
+                              onClick={() => {
+                                sound.playClick();
+                                if (equipped) onUnequipMainHeroWeapon?.(hero.id, weaponId);
+                                else onEquipMainHeroWeapon?.(hero.id, weaponId);
+                              }}
+                              className={`rounded-lg border px-2 py-1 text-[10px] font-black transition-colors ${
+                                equipped
+                                  ? 'border-emerald-300/40 bg-emerald-300/10 text-emerald-200'
+                                  : 'border-amber-300/40 bg-amber-300/10 text-amber-200'
+                              }`}
+                            >
+                              {weaponId} · {equipped ? 'UNEQUIP' : 'EQUIP'}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    )}
                   </div>
                   <div className="mt-3 flex flex-wrap gap-2 text-[10px] font-black uppercase tracking-wide">
                     <span className="rounded-lg border border-white/15 bg-white/5 px-2 py-1 text-violet-200">Artwork to create</span>
