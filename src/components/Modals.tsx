@@ -546,9 +546,9 @@ export const MatchEndScreen: React.FC<MatchEndScreenProps> = ({
   useEffect(() => {
     const announcementTimer = window.setTimeout(() => {
       setShowBattleAnnouncement(false);
-    }, 1400);
+    }, won ? 2600 : 1900);
     return () => window.clearTimeout(announcementTimer);
-  }, []);
+  }, [won, victoryAnimationId]);
 
   const storyBattle = storyContext?.battle;
   const storyRegion = storyBattle ? STORY_REGION_MAP[storyBattle.regionId] : null;
@@ -556,11 +556,18 @@ export const MatchEndScreen: React.FC<MatchEndScreenProps> = ({
     Boolean(won && storyContext?.regionJustCompleted && storyBattle?.regionId === 'citadel_realm');
 
   const hasNextStoryBattle = Boolean(won && storyContext?.nextBattle && onNextStoryBattle);
-  const victoryAnimationClass = won && (victoryAnimationId === 'victory_crown' || victoryAnimationId === 'victory_wildbloom')
-    ? 'animate-bounce'
-    : won && (victoryAnimationId === 'victory_astral' || victoryAnimationId === 'victory_stormcall')
-      ? 'animate-pulse'
-      : '';
+  const victoryAnimationClass = won && victoryAnimationId === 'victory_wildbloom'
+    ? 'victory-wildbloom-title'
+    : won && victoryAnimationId === 'victory_stormcall'
+      ? 'victory-stormcall-title'
+      : won && victoryAnimationId === 'victory_crown'
+        ? 'animate-bounce'
+        : won && victoryAnimationId === 'victory_astral'
+          ? 'animate-pulse'
+          : '';
+  const hasSpecialVictoryEffect = won && (
+    victoryAnimationId === 'victory_wildbloom' || victoryAnimationId === 'victory_stormcall'
+  );
   const isChapterOrRegionClear = Boolean(won && storyContext?.regionJustCompleted);
 
   if (showBattleAnnouncement) {
@@ -568,9 +575,17 @@ export const MatchEndScreen: React.FC<MatchEndScreenProps> = ({
       <div
         data-testid="battle-announcement"
         aria-live="assertive"
-        className="fixed inset-0 z-[70] h-dvh w-full bg-arkana-stars flex items-center justify-center p-4"
+        className="fixed inset-0 z-[70] h-dvh w-full bg-arkana-stars flex items-center justify-center p-4 overflow-hidden"
       >
-        <div className="w-full max-w-xl rounded-[30px] border-[4px] border-[#181026] bg-gradient-to-b from-[#251754] to-[#120d2b] px-6 py-10 text-center shadow-[0_12px_0_#080617,0_24px_60px_rgba(0,0,0,0.7)]">
+        {hasSpecialVictoryEffect && (
+          <div
+            aria-hidden="true"
+            className={`victory-particles ${victoryAnimationId === 'victory_wildbloom' ? 'victory-particles-bloom' : 'victory-particles-storm'}`}
+          >
+            <span /><span /><span /><span /><span /><span /><span /><span /><span /><span /><span /><span />
+          </div>
+        )}
+        <div className="relative z-10 w-full max-w-xl rounded-[30px] border-[4px] border-[#181026] bg-gradient-to-b from-[#251754] to-[#120d2b] px-6 py-10 text-center shadow-[0_12px_0_#080617,0_24px_60px_rgba(0,0,0,0.7)]">
           <div className={`mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-3xl border-[3px] border-[#181026] ${won ? 'bg-gradient-to-b from-amber-200 to-amber-500' : 'bg-gradient-to-b from-rose-300 to-rose-700'}`}>
             {won
               ? <Trophy className="h-11 w-11 text-[#3b2105]" />
