@@ -3857,6 +3857,30 @@ export class CombatEngine {
     return this.addMainHeroUnit(unit);
   }
 
+  /** Starts the independently timed cooldown for one player-controlled Main Hero active. */
+  activateMainHeroActive(heroUid: string, slot: 1 | 2): boolean {
+    const hero = this.units.find((unit) => unit.uid === heroUid && unit.isMainHero);
+    if (!hero || hero.dead) return false;
+
+    if (slot === 1) {
+      if (hero.abilityCooldown > 0) return false;
+      hero.abilityCooldown = Math.max(0, hero.abilityMaxCooldown);
+      return true;
+    }
+
+    if ((hero.mainHeroActive2Cooldown ?? 0) > 0) return false;
+    hero.mainHeroActive2Cooldown = Math.max(0, hero.mainHeroActive2MaxCooldown ?? 0);
+    return true;
+  }
+
+  /** Consumes one of the two per-battle Main Hero ultimate uses. */
+  consumeMainHeroUltimateUse(heroUid: string): boolean {
+    const hero = this.units.find((unit) => unit.uid === heroUid && unit.isMainHero);
+    if (!hero || hero.dead || (hero.mainHeroUltimateUsesRemaining ?? 0) <= 0) return false;
+    hero.mainHeroUltimateUsesRemaining = (hero.mainHeroUltimateUsesRemaining ?? 0) - 1;
+    return true;
+  }
+
   /**
    * Adds a fully configured Main Hero to the existing live battlefield.
    * A team can receive only one Main Hero for the entire battle; defeated heroes
