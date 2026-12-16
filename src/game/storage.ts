@@ -76,6 +76,7 @@ export const DEFAULT_PROGRESS: PlayerProgress = {
   unitProgression: {},
   mainHeroProgress: DEFAULT_MAIN_HERO_PROGRESS,
   selectedMainHeroId: null,
+  mainHeroWeaponInventory: [],
   unallocatedUnitExp: 0,
   unallocatedMasteryXp: 0,
   shopCosmetics: { unlocked: [], equipped: {} },
@@ -285,6 +286,9 @@ export function loadProgress(): PlayerProgress {
         typeof parsed.selectedMainHeroId === 'string' && MAIN_HEROES.some((hero) => hero.id === parsed.selectedMainHeroId)
           ? parsed.selectedMainHeroId
           : null,
+      mainHeroWeaponInventory: Array.isArray(parsed.mainHeroWeaponInventory)
+        ? parsed.mainHeroWeaponInventory.filter((id): id is string => typeof id === 'string')
+        : [],
       unallocatedUnitExp: Math.max(0, Math.round(Number(parsed.unallocatedUnitExp) || 0)),
       unallocatedMasteryXp: Math.max(0, Math.round(Number(parsed.unallocatedMasteryXp) || 0)),
       shopCosmetics: { unlocked: unlockedShopCosmetics, equipped: equippedShopCosmetics },
