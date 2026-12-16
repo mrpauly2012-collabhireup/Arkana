@@ -143,6 +143,8 @@ export function loadProgress(): PlayerProgress {
             battlesParticipated: safeNum(saved?.battlesParticipated, 0, 0),
             battlesSurvived: safeNum(saved?.battlesSurvived, 0, 0),
             kills: safeNum(saved?.kills, 0, 0),
+            damageDealt: safeNum(saved?.damageDealt, 0, 0),
+            damageReceived: safeNum(saved?.damageReceived, 0, 0),
             abilityRanks: {
               passive: safeNum(saved?.abilityRanks?.passive, 1, 1),
               active1: safeNum(saved?.abilityRanks?.active1, 1, 1),
