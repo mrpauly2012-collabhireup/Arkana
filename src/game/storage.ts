@@ -143,6 +143,15 @@ export function loadProgress(): PlayerProgress {
             battlesParticipated: safeNum(saved?.battlesParticipated, 0, 0),
             battlesSurvived: safeNum(saved?.battlesSurvived, 0, 0),
             kills: safeNum(saved?.kills, 0, 0),
+            abilityRanks: {
+              passive: safeNum(saved?.abilityRanks?.passive, 1, 1),
+              active1: safeNum(saved?.abilityRanks?.active1, 1, 1),
+              active2: safeNum(saved?.abilityRanks?.active2, 1, 1),
+              ultimate: safeNum(saved?.abilityRanks?.ultimate, 1, 1),
+            },
+            unlockedVisualEffectIds: Array.isArray(saved?.unlockedVisualEffectIds)
+              ? saved.unlockedVisualEffectIds.filter((id): id is string => typeof id === 'string')
+              : [],
             equippedWeaponIds: Array.isArray(saved?.equippedWeaponIds)
               ? saved.equippedWeaponIds.filter((id): id is string => typeof id === 'string')
               : [],
