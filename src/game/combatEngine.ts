@@ -214,9 +214,11 @@ export class CombatEngine {
           ? '#a78bfa'
           : this.castleAppearanceId === 'castle_verdant'
             ? '#34d399'
-            : this.castleAppearanceId === 'castle_gilded'
+            : this.castleAppearanceId === 'castle_gilded' || this.castleAppearanceId === 'castle_sunspire'
               ? '#facc15'
-              : '#dc2626',
+              : this.castleAppearanceId === 'castle_frostkeep'
+                ? '#7dd3fc'
+                : '#dc2626',
       });
     };
     addStructure('tower', 118, 782, config.towerHp, config.towerMaxHp / 2);
@@ -519,6 +521,15 @@ export class CombatEngine {
           } else if (this.deploymentEffectId === 'deploy_glacial') {
             kind = 'smoke_poof';
             color = '#7dd3fc';
+          } else if (this.deploymentEffectId === 'deploy_blossom') {
+            kind = 'level_glow';
+            color = '#f9a8d4';
+          } else if (this.deploymentEffectId === 'deploy_starlight') {
+            kind = 'summon_portal';
+            color = '#c4b5fd';
+          } else if (this.deploymentEffectId === 'deploy_mossburst') {
+            kind = 'level_glow';
+            color = '#86efac';
           }
           this.effects.push({
             id: this.nextId('fx'),
@@ -3577,6 +3588,18 @@ export class CombatEngine {
           kind = 'explosion';
           color = '#fb923c';
           radius = 18;
+        } else if (this.attackEffectId === 'attack_thunder') {
+          kind = 'slash';
+          color = '#38bdf8';
+          radius = 19;
+        } else if (this.attackEffectId === 'attack_bloom') {
+          kind = 'explosion';
+          color = '#f472b6';
+          radius = 19;
+        } else if (this.attackEffectId === 'attack_crystal') {
+          kind = 'frost_nova';
+          color = '#5eead4';
+          radius = 21;
         }
         this.effects.push({
           id: this.nextId('fx'),
