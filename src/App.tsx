@@ -732,6 +732,7 @@ export default function App() {
             <CollectionScreen
               discoveredUnits={progress.discoveredUnits}
               unitProgression={progress.unitProgression}
+              mainHeroProgress={progress.mainHeroProgress}
               unallocatedUnitExp={progress.unallocatedUnitExp ?? 0}
               essence={progress.essence ?? 0}
               unallocatedMasteryXp={progress.unallocatedMasteryXp ?? 0}
