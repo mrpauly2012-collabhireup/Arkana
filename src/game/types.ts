@@ -329,6 +329,15 @@ export interface RewardCard {
 
 export type AnimationState = 'idle' | 'walk' | 'attack' | 'ability' | 'hit' | 'death';
 
+export interface MainHeroBattleContribution {
+  heroId: string;
+  team: 'player' | 'ai';
+  kills: number;
+  damageDealt: number;
+  damageReceived: number;
+  survived: boolean;
+}
+
 export interface MainHeroBattleState {
   heroId: string;
   team: 'player' | 'ai';
@@ -571,6 +580,7 @@ export interface BattleStats {
   /** True when a Main Hero on the named team was defeated during this battle. */
   playerMainHeroDefeated?: boolean;
   aiMainHeroDefeated?: boolean;
+  mainHeroCombatStats?: Record<string, MainHeroBattleContribution>;
   wavesCleared?: number;
   /** Ratio of surviving player army total HP to starting max HP (0..1), used by Arena carryover */
   playerHpRemainingRatio?: number;
@@ -912,6 +922,8 @@ export interface MainHeroProgressState {
   battlesParticipated: number;
   battlesSurvived: number;
   kills: number;
+  damageDealt: number;
+  damageReceived: number;
   /** Ability ranks strengthen the hero's own abilities as the hero levels. */
   abilityRanks: {
     passive: number;
