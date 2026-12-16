@@ -18,6 +18,7 @@ import {
   CombatUnit,
   FloatingText,
   MAX_EVOLUTION_LEVEL,
+  MainHeroBattleState,
   MainHeroCombatStats,
   MainHeroHudSnapshot,
   Projectile,
@@ -3795,9 +3796,12 @@ export class CombatEngine {
     y: number;
     facing: number;
     stats: MainHeroCombatStats;
+    battleState?: MainHeroBattleState;
   }): boolean {
     if (!CHARACTER_MAP[args.visualCharacterId]) return false;
+    if (args.battleState && (!args.battleState.alive || args.battleState.heroId !== args.heroId || args.battleState.team !== args.team)) return false;
     const stats = args.stats;
+    const battleState = args.battleState;
     const unit: CombatUnit = {
       uid: this.nextId('MAIN_HERO'),
       characterId: args.visualCharacterId,
@@ -3807,9 +3811,9 @@ export class CombatEngine {
       mainHeroAttackType: stats.attackType,
       mainHeroResistances: { ...stats.attackResistances },
       knockbackResistance: stats.knockbackResistance,
-      mainHeroActive2Cooldown: 0,
+      mainHeroActive2Cooldown: battleState?.active2Cooldown ?? 0,
       mainHeroActive2MaxCooldown: stats.active2Cooldown,
-      mainHeroUltimateUsesRemaining: MAIN_HERO_ABILITY_RULES.ultimateUsesPerBattle,
+      mainHeroUltimateUsesRemaining: battleState?.ultimateUsesRemaining ?? MAIN_HERO_ABILITY_RULES.ultimateUsesPerBattle,
       team: args.team,
       evoLevel: 1,
       x: args.x,
@@ -3819,8 +3823,8 @@ export class CombatEngine {
       vx: 0,
       vy: 0,
       facing: args.facing,
-      hp: stats.hp,
-      maxHp: stats.hp,
+      hp: battleState?.hp ?? stats.hp,
+      maxHp: battleState?.maxHp ?? stats.hp,
       armor: stats.armor,
       shield: 0,
       damage: stats.damage,
@@ -3831,7 +3835,7 @@ export class CombatEngine {
       isFlying: false,
       isStationary: false,
       attackCooldown: 0,
-      abilityCooldown: 0,
+      abilityCooldown: battleState?.active1Cooldown ?? 0,
       abilityMaxCooldown: stats.active1Cooldown,
       abilityUnlocked: true,
       abilityRank: 1,
@@ -3972,6 +3976,21 @@ export class CombatEngine {
       enraged: Boolean(boss.bossEnraged),
       incomingTelegraphLabel: activeTelegraph?.label,
     };
+  }
+
+  getMainHeroBattleStates(): MainHeroBattleState[] {
+    return this.units
+      .filter((unit) => unit.isMainHero && unit.mainHeroId)
+      .map((unit) => ({
+        heroId: unit.mainHeroId!,
+        team: unit.team,
+        hp: Math.max(0, unit.hp),
+        maxHp: Math.max(1, unit.maxHp),
+        alive: !unit.dead,
+        active1Cooldown: Math.max(0, unit.abilityCooldown),
+        active2Cooldown: Math.max(0, unit.mainHeroActive2Cooldown ?? 0),
+        ultimateUsesRemaining: Math.max(0, unit.mainHeroUltimateUsesRemaining ?? 0),
+      }));
   }
 
   getMainHeroHudStates(): MainHeroHudSnapshot[] {
