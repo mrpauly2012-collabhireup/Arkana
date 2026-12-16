@@ -78,6 +78,7 @@ interface BattleScreenProps {
   unlockedRareCards?: RareCampaignCardId[];
   eligibleOwnedUnitIds?: string[];
   masteryLevels?: Record<string, number>;
+  isMainHeroDuel?: boolean;
   playerMainHeroConfig?: MainHeroDeploymentConfig | null;
   aiMainHeroConfig?: MainHeroDeploymentConfig | null;
   initialSpeed: 1 | 2 | 3;
@@ -118,6 +119,7 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
   unlockedRareCards = [],
   eligibleOwnedUnitIds = [],
   masteryLevels = {},
+  isMainHeroDuel = false,
   playerMainHeroConfig = null,
   aiMainHeroConfig = null,
   initialSpeed,
@@ -297,7 +299,7 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
       const previousState = previousMainHeroStates.find((state) => state.team === team);
       if (previousState && previousState.heroId !== config.heroId) return;
       if (previousState && !previousState.alive) return;
-      if (!previousState && remainingLives !== 2) return;
+      if (!previousState && remainingLives !== 2 && !isMainHeroDuel) return;
 
       engine.deployMainHero({
         ...config,
@@ -569,7 +571,9 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
 
           // If match continues, render BOTH Player (bottom) & Enemy (top) on the live battlefield
           // so every player AND enemy upgrade is visible live before the next round begins!
-          if (nextPLives > 0 && nextALives > 0) {
+          if (isMainHeroDuel) {
+            onMatchEnded(stats);
+          } else if (nextPLives > 0 && nextALives > 0) {
             const currentArmy = playerArmyRef.current;
             const currentAi = aiArmyRef.current;
             const liveStage = createLiveDraftStage(currentAi, currentArmy);
