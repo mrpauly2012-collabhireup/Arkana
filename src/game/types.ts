@@ -387,6 +387,7 @@ export interface CombatUnit {
   /** Present only on the additional Main Hero combat entity. */
   mainHeroId?: string;
   mainHeroName?: string;
+  mainHeroLevel?: number;
   isMainHero?: boolean;
   /** Inventory equipment IDs are separate from the base hero artwork and can be empty. */
   equippedWeaponIds?: string[];
