@@ -5,6 +5,7 @@ export interface MainHeroDeploymentConfig {
   heroName: string;
   visualCharacterId: string;
   stats: MainHeroCombatStats;
+  equippedWeaponIds: string[];
 }
 
 export interface MainHeroDefinition {
@@ -240,7 +241,7 @@ export function isValidMainHeroCombatStats(stats: MainHeroCombatStats): boolean 
   );
 }
 
-export function getMainHeroDeploymentConfig(heroId: string): MainHeroDeploymentConfig | null {
+export function getMainHeroDeploymentConfig(heroId: string, equippedWeaponIds: string[] = []): MainHeroDeploymentConfig | null {
   const hero = MAIN_HEROES.find((entry) => entry.id === heroId);
   if (!hero?.combatStats || !hero.visualCharacterId || !isValidMainHeroCombatStats(hero.combatStats)) return null;
   return {
@@ -248,6 +249,7 @@ export function getMainHeroDeploymentConfig(heroId: string): MainHeroDeploymentC
     heroName: hero.name,
     visualCharacterId: hero.visualCharacterId,
     stats: hero.combatStats,
+    equippedWeaponIds: [...equippedWeaponIds],
   };
 }
 
