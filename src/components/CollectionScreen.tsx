@@ -50,6 +50,8 @@ interface CollectionScreenProps {
   discoveredUnits: string[];
   unitProgression?: Record<string, UnitProgressionState>;
   mainHeroProgress?: Record<string, MainHeroProgressState>;
+  selectedMainHeroId?: string | null;
+  onSelectMainHero?: (heroId: string) => void;
   unallocatedUnitExp?: number;
   essence: number;
   unallocatedMasteryXp: number;
@@ -81,6 +83,8 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
   discoveredUnits,
   unitProgression = {},
   mainHeroProgress = {},
+  selectedMainHeroId = null,
+  onSelectMainHero,
   unallocatedUnitExp = 0,
   essence,
   unallocatedMasteryXp,
@@ -91,7 +95,7 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
   onBack,
 }) => {
   const [collectionTab, setCollectionTab] = useState<'units' | 'heroes'>('units');
-  const [selectedMainHeroId, setSelectedMainHeroId] = useState<string>(MAIN_HEROES[0].id);
+  const [focusedMainHeroId, setFocusedMainHeroId] = useState<string>(MAIN_HEROES[0].id);
   const [factionFilter, setFactionFilter] = useState<'all' | FactionId>('all');
   const [selected, setSelected] = useState<CharacterDef | null>(null);
   const [previewEvo, setPreviewEvo] = useState<number>(1);
@@ -257,14 +261,14 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
                 const progress = mainHeroProgress[hero.id];
                 const level = progress?.level ?? 1;
                 const exp = progress?.exp ?? 0;
-                const selectedHero = selectedMainHeroId === hero.id;
+                const selectedHero = focusedMainHeroId === hero.id;
                 return (
                   <button
                     key={hero.id}
                     type="button"
                     onClick={() => {
                       sound.playClick();
-                      setSelectedMainHeroId(hero.id);
+                      setFocusedMainHeroId(hero.id);
                     }}
                     className={`rounded-2xl border-[2.5px] p-3 text-left shadow-[0_3px_0_#181026] transition-all ${
                       selectedHero
@@ -295,7 +299,7 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
             </div>
 
             {(() => {
-              const hero = MAIN_HEROES.find((entry) => entry.id === selectedMainHeroId) ?? MAIN_HEROES[0];
+              const hero = MAIN_HEROES.find((entry) => entry.id === focusedMainHeroId) ?? MAIN_HEROES[0];
               const progress = mainHeroProgress[hero.id];
               return (
                 <section className="rounded-3xl border-[2.5px] border-[#181026] bg-[#251754]/90 p-4 sm:p-5 shadow-[0_4px_0_#181026]">
@@ -312,6 +316,23 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
                     </div>
                   </div>
                   <p className="mt-3 text-sm leading-relaxed text-violet-100">{hero.concept}</p>
+                  {selectedMainHeroId === hero.id ? (
+                    <div className="mt-3 inline-flex items-center rounded-xl border border-emerald-300/30 bg-emerald-300/10 px-3 py-2 text-xs font-black text-emerald-200">
+                      ACTIVE MAIN HERO
+                    </div>
+                  ) : (
+                    <button
+                      type="button"
+                      disabled={!onSelectMainHero}
+                      onClick={() => {
+                        sound.playClick();
+                        onSelectMainHero?.(hero.id);
+                      }}
+                      className="mt-3 rounded-xl border-[2px] border-[#181026] bg-gradient-to-b from-emerald-400 to-emerald-600 px-4 py-2 text-xs font-display font-black text-white shadow-[0_3px_0_#181026] disabled:opacity-50"
+                    >
+                      Set as Active Main Hero
+                    </button>
+                  )}
                   <div className="mt-4 rounded-2xl border border-white/15 bg-black/20 p-3">
                     <p className="text-xs font-black uppercase tracking-wide text-amber-200">Ability concept</p>
                     <p className="mt-1 text-sm leading-relaxed text-white">{hero.abilityConcept}</p>
