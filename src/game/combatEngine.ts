@@ -137,6 +137,8 @@ export class CombatEngine {
   private reinforcementSpawnsDone = 0;
   private timedOut = false;
   private bossDefeated = false;
+  private playerMainHeroDefeated = false;
+  private aiMainHeroDefeated = false;
   private mutators: Set<ArenaMutatorId>;
   private playerInitialHpRatio = 1;
   private deploymentEffectId?: ShopCosmeticId;
@@ -3687,6 +3689,10 @@ export class CombatEngine {
     u.dead = true;
     u.hp = 0;
     u.animState = 'death';
+    if (u.isMainHero) {
+      if (u.team === 'player') this.playerMainHeroDefeated = true;
+      else this.aiMainHeroDefeated = true;
+    }
     if (u.team === 'ai' && !u.isSummon) this.callbacks.onUnitDefeated?.(u);
     u.deathTimer = 0;
 
@@ -3884,6 +3890,8 @@ export class CombatEngine {
       winner: this.winner ?? 'draw',
       timedOut: this.timedOut,
       bossDefeated: this.bossDefeated,
+      playerMainHeroDefeated: this.playerMainHeroDefeated,
+      aiMainHeroDefeated: this.aiMainHeroDefeated,
       wavesCleared: this.challengeConfig?.waves ? this.currentWaveIdx + 1 : undefined,
       playerHpRemainingRatio: clamp(survivingPlayerHp / Math.max(1, this.playerStartingMaxHpSum), 0, 1),
       unitCombatStats,
