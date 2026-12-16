@@ -1134,6 +1134,11 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
             <div className="mt-0.5 text-right text-[10px] font-bold text-slate-300">
               HP {hero.hp.toLocaleString()} / {hero.maxHp.toLocaleString()}
             </div>
+            <div className="mt-1 flex flex-wrap justify-between gap-2 text-[9px] font-black uppercase text-slate-300">
+              <span>Active 1: {hero.active1Cooldown.toFixed(1)}s</span>
+              <span>Active 2: {hero.active2Cooldown.toFixed(1)}s</span>
+              <span>Ultimate: {hero.ultimateUsesRemaining}/2</span>
+            </div>
           </div>
         ))}
 
