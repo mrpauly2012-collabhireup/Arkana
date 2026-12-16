@@ -8,7 +8,7 @@ import {
 } from './game/matchManager';
 import { useOfflineManager } from './game/offlineManager';
 import { preloadCharacterSprites } from './game/characterSprites';
-import { getMainHeroDeploymentConfig } from './game/mainHeroRoster';
+import { DEFAULT_MAIN_HERO_PROGRESS, getMainHeroDeploymentConfig } from './game/mainHeroRoster';
 import { sound } from './game/sound';
 import { CHARACTERS } from './game/roster';
 import {
@@ -47,6 +47,31 @@ import {
   UnitExpGainSummary,
   UnitStatUpgradeType,
 } from './game/types';
+
+function applyMainHeroBattleProgress(progress: PlayerProgress, stats: BattleStats): PlayerProgress {
+  const nextMainHeroProgress = {
+    ...(progress.mainHeroProgress ?? DEFAULT_MAIN_HERO_PROGRESS),
+  };
+  let changed = false;
+
+  for (const contribution of Object.values(stats.mainHeroCombatStats ?? {})) {
+    if (contribution.team !== 'player') continue;
+    const previous = nextMainHeroProgress[contribution.heroId];
+    if (!previous) continue;
+
+    nextMainHeroProgress[contribution.heroId] = {
+      ...previous,
+      battlesParticipated: previous.battlesParticipated + 1,
+      battlesSurvived: previous.battlesSurvived + (contribution.survived ? 1 : 0),
+      kills: previous.kills + contribution.kills,
+      damageDealt: previous.damageDealt + contribution.damageDealt,
+      damageReceived: previous.damageReceived + contribution.damageReceived,
+    };
+    changed = true;
+  }
+
+  return changed ? { ...progress, mainHeroProgress: nextMainHeroProgress } : progress;
+}
 
 const ArenaHubScreen = lazy(() =>
   import('./components/ArenaHubScreen').then((m) => ({ default: m.ArenaHubScreen }))
@@ -424,16 +449,17 @@ export default function App() {
       stats.winner === 'player',
       1 + Math.max(0, round - 1) * 0.08
     );
+    const progressWithHeroStats = applyMainHeroBattleProgress(expAward.next, stats);
     if (expAward.summaries.length > 0) {
       setMatchUnitExpGains((prev) => mergeUnitExpSummaries(prev, expAward.summaries));
     }
     setMatchUnitCombatStats((prev) => mergeUnitCombatStats(prev, stats.unitCombatStats ?? {}));
 
     const mergedEvos = mergeEvolutionDiscoveries(
-      expAward.next.discoveredEvolutions,
+      progressWithHeroStats.discoveredEvolutions,
       updatedPlayerArmy
     );
-    handleUpdateProgress({ ...expAward.next, discoveredEvolutions: mergedEvos });
+    handleUpdateProgress({ ...progressWithHeroStats, discoveredEvolutions: mergedEvos });
 
     setRound((r) => r + 1);
   };
@@ -453,6 +479,7 @@ export default function App() {
       stats.winner === 'player',
       1 + Math.max(0, round - 1) * 0.08
     );
+    const finalProgress = applyMainHeroBattleProgress(finalExpAward.next, stats);
     const totalMatchUnitExpGains = mergeUnitExpSummaries(
       matchUnitExpGains,
       finalExpAward.summaries
@@ -464,7 +491,7 @@ export default function App() {
     if (activeStoryBattle) {
       const region = STORY_REGION_MAP[activeStoryBattle.regionId];
       const awarded = awardStoryBattleProgress(
-        finalExpAward.next,
+        finalProgress,
         activeStoryBattle,
         region,
         won,
@@ -502,7 +529,7 @@ export default function App() {
         },
       });
     } else {
-      const awarded = awardMatchProgress(finalExpAward.next, won, round, playerArmy, totalMatchUnitCombatStats);
+      const awarded = awardMatchProgress(finalProgress, won, round, playerArmy, totalMatchUnitCombatStats);
       setProgress(awarded.next);
       setMatchSummary({
         won,
