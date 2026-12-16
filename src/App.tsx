@@ -14,6 +14,7 @@ import { CHARACTERS } from './game/roster';
 import {
   allocateUnitExp,
   allocateUnitMasteryXp,
+  equipMainHeroWeapon,
   purchaseUnitStatUpgrade,
   ArenaRunRecordInput,
   awardMatchProgress,
@@ -25,6 +26,7 @@ import {
   recordArenaRunResult,
   saveProgress,
   selectUnitMastery,
+  unequipMainHeroWeapon,
 } from './game/storage';
 import {
   getNextCampaignStageAfter,
@@ -764,6 +766,8 @@ export default function App() {
               unitProgression={progress.unitProgression}
               mainHeroProgress={progress.mainHeroProgress}
               mainHeroWeaponInventory={progress.mainHeroWeaponInventory}
+              onEquipMainHeroWeapon={(heroId, weaponId) => handleUpdateProgress(equipMainHeroWeapon(progress, heroId, weaponId))}
+              onUnequipMainHeroWeapon={(heroId, weaponId) => handleUpdateProgress(unequipMainHeroWeapon(progress, heroId, weaponId))}
               selectedMainHeroId={progress.selectedMainHeroId}
               initialTab={screen === 'heroes' ? 'heroes' : 'units'}
               onSelectMainHero={(heroId) => handleUpdateProgress({ ...progress, selectedMainHeroId: heroId })}
