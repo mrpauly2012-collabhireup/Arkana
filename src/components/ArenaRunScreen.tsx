@@ -554,8 +554,9 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
       const equippedTheme = progress.shopCosmetics?.equipped?.battlefield_theme;
       if (equippedTheme === 'theme_forest') return 'forest_realm';
       if (equippedTheme === 'theme_volcanic') return 'volcano_realm';
-      if (equippedTheme === 'theme_astral') return 'arcane_realm';
+      if (equippedTheme === 'theme_astral' || equippedTheme === 'theme_moonlit') return 'arcane_realm';
       if (equippedTheme === 'theme_frost') return 'frozen_realm';
+      if (equippedTheme === 'theme_sunmeadow') return 'kingdoms_realm';
       const wave = currentWaveRef.current;
       const arch = wave.bossEntity?.archetype;
       // Boss arenas stay tied to their Realm. Endless waves rotate through all eight
