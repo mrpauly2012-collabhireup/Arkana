@@ -348,6 +348,53 @@ export function loadProgress(): PlayerProgress {
   }
 }
 
+/** Equips only an owned weapon; no weapon item definitions are invented here. */
+export function equipMainHeroWeapon(
+  progress: PlayerProgress,
+  heroId: string,
+  weaponId: string
+): PlayerProgress {
+  if (!MAIN_HEROES.some((hero) => hero.id === heroId)) return progress;
+  if (!(progress.mainHeroWeaponInventory ?? []).includes(weaponId)) return progress;
+
+  const baseProgress = progress.mainHeroProgress ?? DEFAULT_MAIN_HERO_PROGRESS;
+  const heroProgress = baseProgress[heroId];
+  if (!heroProgress) return progress;
+  if (heroProgress.equippedWeaponIds.includes(weaponId)) return progress;
+
+  return {
+    ...progress,
+    mainHeroProgress: {
+      ...baseProgress,
+      [heroId]: {
+        ...heroProgress,
+        equippedWeaponIds: [...heroProgress.equippedWeaponIds, weaponId],
+      },
+    },
+  };
+}
+
+/** Removes an equipped weapon without deleting it from the owned inventory. */
+export function unequipMainHeroWeapon(
+  progress: PlayerProgress,
+  heroId: string,
+  weaponId: string
+): PlayerProgress {
+  const heroProgress = progress.mainHeroProgress?.[heroId];
+  if (!heroProgress?.equippedWeaponIds.includes(weaponId)) return progress;
+
+  return {
+    ...progress,
+    mainHeroProgress: {
+      ...(progress.mainHeroProgress ?? DEFAULT_MAIN_HERO_PROGRESS),
+      [heroId]: {
+        ...heroProgress,
+        equippedWeaponIds: heroProgress.equippedWeaponIds.filter((id) => id !== weaponId),
+      },
+    },
+  };
+}
+
 export function saveProgress(progress: PlayerProgress): void {
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
