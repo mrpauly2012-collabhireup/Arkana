@@ -370,6 +370,7 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
                   <div className="mt-3 flex flex-wrap gap-2 text-[10px] font-black uppercase tracking-wide">
                     <span className="rounded-lg border border-white/15 bg-white/5 px-2 py-1 text-violet-200">Artwork to create</span>
                     <span className="rounded-lg border border-white/15 bg-white/5 px-2 py-1 text-violet-200">Combat values to define</span>
+                    <span className="rounded-lg border border-white/15 bg-white/5 px-2 py-1 text-violet-200">Unique defeat animation to create</span>
                     <span className="rounded-lg border border-emerald-300/20 bg-emerald-300/10 px-2 py-1 text-emerald-200">Empty hands · inventory-ready</span>
                   </div>
                 </section>
