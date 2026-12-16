@@ -823,7 +823,24 @@ export type ShopCosmeticId =
   | 'portrait_forkflame'
   | 'portrait_bubblebrine'
   | 'decorative_lanterns'
-  | 'decorative_runes';
+  | 'frame_sunpetal'
+  | 'frame_stormlight'
+  | 'banner_wilds'
+  | 'banner_sunspire'
+  | 'victory_wildbloom'
+  | 'victory_stormcall'
+  | 'deploy_blossom'
+  | 'deploy_starlight'
+  | 'deploy_mossburst'
+  | 'attack_thunder'
+  | 'attack_bloom'
+  | 'attack_crystal'
+  | 'theme_sunmeadow'
+  | 'theme_moonlit'
+  | 'castle_sunspire'
+  | 'castle_frostkeep'
+  | 'decorative_fireflies'
+  | 'decorative_crystals';
 
 export interface ShopCosmeticProgress {
   unlocked: ShopCosmeticId[];
