@@ -277,7 +277,7 @@ export const RosterSelectScreen: React.FC<RosterSelectScreenProps> = ({
 
       {/* Scrollable 24-Unit Collectible Cartoon Roster Grid */}
       <main className="flex-1 overflow-y-auto px-3 sm:px-5 pb-5 pt-3">
-        <div className="max-w-5xl mx-auto grid grid-cols-3 sm:grid-cols-5 md:grid-cols-6 gap-x-2.5 gap-y-5 sm:gap-x-3 sm:gap-y-6">
+        <div className="max-w-5xl mx-auto grid grid-cols-3 min-[420px]:grid-cols-4 sm:grid-cols-6 lg:grid-cols-8 gap-x-2 gap-y-4 sm:gap-x-3 sm:gap-y-5">
           {visibleUnits.map((char) => {
             const isPicked = selectedIds.includes(char.id);
             return (
