@@ -950,6 +950,7 @@ export type AppScreen =
   | 'draft'
   | 'battle'
   | 'collection'
+  | 'heroes'
   | 'shop'
   | 'match_end'
   | 'arena_hub'
