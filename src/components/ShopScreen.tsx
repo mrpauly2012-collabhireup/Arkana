@@ -78,6 +78,109 @@ const ITEMS: ShopItem[] = [
   { id: 'decorative_crystals', slot: 'decorative_feature', name: 'Crystal Garden', description: 'Colourful little crystals decorating the battlefield edges.', currency: 'gems', price: 105, accent: 'from-cyan-200 to-fuchsia-800' },
 ];
 
+
+function shopPalette(item: ShopItem) {
+  const a = item.accent;
+  if (a.includes('pink') || a.includes('rose') || a.includes('fuchsia')) return { main: '#ec4899', light: '#fbcfe8', dark: '#9d174d', glow: '#fce7f3' };
+  if (a.includes('emerald') || a.includes('green') || a.includes('lime')) return { main: '#22c55e', light: '#bbf7d0', dark: '#166534', glow: '#dcfce7' };
+  if (a.includes('cyan') || a.includes('sky') || a.includes('blue')) return { main: '#38bdf8', light: '#bae6fd', dark: '#1e40af', glow: '#e0f2fe' };
+  if (a.includes('violet') || a.includes('purple') || a.includes('indigo')) return { main: '#a78bfa', light: '#ddd6fe', dark: '#5b21b6', glow: '#f3e8ff' };
+  if (a.includes('orange') || a.includes('red')) return { main: '#f97316', light: '#fed7aa', dark: '#9a3412', glow: '#ffedd5' };
+  return { main: '#fbbf24', light: '#fef3c7', dark: '#92400e', glow: '#fef9c3' };
+}
+
+function ShopArtwork({ item }: { item: ShopItem }) {
+  if (item.portraitCharacterId) {
+    return <UnitPortrait characterId={item.portraitCharacterId} size={112} animate={false} className="drop-shadow-xl" />;
+  }
+  const p = shopPalette(item);
+  const slot = item.slot;
+  const isAura = !slot && item.id !== 'mastery_xp_token';
+  const isToken = item.id === 'mastery_xp_token';
+  return (
+    <svg viewBox="0 0 240 112" role="img" aria-label={item.name} className="h-full w-full" preserveAspectRatio="xMidYMid meet">
+      <defs>
+        <linearGradient id={`shop-bg-${item.id}`} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor={p.light} />
+          <stop offset="100%" stopColor={p.main} />
+        </linearGradient>
+        <filter id={`shop-shadow-${item.id}`} x="-30%" y="-30%" width="160%" height="160%">
+          <feDropShadow dx="0" dy="3" stdDeviation="2" floodColor={p.dark} floodOpacity=".35" />
+        </filter>
+      </defs>
+      <path d="M0 0H240V112H0Z" fill={`url(#shop-bg-${item.id})`} />
+      <path d="M0 82Q55 62 110 84T240 78V112H0Z" fill={p.dark} opacity=".18" />
+      <g fill="#fff" opacity=".72">
+        <path d="M31 18l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" />
+        <path d="M202 15l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" />
+        <circle cx="57" cy="72" r="2" /><circle cx="184" cy="75" r="2.5" />
+      </g>
+      {isAura && <>
+        <ellipse cx="120" cy="82" rx="64" ry="15" fill="none" stroke={p.dark} strokeWidth="7" opacity=".55" />
+        <ellipse cx="120" cy="78" rx="64" ry="15" fill="none" stroke="#fff" strokeWidth="5" />
+        <ellipse cx="120" cy="78" rx="48" ry="9" fill="none" stroke={p.light} strokeWidth="4" />
+        <path d="M69 47l7-13 7 13-7 7zM164 40l6-11 6 11-6 5zM115 26l5-10 5 10-5 4z" fill="#fff" stroke={p.dark} strokeWidth="2" />
+        <path d="M93 59q-9-13 0-19 9 6 0 19M147 58q-8-12 0-18 8 6 0 18" fill={p.glow} stroke={p.dark} strokeWidth="2" />
+      </>}
+      {slot === 'profile_frame' && <>
+        <rect x="84" y="12" width="72" height="88" rx="15" fill={p.dark} stroke="#fff" strokeWidth="5" filter={`url(#shop-shadow-${item.id})`} />
+        <rect x="94" y="22" width="52" height="68" rx="10" fill={p.light} stroke={p.main} strokeWidth="5" />
+        <path d="M85 28l-12-10 17-3 8 12M155 28l12-10-17-3-8 12M85 84l-12 10 17 3 8-12M155 84l12 10-17 3-8-12" fill={p.main} stroke="#fff" strokeWidth="3" />
+        <path d="M120 35l7 9 11 2-8 8 2 11-12-5-12 5 2-11-8-8 11-2z" fill="#fff" stroke={p.dark} strokeWidth="2" />
+      </>}
+      {slot === 'player_banner' && <>
+        <path d="M91 15v82" stroke="#fff" strokeWidth="7" strokeLinecap="round" />
+        <path d="M98 19h73v57l-36 19-37-19z" fill={p.dark} stroke="#fff" strokeWidth="4" strokeLinejoin="round" filter={`url(#shop-shadow-${item.id})`} />
+        <path d="M105 25h59v46l-29 15-30-15z" fill={p.main} stroke={p.light} strokeWidth="3" />
+        <path d="M134 34l7 12 14 2-10 10 2 13-13-6-13 6 2-13-10-10 14-2z" fill="#fff" stroke={p.dark} strokeWidth="2" />
+      </>}
+      {slot === 'victory_animation' && <>
+        <path d="M120 10l12 23 25-11-5 27 28 5-21 18 15 22-29-2-10 16-15-22-22 13 2-27-28-8 22-18-10-24 27 8z" fill={p.main} stroke="#fff" strokeWidth="4" strokeLinejoin="round" filter={`url(#shop-shadow-${item.id})`} />
+        <path d="M91 49l13-16 16 10 16-10 15 16-7 28H98z" fill={p.light} stroke={p.dark} strokeWidth="4" strokeLinejoin="round" />
+        <circle cx="105" cy="49" r="5" fill="#fff" /><circle cx="136" cy="49" r="5" fill="#fff" /><path d="M103 77h40" stroke={p.dark} strokeWidth="5" strokeLinecap="round" />
+      </>}
+      {slot === 'deployment_effect' && <>
+        <ellipse cx="120" cy="88" rx="55" ry="12" fill={p.dark} opacity=".45" />
+        <ellipse cx="120" cy="79" rx="52" ry="17" fill="none" stroke="#fff" strokeWidth="6" />
+        <ellipse cx="120" cy="79" rx="39" ry="11" fill="none" stroke={p.light} strokeWidth="5" />
+        <path d="M120 12v26M76 25l17 21M164 25l-17 21M62 59l25 8M178 59l-25 8" stroke="#fff" strokeWidth="6" strokeLinecap="round" />
+        <path d="M120 32l9 16 18 3-13 13 3 18-17-9-17 9 3-18-13-13 18-3z" fill={p.main} stroke={p.dark} strokeWidth="3" />
+      </>}
+      {slot === 'attack_effect' && <>
+        <path d="M120 9l13 23 26-10-5 27 28 7-22 17 13 25-29-3-14 17-13-23-26 10 5-27-28-7 22-17-13-25 29 3z" fill={p.main} stroke="#fff" strokeWidth="4" strokeLinejoin="round" />
+        <path d="M135 23l-25 32h17l-9 31 28-39h-17z" fill="#fff" stroke={p.dark} strokeWidth="3" strokeLinejoin="round" />
+        <path d="M48 50l17-9M176 31l17-12M183 86l17 7M55 88l-13 8" stroke="#fff" strokeWidth="5" strokeLinecap="round" />
+      </>}
+      {slot === 'battlefield_theme' && <>
+        <circle cx="173" cy="30" r="17" fill="#fff3b0" stroke={p.dark} strokeWidth="3" />
+        <path d="M0 79l48-37 39 34 38-30 48 39 33-25 34 25v27H0z" fill={p.main} stroke={p.dark} strokeWidth="4" strokeLinejoin="round" />
+        <path d="M0 91q45-24 83 0t80-2 77 0v23H0z" fill={p.light} stroke={p.dark} strokeWidth="3" />
+        <path d="M46 69l-12-19 12-18 12 18zM46 48v35M211 76l-10-16 10-16 10 16zM211 59v28" fill={p.dark} stroke="#fff" strokeWidth="3" strokeLinejoin="round" />
+      </>}
+      {slot === 'castle_appearance' && <>
+        <path d="M58 91V45h22V26h24v19h32V26h24v19h22v46z" fill={p.main} stroke={p.dark} strokeWidth="5" strokeLinejoin="round" filter={`url(#shop-shadow-${item.id})`} />
+        <path d="M53 46l16-15 16 15M130 46l16-15 16 15" fill={p.light} stroke={p.dark} strokeWidth="4" strokeLinejoin="round" />
+        <path d="M103 91V70q17-23 34 0v21" fill={p.dark} stroke="#fff" strokeWidth="4" />
+        <rect x="70" y="57" width="10" height="15" rx="3" fill={p.light} /><rect x="159" y="57" width="10" height="15" rx="3" fill={p.light} />
+        <path d="M91 20v-9l17 5-17 5M150 20v-9l17 5-17 5" fill={p.main} stroke="#fff" strokeWidth="3" />
+      </>}
+      {slot === 'decorative_feature' && (item.id.includes('lantern') || item.id.includes('fireflies')) ? <>
+        <path d="M120 14v12M77 28v12M164 25v12" stroke={p.dark} strokeWidth="3" />
+        <path d="M103 28q17-14 34 0l-5 37q-12 15-24 0zM65 42q12-10 24 0l-4 26q-8 10-16 0zM151 39q12-10 24 0l-4 26q-8 10-16 0z" fill={p.main} stroke="#fff" strokeWidth="4" />
+        <path d="M111 45h18M72 54h11M158 51h11" stroke={p.light} strokeWidth="5" strokeLinecap="round" />
+      </> : slot === 'decorative_feature' && <>
+        <path d="M120 13l21 32-9 49h-24l-9-49zM75 45l15-22 15 22-7 39H82zM150 45l15-22 15 22-7 39h-16z" fill={p.main} stroke="#fff" strokeWidth="4" strokeLinejoin="round" />
+        <path d="M120 20l-1 67M75 51l15 27M165 51l-15 27" stroke={p.light} strokeWidth="4" />
+      </>}
+      {isToken && <>
+        <path d="M82 27q38-17 76 0v61q-38-17-76 0z" fill={p.dark} stroke="#fff" strokeWidth="4" />
+        <path d="M120 29v59M89 37q15-6 25-1M89 49q15-6 25-1M129 36q15-6 25-1M129 48q15-6 25-1" stroke={p.light} strokeWidth="4" strokeLinecap="round" />
+        <path d="M120 10l7 10 12 2-9 9 2 12-12-6-12 6 2-12-9-9 12-2z" fill="#fff" stroke={p.dark} strokeWidth="2" />
+      </>}
+    </svg>
+  );
+}
+
 interface ShopScreenProps {
   progress: PlayerProgress;
   onUpdateProgress: (next: PlayerProgress) => void;
@@ -206,7 +309,7 @@ export const ShopScreen: React.FC<ShopScreenProps> = ({ progress, onUpdateProgre
             return <article key={item.id} className="overflow-hidden rounded-2xl border-2 border-slate-900 bg-[#251754] shadow-[0_4px_0_#080b1c]">
               <div className={`h-3 bg-gradient-to-r ${item.accent}`}/>
               <div className="p-4">
-                <div className={`mb-3 h-28 rounded-xl bg-gradient-to-br ${item.accent} flex items-center justify-center overflow-hidden text-4xl font-black text-white drop-shadow-lg`}>{item.portraitCharacterId ? <UnitPortrait characterId={item.portraitCharacterId} size={112} animate={false} className="drop-shadow-xl" /> : <div className="relative flex h-20 w-20 items-center justify-center rounded-full border-[5px] border-white/90 bg-slate-950/20 shadow-[0_3px_0_rgba(15,23,42,0.35)]"><div className="absolute inset-2 rounded-full border-[3px] border-white/70"/><span aria-hidden="true" className="relative text-4xl drop-shadow-md">✦</span><span aria-hidden="true" className="absolute -right-1 top-0 text-lg">✧</span><span aria-hidden="true" className="absolute -bottom-1 left-0 text-base">✧</span></div>}</div>
+                <div className={`mb-3 h-28 rounded-xl bg-gradient-to-br ${item.accent} flex items-center justify-center overflow-hidden shadow-inner`}><ShopArtwork item={item} /></div>
                 <div className="mb-1 text-[9px] font-black uppercase tracking-widest text-violet-200">{item.slot === 'profile_frame' ? 'Profile Frame' : item.slot === 'player_banner' ? 'Player Banner' : item.slot === 'victory_animation' ? 'Victory Animation' : item.slot === 'deployment_effect' ? 'Deployment Effect' : item.slot === 'attack_effect' ? 'Attack / Hit Effect' : item.slot === 'battlefield_theme' ? 'Battlefield Theme' : item.slot === 'castle_appearance' ? 'Castle Appearance' : item.slot === 'commander_portrait' ? 'Commander Portrait' : item.slot === 'decorative_feature' ? 'Decorative Feature' : isToken ? 'Progression Token' : 'Army Aura'}</div>
                 <div className="flex items-start justify-between gap-2"><h3 className="font-black text-lg">{item.name}</h3>{isOwned && <span className="text-emerald-300 text-xs font-black">OWNED</span>}</div>
                 <p className="min-h-10 text-sm text-slate-300">{item.description}</p>
