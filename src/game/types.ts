@@ -858,6 +858,15 @@ export interface MainHeroProgressState {
   battlesParticipated: number;
   battlesSurvived: number;
   kills: number;
+  /** Ability ranks strengthen the hero's own abilities as the hero levels. */
+  abilityRanks: {
+    passive: number;
+    active1: number;
+    active2: number;
+    ultimate: number;
+  };
+  /** Visual effects unlocked through Main Hero progression; effect IDs are added when designed. */
+  unlockedVisualEffectIds: string[];
   /** Weapon inventory is separate from the hero model; heroes start with empty hands. */
   equippedWeaponIds: string[];
 }
