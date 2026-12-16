@@ -602,6 +602,7 @@ export default function App() {
             if (CHARACTERS.length > 0) setScreen('arena_hub');
           }}
           onOpenCollection={() => setScreen('collection')}
+          onOpenHeroes={() => setScreen('heroes')}
           onOpenShop={() => setScreen('shop')}
           onOpenSettings={() => setSettingsOpen(true)}
         />
@@ -728,12 +729,13 @@ export default function App() {
             />
           )}
 
-          {screen === 'collection' && (
+          {(screen === 'collection' || screen === 'heroes') && (
             <CollectionScreen
               discoveredUnits={progress.discoveredUnits}
               unitProgression={progress.unitProgression}
               mainHeroProgress={progress.mainHeroProgress}
               selectedMainHeroId={progress.selectedMainHeroId}
+              initialTab={screen === 'heroes' ? 'heroes' : 'units'}
               onSelectMainHero={(heroId) => handleUpdateProgress({ ...progress, selectedMainHeroId: heroId })}
               unallocatedUnitExp={progress.unallocatedUnitExp ?? 0}
               essence={progress.essence ?? 0}
