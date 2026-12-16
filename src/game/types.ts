@@ -385,6 +385,8 @@ export interface CombatUnit {
   mainHeroId?: string;
   mainHeroName?: string;
   isMainHero?: boolean;
+  /** Inventory equipment IDs are separate from the base hero artwork and can be empty. */
+  equippedWeaponIds?: string[];
   mainHeroAttackType?: AttackType;
   mainHeroResistances?: Partial<Record<AttackType, number>>;
   knockbackResistance?: number;
