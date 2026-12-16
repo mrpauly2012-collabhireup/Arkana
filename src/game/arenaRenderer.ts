@@ -475,6 +475,36 @@ function drawShopDecorativeFeatures(ctx: CanvasRenderingContext2D, time: number,
         ctx.restore();
       }
     }
+  } else if (featureId === 'decorative_fireflies') {
+    for (let i = 0; i < 12; i++) {
+      const x = i % 2 === 0 ? 28 + (i % 3) * 8 : ARENA_W - 28 - (i % 3) * 8;
+      const baseY = 220 + (i * 73) % 520;
+      const y = baseY + Math.sin(time * 1.4 + i * 1.7) * 10;
+      const pulse = 0.45 + 0.45 * Math.sin(time * 2.2 + i);
+      ctx.globalAlpha = pulse;
+      ctx.fillStyle = '#fde68a';
+      ctx.beginPath(); ctx.arc(x, y, 3.5, 0, Math.PI * 2); ctx.fill();
+      ctx.globalAlpha = pulse * 0.32;
+      ctx.beginPath(); ctx.arc(x, y, 11, 0, Math.PI * 2); ctx.fill();
+    }
+  } else if (featureId === 'decorative_crystals') {
+    for (const x of [32, ARENA_W - 32]) {
+      for (const y of [300, 500, 700]) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(Math.sin(time * 0.5 + y) * 0.06);
+        ctx.fillStyle = '#67e8f9';
+        ctx.strokeStyle = '#164e63';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(0, -17); ctx.lineTo(11, -3); ctx.lineTo(7, 15); ctx.lineTo(-7, 15); ctx.lineTo(-11, -3); ctx.closePath();
+        ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#cffafe';
+        ctx.beginPath(); ctx.moveTo(0, -17); ctx.lineTo(0, 8); ctx.lineTo(-7, 15); ctx.lineTo(-11, -3); ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+    }
   }
   ctx.restore();
 }
