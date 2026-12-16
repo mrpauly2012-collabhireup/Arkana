@@ -75,7 +75,7 @@ export const DEFAULT_PROGRESS: PlayerProgress = {
   discoveredEvolutions: {},
   unitProgression: {},
   mainHeroProgress: DEFAULT_MAIN_HERO_PROGRESS,
-  selectedMainHeroId: null,
+  selectedMainHeroId: MAIN_HEROES[0]?.id ?? null,
   mainHeroWeaponInventory: [],
   unallocatedUnitExp: 0,
   unallocatedMasteryXp: 0,
@@ -285,7 +285,7 @@ export function loadProgress(): PlayerProgress {
       selectedMainHeroId:
         typeof parsed.selectedMainHeroId === 'string' && MAIN_HEROES.some((hero) => hero.id === parsed.selectedMainHeroId)
           ? parsed.selectedMainHeroId
-          : null,
+          : MAIN_HEROES[0]?.id ?? null,
       mainHeroWeaponInventory: Array.isArray(parsed.mainHeroWeaponInventory)
         ? parsed.mainHeroWeaponInventory.filter((id): id is string => typeof id === 'string')
         : [],
