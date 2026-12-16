@@ -90,7 +90,7 @@ export const MAIN_HEROES: MainHeroDefinition[] = [
     id: 'the_bickering_chefs',
     name: 'The Bickering Chefs',
     category: 'Melee',
-    concept: 'One shared body with two heads and two arms. Each head controls one arm; they constantly bicker and use magical food attacks. The traditional chef's ladle and dessert chef's fork are separate inventory equipment, not permanently held in the base design. No extra arms.',
+    concept: "One shared body with two heads and two arms. Each head controls one arm; they constantly bicker and use magical food attacks. The traditional chef's ladle and dessert chef's fork are separate inventory equipment, not permanently held in the base design. No extra arms.",
     abilityConcept: 'Magical food attacks powered by the chefs’ bickering.',
     abilityStatus: 'defined',
     startingWeaponIds: [],
