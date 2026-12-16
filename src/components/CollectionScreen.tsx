@@ -371,6 +371,21 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
                     {hero.abilityStatus === 'undecided' && (
                       <p className="mt-2 text-[10px] font-black uppercase tracking-wide text-orange-200">Ability not decided yet</p>
                     )}
+                    <div className="mt-3 grid grid-cols-2 gap-2">
+                      {([
+                        ['Passive', hero.abilitySlots?.passive],
+                        ['Active 1', hero.abilitySlots?.active1],
+                        ['Active 2', hero.abilitySlots?.active2],
+                        ['Ultimate', hero.abilitySlots?.ultimate],
+                      ] as const).map(([label, description]) => (
+                        <div key={label} className="rounded-xl border border-white/10 bg-white/5 p-2">
+                          <p className="text-[10px] font-black uppercase text-amber-200">{label}</p>
+                          <p className="mt-1 text-[10px] leading-relaxed text-violet-100">
+                            {description ?? 'Ability details to be defined'}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
                   </div>
                   <div className="mt-3 grid grid-cols-2 sm:grid-cols-4 gap-2">
                     {([
