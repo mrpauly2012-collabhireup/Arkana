@@ -268,8 +268,7 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
           const masteryInvestChunk = Math.min(unallocatedMasteryXp, 100);
 
           const lv2Options = allMasteries.filter((m) => m.unlockLevel === 2);
-          const chosenLv2 =
-            lv2Options.find((m) => prog.selectedMasteries.includes(m.id)) ?? lv2Options[0];
+          const chosenLv2 = lv2Options.find((m) => prog.selectedMasteries.includes(m.id));
           const upperMasteries = allMasteries.filter((m) => m.unlockLevel >= 3);
 
           return (
@@ -618,14 +617,17 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
                           <button
                             key={m.id}
                             type="button"
+                            disabled={!unlocked}
                             onClick={() => {
                               sound.playDraftPick();
                               onSelectUnitMastery?.(selected.id, m.id);
                             }}
-                            className={`rounded-2xl border-[2.5px] p-2.5 text-left transition-all cursor-pointer ${
+                            className={`rounded-2xl border-[2.5px] p-2.5 text-left transition-all ${
                               isSelected
                                 ? 'bg-amber-50 border-[#181026] ring-2 ring-amber-400 shadow-[0_3px_0_#181026]'
-                                : 'bg-white border-slate-300 hover:border-[#181026]'
+                                : unlocked
+                                  ? 'bg-white border-slate-300 hover:border-[#181026] cursor-pointer'
+                                  : 'bg-slate-100 border-slate-300 opacity-75 cursor-not-allowed'
                             }`}
                           >
                             <div className="flex items-center justify-between gap-1">
