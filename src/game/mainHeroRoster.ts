@@ -85,6 +85,7 @@ export const MAIN_HEROES: MainHeroDefinition[] = [
     startingWeaponIds: [],
     artworkStatus: 'to_create',
     combatValuesStatus: 'to_define',
+    defeatAnimationStatus: 'to_create',
   },
   {
     id: 'the_bickering_chefs',
@@ -96,6 +97,7 @@ export const MAIN_HEROES: MainHeroDefinition[] = [
     startingWeaponIds: [],
     artworkStatus: 'to_create',
     combatValuesStatus: 'to_define',
+    defeatAnimationStatus: 'to_create',
   },
   {
     id: 'monster_centaur',
@@ -107,6 +109,7 @@ export const MAIN_HEROES: MainHeroDefinition[] = [
     startingWeaponIds: [],
     artworkStatus: 'to_create',
     combatValuesStatus: 'to_define',
+    defeatAnimationStatus: 'to_create',
   },
   {
     id: 'blue_genie',
@@ -118,6 +121,7 @@ export const MAIN_HEROES: MainHeroDefinition[] = [
     startingWeaponIds: [],
     artworkStatus: 'to_create',
     combatValuesStatus: 'to_define',
+    defeatAnimationStatus: 'to_create',
   },
   {
     id: 'crazy_scientist',
@@ -129,6 +133,7 @@ export const MAIN_HEROES: MainHeroDefinition[] = [
     startingWeaponIds: [],
     artworkStatus: 'to_create',
     combatValuesStatus: 'to_define',
+    defeatAnimationStatus: 'to_create',
   },
   {
     id: 'voodoo_doll',
@@ -140,6 +145,7 @@ export const MAIN_HEROES: MainHeroDefinition[] = [
     startingWeaponIds: [],
     artworkStatus: 'to_create',
     combatValuesStatus: 'to_define',
+    defeatAnimationStatus: 'to_create',
   },
   {
     id: 'witch_doctor',
@@ -151,6 +157,7 @@ export const MAIN_HEROES: MainHeroDefinition[] = [
     startingWeaponIds: [],
     artworkStatus: 'to_create',
     combatValuesStatus: 'to_define',
+    defeatAnimationStatus: 'to_create',
   },
   {
     id: 'crazy_cat_lady',
@@ -162,6 +169,7 @@ export const MAIN_HEROES: MainHeroDefinition[] = [
     startingWeaponIds: [],
     artworkStatus: 'to_create',
     combatValuesStatus: 'to_define',
+    defeatAnimationStatus: 'to_create',
   },
   {
     id: 'walking_termite_nest',
@@ -173,6 +181,7 @@ export const MAIN_HEROES: MainHeroDefinition[] = [
     startingWeaponIds: [],
     artworkStatus: 'to_create',
     combatValuesStatus: 'to_define',
+    defeatAnimationStatus: 'to_create',
   },
 ];
 
