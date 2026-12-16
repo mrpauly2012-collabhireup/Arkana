@@ -3808,6 +3808,7 @@ export class CombatEngine {
   deployMainHero(args: {
     heroId: string;
     heroName: string;
+    heroLevel: number;
     visualCharacterId: string;
     team: 'player' | 'ai';
     x: number;
@@ -3826,6 +3827,7 @@ export class CombatEngine {
       characterId: args.visualCharacterId,
       mainHeroId: args.heroId,
       mainHeroName: args.heroName,
+      mainHeroLevel: args.heroLevel,
       isMainHero: true,
       equippedWeaponIds: [...args.equippedWeaponIds],
       mainHeroAttackType: stats.attackType,
