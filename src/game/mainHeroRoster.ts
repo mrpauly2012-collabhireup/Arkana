@@ -14,6 +14,36 @@ export interface MainHeroDefinition {
   combatValuesStatus: 'to_define';
 }
 
+export const MAIN_HERO_RARITIES = ['Common', 'Uncommon', 'Rare', 'Epic', 'Legendary'] as const;
+
+/** Approved rules for the live Main Hero battle integration. */
+export const MAIN_HERO_BATTLE_RULES = {
+  maxOnBattlefieldPerTeam: 1,
+  deployWhenTeamLivesRemaining: 2,
+  entersAsAdditionalUnit: true,
+  remainsUntilDefeated: true,
+  respawnsAfterDefeat: false,
+  usesDedicatedBossHealthBar: true,
+  defeatingEnemyHeroGrantsBonusRewards: true,
+  movementSpeedVariesByCategory: true,
+  attackRangeVariesByCategory: true,
+  attackResistancesVaryByCategory: true,
+  knockbackResistanceVariesByHero: true,
+} as const;
+
+/** Ability-slot structure is fixed; individual hero abilities are defined separately. */
+export const MAIN_HERO_ABILITY_RULES = {
+  passiveAbilities: 1,
+  activeAbilities: 2,
+  ultimateUsesPerBattle: 2,
+} as const;
+
+/** The opening pair must contrast strongly; exact profiles and values remain unassigned. */
+export const MAIN_HERO_DESIGN_RULES = {
+  firstPairMustBeCompleteOpposites: true,
+  exactOpposingProfilesAssigned: false,
+} as const;
+
 export const MAIN_HERO_CATEGORIES: MainHeroCategory[] = [
   'Tank',
   'Melee',
