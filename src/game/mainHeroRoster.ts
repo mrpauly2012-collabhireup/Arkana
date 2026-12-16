@@ -1,4 +1,4 @@
-import type { MainHeroCategory } from './types';
+import type { MainHeroCategory, MainHeroCombatStats } from './types';
 
 export interface MainHeroDefinition {
   id: string;
@@ -12,6 +12,7 @@ export interface MainHeroDefinition {
   /** Hero artwork and final combat values are added only when those designs are approved. */
   artworkStatus: 'to_create';
   combatValuesStatus: 'to_define';
+  combatStats?: MainHeroCombatStats;
   defeatAnimationStatus: 'to_create';
 }
 
