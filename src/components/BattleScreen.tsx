@@ -18,7 +18,7 @@ import {
   Volume2,
   VolumeX,
 } from 'lucide-react';
-import { ArenaBiomeTheme, ArenaViewportInsets, renderBattleCanvas } from '../game/arenaRenderer';
+import { ARENA_H, ARENA_W, ArenaBiomeTheme, ArenaViewportInsets, renderBattleCanvas } from '../game/arenaRenderer';
 import { preloadSquadBattleSprites } from '../game/characterSprites';
 import {
   animateStageEnemyReward,
@@ -53,6 +53,7 @@ import {
   RewardCard,
   ShopCosmeticId,
   StoryBattleNode,
+  MainHeroBattleState,
   MainHeroHudSnapshot,
 } from '../game/types';
 import { ArmyOverviewModal } from './ArmyOverviewModal';
@@ -60,6 +61,7 @@ import { ArmyRosterBar } from './ArmyRosterBar';
 import { BattleCountdownOverlay, BattleCountdownPhase } from './BattleCountdownOverlay';
 import { RewardScreen } from './RewardScreen';
 import { UnitPortrait } from './UnitPortrait';
+import type { MainHeroDeploymentConfig } from '../game/mainHeroRoster';
 
 interface BattleScreenProps {
   round: number;
@@ -76,6 +78,8 @@ interface BattleScreenProps {
   unlockedRareCards?: RareCampaignCardId[];
   eligibleOwnedUnitIds?: string[];
   masteryLevels?: Record<string, number>;
+  playerMainHeroConfig?: MainHeroDeploymentConfig | null;
+  aiMainHeroConfig?: MainHeroDeploymentConfig | null;
   initialSpeed: 1 | 2 | 3;
   soundEnabled: boolean;
   showDamageNumbers: boolean;
@@ -114,6 +118,8 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
   unlockedRareCards = [],
   eligibleOwnedUnitIds = [],
   masteryLevels = {},
+  playerMainHeroConfig = null,
+  aiMainHeroConfig = null,
   initialSpeed,
   soundEnabled,
   showDamageNumbers,
@@ -124,6 +130,7 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
 }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const engineRef = useRef<CombatEngine | null>(null);
+  const mainHeroBattleStateRef = useRef<MainHeroBattleState[]>([]);
   const stageRef = useRef<LiveArmyStage | null>(null);
   const usedSignaturesRef = useRef<Set<string>>(new Set());
   const aiUsedSignaturesRef = useRef<Set<string>>(new Set());
@@ -276,6 +283,30 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
       deploymentEffectId,
       attackEffectId,
     });
+    const previousMainHeroStates = mainHeroBattleStateRef.current;
+    const deployForTeam = (
+      config: MainHeroDeploymentConfig | null,
+      team: 'player' | 'ai',
+      remainingLives: number
+    ) => {
+      if (!config) return;
+      const previousState = previousMainHeroStates.find((state) => state.team === team);
+      if (previousState && previousState.heroId !== config.heroId) return;
+      if (previousState && !previousState.alive) return;
+      if (!previousState && remainingLives !== 2) return;
+
+      engine.deployMainHero({
+        ...config,
+        team,
+        x: ARENA_W / 2,
+        y: team === 'player' ? ARENA_H - 64 : 64,
+        facing: team === 'player' ? 1 : -1,
+        battleState: previousState,
+      });
+    };
+    deployForTeam(playerMainHeroConfig, 'player', livesRef.current.player);
+    deployForTeam(aiMainHeroConfig, 'ai', livesRef.current.ai);
+
     engineRef.current = engine;
     stageRef.current = null;
     usedSignaturesRef.current = new Set();
@@ -369,7 +400,7 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
       clearTimeout(t3);
       clearTimeout(t4);
     };
-  }, [round, playerArmy, aiArmy, storyBattle, deploymentEffectId, attackEffectId, battlefieldThemeId, decorativeFeatureId]);
+  }, [round, playerArmy, aiArmy, storyBattle, deploymentEffectId, attackEffectId, battlefieldThemeId, decorativeFeatureId, playerLives, aiLives, playerMainHeroConfig, aiMainHeroConfig]);
 
   // Main 60fps simulation & HTML5 Canvas render loop (handles both live battle and live army-growth stage)
   useEffect(() => {
@@ -513,6 +544,7 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
 
         if (engine.finished && !resultEmitted) {
           resultEmitted = true;
+          mainHeroBattleStateRef.current = engine.getMainHeroBattleStates();
           const stats = engine.getStats();
           setAliveCounts(engine.getLivingCounts());
           setMomentum(engine.getMomentumSnapshot());
