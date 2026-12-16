@@ -614,7 +614,12 @@ export type CosmeticId =
   | 'verdant_warden'
   | 'volcanic_ember'
   | 'glacial_frost'
-  | 'void_astral';
+  | 'void_astral'
+  | 'sapphire_tide'
+  | 'rose_quartz'
+  | 'sunpetal'
+  | 'prismatic_dream'
+  | 'stormlight';
 
 export interface CosmeticDef {
   id: CosmeticId;
