@@ -36,6 +36,7 @@ interface HomeScreenProps {
   canPlayBattle: boolean;
   onOpenStoryMode: () => void;
   onOpenArena: () => void;
+  onOpenMainHeroTest: () => void;
   onOpenCollection: () => void;
   onOpenShop: () => void;
   onOpenSettings: () => void;
@@ -63,6 +64,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   canPlayBattle,
   onOpenStoryMode,
   onOpenArena,
+  onOpenMainHeroTest,
   onOpenCollection,
   onOpenShop,
   onOpenSettings,
@@ -355,7 +357,11 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           </button>
         </div>
         {battleNotice && <p role="status" className="rounded-xl border-2 border-[#181026] bg-[#ffe9a8] px-3 py-2 text-center text-xs font-bold text-[#422006]">{battleNotice}</p>}
-        <button type="button" onClick={() => { sound.playDraftPick(); onOpenArena(); }} className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl border-[3px] border-[#181026] bg-[#b94d43] px-3 py-2 text-white shadow-[0_4px_0_#181026] transition-transform active:translate-y-1 active:shadow-[0_1px_0_#181026]">
+        <button type="button" onClick={() => { sound.playDraftPick(); onOpenMainHeroTest(); }} className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl border-[3px] border-[#181026] bg-[#287a70] px-3 py-2 text-white shadow-[0_4px_0_#181026] transition-transform active:translate-y-1 active:shadow-[0_1px_0_#181026]">
+          <Swords className="h-5 w-5 text-[#ffe58a]" /><span className="font-display text-base font-black tracking-wide">MAIN HERO TEST</span>
+          <span className="rounded-lg border border-white/60 bg-[#18534c] px-2 py-0.5 text-[10px] font-black text-white">1 VS 1</span>
+        </button>
+        <button type="button" onClick={() => { sound.playDraftPick(); onOpenArena(); } className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl border-[3px] border-[#181026] bg-[#b94d43] px-3 py-2 text-white shadow-[0_4px_0_#181026] transition-transform active:translate-y-1 active:shadow-[0_1px_0_#181026]">
           <Flame className="h-5 w-5 text-[#ffe58a]" /><span className="font-display text-base font-black tracking-wide">COLOSSEUM</span>
           <span className="rounded-lg border border-[#ffe58a]/80 bg-[#762d39] px-2 py-0.5 text-[10px] font-black text-[#ffe58a]">{progress.arena.bestEndlessWave > 0 ? `BEST WAVE ${progress.arena.bestEndlessWave}` : 'SURVIVAL · BOSS RUSH'}</span>
         </button>
