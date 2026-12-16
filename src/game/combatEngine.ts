@@ -6,7 +6,7 @@ import {
   getUnitStatsForEvo,
 } from './roster';
 import { getArkanaAnimationDuration } from './arkanaCharacterAnimationManifest';
-import { MAIN_HERO_BATTLE_RULES } from './mainHeroRoster';
+import { MAIN_HERO_ABILITY_RULES, MAIN_HERO_BATTLE_RULES } from './mainHeroRoster';
 import {
   ArenaMutatorId,
   ArmyState,
@@ -18,6 +18,7 @@ import {
   CombatUnit,
   FloatingText,
   MAX_EVOLUTION_LEVEL,
+  MainHeroCombatStats,
   MainHeroHudSnapshot,
   Projectile,
   RewardCard,
@@ -3778,6 +3779,81 @@ export class CombatEngine {
       squads,
       rosterIds: squads.map((squad) => squad.characterId),
     };
+  }
+
+  /**
+   * Builds and deploys a Main Hero using its approved per-hero combat profile.
+   * No fallback combat values or artwork are invented: a valid visual character
+   * mapping and complete combat profile are required before deployment.
+   */
+  deployMainHero(args: {
+    heroId: string;
+    heroName: string;
+    visualCharacterId: string;
+    team: 'player' | 'ai';
+    x: number;
+    y: number;
+    facing: number;
+    stats: MainHeroCombatStats;
+  }): boolean {
+    if (!CHARACTER_MAP[args.visualCharacterId]) return false;
+    const stats = args.stats;
+    const unit: CombatUnit = {
+      uid: this.nextId('MAIN_HERO'),
+      characterId: args.visualCharacterId,
+      mainHeroId: args.heroId,
+      mainHeroName: args.heroName,
+      isMainHero: true,
+      mainHeroAttackType: stats.attackType,
+      mainHeroResistances: { ...stats.attackResistances },
+      knockbackResistance: stats.knockbackResistance,
+      mainHeroActive2Cooldown: 0,
+      mainHeroUltimateUsesRemaining: MAIN_HERO_ABILITY_RULES.ultimateUsesPerBattle,
+      team: args.team,
+      evoLevel: 1,
+      x: args.x,
+      y: args.y,
+      homeX: args.x,
+      homeY: args.y,
+      vx: 0,
+      vy: 0,
+      facing: args.facing,
+      hp: stats.hp,
+      maxHp: stats.hp,
+      armor: stats.armor,
+      shield: 0,
+      damage: stats.damage,
+      attackSpeed: stats.attackSpeed,
+      moveSpeed: stats.moveSpeed,
+      attackRange: stats.attackRange,
+      radius: stats.radius,
+      isFlying: false,
+      isStationary: false,
+      attackCooldown: 0,
+      abilityCooldown: 0,
+      abilityMaxCooldown: 0,
+      abilityUnlocked: true,
+      abilityRank: 1,
+      targetUid: null,
+      animState: 'idle',
+      animTimer: 0,
+      hitFlash: 0,
+      deathTimer: 0,
+      dead: false,
+      poisonTimer: 0,
+      poisonDps: 0,
+      buffTimer: 0,
+      buffAtkSpdMult: 1,
+      buffDmgMult: 1,
+      stunTimer: 0,
+      knockbackVx: 0,
+      knockbackVy: 0,
+      damageReduction: 0,
+      damageReductionTimer: 0,
+      seed: Math.random() * 10,
+      bossScale: stats.visualScale,
+    };
+    return this.addMainHeroUnit(unit);
   }
 
   /**
