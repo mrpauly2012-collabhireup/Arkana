@@ -823,6 +823,7 @@ export type ShopCosmeticId =
   | 'portrait_forkflame'
   | 'portrait_bubblebrine'
   | 'decorative_lanterns'
+  | 'decorative_runes'
   | 'frame_sunpetal'
   | 'frame_stormlight'
   | 'banner_wilds'
