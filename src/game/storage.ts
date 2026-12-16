@@ -18,6 +18,7 @@ import {
   UnitStatUpgradeType,
 } from './types';
 import { computeDiscoveredSecretIds, computeUnlockedRegionIds } from './storyCampaign';
+import { DEFAULT_MAIN_HERO_PROGRESS } from './mainHeroRoster';
 import {
   CHARACTER_MAP,
   CHARACTERS,
@@ -73,6 +74,7 @@ export const DEFAULT_PROGRESS: PlayerProgress = {
   discoveredUnits: [],
   discoveredEvolutions: {},
   unitProgression: {},
+  mainHeroProgress: DEFAULT_MAIN_HERO_PROGRESS,
   unallocatedUnitExp: 0,
   unallocatedMasteryXp: 0,
   shopCosmetics: { unlocked: [], equipped: {} },
@@ -124,6 +126,29 @@ export function loadProgress(): PlayerProgress {
     for (const uid of discoveredUnits) {
       if (!mergedEvos[uid]) mergedEvos[uid] = 1;
     }
+
+    const mainHeroProgress = Object.fromEntries(
+      Object.entries(DEFAULT_MAIN_HERO_PROGRESS).map(([heroId, base]) => {
+        const saved = parsed.mainHeroProgress?.[heroId];
+        return [
+          heroId,
+          {
+            ...base,
+            ...(saved ?? {}),
+            heroId,
+            level: safeNum(saved?.level, 1, 1),
+            exp: safeNum(saved?.exp, 0, 0),
+            totalExp: safeNum(saved?.totalExp, 0, 0),
+            battlesParticipated: safeNum(saved?.battlesParticipated, 0, 0),
+            battlesSurvived: safeNum(saved?.battlesSurvived, 0, 0),
+            kills: safeNum(saved?.kills, 0, 0),
+            equippedWeaponIds: Array.isArray(saved?.equippedWeaponIds)
+              ? saved.equippedWeaponIds.filter((id): id is string => typeof id === 'string')
+              : [],
+          },
+        ];
+      })
+    );
 
     const completedBattleIds = Array.isArray(parsed.story?.completedBattleIds)
       ? parsed.story.completedBattleIds
@@ -243,6 +268,7 @@ export function loadProgress(): PlayerProgress {
       discoveredUnits,
       discoveredEvolutions: mergedEvos,
       unitProgression: mergedUnitProgression,
+      mainHeroProgress,
       unallocatedUnitExp: Math.max(0, Math.round(Number(parsed.unallocatedUnitExp) || 0)),
       unallocatedMasteryXp: Math.max(0, Math.round(Number(parsed.unallocatedMasteryXp) || 0)),
       shopCosmetics: { unlocked: unlockedShopCosmetics, equipped: equippedShopCosmetics },
