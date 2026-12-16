@@ -29,6 +29,11 @@ export const MAIN_HERO_BATTLE_RULES = {
   attackRangeVariesByCategory: true,
   attackResistancesVaryByCategory: true,
   knockbackResistanceVariesByHero: true,
+  opposingMainHeroVersusBigUnitsUsesIndependentCoinFlip: true,
+  coinFlipHeadsResult: 'survive',
+  coinFlipTailsResult: 'defeated',
+  deploymentRequiresPositionResetAndCountdown: true,
+  uniqueDefeatAnimationPerHero: true,
 } as const;
 
 /** Ability-slot structure is fixed; individual hero abilities are defined separately. */
@@ -36,6 +41,12 @@ export const MAIN_HERO_ABILITY_RULES = {
   passiveAbilities: 1,
   activeAbilities: 2,
   ultimateUsesPerBattle: 2,
+  passiveTriggersAutomatically: true,
+  activeAbilitiesArePlayerControlled: true,
+  activeCooldownsAreIndividual: true,
+  ultimateIsPlayerControlled: true,
+  abilitiesCanAffectAlliesWhenDesignedTo: true,
+  stunAndInterruptAreAbilitySpecific: true,
 } as const;
 
 /** The opening pair must contrast strongly; exact profiles and values remain unassigned. */
