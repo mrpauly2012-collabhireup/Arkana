@@ -8,6 +8,7 @@ import {
 } from './game/matchManager';
 import { useOfflineManager } from './game/offlineManager';
 import { preloadCharacterSprites } from './game/characterSprites';
+import { getMainHeroDeploymentConfig } from './game/mainHeroRoster';
 import { sound } from './game/sound';
 import { CHARACTERS } from './game/roster';
 import {
@@ -707,6 +708,7 @@ export default function App() {
               unlockedRareCards={progress.story.unlockedRareCards}
               eligibleOwnedUnitIds={progress.discoveredUnits}
               masteryLevels={Object.fromEntries(Object.entries(progress.unitProgression ?? {}).map(([id, unit]) => [id, unit.masteryLevel ?? 1]))}
+              playerMainHeroConfig={progress.selectedMainHeroId ? getMainHeroDeploymentConfig(progress.selectedMainHeroId) : null}
               deploymentEffectId={progress.shopCosmetics?.equipped?.deployment_effect}
               attackEffectId={progress.shopCosmetics?.equipped?.attack_effect}
               battlefieldThemeId={progress.shopCosmetics?.equipped?.battlefield_theme}
