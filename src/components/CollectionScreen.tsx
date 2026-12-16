@@ -51,6 +51,7 @@ interface CollectionScreenProps {
   unitProgression?: Record<string, UnitProgressionState>;
   mainHeroProgress?: Record<string, MainHeroProgressState>;
   selectedMainHeroId?: string | null;
+  initialTab?: 'units' | 'heroes';
   onSelectMainHero?: (heroId: string) => void;
   unallocatedUnitExp?: number;
   essence: number;
@@ -84,6 +85,7 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
   unitProgression = {},
   mainHeroProgress = {},
   selectedMainHeroId = null,
+  initialTab = 'units',
   onSelectMainHero,
   unallocatedUnitExp = 0,
   essence,
@@ -94,7 +96,7 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
   onSelectUnitMastery,
   onBack,
 }) => {
-  const [collectionTab, setCollectionTab] = useState<'units' | 'heroes'>('units');
+  const [collectionTab, setCollectionTab] = useState<'units' | 'heroes'>(initialTab);
   const [focusedMainHeroId, setFocusedMainHeroId] = useState<string>(MAIN_HEROES[0].id);
   const [factionFilter, setFactionFilter] = useState<'all' | FactionId>('all');
   const [selected, setSelected] = useState<CharacterDef | null>(null);
