@@ -848,6 +848,20 @@ export interface ShopCosmeticProgress {
   equipped: Partial<Record<ShopCosmeticCategory, ShopCosmeticId>>;
 }
 
+export type MainHeroCategory = 'Tank' | 'Melee' | 'Mage' | 'Troop Support' | 'Ranged';
+
+export interface MainHeroProgressState {
+  heroId: string;
+  level: number;
+  exp: number;
+  totalExp: number;
+  battlesParticipated: number;
+  battlesSurvived: number;
+  kills: number;
+  /** Weapon inventory is separate from the hero model; heroes start with empty hands. */
+  equippedWeaponIds: string[];
+}
+
 export interface PlayerProgress {
   playerName: string;
   level: number;
@@ -867,6 +881,8 @@ export interface PlayerProgress {
   unallocatedUnitExp?: number;
   /** Gem-purchased mastery XP tokens waiting to be assigned to a chosen character. */
   unallocatedMasteryXp?: number;
+  /** Persistent progression and separately equipped inventory weapons for Main Heroes. */
+  mainHeroProgress?: Record<string, MainHeroProgressState>;
   /** Owned and equipped visual-only profile frames and player banners from the shop. */
   shopCosmetics?: ShopCosmeticProgress;
   story: StoryProgress;
