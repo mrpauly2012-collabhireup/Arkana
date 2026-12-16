@@ -329,6 +329,15 @@ export interface RewardCard {
 
 export type AnimationState = 'idle' | 'walk' | 'attack' | 'ability' | 'hit' | 'death';
 
+export interface MainHeroHudSnapshot {
+  heroId: string;
+  name: string;
+  team: 'player' | 'ai';
+  hp: number;
+  maxHp: number;
+  alive: boolean;
+}
+
 export interface MainHeroCombatStats {
   hp: number;
   damage: number;
@@ -349,6 +358,7 @@ export interface CombatUnit {
   characterId: string;
   /** Present only on the additional Main Hero combat entity. */
   mainHeroId?: string;
+  mainHeroName?: string;
   isMainHero?: boolean;
   mainHeroAttackType?: AttackType;
   mainHeroResistances?: Partial<Record<AttackType, number>>;
