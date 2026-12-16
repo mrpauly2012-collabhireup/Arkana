@@ -224,7 +224,7 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
 
   const liveCombatInsetsRef = useRef<ArenaViewportInsets | undefined>(undefined);
   liveCombatInsetsRef.current =
-    bossHud && bossHud.alive ? { top: 156, bottom: 64 } : undefined;
+    (bossHud && bossHud.alive) || mainHeroHuds.length > 0 ? { top: 156, bottom: 64 } : undefined;
 
   // Initialize fresh CombatEngine for each new round & run 3 -> 2 -> 1 -> FIGHT! countdown
   useEffect(() => {
