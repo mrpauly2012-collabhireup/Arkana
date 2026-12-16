@@ -32,6 +32,9 @@ export const MAIN_HERO_BATTLE_RULES = {
   coinFlipHeadsResult: 'survive',
   coinFlipTailsResult: 'defeated',
   deploymentRequiresPositionResetAndCountdown: true,
+  deploymentWalksInFromTeamEdge: true,
+  enemyDeploymentIsMirrored: true,
+  deploymentCountdownSeconds: 3,
   uniqueDefeatAnimationPerHero: true,
 } as const;
 
