@@ -556,9 +556,9 @@ export const MatchEndScreen: React.FC<MatchEndScreenProps> = ({
     Boolean(won && storyContext?.regionJustCompleted && storyBattle?.regionId === 'citadel_realm');
 
   const hasNextStoryBattle = Boolean(won && storyContext?.nextBattle && onNextStoryBattle);
-  const victoryAnimationClass = won && victoryAnimationId === 'victory_crown'
+  const victoryAnimationClass = won && (victoryAnimationId === 'victory_crown' || victoryAnimationId === 'victory_wildbloom')
     ? 'animate-bounce'
-    : won && victoryAnimationId === 'victory_astral'
+    : won && (victoryAnimationId === 'victory_astral' || victoryAnimationId === 'victory_stormcall')
       ? 'animate-pulse'
       : '';
   const isChapterOrRegionClear = Boolean(won && storyContext?.regionJustCompleted);
@@ -599,11 +599,13 @@ export const MatchEndScreen: React.FC<MatchEndScreenProps> = ({
             won
               ? storyContext?.regionJustCompleted
                 ? 'bg-gradient-to-b from-[#a855f7] via-[#f59e0b] to-[#ea580c]'
-                : victoryAnimationId === 'victory_astral'
+                : victoryAnimationId === 'victory_astral' || victoryAnimationId === 'victory_stormcall'
                   ? 'bg-gradient-to-b from-[#c4b5fd] via-[#9333ea] to-[#312e81]'
-                  : victoryAnimationId === 'victory_crown'
-                    ? 'bg-gradient-to-b from-[#fef3c7] via-[#f59e0b] to-[#b45309]'
-                    : 'bg-gradient-to-b from-[#fde047] via-[#fbbf24] to-[#f59e0b]'
+                  : victoryAnimationId === 'victory_wildbloom'
+                    ? 'bg-gradient-to-b from-[#d9f99d] via-[#65a30d] to-[#166534]'
+                    : victoryAnimationId === 'victory_crown'
+                      ? 'bg-gradient-to-b from-[#fef3c7] via-[#f59e0b] to-[#b45309]'
+                      : 'bg-gradient-to-b from-[#fde047] via-[#fbbf24] to-[#f59e0b]'
               : 'bg-gradient-to-b from-[#4c3a8a] via-[#312266] to-[#1e1345]'
           }`}
         >
