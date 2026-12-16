@@ -415,11 +415,13 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
         ? 'forest_realm'
         : battlefieldThemeId === 'theme_volcanic'
           ? 'volcano_realm'
-          : battlefieldThemeId === 'theme_astral'
+          : battlefieldThemeId === 'theme_astral' || battlefieldThemeId === 'theme_moonlit'
             ? 'arcane_realm'
             : battlefieldThemeId === 'theme_frost'
               ? 'frozen_realm'
-              : undefined;
+              : battlefieldThemeId === 'theme_sunmeadow'
+                ? 'kingdoms_realm'
+                : undefined;
       const biomeTheme: ArenaBiomeTheme = shopBiomeTheme ?? storyBattleRef.current?.regionId ?? 'kingdoms_realm';
 
       // Post-battle live dual-army staging, visible reward animations & Pre-Round Preview
