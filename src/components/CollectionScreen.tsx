@@ -340,6 +340,17 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
                       <p className="mt-2 text-[10px] font-black uppercase tracking-wide text-orange-200">Ability not decided yet</p>
                     )}
                   </div>
+                  <div className="mt-3 rounded-2xl border border-amber-300/25 bg-amber-300/5 p-3">
+                    <div className="flex items-center justify-between gap-3">
+                      <p className="text-xs font-black uppercase tracking-wide text-amber-200">Weapon inventory slot</p>
+                      <span className="rounded-lg border border-white/15 bg-black/20 px-2 py-1 text-[10px] font-black uppercase text-violet-100">
+                        {progress?.equippedWeaponIds?.[0] ?? 'Empty'}
+                      </span>
+                    </div>
+                    <p className="mt-1 text-xs leading-relaxed text-violet-100">
+                      Base Hero designs have empty hands. Weapons will be equipped separately from inventory when weapon items are added to the game.
+                    </p>
+                  </div>
                   <div className="mt-3 flex flex-wrap gap-2 text-[10px] font-black uppercase tracking-wide">
                     <span className="rounded-lg border border-white/15 bg-white/5 px-2 py-1 text-violet-200">Artwork to create</span>
                     <span className="rounded-lg border border-white/15 bg-white/5 px-2 py-1 text-violet-200">Combat values to define</span>
