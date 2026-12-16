@@ -50,6 +50,7 @@ interface CollectionScreenProps {
   discoveredUnits: string[];
   unitProgression?: Record<string, UnitProgressionState>;
   mainHeroProgress?: Record<string, MainHeroProgressState>;
+  mainHeroWeaponInventory?: string[];
   selectedMainHeroId?: string | null;
   initialTab?: 'units' | 'heroes';
   onSelectMainHero?: (heroId: string) => void;
@@ -84,6 +85,7 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
   discoveredUnits,
   unitProgression = {},
   mainHeroProgress = {},
+  mainHeroWeaponInventory = [],
   selectedMainHeroId = null,
   initialTab = 'units',
   onSelectMainHero,
@@ -383,6 +385,9 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
                     </div>
                     <p className="mt-1 text-xs leading-relaxed text-violet-100">
                       Base Hero designs have empty hands. Weapons will be equipped separately from inventory when weapon items are added to the game.
+                    </p>
+                    <p className="mt-2 text-[10px] font-black uppercase text-violet-200">
+                      Owned Main Hero weapons: {mainHeroWeaponInventory.length}
                     </p>
                   </div>
                   <div className="mt-3 flex flex-wrap gap-2 text-[10px] font-black uppercase tracking-wide">
