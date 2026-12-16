@@ -102,12 +102,20 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
       ? 'border-emerald-300 ring-2 ring-emerald-400'
       : equippedProfileFrame === 'frame_astral'
         ? 'border-violet-300 ring-2 ring-violet-400'
-        : 'border-[#181026]';
+        : equippedProfileFrame === 'frame_sunpetal'
+          ? 'border-yellow-300 ring-2 ring-yellow-400'
+          : equippedProfileFrame === 'frame_stormlight'
+            ? 'border-sky-300 ring-2 ring-sky-400'
+            : 'border-[#181026]';
   const playerBannerStyle = equippedPlayerBanner === 'banner_kingdoms'
     ? { background: 'linear-gradient(110deg, #1e3a8a 0%, #312266 58%, #92400e 100%)' }
     : equippedPlayerBanner === 'banner_astral'
       ? { background: 'linear-gradient(110deg, #312e81 0%, #6b21a8 55%, #831843 100%)' }
-      : undefined;
+      : equippedPlayerBanner === 'banner_wilds'
+        ? { background: 'linear-gradient(110deg, #166534 0%, #15803d 58%, #365314 100%)' }
+        : equippedPlayerBanner === 'banner_sunspire'
+          ? { background: 'linear-gradient(110deg, #b45309 0%, #f59e0b 58%, #c2410c 100%)' }
+          : undefined;
 
   const handleDownloadClick = async () => {
     sound.playClick();
