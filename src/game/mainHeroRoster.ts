@@ -14,6 +14,7 @@ export interface MainHeroDefinition {
   category: MainHeroCategory;
   concept: string;
   abilityConcept: string;
+  abilitySlots?: Partial<Record<'passive' | 'active1' | 'active2' | 'ultimate', string>>;
   abilityStatus: 'defined' | 'undecided';
   /** Main Heroes never spawn with a permanently held weapon. Equipment is inventory-driven. */
   startingWeaponIds: [];
