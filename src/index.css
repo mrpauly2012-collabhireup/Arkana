@@ -152,10 +152,83 @@ button:focus-visible {
   animation: legendary-gleam 3.6s ease-in-out infinite;
 }
 
+/* Distinct, readable 2D victory celebrations for equipped shop effects. */
+.victory-particles {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.victory-particles span {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: block;
+  opacity: 0;
+  animation-duration: 2.35s;
+  animation-timing-function: cubic-bezier(.18,.72,.25,1);
+  animation-fill-mode: both;
+}
+.victory-particles-bloom span {
+  width: 18px;
+  height: 25px;
+  border: 2px solid #365314;
+  border-radius: 75% 12% 75% 12%;
+  background: #a3e635;
+  animation-name: victory-petal-burst;
+}
+.victory-particles-bloom span:nth-child(2n) { background: #f9a8d4; border-color: #9d174d; }
+.victory-particles-bloom span:nth-child(3n) { background: #fde68a; border-color: #92400e; }
+.victory-particles-storm span {
+  width: 16px;
+  height: 34px;
+  background: #bfdbfe;
+  border: 2px solid #1e40af;
+  clip-path: polygon(55% 0, 100% 0, 65% 43%, 96% 43%, 20% 100%, 39% 55%, 8% 55%);
+  animation-name: victory-lightning-burst;
+}
+.victory-particles-storm span:nth-child(2n) { background: #fef08a; border-color: #854d0e; }
+.victory-particles span:nth-child(1) { --dx: -38vw; --dy: -27vh; --turn: -95deg; }
+.victory-particles span:nth-child(2) { --dx: -27vw; --dy: 23vh; --turn: 75deg; animation-delay: .04s; }
+.victory-particles span:nth-child(3) { --dx: -17vw; --dy: -38vh; --turn: 135deg; animation-delay: .08s; }
+.victory-particles span:nth-child(4) { --dx: -8vw; --dy: 34vh; --turn: -45deg; animation-delay: .02s; }
+.victory-particles span:nth-child(5) { --dx: 8vw; --dy: -36vh; --turn: 110deg; animation-delay: .06s; }
+.victory-particles span:nth-child(6) { --dx: 19vw; --dy: 30vh; --turn: 35deg; animation-delay: .1s; }
+.victory-particles span:nth-child(7) { --dx: 30vw; --dy: -25vh; --turn: -120deg; animation-delay: .03s; }
+.victory-particles span:nth-child(8) { --dx: 39vw; --dy: 17vh; --turn: 85deg; animation-delay: .07s; }
+.victory-particles span:nth-child(9) { --dx: -42vw; --dy: 3vh; --turn: 25deg; animation-delay: .12s; }
+.victory-particles span:nth-child(10) { --dx: 42vw; --dy: -4vh; --turn: -70deg; animation-delay: .09s; }
+.victory-particles span:nth-child(11) { --dx: -4vw; --dy: -43vh; --turn: 145deg; animation-delay: .05s; }
+.victory-particles span:nth-child(12) { --dx: 4vw; --dy: 42vh; --turn: -145deg; animation-delay: .11s; }
+@keyframes victory-petal-burst {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(.2) rotate(0); }
+  16% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.15) rotate(var(--turn)); }
+}
+@keyframes victory-lightning-burst {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(.25) rotate(0); }
+  18% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.25) rotate(var(--turn)); }
+}
+.victory-wildbloom-title { animation: victory-title-bloom .72s ease-in-out infinite alternate; }
+.victory-stormcall-title { animation: victory-title-storm .42s steps(2, end) infinite; }
+@keyframes victory-title-bloom {
+  from { transform: scale(1); text-shadow: 0 3px 0 #365314, 0 0 0 #bef264; }
+  to { transform: scale(1.08) rotate(-1deg); text-shadow: 0 3px 0 #365314, 0 0 22px #bef264; }
+}
+@keyframes victory-title-storm {
+  0%, 100% { transform: translateX(0); text-shadow: 0 3px 0 #1e3a8a, 0 0 8px #bfdbfe; }
+  50% { transform: translateX(2px); text-shadow: 0 3px 0 #1e3a8a, 0 0 22px #fef08a; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-legendary-gleam,
   .animate-pulse,
-  .animate-bounce {
+  .animate-bounce,
+  .victory-particles span,
+  .victory-wildbloom-title,
+  .victory-stormcall-title {
     animation: none !important;
   }
 }
