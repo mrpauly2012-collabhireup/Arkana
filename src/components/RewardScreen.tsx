@@ -225,7 +225,7 @@ export const RewardScreen: React.FC<RewardOverlayProps> = ({
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: -10, scale: 0.94, transition: { duration: 0.14 } }}
         transition={{ type: 'spring', stiffness: 400, damping: 28 }}
-        className="w-full max-w-[440px] sm:max-w-[584px] flex flex-col items-center gap-1.5"
+        className="w-full max-w-[520px] sm:max-w-[640px] flex flex-col items-center gap-1.5"
       >
         {/* Top Progress Ribbon + Board Peek Eye Toggle */}
         <div className="w-full flex items-center justify-center gap-2 pointer-events-auto">
@@ -466,12 +466,12 @@ export const RewardScreen: React.FC<RewardOverlayProps> = ({
                       />
                     </svg>
 
-                    <div className="w-full font-display font-black text-[11px] sm:text-[14px] text-white text-stroke-cartoon leading-[1.12] break-words">
+                    <div className="w-full font-display font-black text-[11px] sm:text-[14px] text-white text-stroke-cartoon leading-[1.12] break-words line-clamp-2">
                       {card.title}
                     </div>
                     {bannerSubtitle && (
                       <div
-                        className={`w-full text-[8.5px] sm:text-[10px] font-black leading-[1.12] break-words mt-0.5 ${style.subtitleClass}`}
+                        className={`w-full text-[8.5px] sm:text-[10px] font-black leading-[1.12] break-words line-clamp-1 mt-0.5 ${style.subtitleClass}`}
                       >
                         {bannerSubtitle}
                       </div>
