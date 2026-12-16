@@ -211,6 +211,60 @@ export const MAIN_HEROES: MainHeroDefinition[] = [
   },
 ];
 
+
+/**
+ * First playable deployment profiles for the approved Main Hero roster.
+ * These are deliberately separate from regular-unit progression and use the
+ * existing combat engine's stat model. Hero-specific abilities remain attached
+ * to their approved concepts and are not replaced by generic unit abilities.
+ */
+const MAIN_HERO_DEPLOYMENT_PROFILES: Record<string, {
+  visualCharacterId: string;
+  hp: number;
+  damage: number;
+  armor: number;
+  attackSpeed: number;
+  moveSpeed: number;
+  attackRange: number;
+  radius: number;
+  visualScale: number;
+  attackType: MainHeroCombatStats['attackType'];
+  knockbackResistance: number;
+  attackResistances: MainHeroCombatStats['attackResistances'];
+}> = {
+  giant_mammoth: { visualCharacterId: 'mosswall_colossus', hp: 3600, damage: 118, armor: 58, attackSpeed: 0.62, moveSpeed: 40, attackRange: 38, radius: 29, visualScale: 2.65, attackType: 'melee', knockbackResistance: 0.82, attackResistances: { melee: 0.38, ranged: 0.18, magic: 0.16, aoe: 0.22, laser: 0.12 } },
+  green_ogre_destroyer: { visualCharacterId: 'logmaw_brute', hp: 3250, damage: 148, armor: 48, attackSpeed: 0.72, moveSpeed: 48, attackRange: 40, radius: 27, visualScale: 2.55, attackType: 'melee', knockbackResistance: 0.76, attackResistances: { melee: 0.32, ranged: 0.16, magic: 0.2, aoe: 0.18, laser: 0.12 } },
+  the_bickering_chefs: { visualCharacterId: 'frostpan_chef', hp: 2450, damage: 166, armor: 24, attackSpeed: 1.02, moveSpeed: 70, attackRange: 42, radius: 23, visualScale: 2.35, attackType: 'aoe', knockbackResistance: 0.48, attackResistances: { melee: 0.18, ranged: 0.12, magic: 0.28, aoe: 0.2, laser: 0.08 } },
+  monster_centaur: { visualCharacterId: 'hollow_reaper', hp: 2300, damage: 184, armor: 20, attackSpeed: 1.08, moveSpeed: 82, attackRange: 40, radius: 22, visualScale: 2.3, attackType: 'melee', knockbackResistance: 0.44, attackResistances: { melee: 0.2, ranged: 0.1, magic: 0.16, aoe: 0.18, laser: 0.08 } },
+  blue_genie: { visualCharacterId: 'astral_sage', hp: 2050, damage: 158, armor: 16, attackSpeed: 0.78, moveSpeed: 52, attackRange: 190, radius: 20, visualScale: 2.35, attackType: 'magic', knockbackResistance: 0.4, attackResistances: { melee: 0.12, ranged: 0.18, magic: 0.3, aoe: 0.22, laser: 0.14 } },
+  crazy_scientist: { visualCharacterId: 'vialwing', hp: 2150, damage: 146, armor: 18, attackSpeed: 0.84, moveSpeed: 50, attackRange: 180, radius: 20, visualScale: 2.3, attackType: 'magic', knockbackResistance: 0.42, attackResistances: { melee: 0.14, ranged: 0.2, magic: 0.24, aoe: 0.18, laser: 0.12 } },
+  voodoo_doll: { visualCharacterId: 'dirgebone_minstrel', hp: 2400, damage: 102, armor: 26, attackSpeed: 0.88, moveSpeed: 48, attackRange: 150, radius: 21, visualScale: 2.25, attackType: 'magic', knockbackResistance: 0.5, attackResistances: { melee: 0.2, ranged: 0.18, magic: 0.28, aoe: 0.22, laser: 0.12 } },
+  witch_doctor: { visualCharacterId: 'coral_oracle', hp: 2250, damage: 112, armor: 20, attackSpeed: 0.82, moveSpeed: 50, attackRange: 155, radius: 21, visualScale: 2.25, attackType: 'magic', knockbackResistance: 0.46, attackResistances: { melee: 0.16, ranged: 0.18, magic: 0.26, aoe: 0.2, laser: 0.1 } },
+  crazy_cat_lady: { visualCharacterId: 'gloamclaw', hp: 1950, damage: 136, armor: 12, attackSpeed: 0.94, moveSpeed: 56, attackRange: 205, radius: 19, visualScale: 2.25, attackType: 'ranged', knockbackResistance: 0.32, attackResistances: { melee: 0.1, ranged: 0.22, magic: 0.16, aoe: 0.14, laser: 0.12 } },
+  walking_termite_nest: { visualCharacterId: 'queen_hexara', hp: 2100, damage: 124, armor: 16, attackSpeed: 0.68, moveSpeed: 46, attackRange: 195, radius: 22, visualScale: 2.4, attackType: 'ranged', knockbackResistance: 0.38, attackResistances: { melee: 0.14, ranged: 0.2, magic: 0.18, aoe: 0.16, laser: 0.1 } },
+};
+
+for (const hero of MAIN_HEROES) {
+  const profile = MAIN_HERO_DEPLOYMENT_PROFILES[hero.id];
+  if (!profile) continue;
+  hero.visualCharacterId = profile.visualCharacterId;
+  hero.combatStats = {
+    hp: profile.hp,
+    damage: profile.damage,
+    armor: profile.armor,
+    attackSpeed: profile.attackSpeed,
+    active1Cooldown: 10,
+    active2Cooldown: 18,
+    moveSpeed: profile.moveSpeed,
+    attackRange: profile.attackRange,
+    radius: profile.radius,
+    visualScale: profile.visualScale,
+    attackType: profile.attackType,
+    attackResistances: profile.attackResistances,
+    knockbackResistance: profile.knockbackResistance,
+  };
+}
+
 const expectedMainHeroCategoryCounts: Record<MainHeroCategory, number> = {
   Tank: 2,
   Melee: 2,
