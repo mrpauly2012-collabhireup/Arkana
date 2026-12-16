@@ -80,7 +80,7 @@ export const MAIN_HEROES: MainHeroDefinition[] = [
     defeatAnimationStatus: 'to_create',
   },
   {
-    id: 'giant_ogre_destroyer',
+    id: 'green_ogre_destroyer',
     name: 'Green Ogre Destroyer',
     category: 'Tank',
     concept: 'An enormous, green, two-eyed and whimsical ogre.',
