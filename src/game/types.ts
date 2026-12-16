@@ -343,6 +343,9 @@ export interface MainHeroCombatStats {
   damage: number;
   armor: number;
   attackSpeed: number;
+  /** Independent cooldown lengths for the two player-controlled active abilities. */
+  active1Cooldown: number;
+  active2Cooldown: number;
   moveSpeed: number;
   attackRange: number;
   radius: number;
@@ -367,6 +370,7 @@ export interface CombatUnit {
   knockbackResistance?: number;
   /** Second active ability has its own cooldown; ultimate has a fixed two-use battle allowance. */
   mainHeroActive2Cooldown?: number;
+  mainHeroActive2MaxCooldown?: number;
   mainHeroUltimateUsesRemaining?: number;
   team: 'player' | 'ai';
   evoLevel: number;
