@@ -1,5 +1,12 @@
 import type { MainHeroCategory, MainHeroCombatStats } from './types';
 
+export interface MainHeroDeploymentConfig {
+  heroId: string;
+  heroName: string;
+  visualCharacterId: string;
+  stats: MainHeroCombatStats;
+}
+
 export interface MainHeroDefinition {
   id: string;
   name: string;
@@ -13,6 +20,8 @@ export interface MainHeroDefinition {
   artworkStatus: 'to_create';
   combatValuesStatus: 'to_define';
   combatStats?: MainHeroCombatStats;
+  /** Registered visual template used by the existing battlefield renderer once hero art is created. */
+  visualCharacterId?: string;
   defeatAnimationStatus: 'to_create';
 }
 
@@ -206,6 +215,17 @@ for (const category of MAIN_HERO_CATEGORIES) {
 
 if (MAIN_HEROES.length !== 10 || new Set(MAIN_HEROES.map((hero) => hero.id)).size !== 10) {
   throw new Error('The approved Main Hero roster must contain exactly 10 unique heroes.');
+}
+
+export function getMainHeroDeploymentConfig(heroId: string): MainHeroDeploymentConfig | null {
+  const hero = MAIN_HEROES.find((entry) => entry.id === heroId);
+  if (!hero?.combatStats || !hero.visualCharacterId) return null;
+  return {
+    heroId: hero.id,
+    heroName: hero.name,
+    visualCharacterId: hero.visualCharacterId,
+    stats: hero.combatStats,
+  };
 }
 
 export const DEFAULT_MAIN_HERO_PROGRESS = Object.fromEntries(
