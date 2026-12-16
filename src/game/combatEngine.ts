@@ -3779,6 +3779,28 @@ export class CombatEngine {
     };
   }
 
+  /**
+   * Adds a fully configured Main Hero to the existing live battlefield.
+   * A team can receive only one Main Hero for the entire battle; defeated heroes
+   * remain in the unit history, so this also prevents respawn or re-entry.
+   */
+  addMainHeroUnit(unit: CombatUnit): boolean {
+    if (!unit.isMainHero || !unit.mainHeroId || unit.dead) return false;
+    if (this.units.some((existing) => existing.isMainHero && existing.team === unit.team)) {
+      return false;
+    }
+
+    this.units.push(unit);
+    if (unit.team === 'player') {
+      this.playerStartUnits += 1;
+      this.playerStartingMaxHpSum += Math.max(1, unit.maxHp);
+    } else {
+      this.aiStartUnits += 1;
+      this.aiStartingMaxHpSum += Math.max(1, unit.maxHp);
+    }
+    return true;
+  }
+
   getLivingCounts(): { player: number; ai: number } {
     let player = 0;
     let ai = 0;
