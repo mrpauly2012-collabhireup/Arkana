@@ -260,7 +260,7 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
                 <h2 className="font-display text-xl font-black text-white">Main Heroes</h2>
               </div>
               <p className="mt-2 max-w-3xl text-sm font-semibold leading-relaxed text-violet-100">
-                Your boss-sized Main Heroes have their own collection and persistent progression. Hero artwork and final combat values will be added when approved.
+                Your boss-sized Main Heroes have their own collection and persistent progression. Each Hero's battlefield design, final combat values and unique defeat animation are tracked separately.
               </p>
               <p className="mt-2 text-xs font-black uppercase tracking-wide text-amber-200">
                 Weapons are separate inventory equipment · Heroes start with empty hands
@@ -270,16 +270,16 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
                   <div>
                     <p className="text-sm font-black uppercase tracking-wide text-white">1v1 Main Hero Duel · AI opponent</p>
                     <p className="mt-1 text-xs leading-relaxed text-violet-100">
-                      Fight one opposing Main Hero on the existing battlefield, controlled by the game AI.
+                      Planned mode: one opposing Main Hero on the existing battlefield, controlled by the game AI.
                     </p>
                   </div>
                   <span className={`rounded-lg border px-2 py-1 text-[10px] font-black uppercase ${mainHeroAiDuelReady ? 'border-emerald-300/40 text-emerald-200' : 'border-amber-300/40 text-amber-200'}`}>
-                    {mainHeroAiDuelReady ? 'Hero profiles ready' : 'In development'}
+                    {mainHeroAiDuelReady ? 'Deployment profiles ready' : 'In development'}
                   </span>
                 </div>
                 {!mainHeroAiDuelReady && (
                   <p className="mt-2 text-[10px] font-semibold leading-relaxed text-amber-100">
-                    This mode stays unavailable until at least two Main Heroes have approved battlefield artwork and completed combat profiles. No placeholder stats or copied test battle will be used.
+                    This mode is not launchable yet. It requires two complete Hero designs and a dedicated duel launch flow using the existing battlefield and combat engine.
                   </p>
                 )}
               </div>
