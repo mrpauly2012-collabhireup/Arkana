@@ -3826,6 +3826,7 @@ export class CombatEngine {
       mainHeroId: args.heroId,
       mainHeroName: args.heroName,
       isMainHero: true,
+      equippedWeaponIds: [...args.equippedWeaponIds],
       mainHeroAttackType: stats.attackType,
       mainHeroResistances: { ...stats.attackResistances },
       knockbackResistance: stats.knockbackResistance,
