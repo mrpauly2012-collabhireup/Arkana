@@ -965,6 +965,8 @@ export interface PlayerProgress {
   mainHeroProgress?: Record<string, MainHeroProgressState>;
   /** Currently selected Main Hero; null means the player has not selected one. */
   selectedMainHeroId?: string | null;
+  /** Owned Main Hero weapon inventory IDs; empty until weapon items are added. */
+  mainHeroWeaponInventory?: string[];
   /** Owned and equipped visual-only profile frames and player banners from the shop. */
   shopCosmetics?: ShopCosmeticProgress;
   story: StoryProgress;
