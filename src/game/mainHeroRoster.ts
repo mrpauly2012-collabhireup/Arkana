@@ -66,7 +66,7 @@ export const MAIN_HEROES: MainHeroDefinition[] = [
   },
   {
     id: 'giant_ogre_destroyer',
-    name: 'Giant Ogre Destroyer',
+    name: 'Green Ogre Destroyer',
     category: 'Tank',
     concept: 'An enormous, green, two-eyed and whimsical ogre.',
     abilityConcept: 'Unique feature and ability are still to be decided.',
@@ -164,6 +164,21 @@ export const MAIN_HEROES: MainHeroDefinition[] = [
     combatValuesStatus: 'to_define',
   },
 ];
+
+const expectedMainHeroCategoryCounts: Record<MainHeroCategory, number> = {
+  Tank: 2,
+  Melee: 2,
+  Mage: 2,
+  'Troop Support': 2,
+  Ranged: 2,
+};
+
+for (const category of MAIN_HERO_CATEGORIES) {
+  const actualCount = MAIN_HEROES.filter((hero) => hero.category === category).length;
+  if (actualCount !== expectedMainHeroCategoryCounts[category]) {
+    throw new Error(`Expected exactly two Main Heroes in the ${category} category.`);
+  }
+}
 
 if (MAIN_HEROES.length !== 10 || new Set(MAIN_HEROES.map((hero) => hero.id)).size !== 10) {
   throw new Error('The approved Main Hero roster must contain exactly 10 unique heroes.');
