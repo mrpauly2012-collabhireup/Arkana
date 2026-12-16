@@ -373,7 +373,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           <button type="button" onClick={() => { sound.playClick(); onOpenSettings(); }} className="flex min-h-[43px] flex-col items-center justify-center gap-0.5 rounded-xl border-[2.5px] border-[#181026] bg-[#39784a] px-1 py-1.5 text-white shadow-[0_3px_0_#181026]"><Settings className="h-4 w-4" /><span className="text-[10px] font-black sm:text-xs">SETTINGS</span></button>
         </div>
         <p className="text-center text-[10px] font-black text-amber-200">
-          ACTIVE MAIN HERO: {activeMainHero?.name ?? 'NOT SELECTED'}
+          ACTIVE MAIN HERO: {activeMainHero ? `${activeMainHero.name} · ${activeMainHero.category} · LV ${progress.mainHeroProgress?.[activeMainHero.id]?.level ?? 1}` : 'NOT SELECTED'}
         </p>
         <p className="text-center text-[9px] font-bold text-[#cfc0f2] sm:text-[10px]">Draft 4 squads · Individual unit combat · 3 Evolution Tiers</p>
       </footer>
