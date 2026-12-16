@@ -206,6 +206,8 @@ export const DEFAULT_MAIN_HERO_PROGRESS = Object.fromEntries(
       battlesParticipated: 0,
       battlesSurvived: 0,
       kills: 0,
+      abilityRanks: { passive: 1, active1: 1, active2: 1, ultimate: 1 },
+      unlockedVisualEffectIds: [],
       equippedWeaponIds: [],
     },
   ])
