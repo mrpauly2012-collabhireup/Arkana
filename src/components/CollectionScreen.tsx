@@ -324,6 +324,30 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
                     </div>
                   </div>
                   <p className="mt-3 text-sm leading-relaxed text-violet-100">{hero.concept}</p>
+                  {hero.combatStats && (
+                    <div className="mt-3 rounded-2xl border border-white/15 bg-black/20 p-3">
+                      <p className="text-xs font-black uppercase tracking-wide text-amber-200">Combat profile</p>
+                      <div className="mt-2 grid grid-cols-2 sm:grid-cols-3 gap-2 text-[10px] font-bold text-violet-100">
+                        <span>HP: {hero.combatStats.hp.toLocaleString()}</span>
+                        <span>Damage: {hero.combatStats.damage.toLocaleString()}</span>
+                        <span>Armour: {hero.combatStats.armor.toLocaleString()}</span>
+                        <span>Attack speed: {hero.combatStats.attackSpeed.toFixed(2)}</span>
+                        <span>Movement: {hero.combatStats.moveSpeed.toFixed(1)}</span>
+                        <span>Range: {hero.combatStats.attackRange.toFixed(1)}</span>
+                        <span>Visual scale: {hero.combatStats.visualScale.toFixed(2)}</span>
+                        <span>Active 1 cooldown: {hero.combatStats.active1Cooldown.toFixed(1)}s</span>
+                        <span>Active 2 cooldown: {hero.combatStats.active2Cooldown.toFixed(1)}s</span>
+                      </div>
+                      <div className="mt-2 text-[10px] font-bold text-violet-200">
+                        Knockback resistance: {(hero.combatStats.knockbackResistance * 100).toFixed(0)}%
+                      </div>
+                      <div className="mt-1 flex flex-wrap gap-2 text-[10px] font-bold text-violet-200">
+                        {Object.entries(hero.combatStats.attackResistances).map(([attackType, resistance]) => (
+                          <span key={attackType}>{attackType}: {((resistance ?? 0) * 100).toFixed(0)}%</span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                   {selectedMainHeroId === hero.id ? (
                     <div className="mt-3 inline-flex items-center rounded-xl border border-emerald-300/30 bg-emerald-300/10 px-3 py-2 text-xs font-black text-emerald-200">
                       ACTIVE MAIN HERO
