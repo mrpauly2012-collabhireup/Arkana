@@ -230,12 +230,16 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
   useEffect(() => {
     // Preload all active squad + boss combat strips with exact team outline variants before the first clash
     preloadSquadBattleSprites(
-      playerArmy.squads.map((s) => s.characterId),
+      [
+        ...playerArmy.squads.map((s) => s.characterId),
+        ...(playerMainHeroConfig ? [playerMainHeroConfig.visualCharacterId] : []),
+      ],
       'player'
     );
     preloadSquadBattleSprites(
       [
         ...aiArmy.squads.map((s) => s.characterId),
+        ...(aiMainHeroConfig ? [aiMainHeroConfig.visualCharacterId] : []),
         ...(storyBattle?.bossEntity ? [storyBattle.bossEntity.characterId] : []),
         ...(storyBattle?.bossEntity?.summonUnitId ? [storyBattle.bossEntity.summonUnitId] : []),
       ],
@@ -400,7 +404,7 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
       clearTimeout(t3);
       clearTimeout(t4);
     };
-  }, [round, playerArmy, aiArmy, storyBattle, deploymentEffectId, attackEffectId, battlefieldThemeId, decorativeFeatureId, playerLives, aiLives, playerMainHeroConfig, aiMainHeroConfig]);
+  }, [round, playerArmy, aiArmy, storyBattle, deploymentEffectId, attackEffectId, battlefieldThemeId, decorativeFeatureId, playerLives, aiLives, playerMainHeroConfig?.heroId, playerMainHeroConfig?.visualCharacterId, playerMainHeroConfig?.stats, aiMainHeroConfig?.heroId, aiMainHeroConfig?.visualCharacterId, aiMainHeroConfig?.stats]);
 
   // Main 60fps simulation & HTML5 Canvas render loop (handles both live battle and live army-growth stage)
   useEffect(() => {
