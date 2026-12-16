@@ -358,6 +358,22 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
                   <p className="mt-2 text-[10px] font-bold text-violet-300">
                     Unlocked visual effects: {progress?.unlockedVisualEffectIds?.length ?? 0}
                   </p>
+                  <div className="mt-3 grid grid-cols-3 gap-2">
+                    {([
+                      ['Battles', progress?.battlesParticipated ?? 0],
+                      ['Survived', progress?.battlesSurvived ?? 0],
+                      ['Kills', progress?.kills ?? 0],
+                    ] as const).map(([label, value]) => (
+                      <div key={label} className="rounded-xl border border-white/10 bg-white/5 px-2 py-2 text-center">
+                        <p className="text-[10px] font-black uppercase text-violet-200">{label}</p>
+                        <p className="mt-0.5 font-display text-base font-black text-white">{value.toLocaleString()}</p>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="mt-2 flex flex-wrap justify-between gap-2 text-[10px] font-bold text-violet-300">
+                    <span>Damage dealt: {(progress?.damageDealt ?? 0).toLocaleString()}</span>
+                    <span>Damage received: {(progress?.damageReceived ?? 0).toLocaleString()}</span>
+                  </div>
                   <div className="mt-3 rounded-2xl border border-amber-300/25 bg-amber-300/5 p-3">
                     <div className="flex items-center justify-between gap-3">
                       <p className="text-xs font-black uppercase tracking-wide text-amber-200">Weapon inventory slot</p>
