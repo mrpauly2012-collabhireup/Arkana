@@ -3814,6 +3814,7 @@ export class CombatEngine {
     y: number;
     facing: number;
     stats: MainHeroCombatStats;
+    equippedWeaponIds: string[];
     battleState?: MainHeroBattleState;
   }): boolean {
     if (!CHARACTER_MAP[args.visualCharacterId]) return false;
