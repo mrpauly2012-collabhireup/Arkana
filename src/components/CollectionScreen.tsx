@@ -227,17 +227,19 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
           ))}
         </div>
 
-        {/* Bold Cartoon Faction Filter Tabs */}
-        {collectionTab === 'units' && <div className="max-w-6xl mx-auto mt-2.5 flex items-center gap-1.5 overflow-x-auto pb-0.5">
+        {/* Collection filters and always-visible Main Heroes entry */}
+        <div className="max-w-6xl mx-auto mt-2.5 flex items-center gap-1.5 overflow-x-auto pb-1 px-1">
           {FACTION_TABS.map((tab) => {
-            const active = factionFilter === tab.id;
+            const active = collectionTab === 'units' && factionFilter === tab.id;
             return (
               <button
                 key={tab.id}
                 type="button"
                 onClick={() => {
                   sound.playClick();
+                  setCollectionTab('units');
                   setFactionFilter(tab.id);
+                  setSelected(null);
                 }}
                 className={`px-3.5 py-1.5 rounded-2xl border-[2.5px] border-[#181026] text-xs sm:text-sm font-display font-black whitespace-nowrap shrink-0 transition-all cursor-pointer active:translate-y-0.5 ${
                   active
@@ -249,7 +251,22 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
               </button>
             );
           })}
-        </div>}
+          <button
+            type="button"
+            onClick={() => {
+              sound.playClick();
+              setCollectionTab('heroes');
+              setSelected(null);
+            }}
+            className={`px-3.5 py-1.5 rounded-2xl border-[2.5px] border-amber-300 text-xs sm:text-sm font-display font-black whitespace-nowrap shrink-0 transition-all cursor-pointer active:translate-y-0.5 ${
+              collectionTab === 'heroes'
+                ? 'bg-gradient-to-b from-amber-300 to-amber-500 text-[#251754] shadow-[0_3px_0_#181026]'
+                : 'bg-gradient-to-b from-amber-500 to-amber-700 text-white shadow-[0_3px_0_#181026] hover:brightness-110'
+            }`}
+          >
+            Main Heroes ({MAIN_HEROES.length})
+          </button>
+        </div>
       </header>
 
       {/* Main Hero collection: real roster data, persistent progression and inventory-ready empty hands. */}
@@ -300,7 +317,7 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
                 )}
             </section>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
               {MAIN_HEROES.map((hero) => {
                 const progress = mainHeroProgress[hero.id];
                 const level = progress?.level ?? 1;
@@ -512,7 +529,7 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
             <p className="mt-2 text-sm font-semibold text-purple-100">The roster has been cleared. No locked or unlocked units are available.</p>
           </div>
         ) : (
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-x-2.5 gap-y-5 sm:gap-x-4 sm:gap-y-6">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-2.5 gap-y-5 sm:gap-x-4 sm:gap-y-6">
           {filtered.map((char) => {
             const prog = getProg(char.id);
             const lineLabel = getCombatLineLabel(getUnitCombatLine(char));
