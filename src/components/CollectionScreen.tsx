@@ -44,7 +44,7 @@ import {
   StarLevelBadge,
 } from './CartoonUnitCard';
 import { UnitPortrait } from './UnitPortrait';
-import { MAIN_HEROES } from '../game/mainHeroRoster';
+import { getMainHeroDeploymentConfig, MAIN_HEROES } from '../game/mainHeroRoster';
 
 interface CollectionScreenProps {
   discoveredUnits: string[];
@@ -116,6 +116,9 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
 
   const activeFactionLabel =
     FACTION_TABS.find((t) => t.id === factionFilter)?.label ?? `All (${CHARACTERS.length})`;
+
+  const duelReadyHeroCount = MAIN_HEROES.filter((hero) => getMainHeroDeploymentConfig(hero.id) !== null).length;
+  const mainHeroAiDuelReady = duelReadyHeroCount >= 2;
 
   const getProg = (charId: string): UnitProgressionState => {
     const existing = unitProgression[charId];
@@ -262,6 +265,24 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
               <p className="mt-2 text-xs font-black uppercase tracking-wide text-amber-200">
                 Weapons are separate inventory equipment · Heroes start with empty hands
               </p>
+              <div className="mt-4 rounded-2xl border border-white/15 bg-black/20 p-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <p className="text-sm font-black uppercase tracking-wide text-white">1v1 Main Hero Duel · AI opponent</p>
+                    <p className="mt-1 text-xs leading-relaxed text-violet-100">
+                      Fight one opposing Main Hero on the existing battlefield, controlled by the game AI.
+                    </p>
+                  </div>
+                  <span className={`rounded-lg border px-2 py-1 text-[10px] font-black uppercase ${mainHeroAiDuelReady ? 'border-emerald-300/40 text-emerald-200' : 'border-amber-300/40 text-amber-200'}`}>
+                    {mainHeroAiDuelReady ? 'Hero profiles ready' : 'In development'}
+                  </span>
+                </div>
+                {!mainHeroAiDuelReady && (
+                  <p className="mt-2 text-[10px] font-semibold leading-relaxed text-amber-100">
+                    This mode stays unavailable until at least two Main Heroes have approved battlefield artwork and completed combat profiles. No placeholder stats or copied test battle will be used.
+                  </p>
+                )}
+              </div>
             </section>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
