@@ -12,9 +12,8 @@ export interface MainHeroDefinition {
   /** Hero artwork and final combat values are added only when those designs are approved. */
   artworkStatus: 'to_create';
   combatValuesStatus: 'to_define';
+  defeatAnimationStatus: 'to_create';
 }
-
-export const MAIN_HERO_RARITIES = ['Common', 'Uncommon', 'Rare', 'Epic', 'Legendary'] as const;
 
 /** Approved rules for the live Main Hero battle integration. */
 export const MAIN_HERO_BATTLE_RULES = {
@@ -74,6 +73,7 @@ export const MAIN_HEROES: MainHeroDefinition[] = [
     startingWeaponIds: [],
     artworkStatus: 'to_create',
     combatValuesStatus: 'to_define',
+    defeatAnimationStatus: 'to_create',
   },
   {
     id: 'giant_ogre_destroyer',
