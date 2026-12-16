@@ -883,6 +883,8 @@ export interface PlayerProgress {
   unallocatedMasteryXp?: number;
   /** Persistent progression and separately equipped inventory weapons for Main Heroes. */
   mainHeroProgress?: Record<string, MainHeroProgressState>;
+  /** Currently selected Main Hero; null means the player has not selected one. */
+  selectedMainHeroId?: string | null;
   /** Owned and equipped visual-only profile frames and player banners from the shop. */
   shopCosmetics?: ShopCosmeticProgress;
   story: StoryProgress;
