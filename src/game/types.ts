@@ -356,6 +356,9 @@ export interface MainHeroHudSnapshot {
   hp: number;
   maxHp: number;
   alive: boolean;
+  active1Cooldown: number;
+  active2Cooldown: number;
+  ultimateUsesRemaining: number;
 }
 
 export interface MainHeroCombatStats {
