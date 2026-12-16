@@ -25,6 +25,7 @@ import {
   BattleMomentumSnapshot,
   BossHudSnapshot,
   ChallengeHudSnapshot,
+
   CombatEngine,
   CombatImpactEventKind,
   createLiveDraftStage,
@@ -52,6 +53,7 @@ import {
   RewardCard,
   ShopCosmeticId,
   StoryBattleNode,
+  MainHeroHudSnapshot,
 } from '../game/types';
 import { ArmyOverviewModal } from './ArmyOverviewModal';
 import { ArmyRosterBar } from './ArmyRosterBar';
@@ -144,6 +146,7 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
     aiHpPct: 100,
   });
   const [bossHud, setBossHud] = useState<BossHudSnapshot | null>(null);
+  const [mainHeroHuds, setMainHeroHuds] = useState<MainHeroHudSnapshot[]>([]);
   const [challengeHud, setChallengeHud] = useState<ChallengeHudSnapshot | null>(null);
   const [battleResult, setBattleResult] = useState<BattleStats | null>(null);
 
@@ -307,6 +310,7 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
     setAliveCounts(engine.getLivingCounts());
     setMomentum(engine.getMomentumSnapshot());
     setBossHud(engine.getBossHudState());
+    setMainHeroHuds(engine.getMainHeroHudStates());
     setChallengeHud(engine.getChallengeHudState());
     let cancelled = false;
     let fightStarted = false;
@@ -475,6 +479,18 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
               ? prev
               : nextMom
           );
+          const nextMainHeroHuds = engine.getMainHeroHudStates();
+          setMainHeroHuds((prev) => {
+            if (
+              prev.length === nextMainHeroHuds.length &&
+              prev.every((hero, index) =>
+                hero.heroId === nextMainHeroHuds[index]?.heroId &&
+                hero.hp === nextMainHeroHuds[index]?.hp &&
+                hero.alive === nextMainHeroHuds[index]?.alive
+              )
+            ) return prev;
+            return nextMainHeroHuds;
+          });
           const nextBoss = engine.getBossHudState();
           setBossHud((prev) => {
             if (!prev && !nextBoss) return prev;
@@ -501,6 +517,7 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
           setAliveCounts(engine.getLivingCounts());
           setMomentum(engine.getMomentumSnapshot());
           setBossHud(engine.getBossHudState());
+          setMainHeroHuds(engine.getMainHeroHudStates());
           setChallengeHud(engine.getChallengeHudState());
           setBattleResult(stats);
           if (stats.winner === 'player') sound.playVictory();
@@ -1051,6 +1068,38 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
             </div>
           </div>
         )}
+
+        {/* DEDICATED MAIN HERO BOSS HEALTH BARS */}
+        {postPhase === 'fighting' && mainHeroHuds.map((hero) => (
+          <div
+            key={hero.heroId + hero.team}
+            className={`mt-1.5 w-full max-w-md rounded-2xl border-2 px-3 py-2 shadow-[0_4px_14px_rgba(15,23,42,0.65)] ${
+              hero.team === 'player'
+                ? 'border-sky-400/90 bg-slate-950/92'
+                : 'border-rose-400/90 bg-slate-950/92'
+            }`}
+          >
+            <div className="flex items-center justify-between gap-2 text-xs font-black">
+              <span className={hero.team === 'player' ? 'text-sky-200' : 'text-rose-200'}>
+                {hero.name} · MAIN HERO
+              </span>
+              <span className="text-slate-200">{hero.alive ? 'BOSS UNIT' : 'DEFEATED'}</span>
+            </div>
+            <div className="mt-1 h-3 w-full overflow-hidden rounded-full border border-slate-700 bg-slate-900">
+              <div
+                className={`h-full transition-all duration-150 ${
+                  hero.team === 'player'
+                    ? 'bg-gradient-to-r from-sky-700 via-blue-500 to-cyan-300'
+                    : 'bg-gradient-to-r from-red-800 via-rose-500 to-orange-300'
+                }`}
+                style={{ width: `${Math.max(0, Math.min(100, (hero.hp / Math.max(1, hero.maxHp)) * 100))}%` }}
+              />
+            </div>
+            <div className="mt-0.5 text-right text-[10px] font-bold text-slate-300">
+              HP {hero.hp.toLocaleString()} / {hero.maxHp.toLocaleString()}
+            </div>
+          </div>
+        ))}
 
         {/* LIVE CHALLENGE MODE HUD (Time Limit / Survival Waves / Incoming Reinforcements) */}
         {postPhase === 'fighting' && challengeHud && (
