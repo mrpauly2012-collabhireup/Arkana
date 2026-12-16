@@ -18,6 +18,7 @@ import {
   CombatUnit,
   FloatingText,
   MAX_EVOLUTION_LEVEL,
+  MainHeroBattleContribution,
   MainHeroBattleState,
   MainHeroCombatStats,
   MainHeroHudSnapshot,
@@ -156,6 +157,7 @@ export class CombatEngine {
   private stepParity = 0;
   private pendingTelegraphs: PendingBossTelegraph[] = [];
   private playerUnitStats = new Map<string, UnitBattleContribution>();
+  private mainHeroBattleStats = new Map<string, MainHeroBattleContribution>();
 
   constructor(playerArmy: ArmyState, aiArmy: ArmyState, callbacks: CombatCallbacks = {}) {
     this.callbacks = callbacks;
@@ -3584,6 +3586,14 @@ export class CombatEngine {
     }
 
     if (dmg > 0) {
+      if (target.isMainHero && target.mainHeroId) {
+        const heroStats = this.mainHeroBattleStats.get(`${target.team}:${target.mainHeroId}`);
+        if (heroStats) heroStats.damageReceived += dmg;
+      }
+      if (source?.isMainHero && source.mainHeroId) {
+        const heroStats = this.mainHeroBattleStats.get(`${source.team}:${source.mainHeroId}`);
+        if (heroStats) heroStats.damageDealt += dmg;
+      }
       target.hp -= dmg;
       target.hitFlash = 1;
       if (target.team === 'player' && !target.isSummon) {
@@ -3653,6 +3663,10 @@ export class CombatEngine {
     }
 
     if (target.hp <= 0) {
+      if (source?.isMainHero && source.mainHeroId && target.team !== source.team) {
+        const heroStats = this.mainHeroBattleStats.get(`${source.team}:${source.mainHeroId}`);
+        if (heroStats) heroStats.kills += 1;
+      }
       if (source && source.team === 'player' && !source.isSummon && target.team !== 'player') {
         const pStat = this.playerUnitStats.get(source.characterId);
         if (pStat) pStat.kills += 1;
@@ -3699,6 +3713,10 @@ export class CombatEngine {
     if (u.isMainHero) {
       if (u.team === 'player') this.playerMainHeroDefeated = true;
       else this.aiMainHeroDefeated = true;
+    }
+    if (u.isMainHero && u.mainHeroId) {
+      const heroStats = this.mainHeroBattleStats.get(`${u.team}:${u.mainHeroId}`);
+      if (heroStats) heroStats.survived = false;
     }
     if (u.team === 'ai' && !u.isSummon) this.callbacks.onUnitDefeated?.(u);
     u.deathTimer = 0;
@@ -3900,6 +3918,14 @@ export class CombatEngine {
     }
 
     this.units.push(unit);
+    this.mainHeroBattleStats.set(`${unit.team}:${unit.mainHeroId}`, {
+      heroId: unit.mainHeroId,
+      team: unit.team,
+      kills: 0,
+      damageDealt: 0,
+      damageReceived: 0,
+      survived: true,
+    });
     if (unit.team === 'player') {
       this.playerStartUnits += 1;
       this.playerStartingMaxHpSum += Math.max(1, unit.maxHp);
@@ -4055,6 +4081,7 @@ export class CombatEngine {
       bossDefeated: this.bossDefeated,
       playerMainHeroDefeated: this.playerMainHeroDefeated,
       aiMainHeroDefeated: this.aiMainHeroDefeated,
+      mainHeroCombatStats: Object.fromEntries(this.mainHeroBattleStats.entries()),
       wavesCleared: this.challengeConfig?.waves ? this.currentWaveIdx + 1 : undefined,
       playerHpRemainingRatio: clamp(survivingPlayerHp / Math.max(1, this.playerStartingMaxHpSum), 0, 1),
       unitCombatStats,
