@@ -56,6 +56,7 @@ interface CollectionScreenProps {
   selectedMainHeroId?: string | null;
   initialTab?: 'units' | 'heroes';
   onSelectMainHero?: (heroId: string) => void;
+  onStartMainHeroDuel?: () => void;
   unallocatedUnitExp?: number;
   essence: number;
   unallocatedMasteryXp: number;
@@ -93,6 +94,7 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
   selectedMainHeroId = null,
   initialTab = 'units',
   onSelectMainHero,
+  onStartMainHeroDuel,
   unallocatedUnitExp = 0,
   essence,
   unallocatedMasteryXp,
@@ -283,6 +285,19 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
                   </p>
                 )}
               </div>
+                {mainHeroAiDuelReady && (
+                  <button
+                    type="button"
+                    disabled={!selectedMainHeroId || !onStartMainHeroDuel}
+                    onClick={() => {
+                      sound.playClick();
+                      onStartMainHeroDuel?.();
+                    }}
+                    className="mt-3 w-full rounded-xl border-[2px] border-[#181026] bg-gradient-to-b from-emerald-400 to-emerald-600 px-4 py-3 text-sm font-display font-black text-white shadow-[0_3px_0_#181026] disabled:cursor-not-allowed disabled:opacity-50"
+                  >
+                    START 1v1 MAIN HERO DUEL
+                  </button>
+                )}
             </section>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
