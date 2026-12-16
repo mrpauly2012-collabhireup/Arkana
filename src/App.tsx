@@ -117,6 +117,8 @@ const ScreenLoadingFallback = () => (
 export default function App() {
   const [progress, setProgress] = useState<PlayerProgress>(() => loadProgress());
   const [screen, setScreen] = useState<AppScreen>('home');
+  const [isMainHeroDuel, setIsMainHeroDuel] = useState(false);
+  const [mainHeroDuelOpponentId, setMainHeroDuelOpponentId] = useState<string | null>(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
 
   // Active Match State (shared between standard Play Battle & Story Mode)
@@ -210,6 +212,8 @@ export default function App() {
    * their 4 raw units side-by-side before fighting Round 1 with zero pre-battle rewards.
    */
   const startNewMatch = () => {
+    setIsMainHeroDuel(false);
+    setMainHeroDuelOpponentId(null);
     if (CHARACTERS.length === 0) return;
     setActiveStoryBattle(null);
     const enemyName = randomAiName();
@@ -550,6 +554,29 @@ export default function App() {
     setScreen('match_end');
   };
 
+  const startMainHeroDuel = () => {
+    const heroIds = Object.keys(DEFAULT_MAIN_HERO_PROGRESS);
+    const playerHeroId = progress.selectedMainHeroId;
+    if (!playerHeroId || !getMainHeroDeploymentConfig(playerHeroId)) return;
+    const opponents = heroIds.filter((id) => id !== playerHeroId && getMainHeroDeploymentConfig(id));
+    if (opponents.length === 0) return;
+    const opponentId = opponents[Math.floor(Math.random() * opponents.length)];
+    setIsMainHeroDuel(true);
+    setMainHeroDuelOpponentId(opponentId);
+    setActiveStoryBattle(null);
+    setPlayerArmy(createEmptyArmy('player', progress.playerName, []));
+    setAiArmy(createEmptyArmy('ai', 'Main Hero Challenger', []));
+    setPlayerRosterIds([]);
+    setAiRosterIds([]);
+    setRound(1);
+    setPlayerLives(1);
+    setAiLives(1);
+    setMatchUnitExpGains([]);
+    setMatchUnitCombatStats({});
+    setMatchSummary(null);
+    setScreen('battle');
+  };
+
   const toggleSound = () => {
     const nextEnabled = !progress.settings.soundEnabled;
     sound.enabled = nextEnabled;
@@ -738,6 +765,8 @@ export default function App() {
               eligibleOwnedUnitIds={progress.discoveredUnits}
               masteryLevels={Object.fromEntries(Object.entries(progress.unitProgression ?? {}).map(([id, unit]) => [id, unit.masteryLevel ?? 1]))}
               playerMainHeroConfig={progress.selectedMainHeroId ? getMainHeroDeploymentConfig(progress.selectedMainHeroId, (progress.mainHeroProgress?.[progress.selectedMainHeroId]?.equippedWeaponIds ?? []).filter((weaponId) => (progress.mainHeroWeaponInventory ?? []).includes(weaponId)), progress.mainHeroProgress?.[progress.selectedMainHeroId]?.level ?? 1) : null}
+              isMainHeroDuel={isMainHeroDuel}
+              aiMainHeroConfig={isMainHeroDuel && mainHeroDuelOpponentId ? getMainHeroDeploymentConfig(mainHeroDuelOpponentId, [], progress.mainHeroProgress?.[mainHeroDuelOpponentId]?.level ?? 1) : null}
               deploymentEffectId={progress.shopCosmetics?.equipped?.deployment_effect}
               attackEffectId={progress.shopCosmetics?.equipped?.attack_effect}
               battlefieldThemeId={progress.shopCosmetics?.equipped?.battlefield_theme}
@@ -771,6 +800,7 @@ export default function App() {
               selectedMainHeroId={progress.selectedMainHeroId}
               initialTab={screen === 'heroes' ? 'heroes' : 'units'}
               onSelectMainHero={(heroId) => handleUpdateProgress({ ...progress, selectedMainHeroId: heroId })}
+              onStartMainHeroDuel={startMainHeroDuel}
               unallocatedUnitExp={progress.unallocatedUnitExp ?? 0}
               essence={progress.essence ?? 0}
               unallocatedMasteryXp={progress.unallocatedMasteryXp ?? 0}
