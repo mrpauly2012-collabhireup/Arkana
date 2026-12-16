@@ -217,9 +217,32 @@ if (MAIN_HEROES.length !== 10 || new Set(MAIN_HEROES.map((hero) => hero.id)).siz
   throw new Error('The approved Main Hero roster must contain exactly 10 unique heroes.');
 }
 
+export function isValidMainHeroCombatStats(stats: MainHeroCombatStats): boolean {
+  const positiveValues = [
+    stats.hp,
+    stats.damage,
+    stats.attackSpeed,
+    stats.moveSpeed,
+    stats.radius,
+  ];
+  const nonNegativeValues = [
+    stats.armor,
+    stats.active1Cooldown,
+    stats.active2Cooldown,
+    stats.attackRange,
+  ];
+  if (!positiveValues.every((value) => Number.isFinite(value) && value > 0)) return false;
+  if (!nonNegativeValues.every((value) => Number.isFinite(value) && value >= 0)) return false;
+  if (!Number.isFinite(stats.visualScale) || stats.visualScale <= 1) return false;
+  if (!Number.isFinite(stats.knockbackResistance) || stats.knockbackResistance < 0 || stats.knockbackResistance > 0.95) return false;
+  return Object.values(stats.attackResistances).every(
+    (value) => Number.isFinite(value) && value >= 0 && value <= 0.95
+  );
+}
+
 export function getMainHeroDeploymentConfig(heroId: string): MainHeroDeploymentConfig | null {
   const hero = MAIN_HEROES.find((entry) => entry.id === heroId);
-  if (!hero?.combatStats || !hero.visualCharacterId) return null;
+  if (!hero?.combatStats || !hero.visualCharacterId || !isValidMainHeroCombatStats(hero.combatStats)) return null;
   return {
     heroId: hero.id,
     heroName: hero.name,
