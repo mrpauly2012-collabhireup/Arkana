@@ -733,6 +733,8 @@ export default function App() {
               discoveredUnits={progress.discoveredUnits}
               unitProgression={progress.unitProgression}
               mainHeroProgress={progress.mainHeroProgress}
+              selectedMainHeroId={progress.selectedMainHeroId}
+              onSelectMainHero={(heroId) => handleUpdateProgress({ ...progress, selectedMainHeroId: heroId })}
               unallocatedUnitExp={progress.unallocatedUnitExp ?? 0}
               essence={progress.essence ?? 0}
               unallocatedMasteryXp={progress.unallocatedMasteryXp ?? 0}
