@@ -196,7 +196,12 @@ export function computeArenaTransform(
   // Fill mobile screen width cleanly without excessive empty borders; show island scenery on wider viewports
   const islandW = isCompactViewport ? ARENA_W + 4 : ARENA_W + 32;
   const islandH = isShortLandscape ? ARENA_H : isCompactViewport ? ARENA_H + 18 : ARENA_H + 28;
-  const scale = Math.min(availW / islandW, availH / islandH);
+  const fitScale = Math.min(availW / islandW, availH / islandH);
+  // A restrained camera zoom makes units and battlefield details easier to read.
+  // Keep extra zoom subtle on compact and short-landscape screens to avoid clipping
+  // important formations; wider portrait/desktop layouts receive a slightly closer view.
+  const zoomFactor = isShortLandscape ? 1.02 : isCompactViewport ? 1.025 : 1.05;
+  const scale = fitScale * zoomFactor;
   const offsetX = (canvasW - ARENA_W * scale) / 2;
   const offsetY = safeTop + (availH - ARENA_H * scale) / 2;
   return { scale, offsetX, offsetY };
