@@ -346,6 +346,8 @@ export interface MainHeroCombatStats {
   moveSpeed: number;
   attackRange: number;
   radius: number;
+  /** Boss-sized render scale for the dedicated Main Hero model. */
+  visualScale: number;
   attackType: AttackType;
   /** Fractional damage reduction by incoming attack type, e.g. 0.15 = 15%. */
   attackResistances: Partial<Record<AttackType, number>>;
