@@ -352,6 +352,7 @@ export interface MainHeroBattleState {
 export interface MainHeroHudSnapshot {
   heroId: string;
   name: string;
+  level: number;
   team: 'player' | 'ai';
   hp: number;
   maxHp: number;
