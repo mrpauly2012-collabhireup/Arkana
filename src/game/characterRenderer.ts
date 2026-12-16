@@ -72,6 +72,11 @@ const COSMETIC_PALETTES: Record<
   volcanic_ember: { ring: '#fb923c', sparkle: '#fde047' },
   glacial_frost: { ring: '#38bdf8', sparkle: '#e0f2fe' },
   void_astral: { ring: '#a855f7', sparkle: '#f5d0fe' },
+  sapphire_tide: { ring: '#2563eb', sparkle: '#bae6fd' },
+  rose_quartz: { ring: '#f472b6', sparkle: '#fce7f3' },
+  sunpetal: { ring: '#f59e0b', sparkle: '#fef3c7' },
+  prismatic_dream: { ring: '#c084fc', sparkle: '#f0abfc' },
+  stormlight: { ring: '#0ea5e9', sparkle: '#e0f2fe' },
 };
 
 /** Helper to wrap an independent body part in its articulated LimbPose transform */
