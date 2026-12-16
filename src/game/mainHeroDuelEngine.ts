@@ -178,7 +178,7 @@ export function advanceMainHeroDuel(
     if (isPlayer) next.opponentHp = Math.max(0, next.opponentHp - damage);
     else next.playerHp = Math.max(0, next.playerHp - damage);
     addEvent(`${hero.name} hits for ${damage} damage.`);
-    const pins = isPlayer ? next.opponentPins : next.playerPins;
+    const pins = isPlayer ? next.playerPins : next.opponentPins;
     if (targetHero.id === 'main_hero_voodoo_doll' && pins > 0) {
       const reflected = pins * 12;
       if (isPlayer) next.playerHp = Math.max(0, next.playerHp - reflected);
@@ -196,7 +196,8 @@ export function advanceMainHeroDuel(
     const count = isPlayer ? next.playerMinions : next.opponentMinions;
     const timerField = isPlayer ? 'playerMinionAttackMs' : 'opponentMinionAttackMs';
     if (count <= 0 || (next as unknown as Record<string, number>)[timerField] > 0) return;
-    const damage = count * (isPlayer && player.id === 'main_hero_termite_nest' || !isPlayer && opponent.id === 'main_hero_termite_nest' ? 4 : 10);
+    const isTermiteSwarm = isPlayer ? player.id === 'main_hero_termite_nest' : opponent.id === 'main_hero_termite_nest';
+    const damage = count * (isTermiteSwarm ? 4 : 10);
     if (isPlayer) next.opponentHp = Math.max(0, next.opponentHp - damage);
     else next.playerHp = Math.max(0, next.playerHp - damage);
     addEvent(`${count} allied ${isPlayer ? 'cat(s)' : 'cat(s)'} deal ${damage} combined damage.`);
