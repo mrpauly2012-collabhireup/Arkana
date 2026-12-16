@@ -6,6 +6,7 @@ import {
   getUnitStatsForEvo,
 } from './roster';
 import { getArkanaAnimationDuration } from './arkanaCharacterAnimationManifest';
+import { MAIN_HERO_BATTLE_RULES } from './mainHeroRoster';
 import {
   ArenaMutatorId,
   ArmyState,
@@ -3786,7 +3787,10 @@ export class CombatEngine {
    */
   addMainHeroUnit(unit: CombatUnit): boolean {
     if (!unit.isMainHero || !unit.mainHeroId || unit.dead) return false;
-    if (this.units.some((existing) => existing.isMainHero && existing.team === unit.team)) {
+    if (
+      this.units.filter((existing) => existing.isMainHero && existing.team === unit.team).length >=
+      MAIN_HERO_BATTLE_RULES.maxOnBattlefieldPerTeam
+    ) {
       return false;
     }
 
