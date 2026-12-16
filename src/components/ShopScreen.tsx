@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, BookOpen, Check, Coins, Gem, Sparkles } from 'lucide-react';
 import { PlayerProgress, CosmeticId, ShopCosmeticCategory, ShopCosmeticId } from '../game/types';
 import { sound } from '../game/sound';
@@ -187,16 +187,16 @@ interface ShopScreenProps {
   onBack: () => void;
 }
 
-function dailyFeaturedItem(): ShopItem {
-  const day = Math.floor(Date.now() / 86400000);
+function dailyFeaturedItem(now = Date.now()): ShopItem {
+  const day = Math.floor(now / 86400000);
   return ITEMS[day % ITEMS.length];
 }
 
-function weeklyFeaturedItem(): ShopItem {
+function weeklyFeaturedItem(now = Date.now()): ShopItem {
   // Rotate at 00:00 UTC every Monday and keep the weekly feature distinct from today's item.
   const mondayEpoch = Date.UTC(1970, 0, 5);
-  const week = Math.floor((Date.now() - mondayEpoch) / 604800000);
-  const day = Math.floor(Date.now() / 86400000);
+  const week = Math.floor((now - mondayEpoch) / 604800000);
+  const day = Math.floor(now / 86400000);
   const dailyIndex = day % ITEMS.length;
   const weeklyIndex = (week * 7 + Math.floor(ITEMS.length / 2)) % ITEMS.length;
   return ITEMS[weeklyIndex === dailyIndex ? (weeklyIndex + 1) % ITEMS.length : weeklyIndex];
@@ -204,11 +204,24 @@ function weeklyFeaturedItem(): ShopItem {
 
 export const ShopScreen: React.FC<ShopScreenProps> = ({ progress, onUpdateProgress, onBack }) => {
   const [category, setCategory] = useState<'all' | 'gold' | 'gems'>('all');
+  const [itemType, setItemType] = useState<'all' | 'army_aura' | 'progression' | ShopCosmeticCategory>('all');
   const [notice, setNotice] = useState('');
-  const featured = useMemo(dailyFeaturedItem, []);
-  const weeklyFeatured = useMemo(weeklyFeaturedItem, []);
+  const [rotationNow, setRotationNow] = useState(() => Date.now());
+  useEffect(() => {
+    const timer = window.setInterval(() => setRotationNow(Date.now()), 30_000);
+    return () => window.clearInterval(timer);
+  }, []);
+  const featured = useMemo(() => dailyFeaturedItem(rotationNow), [rotationNow]);
+  const weeklyFeatured = useMemo(() => weeklyFeaturedItem(rotationNow), [rotationNow]);
   const owned = progress.story.unlockedCosmetics;
-  const visibleItems = ITEMS.filter((item) => category === 'all' || item.currency === category);
+  const visibleItems = ITEMS.filter((item) => {
+    const matchesCurrency = category === 'all' || item.currency === category;
+    const matchesType = itemType === 'all'
+      || (itemType === 'army_aura' && !item.slot && item.id !== 'mastery_xp_token')
+      || (itemType === 'progression' && item.id === 'mastery_xp_token')
+      || item.slot === itemType;
+    return matchesCurrency && matchesType;
+  });
 
   const purchase = (item: ShopItem) => {
     const isToken = item.id === 'mastery_xp_token';
@@ -295,6 +308,18 @@ export const ShopScreen: React.FC<ShopScreenProps> = ({ progress, onUpdateProgre
 
         <nav className="mb-4 flex gap-2">
           {(['all', 'gold', 'gems'] as const).map((value) => <button key={value} onClick={() => setCategory(value)} className={`rounded-xl border-2 px-4 py-2 font-black capitalize ${category === value ? 'border-amber-300 bg-amber-400 text-slate-950' : 'border-slate-700 bg-slate-900/70'}`}>{value === 'all' ? 'All items' : value === 'gold' ? 'Gold shop' : 'Gem shop'}</button>)}
+        </nav>
+
+        <nav aria-label="Shop item type" className="mb-4 flex gap-2 overflow-x-auto pb-2">
+          {([
+            ['all', 'All types'], ['army_aura', 'Army Auras'], ['progression', 'Progression'],
+            ['profile_frame', 'Frames'], ['player_banner', 'Banners'], ['victory_animation', 'Victory Effects'],
+            ['deployment_effect', 'Deployment'], ['attack_effect', 'Attack Effects'],
+            ['battlefield_theme', 'Battlefields'], ['castle_appearance', 'Castles'],
+            ['commander_portrait', 'Portraits'], ['decorative_feature', 'Decorations'],
+          ] as const).map(([value, label]) => (
+            <button key={value} onClick={() => setItemType(value)} className={`shrink-0 rounded-xl border-2 px-3 py-2 text-xs font-black ${itemType === value ? 'border-cyan-200 bg-cyan-300 text-slate-950' : 'border-slate-700 bg-slate-900/70 text-white'}`}>{label}</button>
+          ))}
         </nav>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
