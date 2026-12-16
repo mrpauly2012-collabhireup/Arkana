@@ -1120,7 +1120,7 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
           >
             <div className="flex items-center justify-between gap-2 text-xs font-black">
               <span className={hero.team === 'player' ? 'text-sky-200' : 'text-rose-200'}>
-                {hero.name} · MAIN HERO
+                {hero.name} · LV {hero.level} · MAIN HERO
               </span>
               <span className="text-slate-200">{hero.alive ? 'BOSS UNIT' : 'DEFEATED'}</span>
             </div>
