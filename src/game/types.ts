@@ -893,5 +893,4 @@ export type AppScreen =
   | 'match_end'
   | 'arena_hub'
   | 'arena_roster'
-  | 'arena_run'
-  | 'main_hero_test';
+  | 'arena_run';
