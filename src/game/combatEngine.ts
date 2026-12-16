@@ -4029,6 +4029,7 @@ export class CombatEngine {
       .map((unit) => ({
         heroId: unit.mainHeroId!,
         name: unit.mainHeroName ?? unit.mainHeroId!,
+        level: unit.mainHeroLevel ?? 1,
         team: unit.team,
         hp: Math.max(0, Math.round(unit.hp)),
         maxHp: Math.max(1, unit.maxHp),
