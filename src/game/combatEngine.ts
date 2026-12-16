@@ -17,6 +17,7 @@ import {
   CombatUnit,
   FloatingText,
   MAX_EVOLUTION_LEVEL,
+  MainHeroHudSnapshot,
   Projectile,
   RewardCard,
   SquadState,
@@ -3841,6 +3842,19 @@ export class CombatEngine {
       enraged: Boolean(boss.bossEnraged),
       incomingTelegraphLabel: activeTelegraph?.label,
     };
+  }
+
+  getMainHeroHudStates(): MainHeroHudSnapshot[] {
+    return this.units
+      .filter((unit) => unit.isMainHero && unit.mainHeroId)
+      .map((unit) => ({
+        heroId: unit.mainHeroId!,
+        name: unit.mainHeroName ?? unit.mainHeroId!,
+        team: unit.team,
+        hp: Math.max(0, Math.round(unit.hp)),
+        maxHp: Math.max(1, unit.maxHp),
+        alive: !unit.dead,
+      }));
   }
 
   getChallengeHudState(): ChallengeHudSnapshot | null {
