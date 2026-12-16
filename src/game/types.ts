@@ -349,6 +349,7 @@ export interface CombatUnit {
   characterId: string;
   /** Present only on the additional Main Hero combat entity. */
   mainHeroId?: string;
+  isMainHero?: boolean;
   mainHeroAttackType?: AttackType;
   mainHeroResistances?: Partial<Record<AttackType, number>>;
   knockbackResistance?: number;
@@ -537,6 +538,9 @@ export interface BattleStats {
   winner: 'player' | 'ai' | 'draw';
   timedOut?: boolean;
   bossDefeated?: boolean;
+  /** True when a Main Hero on the named team was defeated during this battle. */
+  playerMainHeroDefeated?: boolean;
+  aiMainHeroDefeated?: boolean;
   wavesCleared?: number;
   /** Ratio of surviving player army total HP to starting max HP (0..1), used by Arena carryover */
   playerHpRemainingRatio?: number;
