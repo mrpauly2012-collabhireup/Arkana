@@ -328,8 +328,7 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
               );
             })()}
           </div>
-        ) : (
-        {filtered.length === 0 ? (
+        ) : filtered.length === 0 ? (
           <div className="mx-auto mt-12 max-w-lg rounded-3xl border-2 border-white/20 bg-[#251754]/80 p-8 text-center shadow-xl">
             <h2 className="font-display text-xl font-black text-white">No units in the collection</h2>
             <p className="mt-2 text-sm font-semibold text-purple-100">The roster has been cleared. No locked or unlocked units are available.</p>
@@ -364,7 +363,6 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
             );
           })}
         </div>
-        )}
         )}
       </main>
 
