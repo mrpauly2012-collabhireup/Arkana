@@ -1885,6 +1885,9 @@ export class CombatEngine {
       // Cooldown ticks
       u.attackCooldown = Math.max(0, u.attackCooldown - clampedDt);
       u.abilityCooldown = Math.max(0, u.abilityCooldown - clampedDt);
+      if (u.isMainHero) {
+        u.mainHeroActive2Cooldown = Math.max(0, (u.mainHeroActive2Cooldown ?? 0) - clampedDt);
+      }
 
       // Acquire / Validate target with crowd-aware distribution so units don't dogpile one foe
       const target = this.selectTarget(u, livingUnits);
