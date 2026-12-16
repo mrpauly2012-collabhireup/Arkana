@@ -74,9 +74,6 @@ const SettingsModal = lazy(() =>
 const RosterSelectScreen = lazy(() =>
   import('./components/RosterSelectScreen').then((m) => ({ default: m.RosterSelectScreen }))
 );
-const MainHeroTestScreen = lazy(() =>
-  import('./components/MainHeroTestScreen').then((m) => ({ default: m.MainHeroTestScreen }))
-);
 const StoryMapScreen = lazy(() =>
   import('./components/StoryMapScreen').then((m) => ({ default: m.StoryMapScreen }))
 );
@@ -604,7 +601,6 @@ export default function App() {
           onOpenArena={() => {
             if (CHARACTERS.length > 0) setScreen('arena_hub');
           }}
-          onOpenMainHeroTest={() => setScreen('main_hero_test')}
           onOpenCollection={() => setScreen('collection')}
           onOpenShop={() => setScreen('shop')}
           onOpenSettings={() => setSettingsOpen(true)}
@@ -613,10 +609,6 @@ export default function App() {
 
       {screen !== 'home' && (
         <Suspense fallback={<ScreenLoadingFallback />}>
-          {screen === 'main_hero_test' && (
-            <MainHeroTestScreen onBack={() => setScreen('home')} />
-          )}
-
           {screen === 'arena_hub' && (
             <ArenaHubScreen
               progress={progress}
