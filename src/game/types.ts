@@ -329,6 +329,17 @@ export interface RewardCard {
 
 export type AnimationState = 'idle' | 'walk' | 'attack' | 'ability' | 'hit' | 'death';
 
+export interface MainHeroBattleState {
+  heroId: string;
+  team: 'player' | 'ai';
+  hp: number;
+  maxHp: number;
+  alive: boolean;
+  active1Cooldown: number;
+  active2Cooldown: number;
+  ultimateUsesRemaining: number;
+}
+
 export interface MainHeroHudSnapshot {
   heroId: string;
   name: string;
