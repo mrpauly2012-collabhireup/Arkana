@@ -51,6 +51,16 @@ export const MAIN_HERO_BATTLE_RULES = {
   uniqueDefeatAnimationPerHero: true,
 } as const;
 
+/** Approved Main Hero duel mode: a single opposing Main Hero is controlled by game AI. */
+export const MAIN_HERO_DUEL_RULES = {
+  playerUnits: 1,
+  opposingUnits: 1,
+  opponentControl: 'ai',
+  usesExistingBattlefield: true,
+  usesExistingCombatEngine: true,
+  usesSeparateTestMode: false,
+} as const;
+
 /** Ability-slot structure is fixed; individual hero abilities are defined separately. */
 export const MAIN_HERO_ABILITY_RULES = {
   passiveAbilities: 1,
