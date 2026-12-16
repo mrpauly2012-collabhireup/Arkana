@@ -3,6 +3,7 @@ import type { MainHeroCategory, MainHeroCombatStats } from './types';
 export interface MainHeroDeploymentConfig {
   heroId: string;
   heroName: string;
+  heroLevel: number;
   visualCharacterId: string;
   stats: MainHeroCombatStats;
   equippedWeaponIds: string[];
@@ -242,12 +243,13 @@ export function isValidMainHeroCombatStats(stats: MainHeroCombatStats): boolean 
   );
 }
 
-export function getMainHeroDeploymentConfig(heroId: string, equippedWeaponIds: string[] = []): MainHeroDeploymentConfig | null {
+export function getMainHeroDeploymentConfig(heroId: string, equippedWeaponIds: string[] = [], heroLevel = 1): MainHeroDeploymentConfig | null {
   const hero = MAIN_HEROES.find((entry) => entry.id === heroId);
   if (!hero?.combatStats || !hero.visualCharacterId || !isValidMainHeroCombatStats(hero.combatStats)) return null;
   return {
     heroId: hero.id,
     heroName: hero.name,
+    heroLevel: Math.max(1, Math.floor(heroLevel)),
     visualCharacterId: hero.visualCharacterId,
     stats: hero.combatStats,
     equippedWeaponIds: [...equippedWeaponIds],
