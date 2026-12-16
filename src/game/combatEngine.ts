@@ -3554,7 +3554,16 @@ export class CombatEngine {
   ) {
     if (target.dead || target.vanished) return;
     const armorFactor = 100 / (100 + Math.max(0, target.armor ?? 0));
-    let dmg = Math.max(1, Math.round(rawDmg * armorFactor * (1 - target.damageReduction)));
+    const sourceAttackType = source
+      ? source.mainHeroAttackType ?? CHARACTER_MAP[source.characterId]?.attackType
+      : undefined;
+    const heroResistance = sourceAttackType
+      ? clamp(target.mainHeroResistances?.[sourceAttackType] ?? 0, 0, 0.95)
+      : 0;
+    let dmg = Math.max(
+      1,
+      Math.round(rawDmg * armorFactor * (1 - target.damageReduction) * (1 - heroResistance))
+    );
 
     // Anti-one-shot boss burst protection: cap any single hit against a Boss to 6% (4.5% Enraged) of max HP
     if (target.isBossUnit) {
@@ -3668,8 +3677,9 @@ export class CombatEngine {
     const dx = target.x - origin.x;
     const dy = target.y - origin.y;
     const d = Math.hypot(dx, dy) || 1;
-    target.knockbackVx += (dx / d) * force;
-    target.knockbackVy += (dy / d) * force;
+    const effectiveForce = force * (1 - clamp(target.knockbackResistance ?? 0, 0, 0.95));
+    target.knockbackVx += (dx / d) * effectiveForce;
+    target.knockbackVy += (dy / d) * effectiveForce;
   }
 
   private killUnit(u: CombatUnit) {
