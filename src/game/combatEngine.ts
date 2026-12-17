@@ -98,6 +98,7 @@ export interface CombatCallbacks {
   onUnitDefeated?: (unit: CombatUnit) => void;
   deploymentEffectId?: ShopCosmeticId;
   attackEffectId?: ShopCosmeticId;
+  spellEffectId?: ShopCosmeticId;
   castleAppearanceId?: ShopCosmeticId;
 }
 
@@ -148,6 +149,7 @@ export class CombatEngine {
   private playerInitialHpRatio = 1;
   private deploymentEffectId?: ShopCosmeticId;
   private attackEffectId?: ShopCosmeticId;
+  private spellEffectId?: ShopCosmeticId;
   private castleAppearanceId?: ShopCosmeticId;
   private hordeSiegeRouteCount = 0;
   private playerStartingMaxHpSum = 1;
@@ -170,6 +172,7 @@ export class CombatEngine {
     this.playerInitialHpRatio = clamp(callbacks.playerInitialHpRatio ?? 1, 0.25, 1);
     this.deploymentEffectId = callbacks.deploymentEffectId;
     this.attackEffectId = callbacks.attackEffectId;
+    this.spellEffectId = callbacks.spellEffectId;
     this.castleAppearanceId = callbacks.castleAppearanceId;
     this.hordeSiegeRouteCount = callbacks.hordeSiege
       ? clamp(Math.floor(callbacks.hordeSiege.routeCount || 1), 1, 3)
@@ -3611,31 +3614,40 @@ export class CombatEngine {
         const targetStat = this.playerUnitStats.get(target.characterId);
         if (targetStat) targetStat.damageReceived += dmg;
       }
-      if (source?.team === 'player' && this.attackEffectId) {
+      const impactEffectId = sourceAttackType === 'magic' ? (this.spellEffectId ?? this.attackEffectId) : this.attackEffectId;
+      if (source?.team === 'player' && impactEffectId) {
         let kind: VisualEffect['kind'] = 'slash';
         let color = '#facc15';
         let radius = 14;
-        if (this.attackEffectId === 'attack_arcane') {
+        if (impactEffectId === 'spell_arcane') {
+          kind = 'explosion'; color = '#c084fc'; radius = 24;
+        } else if (impactEffectId === 'spell_frost') {
+          kind = 'frost_nova'; color = '#7dd3fc'; radius = 24;
+        } else if (impactEffectId === 'spell_ember') {
+          kind = 'explosion'; color = '#fb923c'; radius = 24;
+        } else if (impactEffectId === 'spell_storm') {
+          kind = 'slash'; color = '#38bdf8'; radius = 24;
+        } else if (impactEffectId === 'attack_arcane') {
           kind = 'explosion';
           color = '#c084fc';
           radius = 20;
-        } else if (this.attackEffectId === 'attack_frost') {
+        } else if (impactEffectId === 'attack_frost') {
           kind = 'frost_nova';
           color = '#7dd3fc';
           radius = 20;
-        } else if (this.attackEffectId === 'attack_ember') {
+        } else if (impactEffectId === 'attack_ember') {
           kind = 'explosion';
           color = '#fb923c';
           radius = 18;
-        } else if (this.attackEffectId === 'attack_thunder') {
+        } else if (impactEffectId === 'attack_thunder') {
           kind = 'slash';
           color = '#38bdf8';
           radius = 19;
-        } else if (this.attackEffectId === 'attack_bloom') {
+        } else if (impactEffectId === 'attack_bloom') {
           kind = 'explosion';
           color = '#f472b6';
           radius = 19;
-        } else if (this.attackEffectId === 'attack_crystal') {
+        } else if (impactEffectId === 'attack_crystal') {
           kind = 'frost_nova';
           color = '#5eead4';
           radius = 21;
