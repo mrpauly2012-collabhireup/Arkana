@@ -13,6 +13,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { APPROVED_MAPPED_SPRITES } from '../game/approvedSpritesManifest';
+import { ROSEBUD_MAIN_HERO_CHARACTERS } from '../game/rosebud54Roster';
 import {
   CHARACTERS,
   FACTION_META,
@@ -338,16 +339,28 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
                     }`}
                   >
                     <div className="flex items-start justify-between gap-2">
-                      <div className="flex items-center gap-2">
-                        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border-2 border-[#181026] bg-gradient-to-br from-amber-300 to-orange-500 text-[#251754]">
-                          <Crown className="h-6 w-6" />
+                      <div className="flex min-w-0 items-center gap-3">
+                        <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-xl border-2 border-amber-300/70 bg-gradient-to-br from-[#59418e] to-[#17102f] p-1">
+                          {(() => {
+                            const artwork = ROSEBUD_MAIN_HERO_CHARACTERS.find((character) => character.id === hero.id);
+                            return artwork?.spritePath ? (
+                              <img
+                                src={artwork.spritePath}
+                                alt={hero.name}
+                                className="h-full w-full object-contain drop-shadow-[0_3px_3px_rgba(0,0,0,0.65)]"
+                                loading="lazy"
+                              />
+                            ) : (
+                              <Crown className="h-8 w-8 text-amber-300" />
+                            );
+                          })()}
                         </div>
-                        <div>
+                        <div className="min-w-0">
                           <h3 className="font-display text-base font-black text-white">{hero.name}</h3>
                           <p className="text-xs font-bold text-amber-200">{hero.category}</p>
                         </div>
                       </div>
-                      <span className="rounded-lg border border-white/20 bg-black/20 px-2 py-1 text-[10px] font-black text-violet-100">LV {level}</span>
+                      <span className="shrink-0 rounded-lg border border-white/20 bg-black/20 px-2 py-1 text-[10px] font-black text-violet-100">LV {level}</span>
                     </div>
                     <p className="mt-3 min-h-[54px] text-xs font-semibold leading-relaxed text-violet-100">{hero.concept}</p>
                     <div className="mt-3 flex items-center justify-between gap-2 border-t border-white/15 pt-2 text-[10px] font-black">
