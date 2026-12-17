@@ -202,7 +202,7 @@ export const CharacterCreatorScreen: React.FC<CharacterCreatorScreenProps> = ({ 
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(next)); setNotice('Character saved on this device.'); }
     catch { setNotice('Could not save: browser storage is unavailable.'); }
   };
-  const exportConfig = () => downloadText(`${draft.name.toLowerCase().replace(/[^a-z0-9]+/g,'-') || 'arkana-character'}.json`, JSON.stringify({ ...draft, assetFormat: 'arkana-layered-svg-v1', layers: ['back-gear','body','head','armour','weapon'], animationReady: true }, null, 2), 'application/json');
+  const exportConfig = () => downloadText(`${draft.name.toLowerCase().replace(/[^a-z0-9]+/g,'-') || 'arkana-character'}.json`, JSON.stringify({ ...draft, assetFormat: 'arkana-layered-svg-v1', layers: ['back-gear','legs','body','left-arm','right-arm','head','armour','weapon','feet'], animationReady: true }, null, 2), 'application/json');
   const exportLayer = (layer: CreatorLayer) => downloadText(`${draft.name.toLowerCase().replace(/[^a-z0-9]+/g,'-')}-${layer}.svg`, buildLayeredSvg(draft, layer), 'image/svg+xml;charset=utf-8');
   const loadSaved = (item: CharacterDraft) => { setDraft({ ...item }); setNotice(`${item.name} loaded.`); };
 
@@ -259,7 +259,7 @@ export const CharacterCreatorScreen: React.FC<CharacterCreatorScreenProps> = ({ 
               {saved.length === 0 ? <p className="text-xs text-violet-200">Your saved designs will appear here.</p> : <div className="max-h-48 space-y-1 overflow-y-auto">{saved.map((item) => <button key={item.id} type="button" onClick={() => loadSaved(item)} className="flex w-full items-center justify-between rounded-lg border border-white/15 bg-black/20 px-3 py-2 text-left text-xs font-bold"><span>{item.name}</span><span className="text-amber-200">Load</span></button>)}</div>}
             </section>
             {notice && <p role="status" className="rounded-xl border-2 border-amber-300 bg-amber-100 p-3 text-center text-xs font-black text-amber-950">{notice}</p>}
-            <p className="text-[10px] leading-relaxed text-violet-200">The SVG export keeps body, head, armour, weapon and back gear in separate named groups. Export the layers individually for further editing and animation work. This creator saves designs in this browser; it does not yet add them to the live battle roster.</p>
+            <p className="text-[10px] leading-relaxed text-violet-200">The SVG export keeps back gear, legs, torso, left arm, right arm, head, armour, weapon and feet in separate named groups. Export each layer individually for further editing and animation work. This creator saves designs in this browser; it does not yet add them to the live battle roster.</p>
           </aside>
         </div>
       </div>
