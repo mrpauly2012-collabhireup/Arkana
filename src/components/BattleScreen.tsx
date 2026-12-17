@@ -76,6 +76,7 @@ interface BattleScreenProps {
   attackEffectId?: ShopCosmeticId;
   battlefieldThemeId?: ShopCosmeticId;
   decorativeFeatureId?: ShopCosmeticId;
+  characterSkinId?: ShopCosmeticId;
   unlockedRareCards?: RareCampaignCardId[];
   eligibleOwnedUnitIds?: string[];
   masteryLevels?: Record<string, number>;
@@ -117,6 +118,7 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
   attackEffectId,
   battlefieldThemeId,
   decorativeFeatureId,
+  characterSkinId,
   unlockedRareCards = [],
   eligibleOwnedUnitIds = [],
   masteryLevels = {},
@@ -485,7 +487,7 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
           true,
           cosmeticRef.current,
           stageInsetsRef.current,
-          { biomeTheme, isLiveCombat: false, decorativeFeatureId }
+          { biomeTheme, isLiveCombat: false, decorativeFeatureId, characterSkinId }
         );
         raf = requestAnimationFrame(tick);
         return;
@@ -635,7 +637,7 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
           damageNumRef.current,
           cosmeticRef.current,
           liveCombatInsetsRef.current,
-          { biomeTheme, isLiveCombat: true, decorativeFeatureId }
+          { biomeTheme, isLiveCombat: true, decorativeFeatureId, characterSkinId }
         );
       }
 
