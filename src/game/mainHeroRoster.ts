@@ -1,4 +1,5 @@
 import type { MainHeroCategory, MainHeroCombatStats } from './types';
+import { getArkanaAnimationSet } from './arkanaCharacterAnimationManifest';
 
 export interface MainHeroDeploymentConfig {
   heroId: string;
@@ -380,6 +381,15 @@ const MAIN_HERO_DEPLOYMENT_PROFILES: Record<string, {
   crazy_cat_lady: { visualCharacterId: 'gloamclaw', hp: 1950, damage: 136, armor: 12, attackSpeed: 0.94, moveSpeed: 56, attackRange: 205, radius: 19, visualScale: 2.25, attackType: 'ranged', knockbackResistance: 0.32, attackResistances: { melee: 0.1, ranged: 0.22, magic: 0.16, aoe: 0.14, laser: 0.12 } },
   walking_termite_nest: { visualCharacterId: 'queen_hexara', hp: 2100, damage: 124, armor: 16, attackSpeed: 0.68, moveSpeed: 46, attackRange: 195, radius: 22, visualScale: 2.4, attackType: 'ranged', knockbackResistance: 0.38, attackResistances: { melee: 0.14, ranged: 0.2, magic: 0.18, aoe: 0.16, laser: 0.1 } },
 };
+
+/** Validate every deployed Main Hero visual template against the approved animation atlas manifest. */
+const missingMainHeroAnimationMappings = Object.entries(MAIN_HERO_DEPLOYMENT_PROFILES)
+  .filter(([, profile]) => !getArkanaAnimationSet(profile.visualCharacterId))
+  .map(([heroId, profile]) => `${heroId} (${profile.visualCharacterId})`);
+
+if (missingMainHeroAnimationMappings.length > 0) {
+  throw new Error(`Main Hero animation mappings are missing: ${missingMainHeroAnimationMappings.join(', ')}`);
+}
 
 for (const hero of MAIN_HEROES) {
   const profile = MAIN_HERO_DEPLOYMENT_PROFILES[hero.id];
