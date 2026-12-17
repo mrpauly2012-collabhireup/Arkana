@@ -309,7 +309,11 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
       const previousState = previousMainHeroStates.find((state) => state.team === team);
       if (previousState && previousState.heroId !== config.heroId) return;
       if (previousState && !previousState.alive) return;
-      if (!previousState && remainingLives !== 2 && !isMainHeroDuel) return;
+      const startingLives = team === 'player'
+        ? storyBattle?.playerLives ?? 5
+        : storyBattle?.enemyLives ?? 5;
+      const deploymentThreshold = startingLives === 3 ? 1 : 2;
+      if (!previousState && remainingLives !== deploymentThreshold && !isMainHeroDuel) return;
 
       engine.deployMainHero({
         ...config,
