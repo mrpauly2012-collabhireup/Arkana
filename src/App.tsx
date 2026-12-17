@@ -804,7 +804,6 @@ export default function App() {
               selectedMainHeroId={progress.selectedMainHeroId}
               initialTab={screen === 'heroes' ? 'heroes' : 'units'}
               onSelectMainHero={(heroId) => handleUpdateProgress({ ...progress, selectedMainHeroId: heroId })}
-              onStartMainHeroDuel={startMainHeroDuel}
               unallocatedUnitExp={progress.unallocatedUnitExp ?? 0}
               essence={progress.essence ?? 0}
               unallocatedMasteryXp={progress.unallocatedMasteryXp ?? 0}
