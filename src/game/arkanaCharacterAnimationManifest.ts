@@ -1,4 +1,5 @@
 import type { AnimationState } from './types';
+import { ROSEBUD_CHARACTER_DEFINITIONS } from './rosebud54Roster';
 
 /** Verified mapping from ARKANA's existing 54 roster IDs to the four exported sprite sheets. */
 export interface ArkanaAnimationSet {
@@ -64,6 +65,15 @@ export const ARKANA_CHARACTER_ANIMATIONS: Record<string, ArkanaAnimationSet> = {
   treasure_maw: { folder: 'mimic-chest', facing: 1, durationMs: [1638,449,930,1158] },
   vialwing: { folder: 'owl-alchemist', facing: 1, durationMs: [1895,380,1040,966] },
 };
+
+/** Fail fast if a future roster edit adds a character without its approved animation atlas. */
+const missingRosterAnimations = ROSEBUD_CHARACTER_DEFINITIONS
+  .filter((character) => !ARKANA_CHARACTER_ANIMATIONS[character.id])
+  .map((character) => character.id);
+
+if (Object.keys(ARKANA_CHARACTER_ANIMATIONS).length !== 54 || missingRosterAnimations.length > 0) {
+  throw new Error(`ARKANA animation manifest must cover all 54 roster characters. Missing: ${missingRosterAnimations.join(', ') || 'none'}`);
+}
 
 const STATE_INDEX: Record<'idle' | 'walk' | 'attack' | 'ability' | 'death', number> = {
   idle: 0, walk: 1, attack: 2, ability: 2, death: 3,
