@@ -13,7 +13,6 @@ import {
   Zap,
 } from 'lucide-react';
 import { APPROVED_MAPPED_SPRITES } from '../game/approvedSpritesManifest';
-import { ROSEBUD_MAIN_HERO_CHARACTERS } from '../game/rosebud54Roster';
 import {
   CHARACTERS,
   FACTION_META,
@@ -290,7 +289,7 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
                   <div>
                     <p className="text-sm font-black uppercase tracking-wide text-white">1v1 Main Hero Duel · AI opponent</p>
                     <p className="mt-1 text-xs leading-relaxed text-violet-100">
-                      Planned mode: one opposing Main Hero on the existing battlefield, controlled by the game AI.
+                      Playable duel: your selected Main Hero faces one AI-controlled Main Hero on the existing battlefield.
                     </p>
                   </div>
                   <span className={`rounded-lg border px-2 py-1 text-[10px] font-black uppercase ${mainHeroAiDuelReady ? 'border-emerald-300/40 text-emerald-200' : 'border-amber-300/40 text-amber-200'}`}>
@@ -342,14 +341,8 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
                       <div className="flex min-w-0 items-center gap-3">
                         <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-xl border-2 border-amber-300/70 bg-gradient-to-br from-[#59418e] to-[#17102f] p-1">
                           {(() => {
-                            const artwork = ROSEBUD_MAIN_HERO_CHARACTERS.find((character) => character.id === hero.id);
-                            return artwork?.spritePath ? (
-                              <img
-                                src={artwork.spritePath}
-                                alt={hero.name}
-                                className="h-full w-full object-contain drop-shadow-[0_3px_3px_rgba(0,0,0,0.65)]"
-                                loading="lazy"
-                              />
+                            return hero.visualCharacterId ? (
+                              <UnitPortrait characterId={hero.visualCharacterId} size={68} animate={false} className="drop-shadow-[0_3px_3px_rgba(0,0,0,0.65)]" />
                             ) : (
                               <Crown className="h-8 w-8 text-amber-300" />
                             );
