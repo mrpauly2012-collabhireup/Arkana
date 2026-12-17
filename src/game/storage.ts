@@ -244,7 +244,7 @@ export function loadProgress(): PlayerProgress {
       return Number.isFinite(n) && val !== null && val !== '' ? Math.max(min, Math.round(n)) : fallback;
     };
     const validShopCosmeticIds: ShopCosmeticId[] = [
-      'frame_royal', 'frame_verdant', 'frame_astral', 'banner_kingdoms', 'banner_astral', 'victory_crown', 'victory_astral', 'deploy_sunburst', 'deploy_void', 'deploy_glacial', 'attack_solar', 'attack_arcane', 'attack_frost', 'attack_ember', 'theme_forest', 'theme_volcanic', 'theme_astral', 'theme_frost', 'castle_gilded', 'castle_astral', 'castle_verdant', 'portrait_crown', 'portrait_astral', 'portrait_frost', 'portrait_dragon', 'portrait_colossus', 'portrait_grudgecleaver', 'portrait_forkflame', 'portrait_bubblebrine', 'decorative_lanterns', 'decorative_runes', 'frame_sunpetal', 'frame_stormlight', 'banner_wilds', 'banner_sunspire', 'victory_wildbloom', 'victory_stormcall', 'deploy_blossom', 'deploy_starlight', 'deploy_mossburst', 'attack_thunder', 'attack_bloom', 'attack_crystal', 'theme_sunmeadow', 'theme_moonlit', 'castle_sunspire', 'castle_frostkeep', 'decorative_fireflies', 'decorative_crystals', 'skin_ember_kin', 'skin_frostborn', 'skin_verdant', 'skin_royal', 'skin_astral', 'skin_obsidian', 'skin_coral', 'skin_prismatic',
+      'frame_royal', 'frame_verdant', 'frame_astral', 'banner_kingdoms', 'banner_astral', 'victory_crown', 'victory_astral', 'deploy_sunburst', 'deploy_void', 'deploy_glacial', 'attack_solar', 'attack_arcane', 'attack_frost', 'attack_ember', 'theme_forest', 'theme_volcanic', 'theme_astral', 'theme_frost', 'castle_gilded', 'castle_astral', 'castle_verdant', 'portrait_crown', 'portrait_astral', 'portrait_frost', 'portrait_dragon', 'portrait_colossus', 'portrait_grudgecleaver', 'portrait_forkflame', 'portrait_bubblebrine', 'decorative_lanterns', 'decorative_runes', 'frame_sunpetal', 'frame_stormlight', 'banner_wilds', 'banner_sunspire', 'victory_wildbloom', 'victory_stormcall', 'deploy_blossom', 'deploy_starlight', 'deploy_mossburst', 'attack_thunder', 'attack_bloom', 'attack_crystal', 'theme_sunmeadow', 'theme_moonlit', 'castle_sunspire', 'castle_frostkeep', 'decorative_fireflies', 'decorative_crystals', 'skin_ember_kin', 'skin_frostborn', 'skin_verdant', 'skin_royal', 'skin_astral', 'skin_obsidian', 'skin_coral', 'skin_prismatic', 'spell_arcane', 'spell_frost', 'spell_ember', 'spell_storm',
     ];
     const unlockedShopCosmetics = Array.from(new Set(
       (Array.isArray(parsed.shopCosmetics?.unlocked) ? parsed.shopCosmetics.unlocked : [])
@@ -262,6 +262,7 @@ export function loadProgress(): PlayerProgress {
       commander_portrait: rawShopEquipped.commander_portrait && validShopCosmeticIds.includes(rawShopEquipped.commander_portrait) ? rawShopEquipped.commander_portrait : undefined,
       decorative_feature: rawShopEquipped.decorative_feature && validShopCosmeticIds.includes(rawShopEquipped.decorative_feature) ? rawShopEquipped.decorative_feature : undefined,
       character_skin: rawShopEquipped.character_skin && validShopCosmeticIds.includes(rawShopEquipped.character_skin) ? rawShopEquipped.character_skin : undefined,
+      spell_effect: rawShopEquipped.spell_effect && validShopCosmeticIds.includes(rawShopEquipped.spell_effect) ? rawShopEquipped.spell_effect : undefined,
     };
 
     return {
