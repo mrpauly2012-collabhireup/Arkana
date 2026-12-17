@@ -3992,7 +3992,7 @@ export class CombatEngine {
       return true;
     }
     if (heroId === 'walking_termite_nest') {
-      this.spawnMainHeroMinions(hero, 6, 0.085, 0.13);
+      this.spawnMainHeroMinions(hero, 8, 0.075, 0.11);
       this.effects.push({ id: this.nextId('fx'), kind: 'explosion', x: hero.x, y: hero.y - 8, radius: 78, color: '#a3a34b', age: 0, duration: 0.48 });
       return true;
     }
@@ -4062,7 +4062,7 @@ export class CombatEngine {
     const hero = this.units.find((unit) => unit.uid === heroUid && unit.isMainHero);
     if (!hero || hero.dead || slot !== 1 || hero.abilityCooldown > 0) return false;
     if (!this.castMainHeroSignatureAbility(hero)) return false;
-    hero.abilityCooldown = Math.max(0, hero.abilityMaxCooldown);
+    hero.abilityCooldown = Math.max(0, hero.abilityMaxCooldown * (hero.mainHeroId === 'walking_termite_nest' ? 2 : 1));
     return true;
   }
 
