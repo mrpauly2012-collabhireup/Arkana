@@ -61,6 +61,7 @@ import { ArmyRosterBar } from './ArmyRosterBar';
 import { BattleCountdownOverlay, BattleCountdownPhase } from './BattleCountdownOverlay';
 import { RewardScreen } from './RewardScreen';
 import { UnitPortrait } from './UnitPortrait';
+import { MAIN_HERO_SIGNATURE_ABILITIES } from '../game/mainHeroRoster';
 import type { MainHeroDeploymentConfig } from '../game/mainHeroRoster';
 
 interface BattleScreenProps {
@@ -158,6 +159,8 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
   const [mainHeroHuds, setMainHeroHuds] = useState<MainHeroHudSnapshot[]>([]);
   const [challengeHud, setChallengeHud] = useState<ChallengeHudSnapshot | null>(null);
   const [battleResult, setBattleResult] = useState<BattleStats | null>(null);
+  const playerMainHeroHud = mainHeroHuds.find((hero) => hero.team === 'player' && hero.alive) ?? null;
+  const playerMainHeroAbility = playerMainHeroHud ? MAIN_HERO_SIGNATURE_ABILITIES[playerMainHeroHud.heroId] : undefined;
 
   // Continuous 4-step live-battlefield reward & recurring Pre-Round Preview state.
   const [postPhase, setPostPhase] = useState<PostBattlePhase>('fighting');
@@ -521,6 +524,7 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
             if (
               prev.length === nextMainHeroHuds.length &&
               prev.every((hero, index) =>
+                hero.uid === nextMainHeroHuds[index]?.uid &&
                 hero.heroId === nextMainHeroHuds[index]?.heroId &&
                 hero.hp === nextMainHeroHuds[index]?.hp &&
                 hero.alive === nextMainHeroHuds[index]?.alive &&
@@ -1148,6 +1152,30 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
             </div>
           </div>
         ))}
+
+        {postPhase === 'fighting' && playerMainHeroHud && playerMainHeroAbility && !battleResult && (
+          <div className="pointer-events-auto absolute bottom-[66px] left-1/2 z-20 flex w-[min(94vw,430px)] -translate-x-1/2 items-center gap-2 rounded-2xl border-2 border-amber-300/80 bg-slate-950/95 p-2 shadow-[0_4px_18px_rgba(0,0,0,0.55)]">
+            <button
+              type="button"
+              disabled={playerMainHeroHud.active1Cooldown > 0 || paused}
+              onClick={() => {
+                sound.playClick();
+                const engine = engineRef.current;
+                if (engine?.activateMainHeroActive(playerMainHeroHud.uid, 1)) {
+                  setMainHeroHuds(engine.getMainHeroHudStates());
+                }
+              }}
+              className="shrink-0 rounded-xl border-2 border-amber-200 bg-gradient-to-b from-amber-300 to-orange-500 px-3 py-2 text-[11px] font-black text-slate-950 shadow-[0_2px_0_#78350f] disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              {playerMainHeroHud.active1Cooldown > 0
+                ? `READY IN ${playerMainHeroHud.active1Cooldown.toFixed(1)}s`
+                : `CAST ${playerMainHeroAbility.name}`}
+            </button>
+            <span className="min-w-0 text-[10px] font-semibold leading-tight text-violet-100">
+              {playerMainHeroAbility.description}
+            </span>
+          </div>
+        )}
 
         {/* LIVE CHALLENGE MODE HUD (Time Limit / Survival Waves / Incoming Reinforcements) */}
         {postPhase === 'fighting' && challengeHud && (
