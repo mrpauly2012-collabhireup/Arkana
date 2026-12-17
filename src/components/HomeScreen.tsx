@@ -365,7 +365,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           <Flame className="h-5 w-5 text-[#ffe58a]" /><span className="font-display text-base font-black tracking-wide">COLOSSEUM</span>
           <span className="rounded-lg border border-[#ffe58a]/80 bg-[#762d39] px-2 py-0.5 text-[10px] font-black text-[#ffe58a]">{progress.arena.bestEndlessWave > 0 ? `BEST WAVE ${progress.arena.bestEndlessWave}` : 'SURVIVAL · BOSS RUSH'}</span>
         </button>
-        <div className="grid grid-cols-6 gap-2">
+        <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
           <button type="button" onClick={() => { sound.playClick(); onOpenCollection(); }} className="flex min-h-[43px] flex-col items-center justify-center gap-0.5 rounded-xl border-[2.5px] border-[#181026] bg-[#276e9a] px-1 py-1.5 text-white shadow-[0_3px_0_#181026]"><BookOpen className="h-4 w-4" /><span className="text-[10px] font-black sm:text-xs">COLLECTION</span></button>
           <button type="button" onClick={() => { sound.playClick(); onOpenHeroes(); }} className="flex min-h-[43px] flex-col items-center justify-center gap-0.5 rounded-xl border-[2.5px] border-[#181026] bg-[#6941a5] px-1 py-1.5 text-white shadow-[0_3px_0_#181026]"><Crown className="h-4 w-4 text-amber-200" /><span className="text-[10px] font-black sm:text-xs">HEROES</span></button>
           <button type="button" onClick={() => { sound.playClick(); onOpenShop(); }} className="flex min-h-[43px] flex-col items-center justify-center gap-0.5 rounded-xl border-[2.5px] border-[#181026] bg-[#a66b24] px-1 py-1.5 text-white shadow-[0_3px_0_#181026]"><ShoppingBag className="h-4 w-4" /><span className="text-[10px] font-black sm:text-xs">SHOP</span></button>
