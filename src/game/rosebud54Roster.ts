@@ -114,13 +114,20 @@ function makeMotion(index: number) {
   return { idleBob: 1.1 + (index % 5) * 0.42, idleSway: 0.012 + (index % 7) * 0.008, attackLunge: 2.4 + (index % 9) * 0.72, attackLift: 1.2 + (index % 6) * 0.62, attackRotation: (index % 2 ? 1 : -1) * (0.045 + (index % 8) * 0.018), attackSquash: 0.035 + (index % 6) * 0.012, recoil: 1.8 + (index % 8) * 0.48, attackSpin: (index % 4) * 0.11, deathTilt: (index % 2 ? 1 : -1) * (0.08 + (index % 5) * 0.035) };
 }
 
-export const ROSEBUD_54_CHARACTERS: CharacterDef[] = SEEDS.map((seed, index) => {
+export const ROSEBUD_CHARACTER_DEFINITIONS: CharacterDef[] = SEEDS.map((seed, index) => {
   const stats = baseStats(seed.role, index, seed.id, seed.spriteScale);
   const unlock = { shield_wall: 'Fortified Stance', volley: 'Second Volley', fireball: 'Starburst', radiant_smite: 'Radiant Renewal', blossom_heal: 'Bloomguard', dive_lance: 'Skyfall Follow-through', frenzy: 'Relentless Rhythm', cleave: 'Wide Arc', summon_wisp: 'Second Wisp', hellfire_orb: 'Infernal Bloom', venom_cloud: 'Toxic Residue', quake_slam: 'Aftershock', pack_howl: 'Rallying Cry', boulder_armor: 'Stonehide', slime_split: 'Gel Replication', flame_breath: 'Dragonfire', briar_buff: 'Thorned Blessing', stinger_burst: 'Venom Needle', energy_barrier: 'Prismatic Aegis', rail_pierce: 'Overpenetration', arc_lightning: 'Chain Spark', plasma_twin: 'Shadow Echo', nanite_overdrive: 'Nanite Surge', missile_barrage: 'Extra Payload' } as const;
   const evolutions = [1,2,3,4,5].map((level) => ({ level: level as 1|2|3|4|5, title: level === 1 ? seed.name : level === 2 ? `Awakened ${seed.name}` : level === 3 ? `Ascended ${seed.name}` : level === 4 ? `Elder ${seed.name}` : `Mythic ${seed.name}`, visualNote: level === 1 ? 'Original Rosebud sprite artwork.' : `A more powerful ${seed.name} form, enhanced with a brighter aura and stronger presence.`, hpMult: EVOLUTION_MULTIPLIERS[level - 1], dmgMult: EVOLUTION_DAMAGE[level - 1], scaleMult: [1,1.16,1.32,1.48,1.64][level - 1] }));
   return { ...seed, ...stats, spritePath: `/sprites/rosebud-54/${encodeURIComponent(seed.file)}`, spriteAttackMotion: makeMotion(index), palette: makePalette(index), isStationary: false, abilityCooldown: 8.2 + (index % 6) * 0.65, unlockAbilityName: unlock[seed.abilityType], unlockAbilityDesc: `Empowers ${seed.abilityName.toLowerCase()} with an additional character-specific effect.`, synergyTags: [seed.faction, seed.role.toLowerCase(), seed.isFlying ? 'flying' : 'ground'] , evolutions: evolutions as CharacterDef['evolutions'] };
 });
 
-if (ROSEBUD_54_CHARACTERS.length !== 54 || new Set(ROSEBUD_54_CHARACTERS.map((c) => c.id)).size !== 54) {
-  throw new Error('Rosebud roster must contain exactly 54 unique character IDs.');
+const MAIN_HERO_CHARACTER_IDS = new Set(["prismatic_bastion","nimbus_whale","gelgrit","gloamstone_gargoyle","satchel_slink","jinxle","mossstring_bard","dirgebone_minstrel"]);
+export const ROSEBUD_REGULAR_CHARACTERS: CharacterDef[] = ROSEBUD_CHARACTER_DEFINITIONS.filter((character) => !MAIN_HERO_CHARACTER_IDS.has(character.id));
+export const ROSEBUD_MAIN_HERO_CHARACTERS: CharacterDef[] = ROSEBUD_CHARACTER_DEFINITIONS.filter((character) => MAIN_HERO_CHARACTER_IDS.has(character.id));
+
+if (ROSEBUD_CHARACTER_DEFINITIONS.length !== 54 || new Set(ROSEBUD_CHARACTER_DEFINITIONS.map((c) => c.id)).size !== 54) {
+  throw new Error('Rosebud character definitions must contain exactly 54 unique character IDs.');
+}
+if (ROSEBUD_REGULAR_CHARACTERS.length !== 46 || ROSEBUD_MAIN_HERO_CHARACTERS.length !== 8) {
+  throw new Error('Expected 46 regular units and 8 characters reassigned to the Main Hero roster.');
 }
