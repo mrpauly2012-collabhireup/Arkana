@@ -1122,44 +1122,7 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
           </div>
         )}
 
-        {/* DEDICATED MAIN HERO BOSS HEALTH BARS */}
-        {postPhase === 'fighting' && mainHeroHuds.map((hero) => (
-          <div
-            key={hero.heroId + hero.team}
-            className={`mt-1.5 w-full max-w-md rounded-2xl border-2 px-3 py-2 shadow-[0_4px_14px_rgba(15,23,42,0.65)] ${
-              hero.team === 'player'
-                ? 'border-sky-400/90 bg-slate-950/92'
-                : 'border-rose-400/90 bg-slate-950/92'
-            }`}
-          >
-            <div className="flex items-center justify-between gap-2 text-xs font-black">
-              <span className={hero.team === 'player' ? 'text-sky-200' : 'text-rose-200'}>
-                {hero.name} · LV {hero.level} · MAIN HERO
-              </span>
-              <span className="text-slate-200">{hero.alive ? 'BOSS UNIT' : 'DEFEATED'}</span>
-            </div>
-            <div className="mt-1 h-3 w-full overflow-hidden rounded-full border border-slate-700 bg-slate-900">
-              <div
-                className={`h-full transition-all duration-150 ${
-                  hero.team === 'player'
-                    ? 'bg-gradient-to-r from-sky-700 via-blue-500 to-cyan-300'
-                    : 'bg-gradient-to-r from-red-800 via-rose-500 to-orange-300'
-                }`}
-                style={{ width: `${Math.max(0, Math.min(100, (hero.hp / Math.max(1, hero.maxHp)) * 100))}%` }}
-              />
-            </div>
-            <div className="mt-0.5 text-right text-[10px] font-bold text-slate-300">
-              HP {hero.hp.toLocaleString()} / {hero.maxHp.toLocaleString()}
-            </div>
-            <div className="mt-1 flex flex-wrap justify-between gap-2 text-[9px] font-black uppercase text-slate-300">
-              {MAIN_HERO_SIGNATURE_ABILITIES[hero.heroId] ? (
-                <span>Signature ability: {hero.active1Cooldown > 0 ? `READY IN ${hero.active1Cooldown.toFixed(1)}s` : 'READY'}</span>
-              ) : (
-                <span>Signature ability: design pending</span>
-              )}
-            </div>
-          </div>
-        ))}
+        {/* Main Hero health is kept out of the arena view; compact status indicators are handled in the battle HUD. */}
 
         {postPhase === 'fighting' && playerMainHeroHud && playerMainHeroAbility && !battleResult && (
           <div className="pointer-events-auto absolute bottom-[66px] left-1/2 z-20 flex w-[min(94vw,430px)] -translate-x-1/2 items-center gap-2 rounded-2xl border-2 border-amber-300/80 bg-slate-950/95 p-2 shadow-[0_4px_18px_rgba(0,0,0,0.55)]">
