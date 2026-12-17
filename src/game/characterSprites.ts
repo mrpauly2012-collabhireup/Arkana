@@ -4,6 +4,8 @@ import {
   ApprovedStripMeta,
   ApprovedVfxMeta,
 } from './approvedSpritesManifest';
+import { getArkanaAnimationSet } from './arkanaCharacterAnimationManifest';
+import { getRosebudSpriteImage } from './rosebudSpriteLoader';
 import { AnimationState } from './types';
 
 /**
@@ -1014,6 +1016,18 @@ export function preloadSquadBattleSprites(
   for (const id of characterIds) {
     if (!id || seen.has(id)) continue;
     seen.add(id);
+
+    // Start loading this unit's dedicated 54-roster WebP atlas before the battle countdown.
+    // The live canvas renderer will switch to the atlas as soon as the browser finishes decoding it.
+    const animationSet = getArkanaAnimationSet(id);
+    if (animationSet) {
+      getRosebudSpriteImage(
+        `/sprites/arkana-animations/characters/${animationSet.folder}/atlas.webp`,
+        id
+      );
+    }
+
+    // Retain the existing approved-strip preload as a safe fallback if an atlas is unavailable.
     warmUnitFormCombatStrips(id, 1, variant);
   }
 }
