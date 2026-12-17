@@ -1,0 +1,208 @@
+{
+  "id": "king-toad",
+  "name": "King Toad",
+  "assetPath": "/assets/aistudio/u-toad_59e2428b.webp",
+  "sourceDimensions": {
+    "width": 319,
+    "height": 315
+  },
+  "rarity": "Uncommon",
+  "role": "Magic",
+  "nativeFacing": "right",
+  "accentColor": "#9333EA",
+  "secondaryColor": "#FACC15",
+  "attackName": "Royal Scepter Decree",
+  "attackStyle": "royal_scepter",
+  "damageRange": [
+    44,
+    59
+  ],
+  "durationMs": 1095,
+  "impactMoment": 0.54,
+  "sfxProfile": "electric",
+  "description": "Puffs up with royal majesty and slams his jeweled scepter to summon imperial lightning.",
+  "profiles": {
+    "idle": {
+      "style": "caster_channel",
+      "cycleMs": 1882,
+      "breathAmp": 0.02784,
+      "weaponSwayAmp": 0.0762,
+      "headLookAmp": 0.05224,
+      "weightShiftAmp": 0.02712,
+      "phaseSeed": 2.0106192982974678
+    },
+    "run": {
+      "gait": "bouncy_hop",
+      "speedPxPerSec": 178,
+      "strideLengthPx": 106,
+      "bounceAmp": 0.16,
+      "leanAngle": 0.08,
+      "armSwingAmp": 0.82,
+      "legSwingAmp": 1.12,
+      "bodyBobTilt": 0.095,
+      "dustColor": "rgba(220, 232, 198, 0.58)"
+    },
+    "battle": {
+      "prepEnd": 0.31,
+      "strikeEnd": 0.63,
+      "hitStopMs": 72,
+      "weaponZone": "staff_cast",
+      "approachMelee": false,
+      "windupPull": 1.32,
+      "strikeWhip": 1.48,
+      "jumpArc": 0.36,
+      "recoilStep": 0.06,
+      "uniqueTwist": 0.61
+    },
+    "death": {
+      "style": "dramatic_collapse",
+      "durationMs": 946,
+      "groundHitMoment": 0.58,
+      "fallDirection": -1,
+      "bounceAmp": 0.1224,
+      "particleColor": "#9333EA",
+      "twistSeed": 0.04
+    }
+  },
+  "transitions": {
+    "stateBlendDurationMs": 175,
+    "barrageBlendDurationMs": 165,
+    "blendEasing": "easeInOutCubic",
+    "turnSmoothingRate": 14,
+    "defaultFacing": "right",
+    "states": [
+      "idle",
+      "run",
+      "attack",
+      "death"
+    ],
+    "transitions": {
+      "idle": [
+        "run",
+        "attack",
+        "death"
+      ],
+      "run": [
+        "idle",
+        "attack",
+        "death"
+      ],
+      "attack": [
+        "idle",
+        "run",
+        "death"
+      ],
+      "death": []
+    }
+  },
+  "animations": {
+    "idle": {
+      "sheetFile": "characters/king-toad/idle.png",
+      "atlasFile": "characters/king-toad/idle.json",
+      "style": "caster_channel",
+      "loop": true,
+      "fps": 6.38,
+      "totalDurationMs": 1882,
+      "frameDurationMs": 157,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "breathPeakFrame": 3,
+        "breathExhaleFrame": 9
+      },
+      "bytes": 395142
+    },
+    "run": {
+      "sheetFile": "characters/king-toad/run.png",
+      "atlasFile": "characters/king-toad/run.json",
+      "style": "bouncy_hop",
+      "loop": true,
+      "fps": 20.13,
+      "totalDurationMs": 596,
+      "frameDurationMs": 50,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "footfallFrames": [
+          0,
+          6
+        ]
+      },
+      "bytes": 402109
+    },
+    "attack": {
+      "sheetFile": "characters/king-toad/attack.png",
+      "atlasFile": "characters/king-toad/attack.json",
+      "style": "royal_scepter",
+      "loop": false,
+      "fps": 10.96,
+      "totalDurationMs": 1095,
+      "frameDurationMs": 91,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "prepEndFrame": 3,
+        "impactFrame": 6,
+        "recoveryStartFrame": 7
+      },
+      "bytes": 441867
+    },
+    "death": {
+      "sheetFile": "characters/king-toad/death.png",
+      "atlasFile": "characters/king-toad/death.json",
+      "style": "dramatic_collapse",
+      "loop": false,
+      "fps": 12.68,
+      "totalDurationMs": 946,
+      "frameDurationMs": 79,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "staggerEndFrame": 2,
+        "groundImpactFrame": 6,
+        "restFrame": 11
+      },
+      "bytes": 395127
+    }
+  }
+}

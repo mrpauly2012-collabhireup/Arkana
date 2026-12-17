@@ -1,0 +1,149 @@
+{
+  "id": "goblin-chef",
+  "name": "Goblin Chef",
+  "assetPath": "/assets/aistudio/u-chef_c460d5b5.webp",
+  "sourceDimensions": {
+    "width": 287,
+    "height": 332
+  },
+  "rarity": "Uncommon",
+  "role": "Melee",
+  "nativeFacing": "right",
+  "accentColor": "#F59E0B",
+  "secondaryColor": "#EF4444",
+  "attackName": "Cast-Iron Pan Whack",
+  "attackStyle": "pan_whack",
+  "damageRange": [
+    34,
+    46
+  ],
+  "durationMs": 895,
+  "impactMoment": 0.48,
+  "sfxProfile": "pan",
+  "description": "Winds up a heavy cast-iron skillet for a ringing comic whack with sizzling sparks.",
+  "profiles": {
+    "idle": {
+      "style": "nimble_bounce",
+      "cycleMs": 1242,
+      "breathAmp": 0.02484,
+      "weaponSwayAmp": 0.06745,
+      "headLookAmp": 0.04424,
+      "weightShiftAmp": 0.023119999999999998,
+      "phaseSeed": 0.4398229715025711
+    },
+    "run": {
+      "gait": "nimble_scamper",
+      "speedPxPerSec": 252,
+      "strideLengthPx": 86,
+      "bounceAmp": 0.105,
+      "leanAngle": 0.13,
+      "armSwingAmp": 1.08,
+      "legSwingAmp": 1.2,
+      "bodyBobTilt": 0.075,
+      "dustColor": "rgba(220, 232, 198, 0.58)"
+    },
+    "battle": {
+      "prepEnd": 0.28,
+      "strikeEnd": 0.54,
+      "hitStopMs": 76,
+      "weaponZone": "right_heavy",
+      "approachMelee": true,
+      "windupPull": 1.45,
+      "strikeWhip": 1.62,
+      "jumpArc": 0.24,
+      "recoilStep": 0.05,
+      "uniqueTwist": 0.8
+    },
+    "death": {
+      "style": "dramatic_collapse",
+      "durationMs": 1089,
+      "groundHitMoment": 0.58,
+      "fallDirection": -1,
+      "bounceAmp": 0.1758,
+      "particleColor": "#F59E0B",
+      "twistSeed": 0.93
+    }
+  },
+  "transitions": {
+    "stateBlendDurationMs": 175,
+    "barrageBlendDurationMs": 165,
+    "blendEasing": "easeInOutCubic",
+    "turnSmoothingRate": 14,
+    "defaultFacing": "right",
+    "states": [
+      "idle",
+      "run",
+      "attack",
+      "hit",
+      "death",
+      "special"
+    ],
+    "transitions": {
+      "idle": [
+        "run",
+        "attack",
+        "special",
+        "hit",
+        "death"
+      ],
+      "run": [
+        "idle",
+        "attack",
+        "special",
+        "hit",
+        "death"
+      ],
+      "attack": [
+        "idle",
+        "run",
+        "special",
+        "hit",
+        "death"
+      ],
+      "special": [
+        "idle",
+        "run",
+        "attack",
+        "hit",
+        "death"
+      ],
+      "hit": [
+        "idle",
+        "run",
+        "attack",
+        "special",
+        "death"
+      ],
+      "death": []
+    }
+  },
+  "animations": {
+    "attack": {
+      "sheetFile": "characters/goblin-chef/attack.png",
+      "atlasFile": "characters/goblin-chef/attack.json",
+      "style": "pan_whack",
+      "loop": false,
+      "fps": 13.41,
+      "totalDurationMs": 895,
+      "frameDurationMs": 75,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.8
+      },
+      "spriteScaleRatio": 0.42,
+      "keyEvents": {
+        "prepEndFrame": 3,
+        "impactFrame": 5,
+        "recoveryStartFrame": 6
+      },
+      "bytes": 249768
+    }
+  }
+}

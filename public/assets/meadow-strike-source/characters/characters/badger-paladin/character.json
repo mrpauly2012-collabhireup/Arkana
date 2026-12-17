@@ -1,0 +1,208 @@
+{
+  "id": "badger-paladin",
+  "name": "Badger Paladin",
+  "assetPath": "/assets/aistudio/c20__1__60f52fee.webp",
+  "sourceDimensions": {
+    "width": 283,
+    "height": 229
+  },
+  "rarity": "Common",
+  "role": "Melee",
+  "nativeFacing": "right",
+  "accentColor": "#F59E0B",
+  "secondaryColor": "#3B82F6",
+  "attackName": "Radiant Hammer Smite",
+  "attackStyle": "holy_hammer",
+  "damageRange": [
+    35,
+    46
+  ],
+  "durationMs": 1050,
+  "impactMoment": 0.51,
+  "sfxProfile": "heavy_slam",
+  "description": "Vaults forward and brings down its gilded warhammer in a pillar of golden radiance.",
+  "profiles": {
+    "idle": {
+      "style": "ready_blade",
+      "cycleMs": 1826,
+      "breathAmp": 0.033960000000000004,
+      "weaponSwayAmp": 0.09405000000000001,
+      "headLookAmp": 0.06856000000000001,
+      "weightShiftAmp": 0.03528,
+      "phaseSeed": 5.215043804959056
+    },
+    "run": {
+      "gait": "march_stride",
+      "speedPxPerSec": 208,
+      "strideLengthPx": 98,
+      "bounceAmp": 0.08,
+      "leanAngle": 0.13,
+      "armSwingAmp": 0.96,
+      "legSwingAmp": 1.02,
+      "bodyBobTilt": 0.065,
+      "dustColor": "rgba(220, 232, 198, 0.58)"
+    },
+    "battle": {
+      "prepEnd": 0.3,
+      "strikeEnd": 0.56,
+      "hitStopMs": 84,
+      "weaponZone": "right_heavy",
+      "approachMelee": true,
+      "windupPull": 1.42,
+      "strikeWhip": 1.56,
+      "jumpArc": 0.46,
+      "recoilStep": 0.04,
+      "uniqueTwist": 0.55
+    },
+    "death": {
+      "style": "heroic_topple",
+      "durationMs": 1141,
+      "groundHitMoment": 0.62,
+      "fallDirection": 1,
+      "bounceAmp": 0.1578,
+      "particleColor": "#F59E0B",
+      "twistSeed": 0.63
+    }
+  },
+  "transitions": {
+    "stateBlendDurationMs": 175,
+    "barrageBlendDurationMs": 165,
+    "blendEasing": "easeInOutCubic",
+    "turnSmoothingRate": 14,
+    "defaultFacing": "right",
+    "states": [
+      "idle",
+      "run",
+      "attack",
+      "death"
+    ],
+    "transitions": {
+      "idle": [
+        "run",
+        "attack",
+        "death"
+      ],
+      "run": [
+        "idle",
+        "attack",
+        "death"
+      ],
+      "attack": [
+        "idle",
+        "run",
+        "death"
+      ],
+      "death": []
+    }
+  },
+  "animations": {
+    "idle": {
+      "sheetFile": "characters/badger-paladin/idle.png",
+      "atlasFile": "characters/badger-paladin/idle.json",
+      "style": "ready_blade",
+      "loop": true,
+      "fps": 6.57,
+      "totalDurationMs": 1826,
+      "frameDurationMs": 152,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "breathPeakFrame": 3,
+        "breathExhaleFrame": 9
+      },
+      "bytes": 499658
+    },
+    "run": {
+      "sheetFile": "characters/badger-paladin/run.png",
+      "atlasFile": "characters/badger-paladin/run.json",
+      "style": "march_stride",
+      "loop": true,
+      "fps": 25.48,
+      "totalDurationMs": 471,
+      "frameDurationMs": 39,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "footfallFrames": [
+          0,
+          6
+        ]
+      },
+      "bytes": 497368
+    },
+    "attack": {
+      "sheetFile": "characters/badger-paladin/attack.png",
+      "atlasFile": "characters/badger-paladin/attack.json",
+      "style": "holy_hammer",
+      "loop": false,
+      "fps": 11.43,
+      "totalDurationMs": 1050,
+      "frameDurationMs": 88,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "prepEndFrame": 3,
+        "impactFrame": 6,
+        "recoveryStartFrame": 6
+      },
+      "bytes": 234139
+    },
+    "death": {
+      "sheetFile": "characters/badger-paladin/death.png",
+      "atlasFile": "characters/badger-paladin/death.json",
+      "style": "heroic_topple",
+      "loop": false,
+      "fps": 10.52,
+      "totalDurationMs": 1141,
+      "frameDurationMs": 95,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "staggerEndFrame": 2,
+        "groundImpactFrame": 7,
+        "restFrame": 11
+      },
+      "bytes": 175408
+    }
+  }
+}

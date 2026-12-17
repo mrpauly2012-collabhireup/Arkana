@@ -1,0 +1,208 @@
+{
+  "id": "queen-bee",
+  "name": "Queen Bee",
+  "assetPath": "/assets/aistudio/u-bee_1c576482.webp",
+  "sourceDimensions": {
+    "width": 215,
+    "height": 237
+  },
+  "rarity": "Uncommon",
+  "role": "Magic",
+  "nativeFacing": "right",
+  "accentColor": "#E11D48",
+  "secondaryColor": "#FACC15",
+  "attackName": "Royal Swarm Command",
+  "attackStyle": "starlight_beam",
+  "damageRange": [
+    36,
+    48
+  ],
+  "durationMs": 965,
+  "impactMoment": 0.54,
+  "sfxProfile": "magic",
+  "description": "Commands the hive with her ruby scepter, firing golden stingers and royal energy.",
+  "profiles": {
+    "idle": {
+      "style": "hover_bob",
+      "cycleMs": 1776,
+      "breathAmp": 0.0276,
+      "weaponSwayAmp": 0.0755,
+      "headLookAmp": 0.0516,
+      "weightShiftAmp": 0.015,
+      "phaseSeed": 1.8849555921538759
+    },
+    "run": {
+      "gait": "hover_flutter",
+      "speedPxPerSec": 266,
+      "strideLengthPx": 104,
+      "bounceAmp": 0.06,
+      "leanAngle": 0.16,
+      "armSwingAmp": 0.82,
+      "legSwingAmp": 0.65,
+      "bodyBobTilt": 0.035,
+      "dustColor": "#E11D4855"
+    },
+    "battle": {
+      "prepEnd": 0.28,
+      "strikeEnd": 0.66,
+      "hitStopMs": 44,
+      "weaponZone": "staff_cast",
+      "approachMelee": false,
+      "windupPull": 1.12,
+      "strikeWhip": 1.28,
+      "jumpArc": 0.22,
+      "recoilStep": 0.08,
+      "uniqueTwist": 0.43
+    },
+    "death": {
+      "style": "aerial_spiral",
+      "durationMs": 1170,
+      "groundHitMoment": 0.66,
+      "fallDirection": 1,
+      "bounceAmp": 0.1464,
+      "particleColor": "#E11D48",
+      "twistSeed": 0.44
+    }
+  },
+  "transitions": {
+    "stateBlendDurationMs": 175,
+    "barrageBlendDurationMs": 165,
+    "blendEasing": "easeInOutCubic",
+    "turnSmoothingRate": 14,
+    "defaultFacing": "right",
+    "states": [
+      "idle",
+      "run",
+      "attack",
+      "death"
+    ],
+    "transitions": {
+      "idle": [
+        "run",
+        "attack",
+        "death"
+      ],
+      "run": [
+        "idle",
+        "attack",
+        "death"
+      ],
+      "attack": [
+        "idle",
+        "run",
+        "death"
+      ],
+      "death": []
+    }
+  },
+  "animations": {
+    "idle": {
+      "sheetFile": "characters/queen-bee/idle.png",
+      "atlasFile": "characters/queen-bee/idle.json",
+      "style": "hover_bob",
+      "loop": true,
+      "fps": 6.76,
+      "totalDurationMs": 1776,
+      "frameDurationMs": 148,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "breathPeakFrame": 3,
+        "breathExhaleFrame": 9
+      },
+      "bytes": 383805
+    },
+    "run": {
+      "sheetFile": "characters/queen-bee/run.png",
+      "atlasFile": "characters/queen-bee/run.json",
+      "style": "hover_flutter",
+      "loop": true,
+      "fps": 30.69,
+      "totalDurationMs": 391,
+      "frameDurationMs": 33,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "footfallFrames": [
+          0,
+          6
+        ]
+      },
+      "bytes": 388372
+    },
+    "attack": {
+      "sheetFile": "characters/queen-bee/attack.png",
+      "atlasFile": "characters/queen-bee/attack.json",
+      "style": "starlight_beam",
+      "loop": false,
+      "fps": 12.44,
+      "totalDurationMs": 965,
+      "frameDurationMs": 80,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "prepEndFrame": 3,
+        "impactFrame": 6,
+        "recoveryStartFrame": 7
+      },
+      "bytes": 416237
+    },
+    "death": {
+      "sheetFile": "characters/queen-bee/death.png",
+      "atlasFile": "characters/queen-bee/death.json",
+      "style": "aerial_spiral",
+      "loop": false,
+      "fps": 10.26,
+      "totalDurationMs": 1170,
+      "frameDurationMs": 98,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "staggerEndFrame": 2,
+        "groundImpactFrame": 7,
+        "restFrame": 11
+      },
+      "bytes": 388268
+    }
+  }
+}

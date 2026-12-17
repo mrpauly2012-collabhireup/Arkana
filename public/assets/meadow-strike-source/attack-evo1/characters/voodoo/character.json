@@ -1,0 +1,149 @@
+{
+  "id": "voodoo",
+  "name": "Voodoo",
+  "assetPath": "/src/assets/images/legendary_voodoo_genie_1797376412367.jpg",
+  "sourceDimensions": {
+    "width": 411,
+    "height": 469
+  },
+  "rarity": "Legendary",
+  "role": "Magic",
+  "nativeFacing": "right",
+  "accentColor": "#10B981",
+  "secondaryColor": "#A855F7",
+  "attackName": "Spirit Skull Hex",
+  "attackStyle": "voodoo_hex",
+  "damageRange": [
+    46,
+    64
+  ],
+  "durationMs": 1020,
+  "impactMoment": 0.53,
+  "sfxProfile": "magic",
+  "description": "Channels ghostly emerald flames through his skull totem staff to hurl a swirling hex spirit.",
+  "profiles": {
+    "idle": {
+      "style": "caster_channel",
+      "cycleMs": 2042,
+      "breathAmp": 0.03384,
+      "weaponSwayAmp": 0.0937,
+      "headLookAmp": 0.06824,
+      "weightShiftAmp": 0.03512,
+      "phaseSeed": 5.15221195188726
+    },
+    "run": {
+      "gait": "biped_sprint",
+      "speedPxPerSec": 186,
+      "strideLengthPx": 92,
+      "bounceAmp": 0.09,
+      "leanAngle": 0.1,
+      "armSwingAmp": 0.72,
+      "legSwingAmp": 0.98,
+      "bodyBobTilt": 0.08,
+      "dustColor": "rgba(220, 232, 198, 0.58)"
+    },
+    "battle": {
+      "prepEnd": 0.28,
+      "strikeEnd": 0.62,
+      "hitStopMs": 44,
+      "weaponZone": "staff_cast",
+      "approachMelee": false,
+      "windupPull": 1.24,
+      "strikeWhip": 1.44,
+      "jumpArc": 0.1,
+      "recoilStep": 0.1,
+      "uniqueTwist": 0.2
+    },
+    "death": {
+      "style": "spirit_dissipate",
+      "durationMs": 1131,
+      "groundHitMoment": 0.72,
+      "fallDirection": 1,
+      "bounceAmp": 0.14279999999999998,
+      "particleColor": "#10B981",
+      "twistSeed": 0.38
+    }
+  },
+  "transitions": {
+    "stateBlendDurationMs": 175,
+    "barrageBlendDurationMs": 165,
+    "blendEasing": "easeInOutCubic",
+    "turnSmoothingRate": 14,
+    "defaultFacing": "right",
+    "states": [
+      "idle",
+      "run",
+      "attack",
+      "hit",
+      "death",
+      "special"
+    ],
+    "transitions": {
+      "idle": [
+        "run",
+        "attack",
+        "special",
+        "hit",
+        "death"
+      ],
+      "run": [
+        "idle",
+        "attack",
+        "special",
+        "hit",
+        "death"
+      ],
+      "attack": [
+        "idle",
+        "run",
+        "special",
+        "hit",
+        "death"
+      ],
+      "special": [
+        "idle",
+        "run",
+        "attack",
+        "hit",
+        "death"
+      ],
+      "hit": [
+        "idle",
+        "run",
+        "attack",
+        "special",
+        "death"
+      ],
+      "death": []
+    }
+  },
+  "animations": {
+    "attack": {
+      "sheetFile": "characters/voodoo/attack.png",
+      "atlasFile": "characters/voodoo/attack.json",
+      "style": "voodoo_hex",
+      "loop": false,
+      "fps": 11.76,
+      "totalDurationMs": 1020,
+      "frameDurationMs": 85,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.8
+      },
+      "spriteScaleRatio": 0.42,
+      "keyEvents": {
+        "prepEndFrame": 3,
+        "impactFrame": 6,
+        "recoveryStartFrame": 7
+      },
+      "bytes": 316055
+    }
+  }
+}

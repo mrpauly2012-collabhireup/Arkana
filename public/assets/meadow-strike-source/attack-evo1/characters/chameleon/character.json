@@ -1,0 +1,149 @@
+{
+  "id": "chameleon",
+  "name": "Chameleon",
+  "assetPath": "/src/assets/images/legendary_chameleon_1797376407432.jpg",
+  "sourceDimensions": {
+    "width": 482,
+    "height": 400
+  },
+  "rarity": "Legendary",
+  "role": "Melee",
+  "nativeFacing": "right",
+  "accentColor": "#10B981",
+  "secondaryColor": "#EC4899",
+  "attackName": "Rapid Tongue Lash",
+  "attackStyle": "chameleon_tongue",
+  "damageRange": [
+    52,
+    70
+  ],
+  "durationMs": 840,
+  "impactMoment": 0.44,
+  "sfxProfile": "chomp",
+  "description": "Snaps a lightning-fast elastic pink tongue whip that lashes enemy targets before they can blink.",
+  "profiles": {
+    "idle": {
+      "style": "nimble_bounce",
+      "cycleMs": 1281,
+      "breathAmp": 0.02628,
+      "weaponSwayAmp": 0.07165,
+      "headLookAmp": 0.048080000000000005,
+      "weightShiftAmp": 0.02504,
+      "phaseSeed": 1.1938052083641213
+    },
+    "run": {
+      "gait": "stealth_dash",
+      "speedPxPerSec": 276,
+      "strideLengthPx": 88,
+      "bounceAmp": 0.1,
+      "leanAngle": 0.24,
+      "armSwingAmp": 0.6,
+      "legSwingAmp": 1.32,
+      "bodyBobTilt": 0.06,
+      "dustColor": "rgba(220, 232, 198, 0.58)"
+    },
+    "battle": {
+      "prepEnd": 0.2,
+      "strikeEnd": 0.52,
+      "hitStopMs": 52,
+      "weaponZone": "jaws_body",
+      "approachMelee": false,
+      "windupPull": 1.18,
+      "strikeWhip": 1.66,
+      "jumpArc": 0.18,
+      "recoilStep": 0.06,
+      "uniqueTwist": 0.94
+    },
+    "death": {
+      "style": "dramatic_collapse",
+      "durationMs": 1015,
+      "groundHitMoment": 0.58,
+      "fallDirection": -1,
+      "bounceAmp": 0.1482,
+      "particleColor": "#10B981",
+      "twistSeed": 0.47
+    }
+  },
+  "transitions": {
+    "stateBlendDurationMs": 175,
+    "barrageBlendDurationMs": 165,
+    "blendEasing": "easeInOutCubic",
+    "turnSmoothingRate": 14,
+    "defaultFacing": "right",
+    "states": [
+      "idle",
+      "run",
+      "attack",
+      "hit",
+      "death",
+      "special"
+    ],
+    "transitions": {
+      "idle": [
+        "run",
+        "attack",
+        "special",
+        "hit",
+        "death"
+      ],
+      "run": [
+        "idle",
+        "attack",
+        "special",
+        "hit",
+        "death"
+      ],
+      "attack": [
+        "idle",
+        "run",
+        "special",
+        "hit",
+        "death"
+      ],
+      "special": [
+        "idle",
+        "run",
+        "attack",
+        "hit",
+        "death"
+      ],
+      "hit": [
+        "idle",
+        "run",
+        "attack",
+        "special",
+        "death"
+      ],
+      "death": []
+    }
+  },
+  "animations": {
+    "attack": {
+      "sheetFile": "characters/chameleon/attack.png",
+      "atlasFile": "characters/chameleon/attack.json",
+      "style": "chameleon_tongue",
+      "loop": false,
+      "fps": 14.29,
+      "totalDurationMs": 840,
+      "frameDurationMs": 70,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.8
+      },
+      "spriteScaleRatio": 0.42,
+      "keyEvents": {
+        "prepEndFrame": 2,
+        "impactFrame": 5,
+        "recoveryStartFrame": 6
+      },
+      "bytes": 286136
+    }
+  }
+}

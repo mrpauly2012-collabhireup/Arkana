@@ -1,0 +1,149 @@
+{
+  "id": "iron-knight",
+  "name": "Iron Knight",
+  "assetPath": "/assets/aistudio/c-knight_30125701.webp",
+  "sourceDimensions": {
+    "width": 291,
+    "height": 247
+  },
+  "rarity": "Common",
+  "role": "Melee",
+  "nativeFacing": "right",
+  "accentColor": "#2563EB",
+  "secondaryColor": "#FACC15",
+  "attackName": "Crusader Slash",
+  "attackStyle": "sword_slash",
+  "damageRange": [
+    30,
+    40
+  ],
+  "durationMs": 890,
+  "impactMoment": 0.46,
+  "sfxProfile": "slash",
+  "description": "Advances behind its kite shield and delivers a disciplined steel broadsword cleave.",
+  "profiles": {
+    "idle": {
+      "style": "ready_blade",
+      "cycleMs": 1854,
+      "breathAmp": 0.03504,
+      "weaponSwayAmp": 0.1314,
+      "headLookAmp": 0.07144,
+      "weightShiftAmp": 0.03672,
+      "phaseSeed": 5.7805304826052195
+    },
+    "run": {
+      "gait": "march_stride",
+      "speedPxPerSec": 204,
+      "strideLengthPx": 94,
+      "bounceAmp": 0.07,
+      "leanAngle": 0.13,
+      "armSwingAmp": 0.88,
+      "legSwingAmp": 1,
+      "bodyBobTilt": 0.06,
+      "dustColor": "rgba(220, 232, 198, 0.58)"
+    },
+    "battle": {
+      "prepEnd": 0.26,
+      "strikeEnd": 0.53,
+      "hitStopMs": 68,
+      "weaponZone": "right_blade",
+      "approachMelee": true,
+      "windupPull": 1.24,
+      "strikeWhip": 1.46,
+      "jumpArc": 0.14,
+      "recoilStep": 0.04,
+      "uniqueTwist": 0.95
+    },
+    "death": {
+      "style": "heroic_topple",
+      "durationMs": 1072,
+      "groundHitMoment": 0.62,
+      "fallDirection": -1,
+      "bounceAmp": 0.132,
+      "particleColor": "#2563EB",
+      "twistSeed": 0.2
+    }
+  },
+  "transitions": {
+    "stateBlendDurationMs": 175,
+    "barrageBlendDurationMs": 165,
+    "blendEasing": "easeInOutCubic",
+    "turnSmoothingRate": 14,
+    "defaultFacing": "right",
+    "states": [
+      "idle",
+      "run",
+      "attack",
+      "hit",
+      "death",
+      "special"
+    ],
+    "transitions": {
+      "idle": [
+        "run",
+        "attack",
+        "special",
+        "hit",
+        "death"
+      ],
+      "run": [
+        "idle",
+        "attack",
+        "special",
+        "hit",
+        "death"
+      ],
+      "attack": [
+        "idle",
+        "run",
+        "special",
+        "hit",
+        "death"
+      ],
+      "special": [
+        "idle",
+        "run",
+        "attack",
+        "hit",
+        "death"
+      ],
+      "hit": [
+        "idle",
+        "run",
+        "attack",
+        "special",
+        "death"
+      ],
+      "death": []
+    }
+  },
+  "animations": {
+    "attack": {
+      "sheetFile": "characters/iron-knight/attack.png",
+      "atlasFile": "characters/iron-knight/attack.json",
+      "style": "sword_slash",
+      "loop": false,
+      "fps": 13.48,
+      "totalDurationMs": 890,
+      "frameDurationMs": 74,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.8
+      },
+      "spriteScaleRatio": 0.42,
+      "keyEvents": {
+        "prepEndFrame": 3,
+        "impactFrame": 5,
+        "recoveryStartFrame": 6
+      },
+      "bytes": 459109
+    }
+  }
+}

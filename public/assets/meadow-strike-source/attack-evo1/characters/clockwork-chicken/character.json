@@ -1,0 +1,149 @@
+{
+  "id": "clockwork-chicken",
+  "name": "Clockwork Chicken",
+  "assetPath": "/assets/aistudio/u-chicken_95ccb051.webp",
+  "sourceDimensions": {
+    "width": 231,
+    "height": 321
+  },
+  "rarity": "Uncommon",
+  "role": "Melee",
+  "nativeFacing": "left",
+  "accentColor": "#D97706",
+  "secondaryColor": "#DC2626",
+  "attackName": "Wind-Up Peck Blitz",
+  "attackStyle": "clockwork_peck",
+  "damageRange": [
+    33,
+    44
+  ],
+  "durationMs": 845,
+  "impactMoment": 0.49,
+  "sfxProfile": "peck",
+  "description": "Cranks its brass wind-up key before rocketing forward in a rapid mechanical peck blitz.",
+  "profiles": {
+    "idle": {
+      "style": "clockwork_tick",
+      "cycleMs": 1326,
+      "breathAmp": 0.030240000000000003,
+      "weaponSwayAmp": 0.0832,
+      "headLookAmp": 0.058640000000000005,
+      "weightShiftAmp": 0.03032,
+      "phaseSeed": 3.267256359733385
+    },
+    "run": {
+      "gait": "mechanical_scurry",
+      "speedPxPerSec": 278,
+      "strideLengthPx": 68,
+      "bounceAmp": 0.075,
+      "leanAngle": 0.15,
+      "armSwingAmp": 0.65,
+      "legSwingAmp": 1.38,
+      "bodyBobTilt": 0.045,
+      "dustColor": "rgba(220, 232, 198, 0.58)"
+    },
+    "battle": {
+      "prepEnd": 0.24,
+      "strikeEnd": 0.7,
+      "hitStopMs": 44,
+      "weaponZone": "jaws_body",
+      "approachMelee": true,
+      "windupPull": 1.15,
+      "strikeWhip": 1.5,
+      "jumpArc": 0.12,
+      "recoilStep": 0.06,
+      "uniqueTwist": 0.17
+    },
+    "death": {
+      "style": "buoyant_deflate",
+      "durationMs": 1023,
+      "groundHitMoment": 0.64,
+      "fallDirection": -1,
+      "bounceAmp": 0.1248,
+      "particleColor": "#D97706",
+      "twistSeed": 0.08
+    }
+  },
+  "transitions": {
+    "stateBlendDurationMs": 175,
+    "barrageBlendDurationMs": 165,
+    "blendEasing": "easeInOutCubic",
+    "turnSmoothingRate": 14,
+    "defaultFacing": "right",
+    "states": [
+      "idle",
+      "run",
+      "attack",
+      "hit",
+      "death",
+      "special"
+    ],
+    "transitions": {
+      "idle": [
+        "run",
+        "attack",
+        "special",
+        "hit",
+        "death"
+      ],
+      "run": [
+        "idle",
+        "attack",
+        "special",
+        "hit",
+        "death"
+      ],
+      "attack": [
+        "idle",
+        "run",
+        "special",
+        "hit",
+        "death"
+      ],
+      "special": [
+        "idle",
+        "run",
+        "attack",
+        "hit",
+        "death"
+      ],
+      "hit": [
+        "idle",
+        "run",
+        "attack",
+        "special",
+        "death"
+      ],
+      "death": []
+    }
+  },
+  "animations": {
+    "attack": {
+      "sheetFile": "characters/clockwork-chicken/attack.png",
+      "atlasFile": "characters/clockwork-chicken/attack.json",
+      "style": "clockwork_peck",
+      "loop": false,
+      "fps": 14.2,
+      "totalDurationMs": 845,
+      "frameDurationMs": 70,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.8
+      },
+      "spriteScaleRatio": 0.42,
+      "keyEvents": {
+        "prepEndFrame": 3,
+        "impactFrame": 5,
+        "recoveryStartFrame": 8
+      },
+      "bytes": 206895
+    }
+  }
+}

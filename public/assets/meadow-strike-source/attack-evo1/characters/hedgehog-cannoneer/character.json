@@ -1,0 +1,149 @@
+{
+  "id": "hedgehog-cannoneer",
+  "name": "Hedgehog Cannoneer",
+  "assetPath": "/assets/aistudio/c26_aa9359c1.webp",
+  "sourceDimensions": {
+    "width": 272,
+    "height": 245
+  },
+  "rarity": "Common",
+  "role": "Ranged",
+  "nativeFacing": "right",
+  "accentColor": "#EA580C",
+  "secondaryColor": "#78716C",
+  "attackName": "Blunderbuss Blast",
+  "attackStyle": "blunderbuss",
+  "damageRange": [
+    36,
+    48
+  ],
+  "durationMs": 1030,
+  "impactMoment": 0.49,
+  "sfxProfile": "gun",
+  "description": "Braces against massive recoil to fire an explosive blunderbuss cannonball and smoke rings.",
+  "profiles": {
+    "idle": {
+      "style": "ready_blade",
+      "cycleMs": 1864,
+      "breathAmp": 0.0354,
+      "weaponSwayAmp": 0.09825,
+      "headLookAmp": 0.0724,
+      "weightShiftAmp": 0.0372,
+      "phaseSeed": 5.969026041820607
+    },
+    "run": {
+      "gait": "march_stride",
+      "speedPxPerSec": 194,
+      "strideLengthPx": 84,
+      "bounceAmp": 0.075,
+      "leanAngle": 0.1,
+      "armSwingAmp": 0.65,
+      "legSwingAmp": 0.96,
+      "bodyBobTilt": 0.075,
+      "dustColor": "rgba(220, 232, 198, 0.58)"
+    },
+    "battle": {
+      "prepEnd": 0.3,
+      "strikeEnd": 0.56,
+      "hitStopMs": 70,
+      "weaponZone": "bow_sling",
+      "approachMelee": false,
+      "windupPull": 0.92,
+      "strikeWhip": 1.15,
+      "jumpArc": 0.09,
+      "recoilStep": 0.34,
+      "uniqueTwist": 0.51
+    },
+    "death": {
+      "style": "heroic_topple",
+      "durationMs": 1042,
+      "groundHitMoment": 0.62,
+      "fallDirection": -1,
+      "bounceAmp": 0.1206,
+      "particleColor": "#EA580C",
+      "twistSeed": 0.01
+    }
+  },
+  "transitions": {
+    "stateBlendDurationMs": 175,
+    "barrageBlendDurationMs": 165,
+    "blendEasing": "easeInOutCubic",
+    "turnSmoothingRate": 14,
+    "defaultFacing": "right",
+    "states": [
+      "idle",
+      "run",
+      "attack",
+      "hit",
+      "death",
+      "special"
+    ],
+    "transitions": {
+      "idle": [
+        "run",
+        "attack",
+        "special",
+        "hit",
+        "death"
+      ],
+      "run": [
+        "idle",
+        "attack",
+        "special",
+        "hit",
+        "death"
+      ],
+      "attack": [
+        "idle",
+        "run",
+        "special",
+        "hit",
+        "death"
+      ],
+      "special": [
+        "idle",
+        "run",
+        "attack",
+        "hit",
+        "death"
+      ],
+      "hit": [
+        "idle",
+        "run",
+        "attack",
+        "special",
+        "death"
+      ],
+      "death": []
+    }
+  },
+  "animations": {
+    "attack": {
+      "sheetFile": "characters/hedgehog-cannoneer/attack.png",
+      "atlasFile": "characters/hedgehog-cannoneer/attack.json",
+      "style": "blunderbuss",
+      "loop": false,
+      "fps": 11.65,
+      "totalDurationMs": 1030,
+      "frameDurationMs": 86,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.8
+      },
+      "spriteScaleRatio": 0.42,
+      "keyEvents": {
+        "prepEndFrame": 3,
+        "impactFrame": 5,
+        "recoveryStartFrame": 6
+      },
+      "bytes": 380587
+    }
+  }
+}

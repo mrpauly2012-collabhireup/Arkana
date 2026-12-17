@@ -1,0 +1,149 @@
+{
+  "id": "flame-sprite",
+  "name": "Flame Sprite",
+  "assetPath": "/assets/aistudio/c12__1__5644c3a4.webp",
+  "sourceDimensions": {
+    "width": 147,
+    "height": 202
+  },
+  "rarity": "Common",
+  "role": "Melee",
+  "nativeFacing": "right",
+  "accentColor": "#F97316",
+  "secondaryColor": "#FEF08A",
+  "attackName": "Blazing Meteor Dash",
+  "attackStyle": "flame_dash",
+  "damageRange": [
+    27,
+    37
+  ],
+  "durationMs": 740,
+  "impactMoment": 0.44,
+  "sfxProfile": "fire",
+  "description": "Streaks across the meadow as a comet of wildfire, detonating in a solar burst.",
+  "profiles": {
+    "idle": {
+      "style": "nimble_bounce",
+      "cycleMs": 1463,
+      "breathAmp": 0.03312,
+      "weaponSwayAmp": 0.0916,
+      "headLookAmp": 0.06632,
+      "weightShiftAmp": 0.034159999999999996,
+      "phaseSeed": 4.775220833456485
+    },
+    "run": {
+      "gait": "biped_sprint",
+      "speedPxPerSec": 325,
+      "strideLengthPx": 108,
+      "bounceAmp": 0.09,
+      "leanAngle": 0.24,
+      "armSwingAmp": 1.28,
+      "legSwingAmp": 1.32,
+      "bodyBobTilt": 0.04,
+      "dustColor": "rgba(220, 232, 198, 0.58)"
+    },
+    "battle": {
+      "prepEnd": 0.21,
+      "strikeEnd": 0.51,
+      "hitStopMs": 52,
+      "weaponZone": "body_slam",
+      "approachMelee": true,
+      "windupPull": 1.1,
+      "strikeWhip": 1.5,
+      "jumpArc": 0.2,
+      "recoilStep": 0.05,
+      "uniqueTwist": 0.48
+    },
+    "death": {
+      "style": "spirit_dissipate",
+      "durationMs": 1163,
+      "groundHitMoment": 0.72,
+      "fallDirection": -1,
+      "bounceAmp": 0.1548,
+      "particleColor": "#F97316",
+      "twistSeed": 0.58
+    }
+  },
+  "transitions": {
+    "stateBlendDurationMs": 175,
+    "barrageBlendDurationMs": 165,
+    "blendEasing": "easeInOutCubic",
+    "turnSmoothingRate": 14,
+    "defaultFacing": "right",
+    "states": [
+      "idle",
+      "run",
+      "attack",
+      "hit",
+      "death",
+      "special"
+    ],
+    "transitions": {
+      "idle": [
+        "run",
+        "attack",
+        "special",
+        "hit",
+        "death"
+      ],
+      "run": [
+        "idle",
+        "attack",
+        "special",
+        "hit",
+        "death"
+      ],
+      "attack": [
+        "idle",
+        "run",
+        "special",
+        "hit",
+        "death"
+      ],
+      "special": [
+        "idle",
+        "run",
+        "attack",
+        "hit",
+        "death"
+      ],
+      "hit": [
+        "idle",
+        "run",
+        "attack",
+        "special",
+        "death"
+      ],
+      "death": []
+    }
+  },
+  "animations": {
+    "attack": {
+      "sheetFile": "characters/flame-sprite/attack.png",
+      "atlasFile": "characters/flame-sprite/attack.json",
+      "style": "flame_dash",
+      "loop": false,
+      "fps": 16.22,
+      "totalDurationMs": 740,
+      "frameDurationMs": 62,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.8
+      },
+      "spriteScaleRatio": 0.42,
+      "keyEvents": {
+        "prepEndFrame": 2,
+        "impactFrame": 5,
+        "recoveryStartFrame": 6
+      },
+      "bytes": 205802
+    }
+  }
+}

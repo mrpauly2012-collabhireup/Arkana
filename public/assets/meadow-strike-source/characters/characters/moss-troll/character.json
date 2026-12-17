@@ -1,0 +1,208 @@
+{
+  "id": "moss-troll",
+  "name": "Moss Troll",
+  "assetPath": "/assets/aistudio/c19_6e37c4a5.webp",
+  "sourceDimensions": {
+    "width": 320,
+    "height": 258
+  },
+  "rarity": "Common",
+  "role": "Melee",
+  "nativeFacing": "right",
+  "accentColor": "#65A30D",
+  "secondaryColor": "#B45309",
+  "attackName": "Timber Club Smash",
+  "attackStyle": "club_smash",
+  "damageRange": [
+    36,
+    48
+  ],
+  "durationMs": 1120,
+  "impactMoment": 0.53,
+  "sfxProfile": "heavy_slam",
+  "description": "Heaves its massive timber club overhead before crashing down with flying splinters.",
+  "profiles": {
+    "idle": {
+      "style": "heavy_breathe",
+      "cycleMs": 2310,
+      "breathAmp": 0.05208,
+      "weaponSwayAmp": 0.0902,
+      "headLookAmp": 0.06504,
+      "weightShiftAmp": 0.033519999999999994,
+      "phaseSeed": 4.523893421169302
+    },
+    "run": {
+      "gait": "heavy_stomp",
+      "speedPxPerSec": 172,
+      "strideLengthPx": 108,
+      "bounceAmp": 0.075,
+      "leanAngle": 0.12,
+      "armSwingAmp": 1.05,
+      "legSwingAmp": 0.94,
+      "bodyBobTilt": 0.1,
+      "dustColor": "rgba(134, 114, 84, 0.45)"
+    },
+    "battle": {
+      "prepEnd": 0.33,
+      "strikeEnd": 0.57,
+      "hitStopMs": 88,
+      "weaponZone": "right_heavy",
+      "approachMelee": true,
+      "windupPull": 1.48,
+      "strikeWhip": 1.64,
+      "jumpArc": 0.36,
+      "recoilStep": 0.03,
+      "uniqueTwist": 0.18
+    },
+    "death": {
+      "style": "heavy_crumble",
+      "durationMs": 1200,
+      "groundHitMoment": 0.54,
+      "fallDirection": -1,
+      "bounceAmp": 0.08,
+      "particleColor": "#65A30D",
+      "twistSeed": 0.25
+    }
+  },
+  "transitions": {
+    "stateBlendDurationMs": 175,
+    "barrageBlendDurationMs": 165,
+    "blendEasing": "easeInOutCubic",
+    "turnSmoothingRate": 14,
+    "defaultFacing": "right",
+    "states": [
+      "idle",
+      "run",
+      "attack",
+      "death"
+    ],
+    "transitions": {
+      "idle": [
+        "run",
+        "attack",
+        "death"
+      ],
+      "run": [
+        "idle",
+        "attack",
+        "death"
+      ],
+      "attack": [
+        "idle",
+        "run",
+        "death"
+      ],
+      "death": []
+    }
+  },
+  "animations": {
+    "idle": {
+      "sheetFile": "characters/moss-troll/idle.png",
+      "atlasFile": "characters/moss-troll/idle.json",
+      "style": "heavy_breathe",
+      "loop": true,
+      "fps": 5.19,
+      "totalDurationMs": 2310,
+      "frameDurationMs": 193,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "breathPeakFrame": 3,
+        "breathExhaleFrame": 9
+      },
+      "bytes": 572820
+    },
+    "run": {
+      "sheetFile": "characters/moss-troll/run.png",
+      "atlasFile": "characters/moss-troll/run.json",
+      "style": "heavy_stomp",
+      "loop": true,
+      "fps": 19.11,
+      "totalDurationMs": 628,
+      "frameDurationMs": 52,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "footfallFrames": [
+          0,
+          6
+        ]
+      },
+      "bytes": 534098
+    },
+    "attack": {
+      "sheetFile": "characters/moss-troll/attack.png",
+      "atlasFile": "characters/moss-troll/attack.json",
+      "style": "club_smash",
+      "loop": false,
+      "fps": 10.71,
+      "totalDurationMs": 1120,
+      "frameDurationMs": 93,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "prepEndFrame": 4,
+        "impactFrame": 6,
+        "recoveryStartFrame": 6
+      },
+      "bytes": 245706
+    },
+    "death": {
+      "sheetFile": "characters/moss-troll/death.png",
+      "atlasFile": "characters/moss-troll/death.json",
+      "style": "heavy_crumble",
+      "loop": false,
+      "fps": 10,
+      "totalDurationMs": 1200,
+      "frameDurationMs": 100,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "staggerEndFrame": 2,
+        "groundImpactFrame": 6,
+        "restFrame": 11
+      },
+      "bytes": 187753
+    }
+  }
+}

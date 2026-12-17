@@ -1,0 +1,208 @@
+{
+  "id": "crystal-golem",
+  "name": "Crystal Golem",
+  "assetPath": "/assets/aistudio/c14_90cf12a3.webp",
+  "sourceDimensions": {
+    "width": 292,
+    "height": 266
+  },
+  "rarity": "Common",
+  "role": "Melee",
+  "nativeFacing": "right",
+  "accentColor": "#8B5CF6",
+  "secondaryColor": "#38BDF8",
+  "attackName": "Prism Quake Slam",
+  "attackStyle": "crystal_slam",
+  "damageRange": [
+    38,
+    49
+  ],
+  "durationMs": 1180,
+  "impactMoment": 0.54,
+  "sfxProfile": "heavy_slam",
+  "description": "Leaps and smashes the turf with crystalline fists, erupting jagged amethyst spikes.",
+  "profiles": {
+    "idle": {
+      "style": "heavy_breathe",
+      "cycleMs": 2150,
+      "breathAmp": 0.04508,
+      "weaponSwayAmp": 0.09989999999999999,
+      "headLookAmp": 0.04904,
+      "weightShiftAmp": 0.025519999999999998,
+      "phaseSeed": 1.382300767579509
+    },
+    "run": {
+      "gait": "heavy_stomp",
+      "speedPxPerSec": 158,
+      "strideLengthPx": 112,
+      "bounceAmp": 0.06,
+      "leanAngle": 0.09,
+      "armSwingAmp": 0.92,
+      "legSwingAmp": 0.88,
+      "bodyBobTilt": 0.095,
+      "dustColor": "rgba(134, 114, 84, 0.45)"
+    },
+    "battle": {
+      "prepEnd": 0.31,
+      "strikeEnd": 0.59,
+      "hitStopMs": 92,
+      "weaponZone": "dual_weapons",
+      "approachMelee": true,
+      "windupPull": 1.38,
+      "strikeWhip": 1.55,
+      "jumpArc": 0.48,
+      "recoilStep": 0.04,
+      "uniqueTwist": 0.59
+    },
+    "death": {
+      "style": "heavy_crumble",
+      "durationMs": 1163,
+      "groundHitMoment": 0.54,
+      "fallDirection": -1,
+      "bounceAmp": 0.08,
+      "particleColor": "#8B5CF6",
+      "twistSeed": 0.02
+    }
+  },
+  "transitions": {
+    "stateBlendDurationMs": 175,
+    "barrageBlendDurationMs": 165,
+    "blendEasing": "easeInOutCubic",
+    "turnSmoothingRate": 14,
+    "defaultFacing": "right",
+    "states": [
+      "idle",
+      "run",
+      "attack",
+      "death"
+    ],
+    "transitions": {
+      "idle": [
+        "run",
+        "attack",
+        "death"
+      ],
+      "run": [
+        "idle",
+        "attack",
+        "death"
+      ],
+      "attack": [
+        "idle",
+        "run",
+        "death"
+      ],
+      "death": []
+    }
+  },
+  "animations": {
+    "idle": {
+      "sheetFile": "characters/crystal-golem/idle.png",
+      "atlasFile": "characters/crystal-golem/idle.json",
+      "style": "heavy_breathe",
+      "loop": true,
+      "fps": 5.58,
+      "totalDurationMs": 2150,
+      "frameDurationMs": 179,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "breathPeakFrame": 3,
+        "breathExhaleFrame": 9
+      },
+      "bytes": 512067
+    },
+    "run": {
+      "sheetFile": "characters/crystal-golem/run.png",
+      "atlasFile": "characters/crystal-golem/run.json",
+      "style": "heavy_stomp",
+      "loop": true,
+      "fps": 16.93,
+      "totalDurationMs": 709,
+      "frameDurationMs": 59,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "footfallFrames": [
+          0,
+          6
+        ]
+      },
+      "bytes": 504638
+    },
+    "attack": {
+      "sheetFile": "characters/crystal-golem/attack.png",
+      "atlasFile": "characters/crystal-golem/attack.json",
+      "style": "crystal_slam",
+      "loop": false,
+      "fps": 10.17,
+      "totalDurationMs": 1180,
+      "frameDurationMs": 98,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "prepEndFrame": 3,
+        "impactFrame": 6,
+        "recoveryStartFrame": 6
+      },
+      "bytes": 292385
+    },
+    "death": {
+      "sheetFile": "characters/crystal-golem/death.png",
+      "atlasFile": "characters/crystal-golem/death.json",
+      "style": "heavy_crumble",
+      "loop": false,
+      "fps": 10.32,
+      "totalDurationMs": 1163,
+      "frameDurationMs": 97,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "staggerEndFrame": 2,
+        "groundImpactFrame": 6,
+        "restFrame": 11
+      },
+      "bytes": 156253
+    }
+  }
+}

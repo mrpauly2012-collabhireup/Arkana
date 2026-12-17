@@ -1,0 +1,154 @@
+{
+  "characterId": "shadow-cat",
+  "characterName": "Shadow Cat",
+  "sourceSprite": "/assets/aistudio/c-cat_4589f338.webp",
+  "nativeFacing": "right",
+  "animationType": "attack",
+  "style": "twin_daggers",
+  "loop": false,
+  "fps": 18.32,
+  "totalDurationMs": 655,
+  "frameDurationMs": 55,
+  "frameCount": 12,
+  "cellWidth": 256,
+  "cellHeight": 256,
+  "columns": 6,
+  "rows": 2,
+  "sheetWidth": 1536,
+  "sheetHeight": 512,
+  "anchorNormalized": {
+    "x": 0.5,
+    "y": 0.78
+  },
+  "spriteScaleRatio": 0.48,
+  "frameOrder": "left-to-right, top-to-bottom",
+  "backdrop": "transparent",
+  "includeShadow": false,
+  "keyEvents": {
+    "prepEndFrame": 2,
+    "impactFrame": 5,
+    "recoveryStartFrame": 5
+  },
+  "frames": [
+    {
+      "index": 0,
+      "name": "shadow-cat_attack_00",
+      "progress": 0,
+      "durationMs": 55,
+      "x": 0,
+      "y": 0,
+      "w": 256,
+      "h": 256
+    },
+    {
+      "index": 1,
+      "name": "shadow-cat_attack_01",
+      "progress": 0.0909,
+      "durationMs": 55,
+      "x": 256,
+      "y": 0,
+      "w": 256,
+      "h": 256
+    },
+    {
+      "index": 2,
+      "name": "shadow-cat_attack_02",
+      "progress": 0.1818,
+      "durationMs": 55,
+      "x": 512,
+      "y": 0,
+      "w": 256,
+      "h": 256
+    },
+    {
+      "index": 3,
+      "name": "shadow-cat_attack_03",
+      "progress": 0.2727,
+      "durationMs": 55,
+      "x": 768,
+      "y": 0,
+      "w": 256,
+      "h": 256
+    },
+    {
+      "index": 4,
+      "name": "shadow-cat_attack_04",
+      "progress": 0.3636,
+      "durationMs": 55,
+      "x": 1024,
+      "y": 0,
+      "w": 256,
+      "h": 256
+    },
+    {
+      "index": 5,
+      "name": "shadow-cat_attack_05",
+      "progress": 0.4545,
+      "durationMs": 55,
+      "x": 1280,
+      "y": 0,
+      "w": 256,
+      "h": 256
+    },
+    {
+      "index": 6,
+      "name": "shadow-cat_attack_06",
+      "progress": 0.5455,
+      "durationMs": 55,
+      "x": 0,
+      "y": 256,
+      "w": 256,
+      "h": 256
+    },
+    {
+      "index": 7,
+      "name": "shadow-cat_attack_07",
+      "progress": 0.6364,
+      "durationMs": 55,
+      "x": 256,
+      "y": 256,
+      "w": 256,
+      "h": 256
+    },
+    {
+      "index": 8,
+      "name": "shadow-cat_attack_08",
+      "progress": 0.7273,
+      "durationMs": 55,
+      "x": 512,
+      "y": 256,
+      "w": 256,
+      "h": 256
+    },
+    {
+      "index": 9,
+      "name": "shadow-cat_attack_09",
+      "progress": 0.8182,
+      "durationMs": 55,
+      "x": 768,
+      "y": 256,
+      "w": 256,
+      "h": 256
+    },
+    {
+      "index": 10,
+      "name": "shadow-cat_attack_10",
+      "progress": 0.9091,
+      "durationMs": 55,
+      "x": 1024,
+      "y": 256,
+      "w": 256,
+      "h": 256
+    },
+    {
+      "index": 11,
+      "name": "shadow-cat_attack_11",
+      "progress": 1,
+      "durationMs": 55,
+      "x": 1280,
+      "y": 256,
+      "w": 256,
+      "h": 256
+    }
+  ]
+}

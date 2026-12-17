@@ -1,0 +1,154 @@
+{
+  "characterId": "badger-paladin",
+  "characterName": "Badger Paladin",
+  "sourceSprite": "/assets/aistudio/c20__1__60f52fee.webp",
+  "nativeFacing": "right",
+  "animationType": "attack",
+  "style": "holy_hammer",
+  "loop": false,
+  "fps": 11.43,
+  "totalDurationMs": 1050,
+  "frameDurationMs": 88,
+  "frameCount": 12,
+  "cellWidth": 256,
+  "cellHeight": 256,
+  "columns": 6,
+  "rows": 2,
+  "sheetWidth": 1536,
+  "sheetHeight": 512,
+  "anchorNormalized": {
+    "x": 0.5,
+    "y": 0.8
+  },
+  "spriteScaleRatio": 0.42,
+  "frameOrder": "left-to-right, top-to-bottom",
+  "backdrop": "transparent",
+  "includeShadow": false,
+  "keyEvents": {
+    "prepEndFrame": 3,
+    "impactFrame": 6,
+    "recoveryStartFrame": 6
+  },
+  "frames": [
+    {
+      "index": 0,
+      "name": "badger-paladin_attack_00",
+      "progress": 0,
+      "durationMs": 88,
+      "x": 0,
+      "y": 0,
+      "w": 256,
+      "h": 256
+    },
+    {
+      "index": 1,
+      "name": "badger-paladin_attack_01",
+      "progress": 0.0909,
+      "durationMs": 88,
+      "x": 256,
+      "y": 0,
+      "w": 256,
+      "h": 256
+    },
+    {
+      "index": 2,
+      "name": "badger-paladin_attack_02",
+      "progress": 0.1818,
+      "durationMs": 88,
+      "x": 512,
+      "y": 0,
+      "w": 256,
+      "h": 256
+    },
+    {
+      "index": 3,
+      "name": "badger-paladin_attack_03",
+      "progress": 0.2727,
+      "durationMs": 88,
+      "x": 768,
+      "y": 0,
+      "w": 256,
+      "h": 256
+    },
+    {
+      "index": 4,
+      "name": "badger-paladin_attack_04",
+      "progress": 0.3636,
+      "durationMs": 88,
+      "x": 1024,
+      "y": 0,
+      "w": 256,
+      "h": 256
+    },
+    {
+      "index": 5,
+      "name": "badger-paladin_attack_05",
+      "progress": 0.4545,
+      "durationMs": 88,
+      "x": 1280,
+      "y": 0,
+      "w": 256,
+      "h": 256
+    },
+    {
+      "index": 6,
+      "name": "badger-paladin_attack_06",
+      "progress": 0.5455,
+      "durationMs": 88,
+      "x": 0,
+      "y": 256,
+      "w": 256,
+      "h": 256
+    },
+    {
+      "index": 7,
+      "name": "badger-paladin_attack_07",
+      "progress": 0.6364,
+      "durationMs": 88,
+      "x": 256,
+      "y": 256,
+      "w": 256,
+      "h": 256
+    },
+    {
+      "index": 8,
+      "name": "badger-paladin_attack_08",
+      "progress": 0.7273,
+      "durationMs": 88,
+      "x": 512,
+      "y": 256,
+      "w": 256,
+      "h": 256
+    },
+    {
+      "index": 9,
+      "name": "badger-paladin_attack_09",
+      "progress": 0.8182,
+      "durationMs": 88,
+      "x": 768,
+      "y": 256,
+      "w": 256,
+      "h": 256
+    },
+    {
+      "index": 10,
+      "name": "badger-paladin_attack_10",
+      "progress": 0.9091,
+      "durationMs": 88,
+      "x": 1024,
+      "y": 256,
+      "w": 256,
+      "h": 256
+    },
+    {
+      "index": 11,
+      "name": "badger-paladin_attack_11",
+      "progress": 1,
+      "durationMs": 88,
+      "x": 1280,
+      "y": 256,
+      "w": 256,
+      "h": 256
+    }
+  ]
+}

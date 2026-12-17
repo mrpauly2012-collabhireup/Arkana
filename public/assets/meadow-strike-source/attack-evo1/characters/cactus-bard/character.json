@@ -1,0 +1,149 @@
+{
+  "id": "cactus-bard",
+  "name": "Cactus Bard",
+  "assetPath": "/assets/aistudio/c11_bd6ea5cb.webp",
+  "sourceDimensions": {
+    "width": 231,
+    "height": 257
+  },
+  "rarity": "Common",
+  "role": "Ranged",
+  "nativeFacing": "right",
+  "accentColor": "#16A34A",
+  "secondaryColor": "#F97316",
+  "attackName": "Prickly Serenade",
+  "attackStyle": "cactus_bard",
+  "damageRange": [
+    22,
+    31
+  ],
+  "durationMs": 945,
+  "impactMoment": 0.54,
+  "sfxProfile": "chord",
+  "description": "Plucks a desert folk riff that fires sharp cactus spines alongside bouncing musical notes.",
+  "profiles": {
+    "idle": {
+      "style": "bard_groove",
+      "cycleMs": 1351,
+      "breathAmp": 0.025920000000000002,
+      "weaponSwayAmp": 0.0972,
+      "headLookAmp": 0.04712,
+      "weightShiftAmp": 0.02456,
+      "phaseSeed": 1.0053096491487339
+    },
+    "run": {
+      "gait": "bouncy_hop",
+      "speedPxPerSec": 212,
+      "strideLengthPx": 84,
+      "bounceAmp": 0.095,
+      "leanAngle": 0.06,
+      "armSwingAmp": 0.68,
+      "legSwingAmp": 0.95,
+      "bodyBobTilt": 0.085,
+      "dustColor": "rgba(220, 232, 198, 0.58)"
+    },
+    "battle": {
+      "prepEnd": 0.26,
+      "strikeEnd": 0.6,
+      "hitStopMs": 38,
+      "weaponZone": "lute_hands",
+      "approachMelee": false,
+      "windupPull": 0.88,
+      "strikeWhip": 1.12,
+      "jumpArc": 0.14,
+      "recoilStep": 0.11,
+      "uniqueTwist": 0.11
+    },
+    "death": {
+      "style": "dramatic_collapse",
+      "durationMs": 1046,
+      "groundHitMoment": 0.58,
+      "fallDirection": 1,
+      "bounceAmp": 0.1596,
+      "particleColor": "#16A34A",
+      "twistSeed": 0.66
+    }
+  },
+  "transitions": {
+    "stateBlendDurationMs": 175,
+    "barrageBlendDurationMs": 165,
+    "blendEasing": "easeInOutCubic",
+    "turnSmoothingRate": 14,
+    "defaultFacing": "right",
+    "states": [
+      "idle",
+      "run",
+      "attack",
+      "hit",
+      "death",
+      "special"
+    ],
+    "transitions": {
+      "idle": [
+        "run",
+        "attack",
+        "special",
+        "hit",
+        "death"
+      ],
+      "run": [
+        "idle",
+        "attack",
+        "special",
+        "hit",
+        "death"
+      ],
+      "attack": [
+        "idle",
+        "run",
+        "special",
+        "hit",
+        "death"
+      ],
+      "special": [
+        "idle",
+        "run",
+        "attack",
+        "hit",
+        "death"
+      ],
+      "hit": [
+        "idle",
+        "run",
+        "attack",
+        "special",
+        "death"
+      ],
+      "death": []
+    }
+  },
+  "animations": {
+    "attack": {
+      "sheetFile": "characters/cactus-bard/attack.png",
+      "atlasFile": "characters/cactus-bard/attack.json",
+      "style": "cactus_bard",
+      "loop": false,
+      "fps": 12.7,
+      "totalDurationMs": 945,
+      "frameDurationMs": 79,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.8
+      },
+      "spriteScaleRatio": 0.42,
+      "keyEvents": {
+        "prepEndFrame": 3,
+        "impactFrame": 6,
+        "recoveryStartFrame": 7
+      },
+      "bytes": 298262
+    }
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "id": "trapper",
+  "name": "Trapper",
+  "assetPath": "/src/assets/images/legendary_cannoneer_trapper_1797376405453.jpg",
+  "sourceDimensions": {
+    "width": 419,
+    "height": 401
+  },
+  "rarity": "Legendary",
+  "role": "Melee",
+  "nativeFacing": "right",
+  "accentColor": "#22C55E",
+  "secondaryColor": "#94A3B8",
+  "attackName": "Iron Jaw Snap",
+  "attackStyle": "trapper_clamp",
+  "damageRange": [
+    48,
+    64
+  ],
+  "durationMs": 960,
+  "impactMoment": 0.5,
+  "sfxProfile": "slash",
+  "description": "Scurries low and tosses a snapping toothed iron bear trap onto the enemy path.",
+  "profiles": {
+    "idle": {
+      "style": "nimble_bounce",
+      "cycleMs": 1444,
+      "breathAmp": 0.0324,
+      "weaponSwayAmp": 0.1215,
+      "headLookAmp": 0.0644,
+      "weightShiftAmp": 0.0332,
+      "phaseSeed": 4.39822971502571
+    },
+    "run": {
+      "gait": "stealth_dash",
+      "speedPxPerSec": 236,
+      "strideLengthPx": 90,
+      "bounceAmp": 0.1,
+      "leanAngle": 0.2,
+      "armSwingAmp": 0.78,
+      "legSwingAmp": 1.18,
+      "bodyBobTilt": 0.07,
+      "dustColor": "rgba(220, 232, 198, 0.58)"
+    },
+    "battle": {
+      "prepEnd": 0.24,
+      "strikeEnd": 0.58,
+      "hitStopMs": 56,
+      "weaponZone": "right_blade",
+      "approachMelee": false,
+      "windupPull": 1.24,
+      "strikeWhip": 1.48,
+      "jumpArc": 0.14,
+      "recoilStep": 0.08,
+      "uniqueTwist": 0.09
+    },
+    "death": {
+      "style": "dramatic_collapse",
+      "durationMs": 1002,
+      "groundHitMoment": 0.58,
+      "fallDirection": 1,
+      "bounceAmp": 0.1434,
+      "particleColor": "#22C55E",
+      "twistSeed": 0.39
+    }
+  },
+  "transitions": {
+    "stateBlendDurationMs": 175,
+    "barrageBlendDurationMs": 165,
+    "blendEasing": "easeInOutCubic",
+    "turnSmoothingRate": 14,
+    "defaultFacing": "right",
+    "states": [
+      "idle",
+      "run",
+      "attack",
+      "hit",
+      "death",
+      "special"
+    ],
+    "transitions": {
+      "idle": [
+        "run",
+        "attack",
+        "special",
+        "hit",
+        "death"
+      ],
+      "run": [
+        "idle",
+        "attack",
+        "special",
+        "hit",
+        "death"
+      ],
+      "attack": [
+        "idle",
+        "run",
+        "special",
+        "hit",
+        "death"
+      ],
+      "special": [
+        "idle",
+        "run",
+        "attack",
+        "hit",
+        "death"
+      ],
+      "hit": [
+        "idle",
+        "run",
+        "attack",
+        "special",
+        "death"
+      ],
+      "death": []
+    }
+  },
+  "animations": {
+    "attack": {
+      "sheetFile": "characters/trapper/attack.png",
+      "atlasFile": "characters/trapper/attack.json",
+      "style": "trapper_clamp",
+      "loop": false,
+      "fps": 12.5,
+      "totalDurationMs": 960,
+      "frameDurationMs": 80,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.8
+      },
+      "spriteScaleRatio": 0.42,
+      "keyEvents": {
+        "prepEndFrame": 3,
+        "impactFrame": 6,
+        "recoveryStartFrame": 6
+      },
+      "bytes": 260317
+    }
+  }
+}

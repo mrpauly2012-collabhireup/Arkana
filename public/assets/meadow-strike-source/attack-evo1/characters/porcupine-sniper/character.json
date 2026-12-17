@@ -1,0 +1,149 @@
+{
+  "id": "porcupine-sniper",
+  "name": "Porcupine Sniper",
+  "assetPath": "/src/assets/images/legendary_parasite_porcupine_1797376401972.jpg",
+  "sourceDimensions": {
+    "width": 389,
+    "height": 399
+  },
+  "rarity": "Legendary",
+  "role": "Ranged",
+  "nativeFacing": "right",
+  "accentColor": "#10B981",
+  "secondaryColor": "#F59E0B",
+  "attackName": "Emerald Quill Shot",
+  "attackStyle": "porcupine_quill",
+  "damageRange": [
+    54,
+    72
+  ],
+  "durationMs": 980,
+  "impactMoment": 0.52,
+  "sfxProfile": "bow",
+  "description": "Draws a glowing emerald quill bolt in his sniper crossbow and snaps a razor-sharp shot—with defensive backline quill flares if foes close in.",
+  "profiles": {
+    "idle": {
+      "style": "nimble_bounce",
+      "cycleMs": 1338,
+      "breathAmp": 0.02844,
+      "weaponSwayAmp": 0.07795,
+      "headLookAmp": 0.05384,
+      "weightShiftAmp": 0.02792,
+      "phaseSeed": 2.324778563656447
+    },
+    "run": {
+      "gait": "nimble_scamper",
+      "speedPxPerSec": 205,
+      "strideLengthPx": 92,
+      "bounceAmp": 0.09,
+      "leanAngle": 0.12,
+      "armSwingAmp": 0.55,
+      "legSwingAmp": 1.05,
+      "bodyBobTilt": 0.06,
+      "dustColor": "rgba(220, 232, 198, 0.58)"
+    },
+    "battle": {
+      "prepEnd": 0.28,
+      "strikeEnd": 0.56,
+      "hitStopMs": 42,
+      "weaponZone": "bow_sling",
+      "approachMelee": false,
+      "windupPull": 1.18,
+      "strikeWhip": 1.38,
+      "jumpArc": 0.06,
+      "recoilStep": 0.14,
+      "uniqueTwist": 0.35
+    },
+    "death": {
+      "style": "dramatic_collapse",
+      "durationMs": 1063,
+      "groundHitMoment": 0.58,
+      "fallDirection": -1,
+      "bounceAmp": 0.1662,
+      "particleColor": "#10B981",
+      "twistSeed": 0.77
+    }
+  },
+  "transitions": {
+    "stateBlendDurationMs": 175,
+    "barrageBlendDurationMs": 165,
+    "blendEasing": "easeInOutCubic",
+    "turnSmoothingRate": 14,
+    "defaultFacing": "right",
+    "states": [
+      "idle",
+      "run",
+      "attack",
+      "hit",
+      "death",
+      "special"
+    ],
+    "transitions": {
+      "idle": [
+        "run",
+        "attack",
+        "special",
+        "hit",
+        "death"
+      ],
+      "run": [
+        "idle",
+        "attack",
+        "special",
+        "hit",
+        "death"
+      ],
+      "attack": [
+        "idle",
+        "run",
+        "special",
+        "hit",
+        "death"
+      ],
+      "special": [
+        "idle",
+        "run",
+        "attack",
+        "hit",
+        "death"
+      ],
+      "hit": [
+        "idle",
+        "run",
+        "attack",
+        "special",
+        "death"
+      ],
+      "death": []
+    }
+  },
+  "animations": {
+    "attack": {
+      "sheetFile": "characters/porcupine-sniper/attack.png",
+      "atlasFile": "characters/porcupine-sniper/attack.json",
+      "style": "porcupine_quill",
+      "loop": false,
+      "fps": 12.24,
+      "totalDurationMs": 980,
+      "frameDurationMs": 82,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.8
+      },
+      "spriteScaleRatio": 0.42,
+      "keyEvents": {
+        "prepEndFrame": 3,
+        "impactFrame": 6,
+        "recoveryStartFrame": 6
+      },
+      "bytes": 287110
+    }
+  }
+}

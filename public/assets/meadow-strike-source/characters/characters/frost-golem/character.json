@@ -1,0 +1,208 @@
+{
+  "id": "frost-golem",
+  "name": "Frost Golem",
+  "assetPath": "/assets/aistudio/u-golem_34abae0c.webp",
+  "sourceDimensions": {
+    "width": 257,
+    "height": 216
+  },
+  "rarity": "Uncommon",
+  "role": "Melee",
+  "nativeFacing": "right",
+  "accentColor": "#0284C7",
+  "secondaryColor": "#BAE6FD",
+  "attackName": "Glacial Shatter Slam",
+  "attackStyle": "frost_slam",
+  "damageRange": [
+    44,
+    58
+  ],
+  "durationMs": 1220,
+  "impactMoment": 0.55,
+  "sfxProfile": "heavy_slam",
+  "description": "Drives its glacial fists into the earth, sending jagged blue ice spears across the field.",
+  "profiles": {
+    "idle": {
+      "style": "heavy_breathe",
+      "cycleMs": 2333,
+      "breathAmp": 0.05306,
+      "weaponSwayAmp": 0.12555,
+      "headLookAmp": 0.06728,
+      "weightShiftAmp": 0.03464,
+      "phaseSeed": 4.9637163926718735
+    },
+    "run": {
+      "gait": "heavy_stomp",
+      "speedPxPerSec": 148,
+      "strideLengthPx": 116,
+      "bounceAmp": 0.055,
+      "leanAngle": 0.09,
+      "armSwingAmp": 0.94,
+      "legSwingAmp": 0.86,
+      "bodyBobTilt": 0.1,
+      "dustColor": "rgba(134, 114, 84, 0.45)"
+    },
+    "battle": {
+      "prepEnd": 0.35,
+      "strikeEnd": 0.61,
+      "hitStopMs": 95,
+      "weaponZone": "dual_weapons",
+      "approachMelee": true,
+      "windupPull": 1.44,
+      "strikeWhip": 1.6,
+      "jumpArc": 0.44,
+      "recoilStep": 0.03,
+      "uniqueTwist": 0.28
+    },
+    "death": {
+      "style": "heavy_crumble",
+      "durationMs": 1189,
+      "groundHitMoment": 0.54,
+      "fallDirection": -1,
+      "bounceAmp": 0.08,
+      "particleColor": "#0284C7",
+      "twistSeed": 0.18
+    }
+  },
+  "transitions": {
+    "stateBlendDurationMs": 175,
+    "barrageBlendDurationMs": 165,
+    "blendEasing": "easeInOutCubic",
+    "turnSmoothingRate": 14,
+    "defaultFacing": "right",
+    "states": [
+      "idle",
+      "run",
+      "attack",
+      "death"
+    ],
+    "transitions": {
+      "idle": [
+        "run",
+        "attack",
+        "death"
+      ],
+      "run": [
+        "idle",
+        "attack",
+        "death"
+      ],
+      "attack": [
+        "idle",
+        "run",
+        "death"
+      ],
+      "death": []
+    }
+  },
+  "animations": {
+    "idle": {
+      "sheetFile": "characters/frost-golem/idle.png",
+      "atlasFile": "characters/frost-golem/idle.json",
+      "style": "heavy_breathe",
+      "loop": true,
+      "fps": 5.14,
+      "totalDurationMs": 2333,
+      "frameDurationMs": 194,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "breathPeakFrame": 3,
+        "breathExhaleFrame": 9
+      },
+      "bytes": 382962
+    },
+    "run": {
+      "sheetFile": "characters/frost-golem/run.png",
+      "atlasFile": "characters/frost-golem/run.json",
+      "style": "heavy_stomp",
+      "loop": true,
+      "fps": 15.31,
+      "totalDurationMs": 784,
+      "frameDurationMs": 65,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "footfallFrames": [
+          0,
+          6
+        ]
+      },
+      "bytes": 394615
+    },
+    "attack": {
+      "sheetFile": "characters/frost-golem/attack.png",
+      "atlasFile": "characters/frost-golem/attack.json",
+      "style": "frost_slam",
+      "loop": false,
+      "fps": 9.84,
+      "totalDurationMs": 1220,
+      "frameDurationMs": 102,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "prepEndFrame": 4,
+        "impactFrame": 6,
+        "recoveryStartFrame": 7
+      },
+      "bytes": 409481
+    },
+    "death": {
+      "sheetFile": "characters/frost-golem/death.png",
+      "atlasFile": "characters/frost-golem/death.json",
+      "style": "heavy_crumble",
+      "loop": false,
+      "fps": 10.09,
+      "totalDurationMs": 1189,
+      "frameDurationMs": 99,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "staggerEndFrame": 2,
+        "groundImpactFrame": 6,
+        "restFrame": 11
+      },
+      "bytes": 359048
+    }
+  }
+}

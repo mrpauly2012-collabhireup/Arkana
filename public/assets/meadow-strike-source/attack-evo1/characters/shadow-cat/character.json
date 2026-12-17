@@ -1,0 +1,149 @@
+{
+  "id": "shadow-cat",
+  "name": "Shadow Cat",
+  "assetPath": "/assets/aistudio/c-cat_4589f338.webp",
+  "sourceDimensions": {
+    "width": 296,
+    "height": 276
+  },
+  "rarity": "Common",
+  "role": "Melee",
+  "nativeFacing": "right",
+  "accentColor": "#7C3AED",
+  "secondaryColor": "#FACC15",
+  "attackName": "Shadow Pounce",
+  "attackStyle": "twin_daggers",
+  "damageRange": [
+    31,
+    43
+  ],
+  "durationMs": 655,
+  "impactMoment": 0.41,
+  "sfxProfile": "slash",
+  "description": "Crouches low and vanishes into violet afterimages before striking with twin silver daggers.",
+  "profiles": {
+    "idle": {
+      "style": "nimble_bounce",
+      "cycleMs": 1412,
+      "breathAmp": 0.0312,
+      "weaponSwayAmp": 0.11699999999999999,
+      "headLookAmp": 0.061200000000000004,
+      "weightShiftAmp": 0.031599999999999996,
+      "phaseSeed": 3.7699111843077517
+    },
+    "run": {
+      "gait": "stealth_dash",
+      "speedPxPerSec": 356,
+      "strideLengthPx": 108,
+      "bounceAmp": 0.08,
+      "leanAngle": 0.29,
+      "armSwingAmp": 1.18,
+      "legSwingAmp": 1.42,
+      "bodyBobTilt": 0.025,
+      "dustColor": "rgba(220, 232, 198, 0.58)"
+    },
+    "battle": {
+      "prepEnd": 0.18,
+      "strikeEnd": 0.49,
+      "hitStopMs": 46,
+      "weaponZone": "dual_weapons",
+      "approachMelee": true,
+      "windupPull": 1.24,
+      "strikeWhip": 1.68,
+      "jumpArc": 0.24,
+      "recoilStep": 0.05,
+      "uniqueTwist": 0.1
+    },
+    "death": {
+      "style": "dramatic_collapse",
+      "durationMs": 996,
+      "groundHitMoment": 0.58,
+      "fallDirection": 1,
+      "bounceAmp": 0.141,
+      "particleColor": "#7C3AED",
+      "twistSeed": 0.35
+    }
+  },
+  "transitions": {
+    "stateBlendDurationMs": 175,
+    "barrageBlendDurationMs": 165,
+    "blendEasing": "easeInOutCubic",
+    "turnSmoothingRate": 14,
+    "defaultFacing": "right",
+    "states": [
+      "idle",
+      "run",
+      "attack",
+      "hit",
+      "death",
+      "special"
+    ],
+    "transitions": {
+      "idle": [
+        "run",
+        "attack",
+        "special",
+        "hit",
+        "death"
+      ],
+      "run": [
+        "idle",
+        "attack",
+        "special",
+        "hit",
+        "death"
+      ],
+      "attack": [
+        "idle",
+        "run",
+        "special",
+        "hit",
+        "death"
+      ],
+      "special": [
+        "idle",
+        "run",
+        "attack",
+        "hit",
+        "death"
+      ],
+      "hit": [
+        "idle",
+        "run",
+        "attack",
+        "special",
+        "death"
+      ],
+      "death": []
+    }
+  },
+  "animations": {
+    "attack": {
+      "sheetFile": "characters/shadow-cat/attack.png",
+      "atlasFile": "characters/shadow-cat/attack.json",
+      "style": "twin_daggers",
+      "loop": false,
+      "fps": 18.32,
+      "totalDurationMs": 655,
+      "frameDurationMs": 55,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.8
+      },
+      "spriteScaleRatio": 0.42,
+      "keyEvents": {
+        "prepEndFrame": 2,
+        "impactFrame": 5,
+        "recoveryStartFrame": 5
+      },
+      "bytes": 307122
+    }
+  }
+}

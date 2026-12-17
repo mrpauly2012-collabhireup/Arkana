@@ -1,0 +1,149 @@
+{
+  "id": "luminescent-jellyfish",
+  "name": "Prism Jellyfish",
+  "assetPath": "/assets/aistudio/c21_813f29e3.webp",
+  "sourceDimensions": {
+    "width": 207,
+    "height": 239
+  },
+  "rarity": "Common",
+  "role": "Magic",
+  "nativeFacing": "right",
+  "accentColor": "#06B6D4",
+  "secondaryColor": "#C084FC",
+  "attackName": "Bio-Shock Pulse",
+  "attackStyle": "bio_shock",
+  "damageRange": [
+    27,
+    38
+  ],
+  "durationMs": 890,
+  "impactMoment": 0.5,
+  "sfxProfile": "electric",
+  "description": "Contracts its bioluminescent bell to fire crackling cyan lightning arcs.",
+  "profiles": {
+    "idle": {
+      "style": "swim_pulse",
+      "cycleMs": 2182,
+      "breathAmp": 0.03456,
+      "weaponSwayAmp": 0.09580000000000001,
+      "headLookAmp": 0.07016,
+      "weightShiftAmp": 0.015,
+      "phaseSeed": 5.529203070318036
+    },
+    "run": {
+      "gait": "swim_float",
+      "speedPxPerSec": 224,
+      "strideLengthPx": 106,
+      "bounceAmp": 0.095,
+      "leanAngle": 0.15,
+      "armSwingAmp": 0.55,
+      "legSwingAmp": 1.05,
+      "bodyBobTilt": 0.04,
+      "dustColor": "#06B6D455"
+    },
+    "battle": {
+      "prepEnd": 0.26,
+      "strikeEnd": 0.64,
+      "hitStopMs": 48,
+      "weaponZone": "body_slam",
+      "approachMelee": false,
+      "windupPull": 1.12,
+      "strikeWhip": 1.32,
+      "jumpArc": 0.16,
+      "recoilStep": 0.12,
+      "uniqueTwist": 0.29
+    },
+    "death": {
+      "style": "buoyant_deflate",
+      "durationMs": 1156,
+      "groundHitMoment": 0.64,
+      "fallDirection": -1,
+      "bounceAmp": 0.1746,
+      "particleColor": "#06B6D4",
+      "twistSeed": 0.91
+    }
+  },
+  "transitions": {
+    "stateBlendDurationMs": 175,
+    "barrageBlendDurationMs": 165,
+    "blendEasing": "easeInOutCubic",
+    "turnSmoothingRate": 14,
+    "defaultFacing": "right",
+    "states": [
+      "idle",
+      "run",
+      "attack",
+      "hit",
+      "death",
+      "special"
+    ],
+    "transitions": {
+      "idle": [
+        "run",
+        "attack",
+        "special",
+        "hit",
+        "death"
+      ],
+      "run": [
+        "idle",
+        "attack",
+        "special",
+        "hit",
+        "death"
+      ],
+      "attack": [
+        "idle",
+        "run",
+        "special",
+        "hit",
+        "death"
+      ],
+      "special": [
+        "idle",
+        "run",
+        "attack",
+        "hit",
+        "death"
+      ],
+      "hit": [
+        "idle",
+        "run",
+        "attack",
+        "special",
+        "death"
+      ],
+      "death": []
+    }
+  },
+  "animations": {
+    "attack": {
+      "sheetFile": "characters/luminescent-jellyfish/attack.png",
+      "atlasFile": "characters/luminescent-jellyfish/attack.json",
+      "style": "bio_shock",
+      "loop": false,
+      "fps": 13.48,
+      "totalDurationMs": 890,
+      "frameDurationMs": 74,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.8
+      },
+      "spriteScaleRatio": 0.42,
+      "keyEvents": {
+        "prepEndFrame": 3,
+        "impactFrame": 6,
+        "recoveryStartFrame": 7
+      },
+      "bytes": 274953
+    }
+  }
+}

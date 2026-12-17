@@ -1,0 +1,208 @@
+{
+  "id": "moss-golem",
+  "name": "Moss Golem",
+  "assetPath": "/assets/aistudio/c-golem_40d38812.webp",
+  "sourceDimensions": {
+    "width": 359,
+    "height": 332
+  },
+  "rarity": "Common",
+  "role": "Melee",
+  "nativeFacing": "right",
+  "accentColor": "#16A34A",
+  "secondaryColor": "#EC4899",
+  "attackName": "Earthshaker Punch",
+  "attackStyle": "club_smash",
+  "damageRange": [
+    36,
+    47
+  ],
+  "durationMs": 1150,
+  "impactMoment": 0.54,
+  "sfxProfile": "heavy_slam",
+  "description": "Crushes the meadow turf with boulder fists, kicking up mossy stones and blossom petals.",
+  "profiles": {
+    "idle": {
+      "style": "heavy_breathe",
+      "cycleMs": 2227,
+      "breathAmp": 0.048440000000000004,
+      "weaponSwayAmp": 0.11069999999999999,
+      "headLookAmp": 0.056720000000000007,
+      "weightShiftAmp": 0.029359999999999997,
+      "phaseSeed": 2.8902652413026098
+    },
+    "run": {
+      "gait": "heavy_stomp",
+      "speedPxPerSec": 152,
+      "strideLengthPx": 114,
+      "bounceAmp": 0.055,
+      "leanAngle": 0.08,
+      "armSwingAmp": 0.96,
+      "legSwingAmp": 0.86,
+      "bodyBobTilt": 0.105,
+      "dustColor": "rgba(134, 114, 84, 0.45)"
+    },
+    "battle": {
+      "prepEnd": 0.34,
+      "strikeEnd": 0.6,
+      "hitStopMs": 90,
+      "weaponZone": "dual_weapons",
+      "approachMelee": true,
+      "windupPull": 1.4,
+      "strikeWhip": 1.56,
+      "jumpArc": 0.34,
+      "recoilStep": 0.03,
+      "uniqueTwist": 0.84
+    },
+    "death": {
+      "style": "heavy_crumble",
+      "durationMs": 1299,
+      "groundHitMoment": 0.54,
+      "fallDirection": -1,
+      "bounceAmp": 0.08,
+      "particleColor": "#16A34A",
+      "twistSeed": 0.87
+    }
+  },
+  "transitions": {
+    "stateBlendDurationMs": 175,
+    "barrageBlendDurationMs": 165,
+    "blendEasing": "easeInOutCubic",
+    "turnSmoothingRate": 14,
+    "defaultFacing": "right",
+    "states": [
+      "idle",
+      "run",
+      "attack",
+      "death"
+    ],
+    "transitions": {
+      "idle": [
+        "run",
+        "attack",
+        "death"
+      ],
+      "run": [
+        "idle",
+        "attack",
+        "death"
+      ],
+      "attack": [
+        "idle",
+        "run",
+        "death"
+      ],
+      "death": []
+    }
+  },
+  "animations": {
+    "idle": {
+      "sheetFile": "characters/moss-golem/idle.png",
+      "atlasFile": "characters/moss-golem/idle.json",
+      "style": "heavy_breathe",
+      "loop": true,
+      "fps": 5.39,
+      "totalDurationMs": 2227,
+      "frameDurationMs": 186,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "breathPeakFrame": 3,
+        "breathExhaleFrame": 9
+      },
+      "bytes": 553994
+    },
+    "run": {
+      "sheetFile": "characters/moss-golem/run.png",
+      "atlasFile": "characters/moss-golem/run.json",
+      "style": "heavy_stomp",
+      "loop": true,
+      "fps": 16,
+      "totalDurationMs": 750,
+      "frameDurationMs": 63,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "footfallFrames": [
+          0,
+          6
+        ]
+      },
+      "bytes": 573813
+    },
+    "attack": {
+      "sheetFile": "characters/moss-golem/attack.png",
+      "atlasFile": "characters/moss-golem/attack.json",
+      "style": "club_smash",
+      "loop": false,
+      "fps": 10.43,
+      "totalDurationMs": 1150,
+      "frameDurationMs": 96,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "prepEndFrame": 4,
+        "impactFrame": 6,
+        "recoveryStartFrame": 7
+      },
+      "bytes": 252260
+    },
+    "death": {
+      "sheetFile": "characters/moss-golem/death.png",
+      "atlasFile": "characters/moss-golem/death.json",
+      "style": "heavy_crumble",
+      "loop": false,
+      "fps": 9.24,
+      "totalDurationMs": 1299,
+      "frameDurationMs": 108,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "staggerEndFrame": 2,
+        "groundImpactFrame": 6,
+        "restFrame": 11
+      },
+      "bytes": 116663
+    }
+  }
+}

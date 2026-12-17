@@ -1,0 +1,208 @@
+{
+  "id": "cloud-whale",
+  "name": "Cloud Whale",
+  "assetPath": "/assets/aistudio/c27_f4de8b02.webp",
+  "sourceDimensions": {
+    "width": 239,
+    "height": 204
+  },
+  "rarity": "Common",
+  "role": "Magic",
+  "nativeFacing": "left",
+  "accentColor": "#38BDF8",
+  "secondaryColor": "#BAE6FD",
+  "attackName": "Tempest Cloud Surge",
+  "attackStyle": "cloud_surge",
+  "damageRange": [
+    28,
+    38
+  ],
+  "durationMs": 1015,
+  "impactMoment": 0.54,
+  "sfxProfile": "magic",
+  "description": "Swoops joyfully and unleashes a pressurized cloud-water jet with sparkling rain bursts.",
+  "profiles": {
+    "idle": {
+      "style": "swim_pulse",
+      "cycleMs": 1961,
+      "breathAmp": 0.02628,
+      "weaponSwayAmp": 0.07165,
+      "headLookAmp": 0.048080000000000005,
+      "weightShiftAmp": 0.015,
+      "phaseSeed": 1.1938052083641213
+    },
+    "run": {
+      "gait": "swim_float",
+      "speedPxPerSec": 206,
+      "strideLengthPx": 122,
+      "bounceAmp": 0.09,
+      "leanAngle": 0.1,
+      "armSwingAmp": 0.76,
+      "legSwingAmp": 0.72,
+      "bodyBobTilt": 0.045,
+      "dustColor": "#38BDF855"
+    },
+    "battle": {
+      "prepEnd": 0.27,
+      "strikeEnd": 0.71,
+      "hitStopMs": 44,
+      "weaponZone": "breath_head",
+      "approachMelee": false,
+      "windupPull": 1.08,
+      "strikeWhip": 1.24,
+      "jumpArc": 0.22,
+      "recoilStep": 0.14,
+      "uniqueTwist": 0.88
+    },
+    "death": {
+      "style": "buoyant_deflate",
+      "durationMs": 1018,
+      "groundHitMoment": 0.64,
+      "fallDirection": 1,
+      "bounceAmp": 0.123,
+      "particleColor": "#38BDF8",
+      "twistSeed": 0.05
+    }
+  },
+  "transitions": {
+    "stateBlendDurationMs": 175,
+    "barrageBlendDurationMs": 165,
+    "blendEasing": "easeInOutCubic",
+    "turnSmoothingRate": 14,
+    "defaultFacing": "right",
+    "states": [
+      "idle",
+      "run",
+      "attack",
+      "death"
+    ],
+    "transitions": {
+      "idle": [
+        "run",
+        "attack",
+        "death"
+      ],
+      "run": [
+        "idle",
+        "attack",
+        "death"
+      ],
+      "attack": [
+        "idle",
+        "run",
+        "death"
+      ],
+      "death": []
+    }
+  },
+  "animations": {
+    "idle": {
+      "sheetFile": "characters/cloud-whale/idle.png",
+      "atlasFile": "characters/cloud-whale/idle.json",
+      "style": "swim_pulse",
+      "loop": true,
+      "fps": 6.12,
+      "totalDurationMs": 1961,
+      "frameDurationMs": 163,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "breathPeakFrame": 3,
+        "breathExhaleFrame": 9
+      },
+      "bytes": 445206
+    },
+    "run": {
+      "sheetFile": "characters/cloud-whale/run.png",
+      "atlasFile": "characters/cloud-whale/run.json",
+      "style": "swim_float",
+      "loop": true,
+      "fps": 20.27,
+      "totalDurationMs": 592,
+      "frameDurationMs": 49,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "footfallFrames": [
+          0,
+          6
+        ]
+      },
+      "bytes": 444256
+    },
+    "attack": {
+      "sheetFile": "characters/cloud-whale/attack.png",
+      "atlasFile": "characters/cloud-whale/attack.json",
+      "style": "cloud_surge",
+      "loop": false,
+      "fps": 11.82,
+      "totalDurationMs": 1015,
+      "frameDurationMs": 85,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "prepEndFrame": 3,
+        "impactFrame": 6,
+        "recoveryStartFrame": 8
+      },
+      "bytes": 503121
+    },
+    "death": {
+      "sheetFile": "characters/cloud-whale/death.png",
+      "atlasFile": "characters/cloud-whale/death.json",
+      "style": "buoyant_deflate",
+      "loop": false,
+      "fps": 11.79,
+      "totalDurationMs": 1018,
+      "frameDurationMs": 85,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "staggerEndFrame": 2,
+        "groundImpactFrame": 7,
+        "restFrame": 11
+      },
+      "bytes": 100141
+    }
+  }
+}

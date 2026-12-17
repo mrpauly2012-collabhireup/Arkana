@@ -1,0 +1,149 @@
+{
+  "id": "arcane-wizard",
+  "name": "Arcane Wizard",
+  "assetPath": "/assets/aistudio/c-mage_4f42dc4a.webp",
+  "sourceDimensions": {
+    "width": 369,
+    "height": 336
+  },
+  "rarity": "Common",
+  "role": "Magic",
+  "nativeFacing": "right",
+  "accentColor": "#0EA5E9",
+  "secondaryColor": "#8B5CF6",
+  "attackName": "Starfall Bolt",
+  "attackStyle": "arcane_bolt",
+  "damageRange": [
+    31,
+    43
+  ],
+  "durationMs": 960,
+  "impactMoment": 0.56,
+  "sfxProfile": "magic",
+  "description": "Channels crackling azure starlight through its staff to fire a homing arcane bolt.",
+  "profiles": {
+    "idle": {
+      "style": "caster_channel",
+      "cycleMs": 2001,
+      "breathAmp": 0.03228,
+      "weaponSwayAmp": 0.08915000000000001,
+      "headLookAmp": 0.06408,
+      "weightShiftAmp": 0.03304,
+      "phaseSeed": 4.335397861953914
+    },
+    "run": {
+      "gait": "march_stride",
+      "speedPxPerSec": 196,
+      "strideLengthPx": 82,
+      "bounceAmp": 0.08,
+      "leanAngle": 0.11,
+      "armSwingAmp": 0.86,
+      "legSwingAmp": 0.96,
+      "bodyBobTilt": 0.065,
+      "dustColor": "rgba(220, 232, 198, 0.58)"
+    },
+    "battle": {
+      "prepEnd": 0.3,
+      "strikeEnd": 0.62,
+      "hitStopMs": 42,
+      "weaponZone": "staff_cast",
+      "approachMelee": false,
+      "windupPull": 1.18,
+      "strikeWhip": 1.32,
+      "jumpArc": 0.12,
+      "recoilStep": 0.1,
+      "uniqueTwist": 0.32
+    },
+    "death": {
+      "style": "heroic_topple",
+      "durationMs": 1186,
+      "groundHitMoment": 0.62,
+      "fallDirection": 1,
+      "bounceAmp": 0.1746,
+      "particleColor": "#0EA5E9",
+      "twistSeed": 0.91
+    }
+  },
+  "transitions": {
+    "stateBlendDurationMs": 175,
+    "barrageBlendDurationMs": 165,
+    "blendEasing": "easeInOutCubic",
+    "turnSmoothingRate": 14,
+    "defaultFacing": "right",
+    "states": [
+      "idle",
+      "run",
+      "attack",
+      "hit",
+      "death",
+      "special"
+    ],
+    "transitions": {
+      "idle": [
+        "run",
+        "attack",
+        "special",
+        "hit",
+        "death"
+      ],
+      "run": [
+        "idle",
+        "attack",
+        "special",
+        "hit",
+        "death"
+      ],
+      "attack": [
+        "idle",
+        "run",
+        "special",
+        "hit",
+        "death"
+      ],
+      "special": [
+        "idle",
+        "run",
+        "attack",
+        "hit",
+        "death"
+      ],
+      "hit": [
+        "idle",
+        "run",
+        "attack",
+        "special",
+        "death"
+      ],
+      "death": []
+    }
+  },
+  "animations": {
+    "attack": {
+      "sheetFile": "characters/arcane-wizard/attack.png",
+      "atlasFile": "characters/arcane-wizard/attack.json",
+      "style": "arcane_bolt",
+      "loop": false,
+      "fps": 12.5,
+      "totalDurationMs": 960,
+      "frameDurationMs": 80,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.8
+      },
+      "spriteScaleRatio": 0.42,
+      "keyEvents": {
+        "prepEndFrame": 3,
+        "impactFrame": 6,
+        "recoveryStartFrame": 7
+      },
+      "bytes": 382975
+    }
+  }
+}

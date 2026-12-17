@@ -1,0 +1,149 @@
+{
+  "id": "reaper-ghost",
+  "name": "Reaper Ghost",
+  "assetPath": "/assets/aistudio/u-ghost_e9269b6d.webp",
+  "sourceDimensions": {
+    "width": 235,
+    "height": 218
+  },
+  "rarity": "Uncommon",
+  "role": "Melee",
+  "nativeFacing": "right",
+  "accentColor": "#06B6D4",
+  "secondaryColor": "#7C3AED",
+  "attackName": "Twin Scythe Reap",
+  "attackStyle": "twin_scythe",
+  "damageRange": [
+    42,
+    55
+  ],
+  "durationMs": 765,
+  "impactMoment": 0.45,
+  "sfxProfile": "slash",
+  "description": "Phases transparently through the air and carves twin glowing cyan-violet scythe arcs.",
+  "profiles": {
+    "idle": {
+      "style": "hover_bob",
+      "cycleMs": 1850,
+      "breathAmp": 0.03036,
+      "weaponSwayAmp": 0.11384999999999999,
+      "headLookAmp": 0.058960000000000005,
+      "weightShiftAmp": 0.015,
+      "phaseSeed": 3.330088212805181
+    },
+    "run": {
+      "gait": "hover_flutter",
+      "speedPxPerSec": 318,
+      "strideLengthPx": 116,
+      "bounceAmp": 0.05,
+      "leanAngle": 0.25,
+      "armSwingAmp": 1.05,
+      "legSwingAmp": 0.72,
+      "bodyBobTilt": 0.03,
+      "dustColor": "#06B6D455"
+    },
+    "battle": {
+      "prepEnd": 0.22,
+      "strikeEnd": 0.54,
+      "hitStopMs": 64,
+      "weaponZone": "dual_weapons",
+      "approachMelee": true,
+      "windupPull": 1.32,
+      "strikeWhip": 1.66,
+      "jumpArc": 0.2,
+      "recoilStep": 0.05,
+      "uniqueTwist": 0.91
+    },
+    "death": {
+      "style": "spirit_dissipate",
+      "durationMs": 1216,
+      "groundHitMoment": 0.72,
+      "fallDirection": -1,
+      "bounceAmp": 0.1746,
+      "particleColor": "#06B6D4",
+      "twistSeed": 0.91
+    }
+  },
+  "transitions": {
+    "stateBlendDurationMs": 175,
+    "barrageBlendDurationMs": 165,
+    "blendEasing": "easeInOutCubic",
+    "turnSmoothingRate": 14,
+    "defaultFacing": "right",
+    "states": [
+      "idle",
+      "run",
+      "attack",
+      "hit",
+      "death",
+      "special"
+    ],
+    "transitions": {
+      "idle": [
+        "run",
+        "attack",
+        "special",
+        "hit",
+        "death"
+      ],
+      "run": [
+        "idle",
+        "attack",
+        "special",
+        "hit",
+        "death"
+      ],
+      "attack": [
+        "idle",
+        "run",
+        "special",
+        "hit",
+        "death"
+      ],
+      "special": [
+        "idle",
+        "run",
+        "attack",
+        "hit",
+        "death"
+      ],
+      "hit": [
+        "idle",
+        "run",
+        "attack",
+        "special",
+        "death"
+      ],
+      "death": []
+    }
+  },
+  "animations": {
+    "attack": {
+      "sheetFile": "characters/reaper-ghost/attack.png",
+      "atlasFile": "characters/reaper-ghost/attack.json",
+      "style": "twin_scythe",
+      "loop": false,
+      "fps": 15.69,
+      "totalDurationMs": 765,
+      "frameDurationMs": 64,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.8
+      },
+      "spriteScaleRatio": 0.42,
+      "keyEvents": {
+        "prepEndFrame": 2,
+        "impactFrame": 5,
+        "recoveryStartFrame": 6
+      },
+      "bytes": 364891
+    }
+  }
+}

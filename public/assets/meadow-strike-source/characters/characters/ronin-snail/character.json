@@ -1,0 +1,208 @@
+{
+  "id": "ronin-snail",
+  "name": "Ronin Snail",
+  "assetPath": "/assets/aistudio/u-snail__1__ee3d55ef.webp",
+  "sourceDimensions": {
+    "width": 240,
+    "height": 196
+  },
+  "rarity": "Uncommon",
+  "role": "Melee",
+  "nativeFacing": "right",
+  "accentColor": "#DC2626",
+  "secondaryColor": "#F8FAFC",
+  "attackName": "Crimson Draw Cut",
+  "attackStyle": "katana_slash",
+  "damageRange": [
+    41,
+    54
+  ],
+  "durationMs": 735,
+  "impactMoment": 0.41,
+  "sfxProfile": "slash",
+  "description": "Focuses intensely and executes a blinding anime dash-cut with a razor slash line.",
+  "profiles": {
+    "idle": {
+      "style": "ready_blade",
+      "cycleMs": 1816,
+      "breathAmp": 0.033600000000000005,
+      "weaponSwayAmp": 0.126,
+      "headLookAmp": 0.06760000000000001,
+      "weightShiftAmp": 0.0348,
+      "phaseSeed": 5.026548245743669
+    },
+    "run": {
+      "gait": "slither_glide",
+      "speedPxPerSec": 190,
+      "strideLengthPx": 80,
+      "bounceAmp": 0.02,
+      "leanAngle": 0.14,
+      "armSwingAmp": 0.7,
+      "legSwingAmp": 0.6,
+      "bodyBobTilt": 0.025,
+      "dustColor": "rgba(187, 247, 208, 0.55)"
+    },
+    "battle": {
+      "prepEnd": 0.27,
+      "strikeEnd": 0.47,
+      "hitStopMs": 82,
+      "weaponZone": "right_blade",
+      "approachMelee": true,
+      "windupPull": 1.38,
+      "strikeWhip": 1.72,
+      "jumpArc": 0.1,
+      "recoilStep": 0.03,
+      "uniqueTwist": 0.87
+    },
+    "death": {
+      "style": "shell_retreat",
+      "durationMs": 1101,
+      "groundHitMoment": 0.56,
+      "fallDirection": 1,
+      "bounceAmp": 0.1578,
+      "particleColor": "#DC2626",
+      "twistSeed": 0.63
+    }
+  },
+  "transitions": {
+    "stateBlendDurationMs": 175,
+    "barrageBlendDurationMs": 165,
+    "blendEasing": "easeInOutCubic",
+    "turnSmoothingRate": 14,
+    "defaultFacing": "right",
+    "states": [
+      "idle",
+      "run",
+      "attack",
+      "death"
+    ],
+    "transitions": {
+      "idle": [
+        "run",
+        "attack",
+        "death"
+      ],
+      "run": [
+        "idle",
+        "attack",
+        "death"
+      ],
+      "attack": [
+        "idle",
+        "run",
+        "death"
+      ],
+      "death": []
+    }
+  },
+  "animations": {
+    "idle": {
+      "sheetFile": "characters/ronin-snail/idle.png",
+      "atlasFile": "characters/ronin-snail/idle.json",
+      "style": "ready_blade",
+      "loop": true,
+      "fps": 6.61,
+      "totalDurationMs": 1816,
+      "frameDurationMs": 151,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "breathPeakFrame": 3,
+        "breathExhaleFrame": 9
+      },
+      "bytes": 342748
+    },
+    "run": {
+      "sheetFile": "characters/ronin-snail/run.png",
+      "atlasFile": "characters/ronin-snail/run.json",
+      "style": "slither_glide",
+      "loop": true,
+      "fps": 28.5,
+      "totalDurationMs": 421,
+      "frameDurationMs": 35,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "footfallFrames": [
+          0,
+          6
+        ]
+      },
+      "bytes": 346467
+    },
+    "attack": {
+      "sheetFile": "characters/ronin-snail/attack.png",
+      "atlasFile": "characters/ronin-snail/attack.json",
+      "style": "katana_slash",
+      "loop": false,
+      "fps": 16.33,
+      "totalDurationMs": 735,
+      "frameDurationMs": 61,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "prepEndFrame": 3,
+        "impactFrame": 5,
+        "recoveryStartFrame": 5
+      },
+      "bytes": 404276
+    },
+    "death": {
+      "sheetFile": "characters/ronin-snail/death.png",
+      "atlasFile": "characters/ronin-snail/death.json",
+      "style": "shell_retreat",
+      "loop": false,
+      "fps": 10.9,
+      "totalDurationMs": 1101,
+      "frameDurationMs": 92,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "staggerEndFrame": 2,
+        "groundImpactFrame": 6,
+        "restFrame": 11
+      },
+      "bytes": 334790
+    }
+  }
+}

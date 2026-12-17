@@ -1,0 +1,149 @@
+{
+  "id": "pirate-cannoneer",
+  "name": "Pirate Cannoneer",
+  "assetPath": "/src/assets/images/legendary_cannoneer_trapper_1797376405453.jpg",
+  "sourceDimensions": {
+    "width": 437,
+    "height": 454
+  },
+  "rarity": "Legendary",
+  "role": "Ranged",
+  "nativeFacing": "right",
+  "accentColor": "#F97316",
+  "secondaryColor": "#EF4444",
+  "attackName": "Blackpowder Broadside",
+  "attackStyle": "pirate_cannon",
+  "damageRange": [
+    62,
+    82
+  ],
+  "durationMs": 1180,
+  "impactMoment": 0.46,
+  "sfxProfile": "gun",
+  "description": "Lights the sizzling fuse and blasts a booming cast-iron cannonball, rocking back with heavy recoil before a slow blackpowder reload.",
+  "profiles": {
+    "idle": {
+      "style": "heavy_breathe",
+      "cycleMs": 2336,
+      "breathAmp": 0.053200000000000004,
+      "weaponSwayAmp": 0.093,
+      "headLookAmp": 0.06760000000000001,
+      "weightShiftAmp": 0.0348,
+      "phaseSeed": 5.026548245743669
+    },
+    "run": {
+      "gait": "heavy_stomp",
+      "speedPxPerSec": 158,
+      "strideLengthPx": 96,
+      "bounceAmp": 0.07,
+      "leanAngle": 0.09,
+      "armSwingAmp": 0.45,
+      "legSwingAmp": 0.92,
+      "bodyBobTilt": 0.08,
+      "dustColor": "rgba(134, 114, 84, 0.45)"
+    },
+    "battle": {
+      "prepEnd": 0.26,
+      "strikeEnd": 0.54,
+      "hitStopMs": 74,
+      "weaponZone": "right_heavy",
+      "approachMelee": false,
+      "windupPull": 1.12,
+      "strikeWhip": 1.54,
+      "jumpArc": 0.06,
+      "recoilStep": 0.24,
+      "uniqueTwist": 0.72
+    },
+    "death": {
+      "style": "dramatic_collapse",
+      "durationMs": 998,
+      "groundHitMoment": 0.58,
+      "fallDirection": -1,
+      "bounceAmp": 0.1416,
+      "particleColor": "#F97316",
+      "twistSeed": 0.36
+    }
+  },
+  "transitions": {
+    "stateBlendDurationMs": 175,
+    "barrageBlendDurationMs": 165,
+    "blendEasing": "easeInOutCubic",
+    "turnSmoothingRate": 14,
+    "defaultFacing": "right",
+    "states": [
+      "idle",
+      "run",
+      "attack",
+      "hit",
+      "death",
+      "special"
+    ],
+    "transitions": {
+      "idle": [
+        "run",
+        "attack",
+        "special",
+        "hit",
+        "death"
+      ],
+      "run": [
+        "idle",
+        "attack",
+        "special",
+        "hit",
+        "death"
+      ],
+      "attack": [
+        "idle",
+        "run",
+        "special",
+        "hit",
+        "death"
+      ],
+      "special": [
+        "idle",
+        "run",
+        "attack",
+        "hit",
+        "death"
+      ],
+      "hit": [
+        "idle",
+        "run",
+        "attack",
+        "special",
+        "death"
+      ],
+      "death": []
+    }
+  },
+  "animations": {
+    "attack": {
+      "sheetFile": "characters/pirate-cannoneer/attack.png",
+      "atlasFile": "characters/pirate-cannoneer/attack.json",
+      "style": "pirate_cannon",
+      "loop": false,
+      "fps": 10.17,
+      "totalDurationMs": 1180,
+      "frameDurationMs": 98,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.8
+      },
+      "spriteScaleRatio": 0.42,
+      "keyEvents": {
+        "prepEndFrame": 3,
+        "impactFrame": 5,
+        "recoveryStartFrame": 6
+      },
+      "bytes": 345809
+    }
+  }
+}

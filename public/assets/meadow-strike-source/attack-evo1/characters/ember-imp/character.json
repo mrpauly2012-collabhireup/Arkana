@@ -1,0 +1,149 @@
+{
+  "id": "ember-imp",
+  "name": "Ember Imp",
+  "assetPath": "/assets/aistudio/c25_2c0e41d1.webp",
+  "sourceDimensions": {
+    "width": 205,
+    "height": 250
+  },
+  "rarity": "Common",
+  "role": "Magic",
+  "nativeFacing": "right",
+  "accentColor": "#F97316",
+  "secondaryColor": "#EF4444",
+  "attackName": "Fireball Lob",
+  "attackStyle": "fireball_cast",
+  "damageRange": [
+    29,
+    40
+  ],
+  "durationMs": 880,
+  "impactMoment": 0.56,
+  "sfxProfile": "fire",
+  "description": "Hurls a crackling sphere of magma that explodes into bright spinning embers.",
+  "profiles": {
+    "idle": {
+      "style": "caster_channel",
+      "cycleMs": 2097,
+      "breathAmp": 0.03588,
+      "weaponSwayAmp": 0.09965,
+      "headLookAmp": 0.07368,
+      "weightShiftAmp": 0.03784,
+      "phaseSeed": 6.220353454107791
+    },
+    "run": {
+      "gait": "nimble_scamper",
+      "speedPxPerSec": 274,
+      "strideLengthPx": 88,
+      "bounceAmp": 0.11,
+      "leanAngle": 0.16,
+      "armSwingAmp": 1.08,
+      "legSwingAmp": 1.24,
+      "bodyBobTilt": 0.055,
+      "dustColor": "rgba(220, 232, 198, 0.58)"
+    },
+    "battle": {
+      "prepEnd": 0.25,
+      "strikeEnd": 0.57,
+      "hitStopMs": 46,
+      "weaponZone": "staff_cast",
+      "approachMelee": false,
+      "windupPull": 1.2,
+      "strikeWhip": 1.38,
+      "jumpArc": 0.18,
+      "recoilStep": 0.13,
+      "uniqueTwist": 0.14
+    },
+    "death": {
+      "style": "spirit_dissipate",
+      "durationMs": 1084,
+      "groundHitMoment": 0.72,
+      "fallDirection": -1,
+      "bounceAmp": 0.12539999999999998,
+      "particleColor": "#F97316",
+      "twistSeed": 0.09
+    }
+  },
+  "transitions": {
+    "stateBlendDurationMs": 175,
+    "barrageBlendDurationMs": 165,
+    "blendEasing": "easeInOutCubic",
+    "turnSmoothingRate": 14,
+    "defaultFacing": "right",
+    "states": [
+      "idle",
+      "run",
+      "attack",
+      "hit",
+      "death",
+      "special"
+    ],
+    "transitions": {
+      "idle": [
+        "run",
+        "attack",
+        "special",
+        "hit",
+        "death"
+      ],
+      "run": [
+        "idle",
+        "attack",
+        "special",
+        "hit",
+        "death"
+      ],
+      "attack": [
+        "idle",
+        "run",
+        "special",
+        "hit",
+        "death"
+      ],
+      "special": [
+        "idle",
+        "run",
+        "attack",
+        "hit",
+        "death"
+      ],
+      "hit": [
+        "idle",
+        "run",
+        "attack",
+        "special",
+        "death"
+      ],
+      "death": []
+    }
+  },
+  "animations": {
+    "attack": {
+      "sheetFile": "characters/ember-imp/attack.png",
+      "atlasFile": "characters/ember-imp/attack.json",
+      "style": "fireball_cast",
+      "loop": false,
+      "fps": 13.64,
+      "totalDurationMs": 880,
+      "frameDurationMs": 73,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.8
+      },
+      "spriteScaleRatio": 0.42,
+      "keyEvents": {
+        "prepEndFrame": 3,
+        "impactFrame": 6,
+        "recoveryStartFrame": 6
+      },
+      "bytes": 202119
+    }
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "id": "slime-knight",
+  "name": "Slime Knight",
+  "assetPath": "/assets/aistudio/c-jelly_8a0f2b05.webp",
+  "sourceDimensions": {
+    "width": 267,
+    "height": 240
+  },
+  "rarity": "Common",
+  "role": "Melee",
+  "nativeFacing": "right",
+  "accentColor": "#22C55E",
+  "secondaryColor": "#EF4444",
+  "attackName": "Gelatinous Tackle",
+  "attackStyle": "gelatin_tackle",
+  "damageRange": [
+    26,
+    35
+  ],
+  "durationMs": 920,
+  "impactMoment": 0.48,
+  "sfxProfile": "potion",
+  "description": "Compresses into a springy jelly cube before launching forward in a splashing slam.",
+  "profiles": {
+    "idle": {
+      "style": "jelly_jiggle",
+      "cycleMs": 1571,
+      "breathAmp": 0.05124,
+      "weaponSwayAmp": 0.08810000000000001,
+      "headLookAmp": 0.06312000000000001,
+      "weightShiftAmp": 0.03256,
+      "phaseSeed": 4.1469023027385274
+    },
+    "run": {
+      "gait": "wobble_bounce",
+      "speedPxPerSec": 188,
+      "strideLengthPx": 92,
+      "bounceAmp": 0.155,
+      "leanAngle": 0.1,
+      "armSwingAmp": 0.4,
+      "legSwingAmp": 0.72,
+      "bodyBobTilt": 0.075,
+      "dustColor": "rgba(187, 247, 208, 0.55)"
+    },
+    "battle": {
+      "prepEnd": 0.28,
+      "strikeEnd": 0.55,
+      "hitStopMs": 58,
+      "weaponZone": "body_slam",
+      "approachMelee": true,
+      "windupPull": 1.28,
+      "strikeWhip": 1.38,
+      "jumpArc": 0.38,
+      "recoilStep": 0.04,
+      "uniqueTwist": 0.58
+    },
+    "death": {
+      "style": "slime_splat",
+      "durationMs": 994,
+      "groundHitMoment": 0.52,
+      "fallDirection": -1,
+      "bounceAmp": 0.18,
+      "particleColor": "#22C55E",
+      "twistSeed": 0.71
+    }
+  },
+  "transitions": {
+    "stateBlendDurationMs": 175,
+    "barrageBlendDurationMs": 165,
+    "blendEasing": "easeInOutCubic",
+    "turnSmoothingRate": 14,
+    "defaultFacing": "right",
+    "states": [
+      "idle",
+      "run",
+      "attack",
+      "hit",
+      "death",
+      "special"
+    ],
+    "transitions": {
+      "idle": [
+        "run",
+        "attack",
+        "special",
+        "hit",
+        "death"
+      ],
+      "run": [
+        "idle",
+        "attack",
+        "special",
+        "hit",
+        "death"
+      ],
+      "attack": [
+        "idle",
+        "run",
+        "special",
+        "hit",
+        "death"
+      ],
+      "special": [
+        "idle",
+        "run",
+        "attack",
+        "hit",
+        "death"
+      ],
+      "hit": [
+        "idle",
+        "run",
+        "attack",
+        "special",
+        "death"
+      ],
+      "death": []
+    }
+  },
+  "animations": {
+    "attack": {
+      "sheetFile": "characters/slime-knight/attack.png",
+      "atlasFile": "characters/slime-knight/attack.json",
+      "style": "gelatin_tackle",
+      "loop": false,
+      "fps": 13.04,
+      "totalDurationMs": 920,
+      "frameDurationMs": 77,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.8
+      },
+      "spriteScaleRatio": 0.42,
+      "keyEvents": {
+        "prepEndFrame": 3,
+        "impactFrame": 5,
+        "recoveryStartFrame": 6
+      },
+      "bytes": 343041
+    }
+  }
+}

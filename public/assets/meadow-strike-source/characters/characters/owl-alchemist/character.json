@@ -1,0 +1,208 @@
+{
+  "id": "owl-alchemist",
+  "name": "Owl Alchemist",
+  "assetPath": "/assets/aistudio/c12_c5afcf8a.webp",
+  "sourceDimensions": {
+    "width": 229,
+    "height": 254
+  },
+  "rarity": "Common",
+  "role": "Ranged",
+  "nativeFacing": "right",
+  "accentColor": "#22C55E",
+  "secondaryColor": "#A855F7",
+  "attackName": "Volatile Flask Toss",
+  "attackStyle": "potion_toss",
+  "damageRange": [
+    25,
+    35
+  ],
+  "durationMs": 1040,
+  "impactMoment": 0.62,
+  "sfxProfile": "potion",
+  "description": "Lobs emerald and violet alchemical flasks in a high arc that erupt into bubbling clouds.",
+  "profiles": {
+    "idle": {
+      "style": "caster_channel",
+      "cycleMs": 1895,
+      "breathAmp": 0.02832,
+      "weaponSwayAmp": 0.10619999999999999,
+      "headLookAmp": 0.05352,
+      "weightShiftAmp": 0.02776,
+      "phaseSeed": 2.261946710584651
+    },
+    "run": {
+      "gait": "bouncy_hop",
+      "speedPxPerSec": 200,
+      "strideLengthPx": 76,
+      "bounceAmp": 0.09,
+      "leanAngle": 0.08,
+      "armSwingAmp": 0.9,
+      "legSwingAmp": 0.85,
+      "bodyBobTilt": 0.07,
+      "dustColor": "rgba(220, 232, 198, 0.58)"
+    },
+    "battle": {
+      "prepEnd": 0.29,
+      "strikeEnd": 0.56,
+      "hitStopMs": 42,
+      "weaponZone": "dual_weapons",
+      "approachMelee": false,
+      "windupPull": 1.18,
+      "strikeWhip": 1.24,
+      "jumpArc": 0.12,
+      "recoilStep": 0.08,
+      "uniqueTwist": 0.85
+    },
+    "death": {
+      "style": "dramatic_collapse",
+      "durationMs": 966,
+      "groundHitMoment": 0.58,
+      "fallDirection": -1,
+      "bounceAmp": 0.1296,
+      "particleColor": "#22C55E",
+      "twistSeed": 0.16
+    }
+  },
+  "transitions": {
+    "stateBlendDurationMs": 175,
+    "barrageBlendDurationMs": 165,
+    "blendEasing": "easeInOutCubic",
+    "turnSmoothingRate": 14,
+    "defaultFacing": "right",
+    "states": [
+      "idle",
+      "run",
+      "attack",
+      "death"
+    ],
+    "transitions": {
+      "idle": [
+        "run",
+        "attack",
+        "death"
+      ],
+      "run": [
+        "idle",
+        "attack",
+        "death"
+      ],
+      "attack": [
+        "idle",
+        "run",
+        "death"
+      ],
+      "death": []
+    }
+  },
+  "animations": {
+    "idle": {
+      "sheetFile": "characters/owl-alchemist/idle.png",
+      "atlasFile": "characters/owl-alchemist/idle.json",
+      "style": "caster_channel",
+      "loop": true,
+      "fps": 6.33,
+      "totalDurationMs": 1895,
+      "frameDurationMs": 158,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "breathPeakFrame": 3,
+        "breathExhaleFrame": 9
+      },
+      "bytes": 363052
+    },
+    "run": {
+      "sheetFile": "characters/owl-alchemist/run.png",
+      "atlasFile": "characters/owl-alchemist/run.json",
+      "style": "bouncy_hop",
+      "loop": true,
+      "fps": 31.58,
+      "totalDurationMs": 380,
+      "frameDurationMs": 32,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "footfallFrames": [
+          0,
+          6
+        ]
+      },
+      "bytes": 387088
+    },
+    "attack": {
+      "sheetFile": "characters/owl-alchemist/attack.png",
+      "atlasFile": "characters/owl-alchemist/attack.json",
+      "style": "potion_toss",
+      "loop": false,
+      "fps": 11.54,
+      "totalDurationMs": 1040,
+      "frameDurationMs": 87,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "prepEndFrame": 3,
+        "impactFrame": 7,
+        "recoveryStartFrame": 6
+      },
+      "bytes": 239059
+    },
+    "death": {
+      "sheetFile": "characters/owl-alchemist/death.png",
+      "atlasFile": "characters/owl-alchemist/death.json",
+      "style": "dramatic_collapse",
+      "loop": false,
+      "fps": 12.42,
+      "totalDurationMs": 966,
+      "frameDurationMs": 81,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "staggerEndFrame": 2,
+        "groundImpactFrame": 6,
+        "restFrame": 11
+      },
+      "bytes": 178439
+    }
+  }
+}

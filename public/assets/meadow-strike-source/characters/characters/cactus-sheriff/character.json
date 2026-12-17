@@ -1,0 +1,208 @@
+{
+  "id": "cactus-sheriff",
+  "name": "Cactus Sheriff",
+  "assetPath": "/assets/aistudio/c18__1__cd01c349.webp",
+  "sourceDimensions": {
+    "width": 226,
+    "height": 222
+  },
+  "rarity": "Common",
+  "role": "Ranged",
+  "nativeFacing": "right",
+  "accentColor": "#D97706",
+  "secondaryColor": "#84CC16",
+  "attackName": "Slingshot Ricochet",
+  "attackStyle": "slingshot_shot",
+  "damageRange": [
+    25,
+    36
+  ],
+  "durationMs": 855,
+  "impactMoment": 0.51,
+  "sfxProfile": "bow",
+  "description": "Pulls back its trusty slingshot to fire a high-velocity iron shot with a dust burst.",
+  "profiles": {
+    "idle": {
+      "style": "ready_blade",
+      "cycleMs": 1595,
+      "breathAmp": 0.025320000000000002,
+      "weaponSwayAmp": 0.06885000000000001,
+      "headLookAmp": 0.045520000000000005,
+      "weightShiftAmp": 0.02376,
+      "phaseSeed": 0.6911503837897545
+    },
+    "run": {
+      "gait": "march_stride",
+      "speedPxPerSec": 232,
+      "strideLengthPx": 90,
+      "bounceAmp": 0.085,
+      "leanAngle": 0.1,
+      "armSwingAmp": 0.92,
+      "legSwingAmp": 1.08,
+      "bodyBobTilt": 0.06,
+      "dustColor": "rgba(220, 232, 198, 0.58)"
+    },
+    "battle": {
+      "prepEnd": 0.31,
+      "strikeEnd": 0.54,
+      "hitStopMs": 42,
+      "weaponZone": "bow_sling",
+      "approachMelee": false,
+      "windupPull": 1.32,
+      "strikeWhip": 1.25,
+      "jumpArc": 0.05,
+      "recoilStep": 0.15,
+      "uniqueTwist": 0.07
+    },
+    "death": {
+      "style": "heroic_topple",
+      "durationMs": 1101,
+      "groundHitMoment": 0.62,
+      "fallDirection": -1,
+      "bounceAmp": 0.14279999999999998,
+      "particleColor": "#D97706",
+      "twistSeed": 0.38
+    }
+  },
+  "transitions": {
+    "stateBlendDurationMs": 175,
+    "barrageBlendDurationMs": 165,
+    "blendEasing": "easeInOutCubic",
+    "turnSmoothingRate": 14,
+    "defaultFacing": "right",
+    "states": [
+      "idle",
+      "run",
+      "attack",
+      "death"
+    ],
+    "transitions": {
+      "idle": [
+        "run",
+        "attack",
+        "death"
+      ],
+      "run": [
+        "idle",
+        "attack",
+        "death"
+      ],
+      "attack": [
+        "idle",
+        "run",
+        "death"
+      ],
+      "death": []
+    }
+  },
+  "animations": {
+    "idle": {
+      "sheetFile": "characters/cactus-sheriff/idle.png",
+      "atlasFile": "characters/cactus-sheriff/idle.json",
+      "style": "ready_blade",
+      "loop": true,
+      "fps": 7.52,
+      "totalDurationMs": 1595,
+      "frameDurationMs": 133,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "breathPeakFrame": 3,
+        "breathExhaleFrame": 9
+      },
+      "bytes": 374628
+    },
+    "run": {
+      "sheetFile": "characters/cactus-sheriff/run.png",
+      "atlasFile": "characters/cactus-sheriff/run.json",
+      "style": "march_stride",
+      "loop": true,
+      "fps": 30.93,
+      "totalDurationMs": 388,
+      "frameDurationMs": 32,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "footfallFrames": [
+          0,
+          6
+        ]
+      },
+      "bytes": 335346
+    },
+    "attack": {
+      "sheetFile": "characters/cactus-sheriff/attack.png",
+      "atlasFile": "characters/cactus-sheriff/attack.json",
+      "style": "slingshot_shot",
+      "loop": false,
+      "fps": 14.04,
+      "totalDurationMs": 855,
+      "frameDurationMs": 71,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "prepEndFrame": 3,
+        "impactFrame": 6,
+        "recoveryStartFrame": 6
+      },
+      "bytes": 197278
+    },
+    "death": {
+      "sheetFile": "characters/cactus-sheriff/death.png",
+      "atlasFile": "characters/cactus-sheriff/death.json",
+      "style": "heroic_topple",
+      "loop": false,
+      "fps": 10.9,
+      "totalDurationMs": 1101,
+      "frameDurationMs": 92,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "staggerEndFrame": 2,
+        "groundImpactFrame": 7,
+        "restFrame": 11
+      },
+      "bytes": 134932
+    }
+  }
+}

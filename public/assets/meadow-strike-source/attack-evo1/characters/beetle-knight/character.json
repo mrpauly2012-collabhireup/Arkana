@@ -1,0 +1,149 @@
+{
+  "id": "beetle-knight",
+  "name": "Beetle Knight",
+  "assetPath": "/assets/aistudio/c23_691cb1f4.webp",
+  "sourceDimensions": {
+    "width": 245,
+    "height": 253
+  },
+  "rarity": "Common",
+  "role": "Melee",
+  "nativeFacing": "right",
+  "accentColor": "#2563EB",
+  "secondaryColor": "#FBBF24",
+  "attackName": "Aegis Shield Bash",
+  "attackStyle": "shield_bash",
+  "damageRange": [
+    29,
+    39
+  ],
+  "durationMs": 915,
+  "impactMoment": 0.47,
+  "sfxProfile": "heavy_slam",
+  "description": "Braces behind its sun-crested shield and charges forward with a golden shockwave.",
+  "profiles": {
+    "idle": {
+      "style": "ready_blade",
+      "cycleMs": 1819,
+      "breathAmp": 0.03372,
+      "weaponSwayAmp": 0.09335,
+      "headLookAmp": 0.06792000000000001,
+      "weightShiftAmp": 0.03496,
+      "phaseSeed": 5.089380098815465
+    },
+    "run": {
+      "gait": "march_stride",
+      "speedPxPerSec": 202,
+      "strideLengthPx": 94,
+      "bounceAmp": 0.065,
+      "leanAngle": 0.14,
+      "armSwingAmp": 0.78,
+      "legSwingAmp": 0.98,
+      "bodyBobTilt": 0.07,
+      "dustColor": "rgba(220, 232, 198, 0.58)"
+    },
+    "battle": {
+      "prepEnd": 0.26,
+      "strikeEnd": 0.54,
+      "hitStopMs": 74,
+      "weaponZone": "body_slam",
+      "approachMelee": true,
+      "windupPull": 1.1,
+      "strikeWhip": 1.44,
+      "jumpArc": 0.1,
+      "recoilStep": 0.04,
+      "uniqueTwist": 0.4
+    },
+    "death": {
+      "style": "heroic_topple",
+      "durationMs": 1133,
+      "groundHitMoment": 0.62,
+      "fallDirection": -1,
+      "bounceAmp": 0.1548,
+      "particleColor": "#2563EB",
+      "twistSeed": 0.58
+    }
+  },
+  "transitions": {
+    "stateBlendDurationMs": 175,
+    "barrageBlendDurationMs": 165,
+    "blendEasing": "easeInOutCubic",
+    "turnSmoothingRate": 14,
+    "defaultFacing": "right",
+    "states": [
+      "idle",
+      "run",
+      "attack",
+      "hit",
+      "death",
+      "special"
+    ],
+    "transitions": {
+      "idle": [
+        "run",
+        "attack",
+        "special",
+        "hit",
+        "death"
+      ],
+      "run": [
+        "idle",
+        "attack",
+        "special",
+        "hit",
+        "death"
+      ],
+      "attack": [
+        "idle",
+        "run",
+        "special",
+        "hit",
+        "death"
+      ],
+      "special": [
+        "idle",
+        "run",
+        "attack",
+        "hit",
+        "death"
+      ],
+      "hit": [
+        "idle",
+        "run",
+        "attack",
+        "special",
+        "death"
+      ],
+      "death": []
+    }
+  },
+  "animations": {
+    "attack": {
+      "sheetFile": "characters/beetle-knight/attack.png",
+      "atlasFile": "characters/beetle-knight/attack.json",
+      "style": "shield_bash",
+      "loop": false,
+      "fps": 13.11,
+      "totalDurationMs": 915,
+      "frameDurationMs": 76,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.8
+      },
+      "spriteScaleRatio": 0.42,
+      "keyEvents": {
+        "prepEndFrame": 3,
+        "impactFrame": 5,
+        "recoveryStartFrame": 6
+      },
+      "bytes": 341053
+    }
+  }
+}

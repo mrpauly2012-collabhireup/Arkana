@@ -1,0 +1,208 @@
+{
+  "id": "raccoon-thief",
+  "name": "Raccoon Thief",
+  "assetPath": "/assets/aistudio/c28_1ec2cef8.webp",
+  "sourceDimensions": {
+    "width": 221,
+    "height": 241
+  },
+  "rarity": "Common",
+  "role": "Ranged",
+  "nativeFacing": "right",
+  "accentColor": "#F59E0B",
+  "secondaryColor": "#EC4899",
+  "attackName": "Loot Bag Toss",
+  "attackStyle": "loot_toss",
+  "damageRange": [
+    23,
+    34
+  ],
+  "durationMs": 895,
+  "impactMoment": 0.55,
+  "sfxProfile": "potion",
+  "description": "Reaches into its bulging sack and flings a dazzling shower of stolen gems and coins.",
+  "profiles": {
+    "idle": {
+      "style": "nimble_bounce",
+      "cycleMs": 1527,
+      "breathAmp": 0.035519999999999996,
+      "weaponSwayAmp": 0.09860000000000001,
+      "headLookAmp": 0.07272,
+      "weightShiftAmp": 0.03736,
+      "phaseSeed": 6.031857894892402
+    },
+    "run": {
+      "gait": "stealth_dash",
+      "speedPxPerSec": 282,
+      "strideLengthPx": 94,
+      "bounceAmp": 0.085,
+      "leanAngle": 0.21,
+      "armSwingAmp": 1.04,
+      "legSwingAmp": 1.26,
+      "bodyBobTilt": 0.06,
+      "dustColor": "rgba(220, 232, 198, 0.58)"
+    },
+    "battle": {
+      "prepEnd": 0.26,
+      "strikeEnd": 0.55,
+      "hitStopMs": 38,
+      "weaponZone": "right_heavy",
+      "approachMelee": false,
+      "windupPull": 1.24,
+      "strikeWhip": 1.36,
+      "jumpArc": 0.15,
+      "recoilStep": 0.09,
+      "uniqueTwist": 0.25
+    },
+    "death": {
+      "style": "dramatic_collapse",
+      "durationMs": 986,
+      "groundHitMoment": 0.58,
+      "fallDirection": -1,
+      "bounceAmp": 0.1374,
+      "particleColor": "#F59E0B",
+      "twistSeed": 0.29
+    }
+  },
+  "transitions": {
+    "stateBlendDurationMs": 175,
+    "barrageBlendDurationMs": 165,
+    "blendEasing": "easeInOutCubic",
+    "turnSmoothingRate": 14,
+    "defaultFacing": "right",
+    "states": [
+      "idle",
+      "run",
+      "attack",
+      "death"
+    ],
+    "transitions": {
+      "idle": [
+        "run",
+        "attack",
+        "death"
+      ],
+      "run": [
+        "idle",
+        "attack",
+        "death"
+      ],
+      "attack": [
+        "idle",
+        "run",
+        "death"
+      ],
+      "death": []
+    }
+  },
+  "animations": {
+    "idle": {
+      "sheetFile": "characters/raccoon-thief/idle.png",
+      "atlasFile": "characters/raccoon-thief/idle.json",
+      "style": "nimble_bounce",
+      "loop": true,
+      "fps": 7.86,
+      "totalDurationMs": 1527,
+      "frameDurationMs": 127,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "breathPeakFrame": 3,
+        "breathExhaleFrame": 9
+      },
+      "bytes": 397644
+    },
+    "run": {
+      "sheetFile": "characters/raccoon-thief/run.png",
+      "atlasFile": "characters/raccoon-thief/run.json",
+      "style": "stealth_dash",
+      "loop": true,
+      "fps": 36.04,
+      "totalDurationMs": 333,
+      "frameDurationMs": 28,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "footfallFrames": [
+          0,
+          6
+        ]
+      },
+      "bytes": 384412
+    },
+    "attack": {
+      "sheetFile": "characters/raccoon-thief/attack.png",
+      "atlasFile": "characters/raccoon-thief/attack.json",
+      "style": "loot_toss",
+      "loop": false,
+      "fps": 13.41,
+      "totalDurationMs": 895,
+      "frameDurationMs": 75,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "prepEndFrame": 3,
+        "impactFrame": 6,
+        "recoveryStartFrame": 6
+      },
+      "bytes": 211608
+    },
+    "death": {
+      "sheetFile": "characters/raccoon-thief/death.png",
+      "atlasFile": "characters/raccoon-thief/death.json",
+      "style": "dramatic_collapse",
+      "loop": false,
+      "fps": 12.17,
+      "totalDurationMs": 986,
+      "frameDurationMs": 82,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "staggerEndFrame": 2,
+        "groundImpactFrame": 6,
+        "restFrame": 11
+      },
+      "bytes": 102291
+    }
+  }
+}

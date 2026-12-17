@@ -1,0 +1,2731 @@
+{
+  "schema": "meadow-strike-studio/roster-manifest/v1",
+  "generatedAt": "2026-12-15T23:31:18.460Z",
+  "verification": {
+    "verified": true,
+    "expectedCharacters": 63,
+    "exportedCharacters": 63,
+    "expectedSheets": 63,
+    "exportedSheets": 63,
+    "animationTypes": [
+      "attack"
+    ],
+    "missingSprites": [],
+    "invalidSheets": []
+  },
+  "format": {
+    "cellWidth": 256,
+    "cellHeight": 256,
+    "frameCount": 12,
+    "columns": 6,
+    "frameOrder": "left-to-right, top-to-bottom",
+    "anchorNormalized": {
+      "x": 0.5,
+      "y": 0.8
+    },
+    "spriteScaleRatio": 0.42,
+    "backdrop": "transparent",
+    "includeShadow": false
+  },
+  "transitionSystem": {
+    "stateBlendDurationMs": 175,
+    "barrageBlendDurationMs": 165,
+    "blendEasing": "easeInOutCubic",
+    "turnSmoothingRate": 14,
+    "defaultFacing": "right",
+    "states": [
+      "idle",
+      "run",
+      "attack",
+      "hit",
+      "death",
+      "special"
+    ],
+    "transitions": {
+      "idle": [
+        "run",
+        "attack",
+        "special",
+        "hit",
+        "death"
+      ],
+      "run": [
+        "idle",
+        "attack",
+        "special",
+        "hit",
+        "death"
+      ],
+      "attack": [
+        "idle",
+        "run",
+        "special",
+        "hit",
+        "death"
+      ],
+      "special": [
+        "idle",
+        "run",
+        "attack",
+        "hit",
+        "death"
+      ],
+      "hit": [
+        "idle",
+        "run",
+        "attack",
+        "special",
+        "death"
+      ],
+      "death": []
+    }
+  },
+  "characters": [
+    {
+      "id": "mimic-chest",
+      "name": "Mimic Chest",
+      "rarity": "Common",
+      "role": "Melee",
+      "sourceSprite": "/assets/aistudio/c09_c074a57f.webp",
+      "sourceDimensions": {
+        "width": 225,
+        "height": 229
+      },
+      "nativeFacing": "right",
+      "configFile": "characters/mimic-chest/character.json",
+      "animations": {
+        "attack": {
+          "sheetFile": "characters/mimic-chest/attack.png",
+          "atlasFile": "characters/mimic-chest/attack.json",
+          "style": "chomp_lash",
+          "loop": false,
+          "fps": 12.9,
+          "totalDurationMs": 930,
+          "frameDurationMs": 78,
+          "frameCount": 12,
+          "cellWidth": 256,
+          "cellHeight": 256,
+          "columns": 6,
+          "rows": 2,
+          "sheetWidth": 1536,
+          "sheetHeight": 512,
+          "anchorNormalized": {
+            "x": 0.5,
+            "y": 0.8
+          },
+          "spriteScaleRatio": 0.42,
+          "keyEvents": {
+            "prepEndFrame": 3,
+            "impactFrame": 5,
+            "recoveryStartFrame": 6
+          },
+          "bytes": 333345
+        }
+      }
+    },
+    {
+      "id": "samurai-snail",
+      "name": "Samurai Snail",
+      "rarity": "Common",
+      "role": "Melee",
+      "sourceSprite": "/assets/aistudio/c10_e3cbcc46.webp",
+      "sourceDimensions": {
+        "width": 277,
+        "height": 243
+      },
+      "nativeFacing": "right",
+      "configFile": "characters/samurai-snail/character.json",
+      "animations": {
+        "attack": {
+          "sheetFile": "characters/samurai-snail/attack.png",
+          "atlasFile": "characters/samurai-snail/attack.json",
+          "style": "katana_slash",
+          "loop": false,
+          "fps": 14.81,
+          "totalDurationMs": 810,
+          "frameDurationMs": 68,
+          "frameCount": 12,
+          "cellWidth": 256,
+          "cellHeight": 256,
+          "columns": 6,
+          "rows": 2,
+          "sheetWidth": 1536,
+          "sheetHeight": 512,
+          "anchorNormalized": {
+            "x": 0.5,
+            "y": 0.8
+          },
+          "spriteScaleRatio": 0.42,
+          "keyEvents": {
+            "prepEndFrame": 3,
+            "impactFrame": 5,
+            "recoveryStartFrame": 6
+          },
+          "bytes": 377957
+        }
+      }
+    },
+    {
+      "id": "skeleton-bard",
+      "name": "Skeleton Bard",
+      "rarity": "Common",
+      "role": "Magic",
+      "sourceSprite": "/assets/aistudio/c11__1__6f6d4f9b.webp",
+      "sourceDimensions": {
+        "width": 203,
+        "height": 226
+      },
+      "nativeFacing": "right",
+      "configFile": "characters/skeleton-bard/character.json",
+      "animations": {
+        "attack": {
+          "sheetFile": "characters/skeleton-bard/attack.png",
+          "atlasFile": "characters/skeleton-bard/attack.json",
+          "style": "bard_chord",
+          "loop": false,
+          "fps": 12.37,
+          "totalDurationMs": 970,
+          "frameDurationMs": 81,
+          "frameCount": 12,
+          "cellWidth": 256,
+          "cellHeight": 256,
+          "columns": 6,
+          "rows": 2,
+          "sheetWidth": 1536,
+          "sheetHeight": 512,
+          "anchorNormalized": {
+            "x": 0.5,
+            "y": 0.8
+          },
+          "spriteScaleRatio": 0.42,
+          "keyEvents": {
+            "prepEndFrame": 3,
+            "impactFrame": 6,
+            "recoveryStartFrame": 7
+          },
+          "bytes": 292160
+        }
+      }
+    },
+    {
+      "id": "cactus-bard",
+      "name": "Cactus Bard",
+      "rarity": "Common",
+      "role": "Ranged",
+      "sourceSprite": "/assets/aistudio/c11_bd6ea5cb.webp",
+      "sourceDimensions": {
+        "width": 231,
+        "height": 257
+      },
+      "nativeFacing": "right",
+      "configFile": "characters/cactus-bard/character.json",
+      "animations": {
+        "attack": {
+          "sheetFile": "characters/cactus-bard/attack.png",
+          "atlasFile": "characters/cactus-bard/attack.json",
+          "style": "cactus_bard",
+          "loop": false,
+          "fps": 12.7,
+          "totalDurationMs": 945,
+          "frameDurationMs": 79,
+          "frameCount": 12,
+          "cellWidth": 256,
+          "cellHeight": 256,
+          "columns": 6,
+          "rows": 2,
+          "sheetWidth": 1536,
+          "sheetHeight": 512,
+          "anchorNormalized": {
+            "x": 0.5,
+            "y": 0.8
+          },
+          "spriteScaleRatio": 0.42,
+          "keyEvents": {
+            "prepEndFrame": 3,
+            "impactFrame": 6,
+            "recoveryStartFrame": 7
+          },
+          "bytes": 298262
+        }
+      }
+    },
+    {
+      "id": "flame-sprite",
+      "name": "Flame Sprite",
+      "rarity": "Common",
+      "role": "Melee",
+      "sourceSprite": "/assets/aistudio/c12__1__5644c3a4.webp",
+      "sourceDimensions": {
+        "width": 147,
+        "height": 202
+      },
+      "nativeFacing": "right",
+      "configFile": "characters/flame-sprite/character.json",
+      "animations": {
+        "attack": {
+          "sheetFile": "characters/flame-sprite/attack.png",
+          "atlasFile": "characters/flame-sprite/attack.json",
+          "style": "flame_dash",
+          "loop": false,
+          "fps": 16.22,
+          "totalDurationMs": 740,
+          "frameDurationMs": 62,
+          "frameCount": 12,
+          "cellWidth": 256,
+          "cellHeight": 256,
+          "columns": 6,
+          "rows": 2,
+          "sheetWidth": 1536,
+          "sheetHeight": 512,
+          "anchorNormalized": {
+            "x": 0.5,
+            "y": 0.8
+          },
+          "spriteScaleRatio": 0.42,
+          "keyEvents": {
+            "prepEndFrame": 2,
+            "impactFrame": 5,
+            "recoveryStartFrame": 6
+          },
+          "bytes": 205802
+        }
+      }
+    },
+    {
+      "id": "owl-alchemist",
+      "name": "Owl Alchemist",
+      "rarity": "Common",
+      "role": "Ranged",
+      "sourceSprite": "/assets/aistudio/c12_c5afcf8a.webp",
+      "sourceDimensions": {
+        "width": 229,
+        "height": 254
+      },
+      "nativeFacing": "right",
+      "configFile": "characters/owl-alchemist/character.json",
+      "animations": {
+        "attack": {
+          "sheetFile": "characters/owl-alchemist/attack.png",
+          "atlasFile": "characters/owl-alchemist/attack.json",
+          "style": "potion_toss",
+          "loop": false,
+          "fps": 11.54,
+          "totalDurationMs": 1040,
+          "frameDurationMs": 87,
+          "frameCount": 12,
+          "cellWidth": 256,
+          "cellHeight": 256,
+          "columns": 6,
+          "rows": 2,
+          "sheetWidth": 1536,
+          "sheetHeight": 512,
+          "anchorNormalized": {
+            "x": 0.5,
+            "y": 0.8
+          },
+          "spriteScaleRatio": 0.42,
+          "keyEvents": {
+            "prepEndFrame": 3,
+            "impactFrame": 7,
+            "recoveryStartFrame": 6
+          },
+          "bytes": 315436
+        }
+      }
+    },
+    {
+      "id": "lantern-ghost",
+      "name": "Lantern Ghost",
+      "rarity": "Common",
+      "role": "Magic",
+      "sourceSprite": "/assets/aistudio/c13_17366581.webp",
+      "sourceDimensions": {
+        "width": 275,
+        "height": 265
+      },
+      "nativeFacing": "right",
+      "configFile": "characters/lantern-ghost/character.json",
+      "animations": {
+        "attack": {
+          "sheetFile": "characters/lantern-ghost/attack.png",
+          "atlasFile": "characters/lantern-ghost/attack.json",
+          "style": "lantern_wisp",
+          "loop": false,
+          "fps": 12.18,
+          "totalDurationMs": 985,
+          "frameDurationMs": 82,
+          "frameCount": 12,
+          "cellWidth": 256,
+          "cellHeight": 256,
+          "columns": 6,
+          "rows": 2,
+          "sheetWidth": 1536,
+          "sheetHeight": 512,
+          "anchorNormalized": {
+            "x": 0.5,
+            "y": 0.8
+          },
+          "spriteScaleRatio": 0.42,
+          "keyEvents": {
+            "prepEndFrame": 3,
+            "impactFrame": 6,
+            "recoveryStartFrame": 7
+          },
+          "bytes": 327999
+        }
+      }
+    },
+    {
+      "id": "crystal-golem",
+      "name": "Crystal Golem",
+      "rarity": "Common",
+      "role": "Melee",
+      "sourceSprite": "/assets/aistudio/c14_90cf12a3.webp",
+      "sourceDimensions": {
+        "width": 292,
+        "height": 266
+      },
+      "nativeFacing": "right",
+      "configFile": "characters/crystal-golem/character.json",
+      "animations": {
+        "attack": {
+          "sheetFile": "characters/crystal-golem/attack.png",
+          "atlasFile": "characters/crystal-golem/attack.json",
+          "style": "crystal_slam",
+          "loop": false,
+          "fps": 10.17,
+          "totalDurationMs": 1180,
+          "frameDurationMs": 98,
+          "frameCount": 12,
+          "cellWidth": 256,
+          "cellHeight": 256,
+          "columns": 6,
+          "rows": 2,
+          "sheetWidth": 1536,
+          "sheetHeight": 512,
+          "anchorNormalized": {
+            "x": 0.5,
+            "y": 0.8
+          },
+          "spriteScaleRatio": 0.42,
+          "keyEvents": {
+            "prepEndFrame": 3,
+            "impactFrame": 6,
+            "recoveryStartFrame": 6
+          },
+          "bytes": 531082
+        }
+      }
+    },
+    {
+      "id": "bee-lancer",
+      "name": "Bee Lancer",
+      "rarity": "Common",
+      "role": "Melee",
+      "sourceSprite": "/assets/aistudio/c15_67a67bf4.webp",
+      "sourceDimensions": {
+        "width": 245,
+        "height": 252
+      },
+      "nativeFacing": "right",
+      "configFile": "characters/bee-lancer/character.json",
+      "animations": {
+        "attack": {
+          "sheetFile": "characters/bee-lancer/attack.png",
+          "atlasFile": "characters/bee-lancer/attack.json",
+          "style": "spear_thrust",
+          "loop": false,
+          "fps": 15.19,
+          "totalDurationMs": 790,
+          "frameDurationMs": 66,
+          "frameCount": 12,
+          "cellWidth": 256,
+          "cellHeight": 256,
+          "columns": 6,
+          "rows": 2,
+          "sheetWidth": 1536,
+          "sheetHeight": 512,
+          "anchorNormalized": {
+            "x": 0.5,
+            "y": 0.8
+          },
+          "spriteScaleRatio": 0.42,
+          "keyEvents": {
+            "prepEndFrame": 2,
+            "impactFrame": 5,
+            "recoveryStartFrame": 7
+          },
+          "bytes": 236585
+        }
+      }
+    },
+    {
+      "id": "pirate-octopus",
+      "name": "Pirate Octopus",
+      "rarity": "Common",
+      "role": "Ranged",
+      "sourceSprite": "/assets/aistudio/c16_e5be71cb.webp",
+      "sourceDimensions": {
+        "width": 285,
+        "height": 252
+      },
+      "nativeFacing": "right",
+      "configFile": "characters/pirate-octopus/character.json",
+      "animations": {
+        "attack": {
+          "sheetFile": "characters/pirate-octopus/attack.png",
+          "atlasFile": "characters/pirate-octopus/attack.json",
+          "style": "dual_flintlock",
+          "loop": false,
+          "fps": 13.19,
+          "totalDurationMs": 910,
+          "frameDurationMs": 76,
+          "frameCount": 12,
+          "cellWidth": 256,
+          "cellHeight": 256,
+          "columns": 6,
+          "rows": 2,
+          "sheetWidth": 1536,
+          "sheetHeight": 512,
+          "anchorNormalized": {
+            "x": 0.5,
+            "y": 0.8
+          },
+          "spriteScaleRatio": 0.42,
+          "keyEvents": {
+            "prepEndFrame": 3,
+            "impactFrame": 6,
+            "recoveryStartFrame": 6
+          },
+          "bytes": 365934
+        }
+      }
+    },
+    {
+      "id": "teapot-wizard",
+      "name": "Teapot Wizard",
+      "rarity": "Common",
+      "role": "Magic",
+      "sourceSprite": "/assets/aistudio/c17_230f2590.webp",
+      "sourceDimensions": {
+        "width": 255,
+        "height": 232
+      },
+      "nativeFacing": "right",
+      "configFile": "characters/teapot-wizard/character.json",
+      "animations": {
+        "attack": {
+          "sheetFile": "characters/teapot-wizard/attack.png",
+          "atlasFile": "characters/teapot-wizard/attack.json",
+          "style": "arcane_steam",
+          "loop": false,
+          "fps": 12.12,
+          "totalDurationMs": 990,
+          "frameDurationMs": 83,
+          "frameCount": 12,
+          "cellWidth": 256,
+          "cellHeight": 256,
+          "columns": 6,
+          "rows": 2,
+          "sheetWidth": 1536,
+          "sheetHeight": 512,
+          "anchorNormalized": {
+            "x": 0.5,
+            "y": 0.8
+          },
+          "spriteScaleRatio": 0.42,
+          "keyEvents": {
+            "prepEndFrame": 3,
+            "impactFrame": 6,
+            "recoveryStartFrame": 7
+          },
+          "bytes": 319339
+        }
+      }
+    },
+    {
+      "id": "cactus-sheriff",
+      "name": "Cactus Sheriff",
+      "rarity": "Common",
+      "role": "Ranged",
+      "sourceSprite": "/assets/aistudio/c18__1__cd01c349.webp",
+      "sourceDimensions": {
+        "width": 226,
+        "height": 222
+      },
+      "nativeFacing": "right",
+      "configFile": "characters/cactus-sheriff/character.json",
+      "animations": {
+        "attack": {
+          "sheetFile": "characters/cactus-sheriff/attack.png",
+          "atlasFile": "characters/cactus-sheriff/attack.json",
+          "style": "slingshot_shot",
+          "loop": false,
+          "fps": 14.04,
+          "totalDurationMs": 855,
+          "frameDurationMs": 71,
+          "frameCount": 12,
+          "cellWidth": 256,
+          "cellHeight": 256,
+          "columns": 6,
+          "rows": 2,
+          "sheetWidth": 1536,
+          "sheetHeight": 512,
+          "anchorNormalized": {
+            "x": 0.5,
+            "y": 0.8
+          },
+          "spriteScaleRatio": 0.42,
+          "keyEvents": {
+            "prepEndFrame": 3,
+            "impactFrame": 6,
+            "recoveryStartFrame": 6
+          },
+          "bytes": 311815
+        }
+      }
+    },
+    {
+      "id": "fox-rogue",
+      "name": "Fox Rogue",
+      "rarity": "Common",
+      "role": "Melee",
+      "sourceSprite": "/assets/aistudio/c18_f683ec9f.webp",
+      "sourceDimensions": {
+        "width": 254,
+        "height": 232
+      },
+      "nativeFacing": "right",
+      "configFile": "characters/fox-rogue/character.json",
+      "animations": {
+        "attack": {
+          "sheetFile": "characters/fox-rogue/attack.png",
+          "atlasFile": "characters/fox-rogue/attack.json",
+          "style": "twin_daggers",
+          "loop": false,
+          "fps": 17.39,
+          "totalDurationMs": 690,
+          "frameDurationMs": 58,
+          "frameCount": 12,
+          "cellWidth": 256,
+          "cellHeight": 256,
+          "columns": 6,
+          "rows": 2,
+          "sheetWidth": 1536,
+          "sheetHeight": 512,
+          "anchorNormalized": {
+            "x": 0.5,
+            "y": 0.8
+          },
+          "spriteScaleRatio": 0.42,
+          "keyEvents": {
+            "prepEndFrame": 2,
+            "impactFrame": 5,
+            "recoveryStartFrame": 6
+          },
+          "bytes": 307054
+        }
+      }
+    },
+    {
+      "id": "wisp-lantern-ghost",
+      "name": "Wisp Guide",
+      "rarity": "Common",
+      "role": "Magic",
+      "sourceSprite": "/assets/aistudio/c19__1__bc46645d.webp",
+      "sourceDimensions": {
+        "width": 227,
+        "height": 229
+      },
+      "nativeFacing": "right",
+      "configFile": "characters/wisp-lantern-ghost/character.json",
+      "animations": {
+        "attack": {
+          "sheetFile": "characters/wisp-lantern-ghost/attack.png",
+          "atlasFile": "characters/wisp-lantern-ghost/attack.json",
+          "style": "lantern_wisp",
+          "loop": false,
+          "fps": 12.83,
+          "totalDurationMs": 935,
+          "frameDurationMs": 78,
+          "frameCount": 12,
+          "cellWidth": 256,
+          "cellHeight": 256,
+          "columns": 6,
+          "rows": 2,
+          "sheetWidth": 1536,
+          "sheetHeight": 512,
+          "anchorNormalized": {
+            "x": 0.5,
+            "y": 0.8
+          },
+          "spriteScaleRatio": 0.42,
+          "keyEvents": {
+            "prepEndFrame": 3,
+            "impactFrame": 6,
+            "recoveryStartFrame": 7
+          },
+          "bytes": 341917
+        }
+      }
+    },
+    {
+      "id": "moss-troll",
+      "name": "Moss Troll",
+      "rarity": "Common",
+      "role": "Melee",
+      "sourceSprite": "/assets/aistudio/c19_6e37c4a5.webp",
+      "sourceDimensions": {
+        "width": 320,
+        "height": 258
+      },
+      "nativeFacing": "right",
+      "configFile": "characters/moss-troll/character.json",
+      "animations": {
+        "attack": {
+          "sheetFile": "characters/moss-troll/attack.png",
+          "atlasFile": "characters/moss-troll/attack.json",
+          "style": "club_smash",
+          "loop": false,
+          "fps": 10.71,
+          "totalDurationMs": 1120,
+          "frameDurationMs": 93,
+          "frameCount": 12,
+          "cellWidth": 256,
+          "cellHeight": 256,
+          "columns": 6,
+          "rows": 2,
+          "sheetWidth": 1536,
+          "sheetHeight": 512,
+          "anchorNormalized": {
+            "x": 0.5,
+            "y": 0.8
+          },
+          "spriteScaleRatio": 0.42,
+          "keyEvents": {
+            "prepEndFrame": 4,
+            "impactFrame": 6,
+            "recoveryStartFrame": 6
+          },
+          "bytes": 542631
+        }
+      }
+    },
+    {
+      "id": "badger-paladin",
+      "name": "Badger Paladin",
+      "rarity": "Common",
+      "role": "Melee",
+      "sourceSprite": "/assets/aistudio/c20__1__60f52fee.webp",
+      "sourceDimensions": {
+        "width": 283,
+        "height": 229
+      },
+      "nativeFacing": "right",
+      "configFile": "characters/badger-paladin/character.json",
+      "animations": {
+        "attack": {
+          "sheetFile": "characters/badger-paladin/attack.png",
+          "atlasFile": "characters/badger-paladin/attack.json",
+          "style": "holy_hammer",
+          "loop": false,
+          "fps": 11.43,
+          "totalDurationMs": 1050,
+          "frameDurationMs": 88,
+          "frameCount": 12,
+          "cellWidth": 256,
+          "cellHeight": 256,
+          "columns": 6,
+          "rows": 2,
+          "sheetWidth": 1536,
+          "sheetHeight": 512,
+          "anchorNormalized": {
+            "x": 0.5,
+            "y": 0.8
+          },
+          "spriteScaleRatio": 0.42,
+          "keyEvents": {
+            "prepEndFrame": 3,
+            "impactFrame": 6,
+            "recoveryStartFrame": 6
+          },
+          "bytes": 414617
+        }
+      }
+    },
+    {
+      "id": "jellyfish-cleric",
+      "name": "Jellyfish Cleric",
+      "rarity": "Common",
+      "role": "Magic",
+      "sourceSprite": "/assets/aistudio/c20_a6c34c4a.webp",
+      "sourceDimensions": {
+        "width": 254,
+        "height": 253
+      },
+      "nativeFacing": "right",
+      "configFile": "characters/jellyfish-cleric/character.json",
+      "animations": {
+        "attack": {
+          "sheetFile": "characters/jellyfish-cleric/attack.png",
+          "atlasFile": "characters/jellyfish-cleric/attack.json",
+          "style": "starlight_beam",
+          "loop": false,
+          "fps": 12.31,
+          "totalDurationMs": 975,
+          "frameDurationMs": 81,
+          "frameCount": 12,
+          "cellWidth": 256,
+          "cellHeight": 256,
+          "columns": 6,
+          "rows": 2,
+          "sheetWidth": 1536,
+          "sheetHeight": 512,
+          "anchorNormalized": {
+            "x": 0.5,
+            "y": 0.8
+          },
+          "spriteScaleRatio": 0.42,
+          "keyEvents": {
+            "prepEndFrame": 3,
+            "impactFrame": 6,
+            "recoveryStartFrame": 7
+          },
+          "bytes": 329194
+        }
+      }
+    },
+    {
+      "id": "luminescent-jellyfish",
+      "name": "Prism Jellyfish",
+      "rarity": "Common",
+      "role": "Magic",
+      "sourceSprite": "/assets/aistudio/c21_813f29e3.webp",
+      "sourceDimensions": {
+        "width": 207,
+        "height": 239
+      },
+      "nativeFacing": "right",
+      "configFile": "characters/luminescent-jellyfish/character.json",
+      "animations": {
+        "attack": {
+          "sheetFile": "characters/luminescent-jellyfish/attack.png",
+          "atlasFile": "characters/luminescent-jellyfish/attack.json",
+          "style": "bio_shock",
+          "loop": false,
+          "fps": 13.48,
+          "totalDurationMs": 890,
+          "frameDurationMs": 74,
+          "frameCount": 12,
+          "cellWidth": 256,
+          "cellHeight": 256,
+          "columns": 6,
+          "rows": 2,
+          "sheetWidth": 1536,
+          "sheetHeight": 512,
+          "anchorNormalized": {
+            "x": 0.5,
+            "y": 0.8
+          },
+          "spriteScaleRatio": 0.42,
+          "keyEvents": {
+            "prepEndFrame": 3,
+            "impactFrame": 6,
+            "recoveryStartFrame": 7
+          },
+          "bytes": 274953
+        }
+      }
+    },
+    {
+      "id": "rat-ninja",
+      "name": "Rat Ninja",
+      "rarity": "Common",
+      "role": "Ranged",
+      "sourceSprite": "/assets/aistudio/c22__1__739dcc0b.webp",
+      "sourceDimensions": {
+        "width": 240,
+        "height": 199
+      },
+      "nativeFacing": "right",
+      "configFile": "characters/rat-ninja/character.json",
+      "animations": {
+        "attack": {
+          "sheetFile": "characters/rat-ninja/attack.png",
+          "atlasFile": "characters/rat-ninja/attack.json",
+          "style": "shuriken_spin",
+          "loop": false,
+          "fps": 15.79,
+          "totalDurationMs": 760,
+          "frameDurationMs": 63,
+          "frameCount": 12,
+          "cellWidth": 256,
+          "cellHeight": 256,
+          "columns": 6,
+          "rows": 2,
+          "sheetWidth": 1536,
+          "sheetHeight": 512,
+          "anchorNormalized": {
+            "x": 0.5,
+            "y": 0.8
+          },
+          "spriteScaleRatio": 0.42,
+          "keyEvents": {
+            "prepEndFrame": 2,
+            "impactFrame": 6,
+            "recoveryStartFrame": 6
+          },
+          "bytes": 257991
+        }
+      }
+    },
+    {
+      "id": "carrot-archer",
+      "name": "Carrot Archer",
+      "rarity": "Common",
+      "role": "Ranged",
+      "sourceSprite": "/assets/aistudio/c22_9c6458ee.webp",
+      "sourceDimensions": {
+        "width": 238,
+        "height": 255
+      },
+      "nativeFacing": "right",
+      "configFile": "characters/carrot-archer/character.json",
+      "animations": {
+        "attack": {
+          "sheetFile": "characters/carrot-archer/attack.png",
+          "atlasFile": "characters/carrot-archer/attack.json",
+          "style": "arrow_shot",
+          "loop": false,
+          "fps": 13.79,
+          "totalDurationMs": 870,
+          "frameDurationMs": 73,
+          "frameCount": 12,
+          "cellWidth": 256,
+          "cellHeight": 256,
+          "columns": 6,
+          "rows": 2,
+          "sheetWidth": 1536,
+          "sheetHeight": 512,
+          "anchorNormalized": {
+            "x": 0.5,
+            "y": 0.8
+          },
+          "spriteScaleRatio": 0.42,
+          "keyEvents": {
+            "prepEndFrame": 4,
+            "impactFrame": 6,
+            "recoveryStartFrame": 6
+          },
+          "bytes": 244066
+        }
+      }
+    },
+    {
+      "id": "beetle-knight",
+      "name": "Beetle Knight",
+      "rarity": "Common",
+      "role": "Melee",
+      "sourceSprite": "/assets/aistudio/c23_691cb1f4.webp",
+      "sourceDimensions": {
+        "width": 245,
+        "height": 253
+      },
+      "nativeFacing": "right",
+      "configFile": "characters/beetle-knight/character.json",
+      "animations": {
+        "attack": {
+          "sheetFile": "characters/beetle-knight/attack.png",
+          "atlasFile": "characters/beetle-knight/attack.json",
+          "style": "shield_bash",
+          "loop": false,
+          "fps": 13.11,
+          "totalDurationMs": 915,
+          "frameDurationMs": 76,
+          "frameCount": 12,
+          "cellWidth": 256,
+          "cellHeight": 256,
+          "columns": 6,
+          "rows": 2,
+          "sheetWidth": 1536,
+          "sheetHeight": 512,
+          "anchorNormalized": {
+            "x": 0.5,
+            "y": 0.8
+          },
+          "spriteScaleRatio": 0.42,
+          "keyEvents": {
+            "prepEndFrame": 3,
+            "impactFrame": 5,
+            "recoveryStartFrame": 6
+          },
+          "bytes": 341053
+        }
+      }
+    },
+    {
+      "id": "yeti-baker",
+      "name": "Yeti Baker",
+      "rarity": "Common",
+      "role": "Melee",
+      "sourceSprite": "/assets/aistudio/c24_66b04899.webp",
+      "sourceDimensions": {
+        "width": 251,
+        "height": 256
+      },
+      "nativeFacing": "right",
+      "configFile": "characters/yeti-baker/character.json",
+      "animations": {
+        "attack": {
+          "sheetFile": "characters/yeti-baker/attack.png",
+          "atlasFile": "characters/yeti-baker/attack.json",
+          "style": "frost_slam",
+          "loop": false,
+          "fps": 11.06,
+          "totalDurationMs": 1085,
+          "frameDurationMs": 90,
+          "frameCount": 12,
+          "cellWidth": 256,
+          "cellHeight": 256,
+          "columns": 6,
+          "rows": 2,
+          "sheetWidth": 1536,
+          "sheetHeight": 512,
+          "anchorNormalized": {
+            "x": 0.5,
+            "y": 0.8
+          },
+          "spriteScaleRatio": 0.42,
+          "keyEvents": {
+            "prepEndFrame": 3,
+            "impactFrame": 6,
+            "recoveryStartFrame": 6
+          },
+          "bytes": 438605
+        }
+      }
+    },
+    {
+      "id": "ember-imp",
+      "name": "Ember Imp",
+      "rarity": "Common",
+      "role": "Magic",
+      "sourceSprite": "/assets/aistudio/c25_2c0e41d1.webp",
+      "sourceDimensions": {
+        "width": 205,
+        "height": 250
+      },
+      "nativeFacing": "right",
+      "configFile": "characters/ember-imp/character.json",
+      "animations": {
+        "attack": {
+          "sheetFile": "characters/ember-imp/attack.png",
+          "atlasFile": "characters/ember-imp/attack.json",
+          "style": "fireball_cast",
+          "loop": false,
+          "fps": 13.64,
+          "totalDurationMs": 880,
+          "frameDurationMs": 73,
+          "frameCount": 12,
+          "cellWidth": 256,
+          "cellHeight": 256,
+          "columns": 6,
+          "rows": 2,
+          "sheetWidth": 1536,
+          "sheetHeight": 512,
+          "anchorNormalized": {
+            "x": 0.5,
+            "y": 0.8
+          },
+          "spriteScaleRatio": 0.42,
+          "keyEvents": {
+            "prepEndFrame": 3,
+            "impactFrame": 6,
+            "recoveryStartFrame": 6
+          },
+          "bytes": 202119
+        }
+      }
+    },
+    {
+      "id": "hedgehog-cannoneer",
+      "name": "Hedgehog Cannoneer",
+      "rarity": "Common",
+      "role": "Ranged",
+      "sourceSprite": "/assets/aistudio/c26_aa9359c1.webp",
+      "sourceDimensions": {
+        "width": 272,
+        "height": 245
+      },
+      "nativeFacing": "right",
+      "configFile": "characters/hedgehog-cannoneer/character.json",
+      "animations": {
+        "attack": {
+          "sheetFile": "characters/hedgehog-cannoneer/attack.png",
+          "atlasFile": "characters/hedgehog-cannoneer/attack.json",
+          "style": "blunderbuss",
+          "loop": false,
+          "fps": 11.65,
+          "totalDurationMs": 1030,
+          "frameDurationMs": 86,
+          "frameCount": 12,
+          "cellWidth": 256,
+          "cellHeight": 256,
+          "columns": 6,
+          "rows": 2,
+          "sheetWidth": 1536,
+          "sheetHeight": 512,
+          "anchorNormalized": {
+            "x": 0.5,
+            "y": 0.8
+          },
+          "spriteScaleRatio": 0.42,
+          "keyEvents": {
+            "prepEndFrame": 3,
+            "impactFrame": 5,
+            "recoveryStartFrame": 6
+          },
+          "bytes": 380587
+        }
+      }
+    },
+    {
+      "id": "cloud-whale",
+      "name": "Cloud Whale",
+      "rarity": "Common",
+      "role": "Magic",
+      "sourceSprite": "/assets/aistudio/c27_f4de8b02.webp",
+      "sourceDimensions": {
+        "width": 239,
+        "height": 204
+      },
+      "nativeFacing": "left",
+      "configFile": "characters/cloud-whale/character.json",
+      "animations": {
+        "attack": {
+          "sheetFile": "characters/cloud-whale/attack.png",
+          "atlasFile": "characters/cloud-whale/attack.json",
+          "style": "cloud_surge",
+          "loop": false,
+          "fps": 11.82,
+          "totalDurationMs": 1015,
+          "frameDurationMs": 85,
+          "frameCount": 12,
+          "cellWidth": 256,
+          "cellHeight": 256,
+          "columns": 6,
+          "rows": 2,
+          "sheetWidth": 1536,
+          "sheetHeight": 512,
+          "anchorNormalized": {
+            "x": 0.5,
+            "y": 0.8
+          },
+          "spriteScaleRatio": 0.42,
+          "keyEvents": {
+            "prepEndFrame": 3,
+            "impactFrame": 6,
+            "recoveryStartFrame": 8
+          },
+          "bytes": 497225
+        }
+      }
+    },
+    {
+      "id": "raccoon-thief",
+      "name": "Raccoon Thief",
+      "rarity": "Common",
+      "role": "Ranged",
+      "sourceSprite": "/assets/aistudio/c28_1ec2cef8.webp",
+      "sourceDimensions": {
+        "width": 221,
+        "height": 241
+      },
+      "nativeFacing": "right",
+      "configFile": "characters/raccoon-thief/character.json",
+      "animations": {
+        "attack": {
+          "sheetFile": "characters/raccoon-thief/attack.png",
+          "atlasFile": "characters/raccoon-thief/attack.json",
+          "style": "loot_toss",
+          "loop": false,
+          "fps": 13.41,
+          "totalDurationMs": 895,
+          "frameDurationMs": 75,
+          "frameCount": 12,
+          "cellWidth": 256,
+          "cellHeight": 256,
+          "columns": 6,
+          "rows": 2,
+          "sheetWidth": 1536,
+          "sheetHeight": 512,
+          "anchorNormalized": {
+            "x": 0.5,
+            "y": 0.8
+          },
+          "spriteScaleRatio": 0.42,
+          "keyEvents": {
+            "prepEndFrame": 3,
+            "impactFrame": 6,
+            "recoveryStartFrame": 6
+          },
+          "bytes": 282250
+        }
+      }
+    },
+    {
+      "id": "sunflower-druid",
+      "name": "Sunflower Druid",
+      "rarity": "Common",
+      "role": "Magic",
+      "sourceSprite": "/assets/aistudio/c29_fdb29098.webp",
+      "sourceDimensions": {
+        "width": 238,
+        "height": 248
+      },
+      "nativeFacing": "right",
+      "configFile": "characters/sunflower-druid/character.json",
+      "animations": {
+        "attack": {
+          "sheetFile": "characters/sunflower-druid/attack.png",
+          "atlasFile": "characters/sunflower-druid/attack.json",
+          "style": "solar_petals",
+          "loop": false,
+          "fps": 12.06,
+          "totalDurationMs": 995,
+          "frameDurationMs": 83,
+          "frameCount": 12,
+          "cellWidth": 256,
+          "cellHeight": 256,
+          "columns": 6,
+          "rows": 2,
+          "sheetWidth": 1536,
+          "sheetHeight": 512,
+          "anchorNormalized": {
+            "x": 0.5,
+            "y": 0.8
+          },
+          "spriteScaleRatio": 0.42,
+          "keyEvents": {
+            "prepEndFrame": 3,
+            "impactFrame": 6,
+            "recoveryStartFrame": 8
+          },
+          "bytes": 341761
+        }
+      }
+    },
+    {
+      "id": "stone-gargoyle",
+      "name": "Stone Gargoyle",
+      "rarity": "Common",
+      "role": "Melee",
+      "sourceSprite": "/assets/aistudio/c30_f2dceb73.webp",
+      "sourceDimensions": {
+        "width": 285,
+        "height": 243
+      },
+      "nativeFacing": "right",
+      "configFile": "characters/stone-gargoyle/character.json",
+      "animations": {
+        "attack": {
+          "sheetFile": "characters/stone-gargoyle/attack.png",
+          "atlasFile": "characters/stone-gargoyle/attack.json",
+          "style": "claw_dive",
+          "loop": false,
+          "fps": 12.97,
+          "totalDurationMs": 925,
+          "frameDurationMs": 77,
+          "frameCount": 12,
+          "cellWidth": 256,
+          "cellHeight": 256,
+          "columns": 6,
+          "rows": 2,
+          "sheetWidth": 1536,
+          "sheetHeight": 512,
+          "anchorNormalized": {
+            "x": 0.5,
+            "y": 0.8
+          },
+          "spriteScaleRatio": 0.42,
+          "keyEvents": {
+            "prepEndFrame": 3,
+            "impactFrame": 5,
+            "recoveryStartFrame": 6
+          },
+          "bytes": 533568
+        }
+      }
+    },
+    {
+      "id": "goblin-archer",
+      "name": "Goblin Archer",
+      "rarity": "Common",
+      "role": "Ranged",
+      "sourceSprite": "/assets/aistudio/c-archer_1048f217.webp",
+      "sourceDimensions": {
+        "width": 328,
+        "height": 260
+      },
+      "nativeFacing": "right",
+      "configFile": "characters/goblin-archer/character.json",
+      "animations": {
+        "attack": {
+          "sheetFile": "characters/goblin-archer/attack.png",
+          "atlasFile": "characters/goblin-archer/attack.json",
+          "style": "arrow_shot",
+          "loop": false,
+          "fps": 14.55,
+          "totalDurationMs": 825,
+          "frameDurationMs": 69,
+          "frameCount": 12,
+          "cellWidth": 256,
+          "cellHeight": 256,
+          "columns": 6,
+          "rows": 2,
+          "sheetWidth": 1536,
+          "sheetHeight": 512,
+          "anchorNormalized": {
+            "x": 0.5,
+            "y": 0.8
+          },
+          "spriteScaleRatio": 0.42,
+          "keyEvents": {
+            "prepEndFrame": 3,
+            "impactFrame": 6,
+            "recoveryStartFrame": 6
+          },
+          "bytes": 324670
+        }
+      }
+    },
+    {
+      "id": "dwarf-barbarian",
+      "name": "Dwarf Barbarian",
+      "rarity": "Common",
+      "role": "Melee",
+      "sourceSprite": "/assets/aistudio/c-barb_e6a2538b.webp",
+      "sourceDimensions": {
+        "width": 414,
+        "height": 320
+      },
+      "nativeFacing": "right",
+      "configFile": "characters/dwarf-barbarian/character.json",
+      "animations": {
+        "attack": {
+          "sheetFile": "characters/dwarf-barbarian/attack.png",
+          "atlasFile": "characters/dwarf-barbarian/attack.json",
+          "style": "whirlwind_axe",
+          "loop": false,
+          "fps": 11.88,
+          "totalDurationMs": 1010,
+          "frameDurationMs": 84,
+          "frameCount": 12,
+          "cellWidth": 256,
+          "cellHeight": 256,
+          "columns": 6,
+          "rows": 2,
+          "sheetWidth": 1536,
+          "sheetHeight": 512,
+          "anchorNormalized": {
+            "x": 0.5,
+            "y": 0.8
+          },
+          "spriteScaleRatio": 0.42,
+          "keyEvents": {
+            "prepEndFrame": 3,
+            "impactFrame": 5,
+            "recoveryStartFrame": 6
+          },
+          "bytes": 536020
+        }
+      }
+    },
+    {
+      "id": "shadow-cat",
+      "name": "Shadow Cat",
+      "rarity": "Common",
+      "role": "Melee",
+      "sourceSprite": "/assets/aistudio/c-cat_4589f338.webp",
+      "sourceDimensions": {
+        "width": 296,
+        "height": 276
+      },
+      "nativeFacing": "right",
+      "configFile": "characters/shadow-cat/character.json",
+      "animations": {
+        "attack": {
+          "sheetFile": "characters/shadow-cat/attack.png",
+          "atlasFile": "characters/shadow-cat/attack.json",
+          "style": "twin_daggers",
+          "loop": false,
+          "fps": 18.32,
+          "totalDurationMs": 655,
+          "frameDurationMs": 55,
+          "frameCount": 12,
+          "cellWidth": 256,
+          "cellHeight": 256,
+          "columns": 6,
+          "rows": 2,
+          "sheetWidth": 1536,
+          "sheetHeight": 512,
+          "anchorNormalized": {
+            "x": 0.5,
+            "y": 0.8
+          },
+          "spriteScaleRatio": 0.42,
+          "keyEvents": {
+            "prepEndFrame": 2,
+            "impactFrame": 5,
+            "recoveryStartFrame": 5
+          },
+          "bytes": 307122
+        }
+      }
+    },
+    {
+      "id": "ruby-whelp",
+      "name": "Ruby Whelp",
+      "rarity": "Common",
+      "role": "Magic",
+      "sourceSprite": "/assets/aistudio/c-dragon_f29f80d2.webp",
+      "sourceDimensions": {
+        "width": 391,
+        "height": 296
+      },
+      "nativeFacing": "right",
+      "configFile": "characters/ruby-whelp/character.json",
+      "animations": {
+        "attack": {
+          "sheetFile": "characters/ruby-whelp/attack.png",
+          "atlasFile": "characters/ruby-whelp/attack.json",
+          "style": "dragon_breath",
+          "loop": false,
+          "fps": 11.71,
+          "totalDurationMs": 1025,
+          "frameDurationMs": 85,
+          "frameCount": 12,
+          "cellWidth": 256,
+          "cellHeight": 256,
+          "columns": 6,
+          "rows": 2,
+          "sheetWidth": 1536,
+          "sheetHeight": 512,
+          "anchorNormalized": {
+            "x": 0.5,
+            "y": 0.8
+          },
+          "spriteScaleRatio": 0.42,
+          "keyEvents": {
+            "prepEndFrame": 3,
+            "impactFrame": 6,
+            "recoveryStartFrame": 8
+          },
+          "bytes": 379212
+        }
+      }
+    },
+    {
+      "id": "moss-golem",
+      "name": "Moss Golem",
+      "rarity": "Common",
+      "role": "Melee",
+      "sourceSprite": "/assets/aistudio/c-golem_40d38812.webp",
+      "sourceDimensions": {
+        "width": 359,
+        "height": 332
+      },
+      "nativeFacing": "right",
+      "configFile": "characters/moss-golem/character.json",
+      "animations": {
+        "attack": {
+          "sheetFile": "characters/moss-golem/attack.png",
+          "atlasFile": "characters/moss-golem/attack.json",
+          "style": "club_smash",
+          "loop": false,
+          "fps": 10.43,
+          "totalDurationMs": 1150,
+          "frameDurationMs": 96,
+          "frameCount": 12,
+          "cellWidth": 256,
+          "cellHeight": 256,
+          "columns": 6,
+          "rows": 2,
+          "sheetWidth": 1536,
+          "sheetHeight": 512,
+          "anchorNormalized": {
+            "x": 0.5,
+            "y": 0.8
+          },
+          "spriteScaleRatio": 0.42,
+          "keyEvents": {
+            "prepEndFrame": 4,
+            "impactFrame": 6,
+            "recoveryStartFrame": 7
+          },
+          "bytes": 526593
+        }
+      }
+    },
+    {
+      "id": "devil-imp",
+      "name": "Devil Imp",
+      "rarity": "Common",
+      "role": "Melee",
+      "sourceSprite": "/assets/aistudio/c-imp_c33f6b29.webp",
+      "sourceDimensions": {
+        "width": 320,
+        "height": 298
+      },
+      "nativeFacing": "right",
+      "configFile": "characters/devil-imp/character.json",
+      "animations": {
+        "attack": {
+          "sheetFile": "characters/devil-imp/attack.png",
+          "atlasFile": "characters/devil-imp/attack.json",
+          "style": "spear_thrust",
+          "loop": false,
+          "fps": 15.48,
+          "totalDurationMs": 775,
+          "frameDurationMs": 65,
+          "frameCount": 12,
+          "cellWidth": 256,
+          "cellHeight": 256,
+          "columns": 6,
+          "rows": 2,
+          "sheetWidth": 1536,
+          "sheetHeight": 512,
+          "anchorNormalized": {
+            "x": 0.5,
+            "y": 0.8
+          },
+          "spriteScaleRatio": 0.42,
+          "keyEvents": {
+            "prepEndFrame": 2,
+            "impactFrame": 5,
+            "recoveryStartFrame": 7
+          },
+          "bytes": 256018
+        }
+      }
+    },
+    {
+      "id": "slime-knight",
+      "name": "Slime Knight",
+      "rarity": "Common",
+      "role": "Melee",
+      "sourceSprite": "/assets/aistudio/c-jelly_8a0f2b05.webp",
+      "sourceDimensions": {
+        "width": 267,
+        "height": 240
+      },
+      "nativeFacing": "right",
+      "configFile": "characters/slime-knight/character.json",
+      "animations": {
+        "attack": {
+          "sheetFile": "characters/slime-knight/attack.png",
+          "atlasFile": "characters/slime-knight/attack.json",
+          "style": "gelatin_tackle",
+          "loop": false,
+          "fps": 13.04,
+          "totalDurationMs": 920,
+          "frameDurationMs": 77,
+          "frameCount": 12,
+          "cellWidth": 256,
+          "cellHeight": 256,
+          "columns": 6,
+          "rows": 2,
+          "sheetWidth": 1536,
+          "sheetHeight": 512,
+          "anchorNormalized": {
+            "x": 0.5,
+            "y": 0.8
+          },
+          "spriteScaleRatio": 0.42,
+          "keyEvents": {
+            "prepEndFrame": 3,
+            "impactFrame": 5,
+            "recoveryStartFrame": 6
+          },
+          "bytes": 343041
+        }
+      }
+    },
+    {
+      "id": "iron-knight",
+      "name": "Iron Knight",
+      "rarity": "Common",
+      "role": "Melee",
+      "sourceSprite": "/assets/aistudio/c-knight_30125701.webp",
+      "sourceDimensions": {
+        "width": 291,
+        "height": 247
+      },
+      "nativeFacing": "right",
+      "configFile": "characters/iron-knight/character.json",
+      "animations": {
+        "attack": {
+          "sheetFile": "characters/iron-knight/attack.png",
+          "atlasFile": "characters/iron-knight/attack.json",
+          "style": "sword_slash",
+          "loop": false,
+          "fps": 13.48,
+          "totalDurationMs": 890,
+          "frameDurationMs": 74,
+          "frameCount": 12,
+          "cellWidth": 256,
+          "cellHeight": 256,
+          "columns": 6,
+          "rows": 2,
+          "sheetWidth": 1536,
+          "sheetHeight": 512,
+          "anchorNormalized": {
+            "x": 0.5,
+            "y": 0.8
+          },
+          "spriteScaleRatio": 0.42,
+          "keyEvents": {
+            "prepEndFrame": 3,
+            "impactFrame": 5,
+            "recoveryStartFrame": 6
+          },
+          "bytes": 459109
+        }
+      }
+    },
+    {
+      "id": "arcane-wizard",
+      "name": "Arcane Wizard",
+      "rarity": "Common",
+      "role": "Magic",
+      "sourceSprite": "/assets/aistudio/c-mage_4f42dc4a.webp",
+      "sourceDimensions": {
+        "width": 369,
+        "height": 336
+      },
+      "nativeFacing": "right",
+      "configFile": "characters/arcane-wizard/character.json",
+      "animations": {
+        "attack": {
+          "sheetFile": "characters/arcane-wizard/attack.png",
+          "atlasFile": "characters/arcane-wizard/attack.json",
+          "style": "arcane_bolt",
+          "loop": false,
+          "fps": 12.5,
+          "totalDurationMs": 960,
+          "frameDurationMs": 80,
+          "frameCount": 12,
+          "cellWidth": 256,
+          "cellHeight": 256,
+          "columns": 6,
+          "rows": 2,
+          "sheetWidth": 1536,
+          "sheetHeight": 512,
+          "anchorNormalized": {
+            "x": 0.5,
+            "y": 0.8
+          },
+          "spriteScaleRatio": 0.42,
+          "keyEvents": {
+            "prepEndFrame": 3,
+            "impactFrame": 6,
+            "recoveryStartFrame": 7
+          },
+          "bytes": 382975
+        }
+      }
+    },
+    {
+      "id": "spore-mage",
+      "name": "Spore Mage",
+      "rarity": "Common",
+      "role": "Magic",
+      "sourceSprite": "/assets/aistudio/c-shroom_23f113ff.webp",
+      "sourceDimensions": {
+        "width": 345,
+        "height": 305
+      },
+      "nativeFacing": "right",
+      "configFile": "characters/spore-mage/character.json",
+      "animations": {
+        "attack": {
+          "sheetFile": "characters/spore-mage/attack.png",
+          "atlasFile": "characters/spore-mage/attack.json",
+          "style": "spore_nova",
+          "loop": false,
+          "fps": 12.63,
+          "totalDurationMs": 950,
+          "frameDurationMs": 79,
+          "frameCount": 12,
+          "cellWidth": 256,
+          "cellHeight": 256,
+          "columns": 6,
+          "rows": 2,
+          "sheetWidth": 1536,
+          "sheetHeight": 512,
+          "anchorNormalized": {
+            "x": 0.5,
+            "y": 0.8
+          },
+          "spriteScaleRatio": 0.42,
+          "keyEvents": {
+            "prepEndFrame": 3,
+            "impactFrame": 6,
+            "recoveryStartFrame": 7
+          },
+          "bytes": 348688
+        }
+      }
+    },
+    {
+      "id": "skeleton-warrior",
+      "name": "Skeleton Warrior",
+      "rarity": "Common",
+      "role": "Melee",
+      "sourceSprite": "/assets/aistudio/c-skel_c4fdabe7.webp",
+      "sourceDimensions": {
+        "width": 273,
+        "height": 337
+      },
+      "nativeFacing": "right",
+      "configFile": "characters/skeleton-warrior/character.json",
+      "animations": {
+        "attack": {
+          "sheetFile": "characters/skeleton-warrior/attack.png",
+          "atlasFile": "characters/skeleton-warrior/attack.json",
+          "style": "sword_slash",
+          "loop": false,
+          "fps": 14.91,
+          "totalDurationMs": 805,
+          "frameDurationMs": 67,
+          "frameCount": 12,
+          "cellWidth": 256,
+          "cellHeight": 256,
+          "columns": 6,
+          "rows": 2,
+          "sheetWidth": 1536,
+          "sheetHeight": 512,
+          "anchorNormalized": {
+            "x": 0.5,
+            "y": 0.8
+          },
+          "spriteScaleRatio": 0.42,
+          "keyEvents": {
+            "prepEndFrame": 3,
+            "impactFrame": 5,
+            "recoveryStartFrame": 6
+          },
+          "bytes": 339518
+        }
+      }
+    },
+    {
+      "id": "queen-bee",
+      "name": "Queen Bee",
+      "rarity": "Uncommon",
+      "role": "Magic",
+      "sourceSprite": "/assets/aistudio/u-bee_1c576482.webp",
+      "sourceDimensions": {
+        "width": 215,
+        "height": 237
+      },
+      "nativeFacing": "right",
+      "configFile": "characters/queen-bee/character.json",
+      "animations": {
+        "attack": {
+          "sheetFile": "characters/queen-bee/attack.png",
+          "atlasFile": "characters/queen-bee/attack.json",
+          "style": "starlight_beam",
+          "loop": false,
+          "fps": 12.44,
+          "totalDurationMs": 965,
+          "frameDurationMs": 80,
+          "frameCount": 12,
+          "cellWidth": 256,
+          "cellHeight": 256,
+          "columns": 6,
+          "rows": 2,
+          "sheetWidth": 1536,
+          "sheetHeight": 512,
+          "anchorNormalized": {
+            "x": 0.5,
+            "y": 0.8
+          },
+          "spriteScaleRatio": 0.42,
+          "keyEvents": {
+            "prepEndFrame": 3,
+            "impactFrame": 6,
+            "recoveryStartFrame": 7
+          },
+          "bytes": 344803
+        }
+      }
+    },
+    {
+      "id": "goblin-chef",
+      "name": "Goblin Chef",
+      "rarity": "Uncommon",
+      "role": "Melee",
+      "sourceSprite": "/assets/aistudio/u-chef_c460d5b5.webp",
+      "sourceDimensions": {
+        "width": 287,
+        "height": 332
+      },
+      "nativeFacing": "right",
+      "configFile": "characters/goblin-chef/character.json",
+      "animations": {
+        "attack": {
+          "sheetFile": "characters/goblin-chef/attack.png",
+          "atlasFile": "characters/goblin-chef/attack.json",
+          "style": "pan_whack",
+          "loop": false,
+          "fps": 13.41,
+          "totalDurationMs": 895,
+          "frameDurationMs": 75,
+          "frameCount": 12,
+          "cellWidth": 256,
+          "cellHeight": 256,
+          "columns": 6,
+          "rows": 2,
+          "sheetWidth": 1536,
+          "sheetHeight": 512,
+          "anchorNormalized": {
+            "x": 0.5,
+            "y": 0.8
+          },
+          "spriteScaleRatio": 0.42,
+          "keyEvents": {
+            "prepEndFrame": 3,
+            "impactFrame": 5,
+            "recoveryStartFrame": 6
+          },
+          "bytes": 249768
+        }
+      }
+    },
+    {
+      "id": "clockwork-chicken",
+      "name": "Clockwork Chicken",
+      "rarity": "Uncommon",
+      "role": "Melee",
+      "sourceSprite": "/assets/aistudio/u-chicken_95ccb051.webp",
+      "sourceDimensions": {
+        "width": 231,
+        "height": 321
+      },
+      "nativeFacing": "left",
+      "configFile": "characters/clockwork-chicken/character.json",
+      "animations": {
+        "attack": {
+          "sheetFile": "characters/clockwork-chicken/attack.png",
+          "atlasFile": "characters/clockwork-chicken/attack.json",
+          "style": "clockwork_peck",
+          "loop": false,
+          "fps": 14.2,
+          "totalDurationMs": 845,
+          "frameDurationMs": 70,
+          "frameCount": 12,
+          "cellWidth": 256,
+          "cellHeight": 256,
+          "columns": 6,
+          "rows": 2,
+          "sheetWidth": 1536,
+          "sheetHeight": 512,
+          "anchorNormalized": {
+            "x": 0.5,
+            "y": 0.8
+          },
+          "spriteScaleRatio": 0.42,
+          "keyEvents": {
+            "prepEndFrame": 3,
+            "impactFrame": 5,
+            "recoveryStartFrame": 8
+          },
+          "bytes": 206895
+        }
+      }
+    },
+    {
+      "id": "ember-drake",
+      "name": "Ember Drake",
+      "rarity": "Uncommon",
+      "role": "Magic",
+      "sourceSprite": "/assets/aistudio/u-dragon_013bb4c9.webp",
+      "sourceDimensions": {
+        "width": 281,
+        "height": 253
+      },
+      "nativeFacing": "right",
+      "configFile": "characters/ember-drake/character.json",
+      "animations": {
+        "attack": {
+          "sheetFile": "characters/ember-drake/attack.png",
+          "atlasFile": "characters/ember-drake/attack.json",
+          "style": "dragon_breath",
+          "loop": false,
+          "fps": 12.44,
+          "totalDurationMs": 965,
+          "frameDurationMs": 80,
+          "frameCount": 12,
+          "cellWidth": 256,
+          "cellHeight": 256,
+          "columns": 6,
+          "rows": 2,
+          "sheetWidth": 1536,
+          "sheetHeight": 512,
+          "anchorNormalized": {
+            "x": 0.5,
+            "y": 0.8
+          },
+          "spriteScaleRatio": 0.42,
+          "keyEvents": {
+            "prepEndFrame": 3,
+            "impactFrame": 6,
+            "recoveryStartFrame": 8
+          },
+          "bytes": 454563
+        }
+      }
+    },
+    {
+      "id": "reaper-ghost",
+      "name": "Reaper Ghost",
+      "rarity": "Uncommon",
+      "role": "Melee",
+      "sourceSprite": "/assets/aistudio/u-ghost_e9269b6d.webp",
+      "sourceDimensions": {
+        "width": 235,
+        "height": 218
+      },
+      "nativeFacing": "right",
+      "configFile": "characters/reaper-ghost/character.json",
+      "animations": {
+        "attack": {
+          "sheetFile": "characters/reaper-ghost/attack.png",
+          "atlasFile": "characters/reaper-ghost/attack.json",
+          "style": "twin_scythe",
+          "loop": false,
+          "fps": 15.69,
+          "totalDurationMs": 765,
+          "frameDurationMs": 64,
+          "frameCount": 12,
+          "cellWidth": 256,
+          "cellHeight": 256,
+          "columns": 6,
+          "rows": 2,
+          "sheetWidth": 1536,
+          "sheetHeight": 512,
+          "anchorNormalized": {
+            "x": 0.5,
+            "y": 0.8
+          },
+          "spriteScaleRatio": 0.42,
+          "keyEvents": {
+            "prepEndFrame": 2,
+            "impactFrame": 5,
+            "recoveryStartFrame": 6
+          },
+          "bytes": 364891
+        }
+      }
+    },
+    {
+      "id": "frost-golem",
+      "name": "Frost Golem",
+      "rarity": "Uncommon",
+      "role": "Melee",
+      "sourceSprite": "/assets/aistudio/u-golem_34abae0c.webp",
+      "sourceDimensions": {
+        "width": 257,
+        "height": 216
+      },
+      "nativeFacing": "right",
+      "configFile": "characters/frost-golem/character.json",
+      "animations": {
+        "attack": {
+          "sheetFile": "characters/frost-golem/attack.png",
+          "atlasFile": "characters/frost-golem/attack.json",
+          "style": "frost_slam",
+          "loop": false,
+          "fps": 9.84,
+          "totalDurationMs": 1220,
+          "frameDurationMs": 102,
+          "frameCount": 12,
+          "cellWidth": 256,
+          "cellHeight": 256,
+          "columns": 6,
+          "rows": 2,
+          "sheetWidth": 1536,
+          "sheetHeight": 512,
+          "anchorNormalized": {
+            "x": 0.5,
+            "y": 0.8
+          },
+          "spriteScaleRatio": 0.42,
+          "keyEvents": {
+            "prepEndFrame": 4,
+            "impactFrame": 6,
+            "recoveryStartFrame": 7
+          },
+          "bytes": 565287
+        }
+      }
+    },
+    {
+      "id": "three-headed-hydra",
+      "name": "Three-Headed Hydra",
+      "rarity": "Uncommon",
+      "role": "Ranged",
+      "sourceSprite": "/assets/aistudio/u-hydra_6df13857.webp",
+      "sourceDimensions": {
+        "width": 252,
+        "height": 219
+      },
+      "nativeFacing": "right",
+      "configFile": "characters/three-headed-hydra/character.json",
+      "animations": {
+        "attack": {
+          "sheetFile": "characters/three-headed-hydra/attack.png",
+          "atlasFile": "characters/three-headed-hydra/attack.json",
+          "style": "hydra_venom",
+          "loop": false,
+          "fps": 11.94,
+          "totalDurationMs": 1005,
+          "frameDurationMs": 84,
+          "frameCount": 12,
+          "cellWidth": 256,
+          "cellHeight": 256,
+          "columns": 6,
+          "rows": 2,
+          "sheetWidth": 1536,
+          "sheetHeight": 512,
+          "anchorNormalized": {
+            "x": 0.5,
+            "y": 0.8
+          },
+          "spriteScaleRatio": 0.42,
+          "keyEvents": {
+            "prepEndFrame": 3,
+            "impactFrame": 6,
+            "recoveryStartFrame": 7
+          },
+          "bytes": 625861
+        }
+      }
+    },
+    {
+      "id": "chaos-jester",
+      "name": "Chaos Jester",
+      "rarity": "Uncommon",
+      "role": "Magic",
+      "sourceSprite": "/assets/aistudio/u-jester_d1419fd5.webp",
+      "sourceDimensions": {
+        "width": 189,
+        "height": 235
+      },
+      "nativeFacing": "right",
+      "configFile": "characters/chaos-jester/character.json",
+      "animations": {
+        "attack": {
+          "sheetFile": "characters/chaos-jester/attack.png",
+          "atlasFile": "characters/chaos-jester/attack.json",
+          "style": "jester_cards",
+          "loop": false,
+          "fps": 13.71,
+          "totalDurationMs": 875,
+          "frameDurationMs": 73,
+          "frameCount": 12,
+          "cellWidth": 256,
+          "cellHeight": 256,
+          "columns": 6,
+          "rows": 2,
+          "sheetWidth": 1536,
+          "sheetHeight": 512,
+          "anchorNormalized": {
+            "x": 0.5,
+            "y": 0.8
+          },
+          "spriteScaleRatio": 0.42,
+          "keyEvents": {
+            "prepEndFrame": 3,
+            "impactFrame": 6,
+            "recoveryStartFrame": 6
+          },
+          "bytes": 311525
+        }
+      }
+    },
+    {
+      "id": "mushroom-knight",
+      "name": "Mushroom Knight",
+      "rarity": "Uncommon",
+      "role": "Melee",
+      "sourceSprite": "/assets/aistudio/u-knight_345a89ae.webp",
+      "sourceDimensions": {
+        "width": 255,
+        "height": 298
+      },
+      "nativeFacing": "right",
+      "configFile": "characters/mushroom-knight/character.json",
+      "animations": {
+        "attack": {
+          "sheetFile": "characters/mushroom-knight/attack.png",
+          "atlasFile": "characters/mushroom-knight/attack.json",
+          "style": "sword_slash",
+          "loop": false,
+          "fps": 13.87,
+          "totalDurationMs": 865,
+          "frameDurationMs": 72,
+          "frameCount": 12,
+          "cellWidth": 256,
+          "cellHeight": 256,
+          "columns": 6,
+          "rows": 2,
+          "sheetWidth": 1536,
+          "sheetHeight": 512,
+          "anchorNormalized": {
+            "x": 0.5,
+            "y": 0.8
+          },
+          "spriteScaleRatio": 0.42,
+          "keyEvents": {
+            "prepEndFrame": 3,
+            "impactFrame": 5,
+            "recoveryStartFrame": 6
+          },
+          "bytes": 315935
+        }
+      }
+    },
+    {
+      "id": "mystic-moth",
+      "name": "Mystic Moth",
+      "rarity": "Uncommon",
+      "role": "Magic",
+      "sourceSprite": "/assets/aistudio/u-moth_dc83a56c.webp",
+      "sourceDimensions": {
+        "width": 305,
+        "height": 323
+      },
+      "nativeFacing": "right",
+      "configFile": "characters/mystic-moth/character.json",
+      "animations": {
+        "attack": {
+          "sheetFile": "characters/mystic-moth/attack.png",
+          "atlasFile": "characters/mystic-moth/attack.json",
+          "style": "lunar_moth",
+          "loop": false,
+          "fps": 12,
+          "totalDurationMs": 1000,
+          "frameDurationMs": 83,
+          "frameCount": 12,
+          "cellWidth": 256,
+          "cellHeight": 256,
+          "columns": 6,
+          "rows": 2,
+          "sheetWidth": 1536,
+          "sheetHeight": 512,
+          "anchorNormalized": {
+            "x": 0.5,
+            "y": 0.8
+          },
+          "spriteScaleRatio": 0.42,
+          "keyEvents": {
+            "prepEndFrame": 3,
+            "impactFrame": 6,
+            "recoveryStartFrame": 7
+          },
+          "bytes": 420564
+        }
+      }
+    },
+    {
+      "id": "pumpkin-executioner",
+      "name": "Pumpkin Executioner",
+      "rarity": "Uncommon",
+      "role": "Melee",
+      "sourceSprite": "/assets/aistudio/u-pumpkin_46eca892.webp",
+      "sourceDimensions": {
+        "width": 295,
+        "height": 346
+      },
+      "nativeFacing": "right",
+      "configFile": "characters/pumpkin-executioner/character.json",
+      "animations": {
+        "attack": {
+          "sheetFile": "characters/pumpkin-executioner/attack.png",
+          "atlasFile": "characters/pumpkin-executioner/attack.json",
+          "style": "whirlwind_axe",
+          "loop": false,
+          "fps": 11.01,
+          "totalDurationMs": 1090,
+          "frameDurationMs": 91,
+          "frameCount": 12,
+          "cellWidth": 256,
+          "cellHeight": 256,
+          "columns": 6,
+          "rows": 2,
+          "sheetWidth": 1536,
+          "sheetHeight": 512,
+          "anchorNormalized": {
+            "x": 0.5,
+            "y": 0.8
+          },
+          "spriteScaleRatio": 0.42,
+          "keyEvents": {
+            "prepEndFrame": 4,
+            "impactFrame": 6,
+            "recoveryStartFrame": 6
+          },
+          "bytes": 409828
+        }
+      }
+    },
+    {
+      "id": "boxer-slime",
+      "name": "Boxer Slime",
+      "rarity": "Uncommon",
+      "role": "Melee",
+      "sourceSprite": "/assets/aistudio/u-slime_7e11cdb2.webp",
+      "sourceDimensions": {
+        "width": 253,
+        "height": 232
+      },
+      "nativeFacing": "right",
+      "configFile": "characters/boxer-slime/character.json",
+      "animations": {
+        "attack": {
+          "sheetFile": "characters/boxer-slime/attack.png",
+          "atlasFile": "characters/boxer-slime/attack.json",
+          "style": "boxing_combo",
+          "loop": false,
+          "fps": 13.95,
+          "totalDurationMs": 860,
+          "frameDurationMs": 72,
+          "frameCount": 12,
+          "cellWidth": 256,
+          "cellHeight": 256,
+          "columns": 6,
+          "rows": 2,
+          "sheetWidth": 1536,
+          "sheetHeight": 512,
+          "anchorNormalized": {
+            "x": 0.5,
+            "y": 0.8
+          },
+          "spriteScaleRatio": 0.42,
+          "keyEvents": {
+            "prepEndFrame": 2,
+            "impactFrame": 5,
+            "recoveryStartFrame": 8
+          },
+          "bytes": 303393
+        }
+      }
+    },
+    {
+      "id": "ronin-snail",
+      "name": "Ronin Snail",
+      "rarity": "Uncommon",
+      "role": "Melee",
+      "sourceSprite": "/assets/aistudio/u-snail__1__ee3d55ef.webp",
+      "sourceDimensions": {
+        "width": 240,
+        "height": 196
+      },
+      "nativeFacing": "right",
+      "configFile": "characters/ronin-snail/character.json",
+      "animations": {
+        "attack": {
+          "sheetFile": "characters/ronin-snail/attack.png",
+          "atlasFile": "characters/ronin-snail/attack.json",
+          "style": "katana_slash",
+          "loop": false,
+          "fps": 16.33,
+          "totalDurationMs": 735,
+          "frameDurationMs": 61,
+          "frameCount": 12,
+          "cellWidth": 256,
+          "cellHeight": 256,
+          "columns": 6,
+          "rows": 2,
+          "sheetWidth": 1536,
+          "sheetHeight": 512,
+          "anchorNormalized": {
+            "x": 0.5,
+            "y": 0.8
+          },
+          "spriteScaleRatio": 0.42,
+          "keyEvents": {
+            "prepEndFrame": 3,
+            "impactFrame": 5,
+            "recoveryStartFrame": 5
+          },
+          "bytes": 401882
+        }
+      }
+    },
+    {
+      "id": "shogun-snail",
+      "name": "Shogun Snail",
+      "rarity": "Uncommon",
+      "role": "Melee",
+      "sourceSprite": "/assets/aistudio/u-snail_8a7056e3.webp",
+      "sourceDimensions": {
+        "width": 286,
+        "height": 292
+      },
+      "nativeFacing": "right",
+      "configFile": "characters/shogun-snail/character.json",
+      "animations": {
+        "attack": {
+          "sheetFile": "characters/shogun-snail/attack.png",
+          "atlasFile": "characters/shogun-snail/attack.json",
+          "style": "katana_slash",
+          "loop": false,
+          "fps": 14.29,
+          "totalDurationMs": 840,
+          "frameDurationMs": 70,
+          "frameCount": 12,
+          "cellWidth": 256,
+          "cellHeight": 256,
+          "columns": 6,
+          "rows": 2,
+          "sheetWidth": 1536,
+          "sheetHeight": 512,
+          "anchorNormalized": {
+            "x": 0.5,
+            "y": 0.8
+          },
+          "spriteScaleRatio": 0.42,
+          "keyEvents": {
+            "prepEndFrame": 3,
+            "impactFrame": 5,
+            "recoveryStartFrame": 6
+          },
+          "bytes": 412789
+        }
+      }
+    },
+    {
+      "id": "king-toad",
+      "name": "King Toad",
+      "rarity": "Uncommon",
+      "role": "Magic",
+      "sourceSprite": "/assets/aistudio/u-toad_59e2428b.webp",
+      "sourceDimensions": {
+        "width": 319,
+        "height": 315
+      },
+      "nativeFacing": "right",
+      "configFile": "characters/king-toad/character.json",
+      "animations": {
+        "attack": {
+          "sheetFile": "characters/king-toad/attack.png",
+          "atlasFile": "characters/king-toad/attack.json",
+          "style": "royal_scepter",
+          "loop": false,
+          "fps": 10.96,
+          "totalDurationMs": 1095,
+          "frameDurationMs": 91,
+          "frameCount": 12,
+          "cellWidth": 256,
+          "cellHeight": 256,
+          "columns": 6,
+          "rows": 2,
+          "sheetWidth": 1536,
+          "sheetHeight": 512,
+          "anchorNormalized": {
+            "x": 0.5,
+            "y": 0.8
+          },
+          "spriteScaleRatio": 0.42,
+          "keyEvents": {
+            "prepEndFrame": 3,
+            "impactFrame": 6,
+            "recoveryStartFrame": 7
+          },
+          "bytes": 433179
+        }
+      }
+    },
+    {
+      "id": "parasite",
+      "name": "Parasite",
+      "rarity": "Legendary",
+      "role": "Melee",
+      "sourceSprite": "/src/assets/images/legendary_parasite_porcupine_1797376401972.jpg",
+      "sourceDimensions": {
+        "width": 358,
+        "height": 400
+      },
+      "nativeFacing": "right",
+      "configFile": "characters/parasite/character.json",
+      "animations": {
+        "attack": {
+          "sheetFile": "characters/parasite/attack.png",
+          "atlasFile": "characters/parasite/attack.json",
+          "style": "parasite_bite",
+          "loop": false,
+          "fps": 13.04,
+          "totalDurationMs": 920,
+          "frameDurationMs": 77,
+          "frameCount": 12,
+          "cellWidth": 256,
+          "cellHeight": 256,
+          "columns": 6,
+          "rows": 2,
+          "sheetWidth": 1536,
+          "sheetHeight": 512,
+          "anchorNormalized": {
+            "x": 0.5,
+            "y": 0.8
+          },
+          "spriteScaleRatio": 0.42,
+          "keyEvents": {
+            "prepEndFrame": 3,
+            "impactFrame": 5,
+            "recoveryStartFrame": 6
+          },
+          "bytes": 263072
+        }
+      }
+    },
+    {
+      "id": "porcupine-sniper",
+      "name": "Porcupine Sniper",
+      "rarity": "Legendary",
+      "role": "Ranged",
+      "sourceSprite": "/src/assets/images/legendary_parasite_porcupine_1797376401972.jpg",
+      "sourceDimensions": {
+        "width": 389,
+        "height": 399
+      },
+      "nativeFacing": "right",
+      "configFile": "characters/porcupine-sniper/character.json",
+      "animations": {
+        "attack": {
+          "sheetFile": "characters/porcupine-sniper/attack.png",
+          "atlasFile": "characters/porcupine-sniper/attack.json",
+          "style": "porcupine_quill",
+          "loop": false,
+          "fps": 12.24,
+          "totalDurationMs": 980,
+          "frameDurationMs": 82,
+          "frameCount": 12,
+          "cellWidth": 256,
+          "cellHeight": 256,
+          "columns": 6,
+          "rows": 2,
+          "sheetWidth": 1536,
+          "sheetHeight": 512,
+          "anchorNormalized": {
+            "x": 0.5,
+            "y": 0.8
+          },
+          "spriteScaleRatio": 0.42,
+          "keyEvents": {
+            "prepEndFrame": 3,
+            "impactFrame": 6,
+            "recoveryStartFrame": 6
+          },
+          "bytes": 287110
+        }
+      }
+    },
+    {
+      "id": "pirate-cannoneer",
+      "name": "Pirate Cannoneer",
+      "rarity": "Legendary",
+      "role": "Ranged",
+      "sourceSprite": "/src/assets/images/legendary_cannoneer_trapper_1797376405453.jpg",
+      "sourceDimensions": {
+        "width": 437,
+        "height": 454
+      },
+      "nativeFacing": "right",
+      "configFile": "characters/pirate-cannoneer/character.json",
+      "animations": {
+        "attack": {
+          "sheetFile": "characters/pirate-cannoneer/attack.png",
+          "atlasFile": "characters/pirate-cannoneer/attack.json",
+          "style": "pirate_cannon",
+          "loop": false,
+          "fps": 10.17,
+          "totalDurationMs": 1180,
+          "frameDurationMs": 98,
+          "frameCount": 12,
+          "cellWidth": 256,
+          "cellHeight": 256,
+          "columns": 6,
+          "rows": 2,
+          "sheetWidth": 1536,
+          "sheetHeight": 512,
+          "anchorNormalized": {
+            "x": 0.5,
+            "y": 0.8
+          },
+          "spriteScaleRatio": 0.42,
+          "keyEvents": {
+            "prepEndFrame": 3,
+            "impactFrame": 5,
+            "recoveryStartFrame": 6
+          },
+          "bytes": 345809
+        }
+      }
+    },
+    {
+      "id": "trapper",
+      "name": "Trapper",
+      "rarity": "Legendary",
+      "role": "Melee",
+      "sourceSprite": "/src/assets/images/legendary_cannoneer_trapper_1797376405453.jpg",
+      "sourceDimensions": {
+        "width": 419,
+        "height": 401
+      },
+      "nativeFacing": "right",
+      "configFile": "characters/trapper/character.json",
+      "animations": {
+        "attack": {
+          "sheetFile": "characters/trapper/attack.png",
+          "atlasFile": "characters/trapper/attack.json",
+          "style": "trapper_clamp",
+          "loop": false,
+          "fps": 12.5,
+          "totalDurationMs": 960,
+          "frameDurationMs": 80,
+          "frameCount": 12,
+          "cellWidth": 256,
+          "cellHeight": 256,
+          "columns": 6,
+          "rows": 2,
+          "sheetWidth": 1536,
+          "sheetHeight": 512,
+          "anchorNormalized": {
+            "x": 0.5,
+            "y": 0.8
+          },
+          "spriteScaleRatio": 0.42,
+          "keyEvents": {
+            "prepEndFrame": 3,
+            "impactFrame": 6,
+            "recoveryStartFrame": 6
+          },
+          "bytes": 260317
+        }
+      }
+    },
+    {
+      "id": "glue-gunner",
+      "name": "Glue Gunner",
+      "rarity": "Legendary",
+      "role": "Ranged",
+      "sourceSprite": "/src/assets/images/legendary_glue_engineer_1797376408724.jpg",
+      "sourceDimensions": {
+        "width": 424,
+        "height": 447
+      },
+      "nativeFacing": "right",
+      "configFile": "characters/glue-gunner/character.json",
+      "animations": {
+        "attack": {
+          "sheetFile": "characters/glue-gunner/attack.png",
+          "atlasFile": "characters/glue-gunner/attack.json",
+          "style": "glue_shot",
+          "loop": false,
+          "fps": 12.24,
+          "totalDurationMs": 980,
+          "frameDurationMs": 82,
+          "frameCount": 12,
+          "cellWidth": 256,
+          "cellHeight": 256,
+          "columns": 6,
+          "rows": 2,
+          "sheetWidth": 1536,
+          "sheetHeight": 512,
+          "anchorNormalized": {
+            "x": 0.5,
+            "y": 0.8
+          },
+          "spriteScaleRatio": 0.42,
+          "keyEvents": {
+            "prepEndFrame": 3,
+            "impactFrame": 6,
+            "recoveryStartFrame": 6
+          },
+          "bytes": 305646
+        }
+      }
+    },
+    {
+      "id": "engineer",
+      "name": "Engineer",
+      "rarity": "Legendary",
+      "role": "Ranged",
+      "sourceSprite": "/src/assets/images/legendary_glue_engineer_1797376408724.jpg",
+      "sourceDimensions": {
+        "width": 363,
+        "height": 456
+      },
+      "nativeFacing": "right",
+      "configFile": "characters/engineer/character.json",
+      "animations": {
+        "attack": {
+          "sheetFile": "characters/engineer/attack.png",
+          "atlasFile": "characters/engineer/attack.json",
+          "style": "engineer_wrench",
+          "loop": false,
+          "fps": 12.63,
+          "totalDurationMs": 950,
+          "frameDurationMs": 79,
+          "frameCount": 12,
+          "cellWidth": 256,
+          "cellHeight": 256,
+          "columns": 6,
+          "rows": 2,
+          "sheetWidth": 1536,
+          "sheetHeight": 512,
+          "anchorNormalized": {
+            "x": 0.5,
+            "y": 0.8
+          },
+          "spriteScaleRatio": 0.42,
+          "keyEvents": {
+            "prepEndFrame": 3,
+            "impactFrame": 5,
+            "recoveryStartFrame": 6
+          },
+          "bytes": 278273
+        }
+      }
+    },
+    {
+      "id": "voodoo",
+      "name": "Voodoo",
+      "rarity": "Legendary",
+      "role": "Magic",
+      "sourceSprite": "/src/assets/images/legendary_voodoo_genie_1797376412367.jpg",
+      "sourceDimensions": {
+        "width": 411,
+        "height": 469
+      },
+      "nativeFacing": "right",
+      "configFile": "characters/voodoo/character.json",
+      "animations": {
+        "attack": {
+          "sheetFile": "characters/voodoo/attack.png",
+          "atlasFile": "characters/voodoo/attack.json",
+          "style": "voodoo_hex",
+          "loop": false,
+          "fps": 11.76,
+          "totalDurationMs": 1020,
+          "frameDurationMs": 85,
+          "frameCount": 12,
+          "cellWidth": 256,
+          "cellHeight": 256,
+          "columns": 6,
+          "rows": 2,
+          "sheetWidth": 1536,
+          "sheetHeight": 512,
+          "anchorNormalized": {
+            "x": 0.5,
+            "y": 0.8
+          },
+          "spriteScaleRatio": 0.42,
+          "keyEvents": {
+            "prepEndFrame": 3,
+            "impactFrame": 6,
+            "recoveryStartFrame": 7
+          },
+          "bytes": 316055
+        }
+      }
+    },
+    {
+      "id": "genie",
+      "name": "Genie",
+      "rarity": "Legendary",
+      "role": "Magic",
+      "sourceSprite": "/src/assets/images/legendary_voodoo_genie_1797376412367.jpg",
+      "sourceDimensions": {
+        "width": 347,
+        "height": 482
+      },
+      "nativeFacing": "right",
+      "configFile": "characters/genie/character.json",
+      "animations": {
+        "attack": {
+          "sheetFile": "characters/genie/attack.png",
+          "atlasFile": "characters/genie/attack.json",
+          "style": "genie_bolt",
+          "loop": false,
+          "fps": 12,
+          "totalDurationMs": 1000,
+          "frameDurationMs": 83,
+          "frameCount": 12,
+          "cellWidth": 256,
+          "cellHeight": 256,
+          "columns": 6,
+          "rows": 2,
+          "sheetWidth": 1536,
+          "sheetHeight": 512,
+          "anchorNormalized": {
+            "x": 0.5,
+            "y": 0.8
+          },
+          "spriteScaleRatio": 0.42,
+          "keyEvents": {
+            "prepEndFrame": 3,
+            "impactFrame": 6,
+            "recoveryStartFrame": 7
+          },
+          "bytes": 286474
+        }
+      }
+    },
+    {
+      "id": "chameleon",
+      "name": "Chameleon",
+      "rarity": "Legendary",
+      "role": "Melee",
+      "sourceSprite": "/src/assets/images/legendary_chameleon_1797376407432.jpg",
+      "sourceDimensions": {
+        "width": 482,
+        "height": 400
+      },
+      "nativeFacing": "right",
+      "configFile": "characters/chameleon/character.json",
+      "animations": {
+        "attack": {
+          "sheetFile": "characters/chameleon/attack.png",
+          "atlasFile": "characters/chameleon/attack.json",
+          "style": "chameleon_tongue",
+          "loop": false,
+          "fps": 14.29,
+          "totalDurationMs": 840,
+          "frameDurationMs": 70,
+          "frameCount": 12,
+          "cellWidth": 256,
+          "cellHeight": 256,
+          "columns": 6,
+          "rows": 2,
+          "sheetWidth": 1536,
+          "sheetHeight": 512,
+          "anchorNormalized": {
+            "x": 0.5,
+            "y": 0.8
+          },
+          "spriteScaleRatio": 0.42,
+          "keyEvents": {
+            "prepEndFrame": 2,
+            "impactFrame": 5,
+            "recoveryStartFrame": 6
+          },
+          "bytes": 286136
+        }
+      }
+    }
+  ]
+}

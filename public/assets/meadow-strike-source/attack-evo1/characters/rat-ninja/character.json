@@ -1,0 +1,149 @@
+{
+  "id": "rat-ninja",
+  "name": "Rat Ninja",
+  "assetPath": "/assets/aistudio/c22__1__739dcc0b.webp",
+  "sourceDimensions": {
+    "width": 240,
+    "height": 199
+  },
+  "rarity": "Common",
+  "role": "Ranged",
+  "nativeFacing": "right",
+  "accentColor": "#64748B",
+  "secondaryColor": "#EF4444",
+  "attackName": "Spinning Shuriken",
+  "attackStyle": "shuriken_spin",
+  "damageRange": [
+    28,
+    37
+  ],
+  "durationMs": 760,
+  "impactMoment": 0.52,
+  "sfxProfile": "slash",
+  "description": "Springs into a nimble twist and whips a razor-sharp spinning steel shuriken.",
+  "profiles": {
+    "idle": {
+      "style": "nimble_bounce",
+      "cycleMs": 1306,
+      "breathAmp": 0.02724,
+      "weaponSwayAmp": 0.10214999999999999,
+      "headLookAmp": 0.050640000000000004,
+      "weightShiftAmp": 0.02632,
+      "phaseSeed": 1.6964600329384885
+    },
+    "run": {
+      "gait": "stealth_dash",
+      "speedPxPerSec": 344,
+      "strideLengthPx": 102,
+      "bounceAmp": 0.07,
+      "leanAngle": 0.28,
+      "armSwingAmp": 1.15,
+      "legSwingAmp": 1.38,
+      "bodyBobTilt": 0.025,
+      "dustColor": "rgba(220, 232, 198, 0.58)"
+    },
+    "battle": {
+      "prepEnd": 0.22,
+      "strikeEnd": 0.5,
+      "hitStopMs": 36,
+      "weaponZone": "right_blade",
+      "approachMelee": false,
+      "windupPull": 1.32,
+      "strikeWhip": 1.54,
+      "jumpArc": 0.24,
+      "recoilStep": 0.12,
+      "uniqueTwist": 0.66
+    },
+    "death": {
+      "style": "dramatic_collapse",
+      "durationMs": 966,
+      "groundHitMoment": 0.58,
+      "fallDirection": 1,
+      "bounceAmp": 0.1296,
+      "particleColor": "#64748B",
+      "twistSeed": 0.16
+    }
+  },
+  "transitions": {
+    "stateBlendDurationMs": 175,
+    "barrageBlendDurationMs": 165,
+    "blendEasing": "easeInOutCubic",
+    "turnSmoothingRate": 14,
+    "defaultFacing": "right",
+    "states": [
+      "idle",
+      "run",
+      "attack",
+      "hit",
+      "death",
+      "special"
+    ],
+    "transitions": {
+      "idle": [
+        "run",
+        "attack",
+        "special",
+        "hit",
+        "death"
+      ],
+      "run": [
+        "idle",
+        "attack",
+        "special",
+        "hit",
+        "death"
+      ],
+      "attack": [
+        "idle",
+        "run",
+        "special",
+        "hit",
+        "death"
+      ],
+      "special": [
+        "idle",
+        "run",
+        "attack",
+        "hit",
+        "death"
+      ],
+      "hit": [
+        "idle",
+        "run",
+        "attack",
+        "special",
+        "death"
+      ],
+      "death": []
+    }
+  },
+  "animations": {
+    "attack": {
+      "sheetFile": "characters/rat-ninja/attack.png",
+      "atlasFile": "characters/rat-ninja/attack.json",
+      "style": "shuriken_spin",
+      "loop": false,
+      "fps": 15.79,
+      "totalDurationMs": 760,
+      "frameDurationMs": 63,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.8
+      },
+      "spriteScaleRatio": 0.42,
+      "keyEvents": {
+        "prepEndFrame": 2,
+        "impactFrame": 6,
+        "recoveryStartFrame": 6
+      },
+      "bytes": 257991
+    }
+  }
+}

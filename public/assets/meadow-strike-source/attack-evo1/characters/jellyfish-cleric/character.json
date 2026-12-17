@@ -1,0 +1,149 @@
+{
+  "id": "jellyfish-cleric",
+  "name": "Jellyfish Cleric",
+  "assetPath": "/assets/aistudio/c20_a6c34c4a.webp",
+  "sourceDimensions": {
+    "width": 254,
+    "height": 253
+  },
+  "rarity": "Common",
+  "role": "Magic",
+  "nativeFacing": "right",
+  "accentColor": "#EC4899",
+  "secondaryColor": "#FBBF24",
+  "attackName": "Starlight Smite",
+  "attackStyle": "starlight_beam",
+  "damageRange": [
+    26,
+    36
+  ],
+  "durationMs": 975,
+  "impactMoment": 0.54,
+  "sfxProfile": "magic",
+  "description": "Raises dual golden scepters to call down a shimmering pink-and-gold prism beam.",
+  "profiles": {
+    "idle": {
+      "style": "swim_pulse",
+      "cycleMs": 2092,
+      "breathAmp": 0.0312,
+      "weaponSwayAmp": 0.11699999999999999,
+      "headLookAmp": 0.061200000000000004,
+      "weightShiftAmp": 0.015,
+      "phaseSeed": 3.7699111843077517
+    },
+    "run": {
+      "gait": "swim_float",
+      "speedPxPerSec": 198,
+      "strideLengthPx": 100,
+      "bounceAmp": 0.085,
+      "leanAngle": 0.12,
+      "armSwingAmp": 0.82,
+      "legSwingAmp": 0.88,
+      "bodyBobTilt": 0.045,
+      "dustColor": "#EC489955"
+    },
+    "battle": {
+      "prepEnd": 0.28,
+      "strikeEnd": 0.68,
+      "hitStopMs": 40,
+      "weaponZone": "dual_weapons",
+      "approachMelee": false,
+      "windupPull": 1.05,
+      "strikeWhip": 1.22,
+      "jumpArc": 0.2,
+      "recoilStep": 0.07,
+      "uniqueTwist": 0.92
+    },
+    "death": {
+      "style": "buoyant_deflate",
+      "durationMs": 1026,
+      "groundHitMoment": 0.64,
+      "fallDirection": -1,
+      "bounceAmp": 0.126,
+      "particleColor": "#EC4899",
+      "twistSeed": 0.1
+    }
+  },
+  "transitions": {
+    "stateBlendDurationMs": 175,
+    "barrageBlendDurationMs": 165,
+    "blendEasing": "easeInOutCubic",
+    "turnSmoothingRate": 14,
+    "defaultFacing": "right",
+    "states": [
+      "idle",
+      "run",
+      "attack",
+      "hit",
+      "death",
+      "special"
+    ],
+    "transitions": {
+      "idle": [
+        "run",
+        "attack",
+        "special",
+        "hit",
+        "death"
+      ],
+      "run": [
+        "idle",
+        "attack",
+        "special",
+        "hit",
+        "death"
+      ],
+      "attack": [
+        "idle",
+        "run",
+        "special",
+        "hit",
+        "death"
+      ],
+      "special": [
+        "idle",
+        "run",
+        "attack",
+        "hit",
+        "death"
+      ],
+      "hit": [
+        "idle",
+        "run",
+        "attack",
+        "special",
+        "death"
+      ],
+      "death": []
+    }
+  },
+  "animations": {
+    "attack": {
+      "sheetFile": "characters/jellyfish-cleric/attack.png",
+      "atlasFile": "characters/jellyfish-cleric/attack.json",
+      "style": "starlight_beam",
+      "loop": false,
+      "fps": 12.31,
+      "totalDurationMs": 975,
+      "frameDurationMs": 81,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.8
+      },
+      "spriteScaleRatio": 0.42,
+      "keyEvents": {
+        "prepEndFrame": 3,
+        "impactFrame": 6,
+        "recoveryStartFrame": 7
+      },
+      "bytes": 329194
+    }
+  }
+}

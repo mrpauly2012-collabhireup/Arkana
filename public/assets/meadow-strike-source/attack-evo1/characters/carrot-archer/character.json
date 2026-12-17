@@ -1,0 +1,149 @@
+{
+  "id": "carrot-archer",
+  "name": "Carrot Archer",
+  "assetPath": "/assets/aistudio/c22_9c6458ee.webp",
+  "sourceDimensions": {
+    "width": 238,
+    "height": 255
+  },
+  "rarity": "Common",
+  "role": "Ranged",
+  "nativeFacing": "right",
+  "accentColor": "#F97316",
+  "secondaryColor": "#22C55E",
+  "attackName": "Root Piercer Shot",
+  "attackStyle": "arrow_shot",
+  "damageRange": [
+    26,
+    35
+  ],
+  "durationMs": 870,
+  "impactMoment": 0.52,
+  "sfxProfile": "bow",
+  "description": "Draws its carved bow and looses a swift feathered arrow trailing fresh emerald leaves.",
+  "profiles": {
+    "idle": {
+      "style": "nimble_bounce",
+      "cycleMs": 1342,
+      "breathAmp": 0.028560000000000002,
+      "weaponSwayAmp": 0.07830000000000001,
+      "headLookAmp": 0.05416,
+      "weightShiftAmp": 0.02808,
+      "phaseSeed": 2.3876104167282426
+    },
+    "run": {
+      "gait": "nimble_scamper",
+      "speedPxPerSec": 256,
+      "strideLengthPx": 86,
+      "bounceAmp": 0.1,
+      "leanAngle": 0.12,
+      "armSwingAmp": 0.9,
+      "legSwingAmp": 1.18,
+      "bodyBobTilt": 0.055,
+      "dustColor": "rgba(220, 232, 198, 0.58)"
+    },
+    "battle": {
+      "prepEnd": 0.32,
+      "strikeEnd": 0.54,
+      "hitStopMs": 36,
+      "weaponZone": "bow_sling",
+      "approachMelee": false,
+      "windupPull": 1.28,
+      "strikeWhip": 1.18,
+      "jumpArc": 0.06,
+      "recoilStep": 0.14,
+      "uniqueTwist": 0.03
+    },
+    "death": {
+      "style": "dramatic_collapse",
+      "durationMs": 956,
+      "groundHitMoment": 0.58,
+      "fallDirection": -1,
+      "bounceAmp": 0.126,
+      "particleColor": "#F97316",
+      "twistSeed": 0.1
+    }
+  },
+  "transitions": {
+    "stateBlendDurationMs": 175,
+    "barrageBlendDurationMs": 165,
+    "blendEasing": "easeInOutCubic",
+    "turnSmoothingRate": 14,
+    "defaultFacing": "right",
+    "states": [
+      "idle",
+      "run",
+      "attack",
+      "hit",
+      "death",
+      "special"
+    ],
+    "transitions": {
+      "idle": [
+        "run",
+        "attack",
+        "special",
+        "hit",
+        "death"
+      ],
+      "run": [
+        "idle",
+        "attack",
+        "special",
+        "hit",
+        "death"
+      ],
+      "attack": [
+        "idle",
+        "run",
+        "special",
+        "hit",
+        "death"
+      ],
+      "special": [
+        "idle",
+        "run",
+        "attack",
+        "hit",
+        "death"
+      ],
+      "hit": [
+        "idle",
+        "run",
+        "attack",
+        "special",
+        "death"
+      ],
+      "death": []
+    }
+  },
+  "animations": {
+    "attack": {
+      "sheetFile": "characters/carrot-archer/attack.png",
+      "atlasFile": "characters/carrot-archer/attack.json",
+      "style": "arrow_shot",
+      "loop": false,
+      "fps": 13.79,
+      "totalDurationMs": 870,
+      "frameDurationMs": 73,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.8
+      },
+      "spriteScaleRatio": 0.42,
+      "keyEvents": {
+        "prepEndFrame": 4,
+        "impactFrame": 6,
+        "recoveryStartFrame": 6
+      },
+      "bytes": 244066
+    }
+  }
+}

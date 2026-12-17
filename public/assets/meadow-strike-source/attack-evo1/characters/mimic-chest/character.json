@@ -1,0 +1,149 @@
+{
+  "id": "mimic-chest",
+  "name": "Mimic Chest",
+  "assetPath": "/assets/aistudio/c09_c074a57f.webp",
+  "sourceDimensions": {
+    "width": 225,
+    "height": 229
+  },
+  "rarity": "Common",
+  "role": "Melee",
+  "nativeFacing": "right",
+  "accentColor": "#F43F5E",
+  "secondaryColor": "#F59E0B",
+  "attackName": "Chomp & Tongue Lash",
+  "attackStyle": "chomp_lash",
+  "damageRange": [
+    28,
+    36
+  ],
+  "durationMs": 930,
+  "impactMoment": 0.49,
+  "sfxProfile": "chomp",
+  "description": "Springs open with a snapping lunge, whipping its tongue and bursting gold coins.",
+  "profiles": {
+    "idle": {
+      "style": "jelly_jiggle",
+      "cycleMs": 1638,
+      "breathAmp": 0.054180000000000006,
+      "weaponSwayAmp": 0.09545000000000001,
+      "headLookAmp": 0.06984,
+      "weightShiftAmp": 0.03592,
+      "phaseSeed": 5.46637121724624
+    },
+    "run": {
+      "gait": "bouncy_hop",
+      "speedPxPerSec": 205,
+      "strideLengthPx": 92,
+      "bounceAmp": 0.14,
+      "leanAngle": 0.08,
+      "armSwingAmp": 0.35,
+      "legSwingAmp": 1.05,
+      "bodyBobTilt": 0.09,
+      "dustColor": "rgba(220, 232, 198, 0.58)"
+    },
+    "battle": {
+      "prepEnd": 0.27,
+      "strikeEnd": 0.57,
+      "hitStopMs": 62,
+      "weaponZone": "jaws_body",
+      "approachMelee": true,
+      "windupPull": 1.15,
+      "strikeWhip": 1.35,
+      "jumpArc": 0.28,
+      "recoilStep": 0.06,
+      "uniqueTwist": 0
+    },
+    "death": {
+      "style": "shell_retreat",
+      "durationMs": 1158,
+      "groundHitMoment": 0.56,
+      "fallDirection": 1,
+      "bounceAmp": 0.1794,
+      "particleColor": "#F43F5E",
+      "twistSeed": 0.99
+    }
+  },
+  "transitions": {
+    "stateBlendDurationMs": 175,
+    "barrageBlendDurationMs": 165,
+    "blendEasing": "easeInOutCubic",
+    "turnSmoothingRate": 14,
+    "defaultFacing": "right",
+    "states": [
+      "idle",
+      "run",
+      "attack",
+      "hit",
+      "death",
+      "special"
+    ],
+    "transitions": {
+      "idle": [
+        "run",
+        "attack",
+        "special",
+        "hit",
+        "death"
+      ],
+      "run": [
+        "idle",
+        "attack",
+        "special",
+        "hit",
+        "death"
+      ],
+      "attack": [
+        "idle",
+        "run",
+        "special",
+        "hit",
+        "death"
+      ],
+      "special": [
+        "idle",
+        "run",
+        "attack",
+        "hit",
+        "death"
+      ],
+      "hit": [
+        "idle",
+        "run",
+        "attack",
+        "special",
+        "death"
+      ],
+      "death": []
+    }
+  },
+  "animations": {
+    "attack": {
+      "sheetFile": "characters/mimic-chest/attack.png",
+      "atlasFile": "characters/mimic-chest/attack.json",
+      "style": "chomp_lash",
+      "loop": false,
+      "fps": 12.9,
+      "totalDurationMs": 930,
+      "frameDurationMs": 78,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.8
+      },
+      "spriteScaleRatio": 0.42,
+      "keyEvents": {
+        "prepEndFrame": 3,
+        "impactFrame": 5,
+        "recoveryStartFrame": 6
+      },
+      "bytes": 333345
+    }
+  }
+}

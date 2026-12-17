@@ -1,0 +1,208 @@
+{
+  "id": "shogun-snail",
+  "name": "Shogun Snail",
+  "assetPath": "/assets/aistudio/u-snail_8a7056e3.webp",
+  "sourceDimensions": {
+    "width": 286,
+    "height": 292
+  },
+  "rarity": "Uncommon",
+  "role": "Melee",
+  "nativeFacing": "right",
+  "accentColor": "#2563EB",
+  "secondaryColor": "#FBBF24",
+  "attackName": "Eyestalk Blade Flurry",
+  "attackStyle": "katana_slash",
+  "damageRange": [
+    43,
+    56
+  ],
+  "durationMs": 840,
+  "impactMoment": 0.44,
+  "sfxProfile": "slash",
+  "description": "Locks on with twin eyestalks and delivers a gleaming double-arc katana strike.",
+  "profiles": {
+    "idle": {
+      "style": "ready_blade",
+      "cycleMs": 1688,
+      "breathAmp": 0.0288,
+      "weaponSwayAmp": 0.108,
+      "headLookAmp": 0.0548,
+      "weightShiftAmp": 0.028399999999999998,
+      "phaseSeed": 2.5132741228718345
+    },
+    "run": {
+      "gait": "slither_glide",
+      "speedPxPerSec": 174,
+      "strideLengthPx": 76,
+      "bounceAmp": 0.028,
+      "leanAngle": 0.12,
+      "armSwingAmp": 0.68,
+      "legSwingAmp": 0.58,
+      "bodyBobTilt": 0.032,
+      "dustColor": "rgba(187, 247, 208, 0.55)"
+    },
+    "battle": {
+      "prepEnd": 0.28,
+      "strikeEnd": 0.54,
+      "hitStopMs": 76,
+      "weaponZone": "right_blade",
+      "approachMelee": true,
+      "windupPull": 1.32,
+      "strikeWhip": 1.62,
+      "jumpArc": 0.12,
+      "recoilStep": 0.04,
+      "uniqueTwist": 0.24
+    },
+    "death": {
+      "style": "shell_retreat",
+      "durationMs": 1053,
+      "groundHitMoment": 0.56,
+      "fallDirection": -1,
+      "bounceAmp": 0.1398,
+      "particleColor": "#2563EB",
+      "twistSeed": 0.33
+    }
+  },
+  "transitions": {
+    "stateBlendDurationMs": 175,
+    "barrageBlendDurationMs": 165,
+    "blendEasing": "easeInOutCubic",
+    "turnSmoothingRate": 14,
+    "defaultFacing": "right",
+    "states": [
+      "idle",
+      "run",
+      "attack",
+      "death"
+    ],
+    "transitions": {
+      "idle": [
+        "run",
+        "attack",
+        "death"
+      ],
+      "run": [
+        "idle",
+        "attack",
+        "death"
+      ],
+      "attack": [
+        "idle",
+        "run",
+        "death"
+      ],
+      "death": []
+    }
+  },
+  "animations": {
+    "idle": {
+      "sheetFile": "characters/shogun-snail/idle.png",
+      "atlasFile": "characters/shogun-snail/idle.json",
+      "style": "ready_blade",
+      "loop": true,
+      "fps": 7.11,
+      "totalDurationMs": 1688,
+      "frameDurationMs": 141,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "breathPeakFrame": 3,
+        "breathExhaleFrame": 9
+      },
+      "bytes": 398204
+    },
+    "run": {
+      "sheetFile": "characters/shogun-snail/run.png",
+      "atlasFile": "characters/shogun-snail/run.json",
+      "style": "slither_glide",
+      "loop": true,
+      "fps": 27.46,
+      "totalDurationMs": 437,
+      "frameDurationMs": 36,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "footfallFrames": [
+          0,
+          6
+        ]
+      },
+      "bytes": 402212
+    },
+    "attack": {
+      "sheetFile": "characters/shogun-snail/attack.png",
+      "atlasFile": "characters/shogun-snail/attack.json",
+      "style": "katana_slash",
+      "loop": false,
+      "fps": 14.29,
+      "totalDurationMs": 840,
+      "frameDurationMs": 70,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "prepEndFrame": 3,
+        "impactFrame": 5,
+        "recoveryStartFrame": 6
+      },
+      "bytes": 488808
+    },
+    "death": {
+      "sheetFile": "characters/shogun-snail/death.png",
+      "atlasFile": "characters/shogun-snail/death.json",
+      "style": "shell_retreat",
+      "loop": false,
+      "fps": 11.4,
+      "totalDurationMs": 1053,
+      "frameDurationMs": 88,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "staggerEndFrame": 2,
+        "groundImpactFrame": 6,
+        "restFrame": 11
+      },
+      "bytes": 390774
+    }
+  }
+}

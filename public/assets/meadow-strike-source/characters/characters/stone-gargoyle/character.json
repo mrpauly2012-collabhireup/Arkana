@@ -1,0 +1,208 @@
+{
+  "id": "stone-gargoyle",
+  "name": "Stone Gargoyle",
+  "assetPath": "/assets/aistudio/c30_f2dceb73.webp",
+  "sourceDimensions": {
+    "width": 285,
+    "height": 243
+  },
+  "rarity": "Common",
+  "role": "Melee",
+  "nativeFacing": "right",
+  "accentColor": "#64748B",
+  "secondaryColor": "#F59E0B",
+  "attackName": "Swooping Claw Dive",
+  "attackStyle": "claw_dive",
+  "damageRange": [
+    32,
+    43
+  ],
+  "durationMs": 925,
+  "impactMoment": 0.49,
+  "sfxProfile": "slash",
+  "description": "Takes flight briefly before diving diagonally with a fierce triple-claw rake.",
+  "profiles": {
+    "idle": {
+      "style": "wing_hover",
+      "cycleMs": 1777,
+      "breathAmp": 0.03588,
+      "weaponSwayAmp": 0.13455,
+      "headLookAmp": 0.07368,
+      "weightShiftAmp": 0.015,
+      "phaseSeed": 6.220353454107791
+    },
+    "run": {
+      "gait": "wing_glide",
+      "speedPxPerSec": 264,
+      "strideLengthPx": 118,
+      "bounceAmp": 0.095,
+      "leanAngle": 0.2,
+      "armSwingAmp": 1.12,
+      "legSwingAmp": 0.78,
+      "bodyBobTilt": 0.045,
+      "dustColor": "#64748B55"
+    },
+    "battle": {
+      "prepEnd": 0.3,
+      "strikeEnd": 0.57,
+      "hitStopMs": 68,
+      "weaponZone": "dual_weapons",
+      "approachMelee": true,
+      "windupPull": 1.28,
+      "strikeWhip": 1.56,
+      "jumpArc": 0.58,
+      "recoilStep": 0.05,
+      "uniqueTwist": 0.99
+    },
+    "death": {
+      "style": "aerial_spiral",
+      "durationMs": 1193,
+      "groundHitMoment": 0.66,
+      "fallDirection": 1,
+      "bounceAmp": 0.1548,
+      "particleColor": "#64748B",
+      "twistSeed": 0.58
+    }
+  },
+  "transitions": {
+    "stateBlendDurationMs": 175,
+    "barrageBlendDurationMs": 165,
+    "blendEasing": "easeInOutCubic",
+    "turnSmoothingRate": 14,
+    "defaultFacing": "right",
+    "states": [
+      "idle",
+      "run",
+      "attack",
+      "death"
+    ],
+    "transitions": {
+      "idle": [
+        "run",
+        "attack",
+        "death"
+      ],
+      "run": [
+        "idle",
+        "attack",
+        "death"
+      ],
+      "attack": [
+        "idle",
+        "run",
+        "death"
+      ],
+      "death": []
+    }
+  },
+  "animations": {
+    "idle": {
+      "sheetFile": "characters/stone-gargoyle/idle.png",
+      "atlasFile": "characters/stone-gargoyle/idle.json",
+      "style": "wing_hover",
+      "loop": true,
+      "fps": 6.75,
+      "totalDurationMs": 1777,
+      "frameDurationMs": 148,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "breathPeakFrame": 3,
+        "breathExhaleFrame": 9
+      },
+      "bytes": 513666
+    },
+    "run": {
+      "sheetFile": "characters/stone-gargoyle/run.png",
+      "atlasFile": "characters/stone-gargoyle/run.json",
+      "style": "wing_glide",
+      "loop": true,
+      "fps": 26.85,
+      "totalDurationMs": 447,
+      "frameDurationMs": 37,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "footfallFrames": [
+          0,
+          6
+        ]
+      },
+      "bytes": 448291
+    },
+    "attack": {
+      "sheetFile": "characters/stone-gargoyle/attack.png",
+      "atlasFile": "characters/stone-gargoyle/attack.json",
+      "style": "claw_dive",
+      "loop": false,
+      "fps": 12.97,
+      "totalDurationMs": 925,
+      "frameDurationMs": 77,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "prepEndFrame": 3,
+        "impactFrame": 5,
+        "recoveryStartFrame": 6
+      },
+      "bytes": 234487
+    },
+    "death": {
+      "sheetFile": "characters/stone-gargoyle/death.png",
+      "atlasFile": "characters/stone-gargoyle/death.json",
+      "style": "aerial_spiral",
+      "loop": false,
+      "fps": 10.06,
+      "totalDurationMs": 1193,
+      "frameDurationMs": 99,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "staggerEndFrame": 2,
+        "groundImpactFrame": 7,
+        "restFrame": 11
+      },
+      "bytes": 105487
+    }
+  }
+}

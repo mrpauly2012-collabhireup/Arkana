@@ -1,0 +1,149 @@
+{
+  "id": "chaos-jester",
+  "name": "Chaos Jester",
+  "assetPath": "/assets/aistudio/u-jester_d1419fd5.webp",
+  "sourceDimensions": {
+    "width": 189,
+    "height": 235
+  },
+  "rarity": "Uncommon",
+  "role": "Magic",
+  "nativeFacing": "right",
+  "accentColor": "#EC4899",
+  "secondaryColor": "#9333EA",
+  "attackName": "Jester Chaos Cards",
+  "attackStyle": "jester_cards",
+  "damageRange": [
+    35,
+    49
+  ],
+  "durationMs": 875,
+  "impactMoment": 0.52,
+  "sfxProfile": "magic",
+  "description": "Flips playfully and fans out glowing razor-sharp chaos cards and arcane confetti.",
+  "profiles": {
+    "idle": {
+      "style": "ready_blade",
+      "cycleMs": 1822,
+      "breathAmp": 0.03384,
+      "weaponSwayAmp": 0.12689999999999999,
+      "headLookAmp": 0.06824,
+      "weightShiftAmp": 0.03512,
+      "phaseSeed": 5.15221195188726
+    },
+    "run": {
+      "gait": "bouncy_hop",
+      "speedPxPerSec": 274,
+      "strideLengthPx": 92,
+      "bounceAmp": 0.14,
+      "leanAngle": 0.14,
+      "armSwingAmp": 1.2,
+      "legSwingAmp": 1.24,
+      "bodyBobTilt": 0.09,
+      "dustColor": "rgba(220, 232, 198, 0.58)"
+    },
+    "battle": {
+      "prepEnd": 0.24,
+      "strikeEnd": 0.58,
+      "hitStopMs": 40,
+      "weaponZone": "dual_weapons",
+      "approachMelee": false,
+      "windupPull": 1.25,
+      "strikeWhip": 1.4,
+      "jumpArc": 0.3,
+      "recoilStep": 0.1,
+      "uniqueTwist": 0.02
+    },
+    "death": {
+      "style": "dramatic_collapse",
+      "durationMs": 945,
+      "groundHitMoment": 0.58,
+      "fallDirection": -1,
+      "bounceAmp": 0.12179999999999999,
+      "particleColor": "#EC4899",
+      "twistSeed": 0.03
+    }
+  },
+  "transitions": {
+    "stateBlendDurationMs": 175,
+    "barrageBlendDurationMs": 165,
+    "blendEasing": "easeInOutCubic",
+    "turnSmoothingRate": 14,
+    "defaultFacing": "right",
+    "states": [
+      "idle",
+      "run",
+      "attack",
+      "hit",
+      "death",
+      "special"
+    ],
+    "transitions": {
+      "idle": [
+        "run",
+        "attack",
+        "special",
+        "hit",
+        "death"
+      ],
+      "run": [
+        "idle",
+        "attack",
+        "special",
+        "hit",
+        "death"
+      ],
+      "attack": [
+        "idle",
+        "run",
+        "special",
+        "hit",
+        "death"
+      ],
+      "special": [
+        "idle",
+        "run",
+        "attack",
+        "hit",
+        "death"
+      ],
+      "hit": [
+        "idle",
+        "run",
+        "attack",
+        "special",
+        "death"
+      ],
+      "death": []
+    }
+  },
+  "animations": {
+    "attack": {
+      "sheetFile": "characters/chaos-jester/attack.png",
+      "atlasFile": "characters/chaos-jester/attack.json",
+      "style": "jester_cards",
+      "loop": false,
+      "fps": 13.71,
+      "totalDurationMs": 875,
+      "frameDurationMs": 73,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.8
+      },
+      "spriteScaleRatio": 0.42,
+      "keyEvents": {
+        "prepEndFrame": 3,
+        "impactFrame": 6,
+        "recoveryStartFrame": 6
+      },
+      "bytes": 311525
+    }
+  }
+}

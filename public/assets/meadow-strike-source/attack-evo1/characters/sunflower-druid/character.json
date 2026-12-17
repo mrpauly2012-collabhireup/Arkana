@@ -1,0 +1,149 @@
+{
+  "id": "sunflower-druid",
+  "name": "Sunflower Druid",
+  "assetPath": "/assets/aistudio/c29_fdb29098.webp",
+  "sourceDimensions": {
+    "width": 238,
+    "height": 248
+  },
+  "rarity": "Common",
+  "role": "Magic",
+  "nativeFacing": "right",
+  "accentColor": "#EAB308",
+  "secondaryColor": "#16A34A",
+  "attackName": "Solar Petal Beam",
+  "attackStyle": "solar_petals",
+  "damageRange": [
+    28,
+    37
+  ],
+  "durationMs": 995,
+  "impactMoment": 0.55,
+  "sfxProfile": "magic",
+  "description": "Lifts its emerald staff to summon a radiant beam wreathed in swirling golden petals.",
+  "profiles": {
+    "idle": {
+      "style": "caster_channel",
+      "cycleMs": 2014,
+      "breathAmp": 0.03276,
+      "weaponSwayAmp": 0.09055,
+      "headLookAmp": 0.06536,
+      "weightShiftAmp": 0.03368,
+      "phaseSeed": 4.586725274241098
+    },
+    "run": {
+      "gait": "bouncy_hop",
+      "speedPxPerSec": 218,
+      "strideLengthPx": 82,
+      "bounceAmp": 0.095,
+      "leanAngle": 0.08,
+      "armSwingAmp": 0.88,
+      "legSwingAmp": 1,
+      "bodyBobTilt": 0.06,
+      "dustColor": "rgba(220, 232, 198, 0.58)"
+    },
+    "battle": {
+      "prepEnd": 0.29,
+      "strikeEnd": 0.69,
+      "hitStopMs": 42,
+      "weaponZone": "staff_cast",
+      "approachMelee": false,
+      "windupPull": 1.15,
+      "strikeWhip": 1.25,
+      "jumpArc": 0.15,
+      "recoilStep": 0.08,
+      "uniqueTwist": 0.62
+    },
+    "death": {
+      "style": "dramatic_collapse",
+      "durationMs": 1098,
+      "groundHitMoment": 0.58,
+      "fallDirection": -1,
+      "bounceAmp": 0.1794,
+      "particleColor": "#EAB308",
+      "twistSeed": 0.99
+    }
+  },
+  "transitions": {
+    "stateBlendDurationMs": 175,
+    "barrageBlendDurationMs": 165,
+    "blendEasing": "easeInOutCubic",
+    "turnSmoothingRate": 14,
+    "defaultFacing": "right",
+    "states": [
+      "idle",
+      "run",
+      "attack",
+      "hit",
+      "death",
+      "special"
+    ],
+    "transitions": {
+      "idle": [
+        "run",
+        "attack",
+        "special",
+        "hit",
+        "death"
+      ],
+      "run": [
+        "idle",
+        "attack",
+        "special",
+        "hit",
+        "death"
+      ],
+      "attack": [
+        "idle",
+        "run",
+        "special",
+        "hit",
+        "death"
+      ],
+      "special": [
+        "idle",
+        "run",
+        "attack",
+        "hit",
+        "death"
+      ],
+      "hit": [
+        "idle",
+        "run",
+        "attack",
+        "special",
+        "death"
+      ],
+      "death": []
+    }
+  },
+  "animations": {
+    "attack": {
+      "sheetFile": "characters/sunflower-druid/attack.png",
+      "atlasFile": "characters/sunflower-druid/attack.json",
+      "style": "solar_petals",
+      "loop": false,
+      "fps": 12.06,
+      "totalDurationMs": 995,
+      "frameDurationMs": 83,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.8
+      },
+      "spriteScaleRatio": 0.42,
+      "keyEvents": {
+        "prepEndFrame": 3,
+        "impactFrame": 6,
+        "recoveryStartFrame": 8
+      },
+      "bytes": 341761
+    }
+  }
+}

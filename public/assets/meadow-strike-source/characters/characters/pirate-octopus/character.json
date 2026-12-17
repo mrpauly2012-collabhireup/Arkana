@@ -1,0 +1,208 @@
+{
+  "id": "pirate-octopus",
+  "name": "Pirate Octopus",
+  "assetPath": "/assets/aistudio/c16_e5be71cb.webp",
+  "sourceDimensions": {
+    "width": 285,
+    "height": 252
+  },
+  "rarity": "Common",
+  "role": "Ranged",
+  "nativeFacing": "right",
+  "accentColor": "#F97316",
+  "secondaryColor": "#A855F7",
+  "attackName": "Dual Flintlock Volley",
+  "attackStyle": "dual_flintlock",
+  "damageRange": [
+    31,
+    43
+  ],
+  "durationMs": 910,
+  "impactMoment": 0.5,
+  "sfxProfile": "gun",
+  "description": "Unloads alternating black-powder flintlock shots with bright muzzle flashes and smoke.",
+  "profiles": {
+    "idle": {
+      "style": "ready_blade",
+      "cycleMs": 1640,
+      "breathAmp": 0.027,
+      "weaponSwayAmp": 0.10124999999999999,
+      "headLookAmp": 0.05,
+      "weightShiftAmp": 0.026,
+      "phaseSeed": 1.5707963267948966
+    },
+    "run": {
+      "gait": "slither_glide",
+      "speedPxPerSec": 210,
+      "strideLengthPx": 88,
+      "bounceAmp": 0.05,
+      "leanAngle": 0.07,
+      "armSwingAmp": 0.95,
+      "legSwingAmp": 0.92,
+      "bodyBobTilt": 0.08,
+      "dustColor": "rgba(187, 247, 208, 0.55)"
+    },
+    "battle": {
+      "prepEnd": 0.24,
+      "strikeEnd": 0.58,
+      "hitStopMs": 54,
+      "weaponZone": "dual_weapons",
+      "approachMelee": false,
+      "windupPull": 0.92,
+      "strikeWhip": 1.28,
+      "jumpArc": 0.07,
+      "recoilStep": 0.24,
+      "uniqueTwist": 0.33
+    },
+    "death": {
+      "style": "slime_splat",
+      "durationMs": 981,
+      "groundHitMoment": 0.52,
+      "fallDirection": 1,
+      "bounceAmp": 0.18,
+      "particleColor": "#F97316",
+      "twistSeed": 0.63
+    }
+  },
+  "transitions": {
+    "stateBlendDurationMs": 175,
+    "barrageBlendDurationMs": 165,
+    "blendEasing": "easeInOutCubic",
+    "turnSmoothingRate": 14,
+    "defaultFacing": "right",
+    "states": [
+      "idle",
+      "run",
+      "attack",
+      "death"
+    ],
+    "transitions": {
+      "idle": [
+        "run",
+        "attack",
+        "death"
+      ],
+      "run": [
+        "idle",
+        "attack",
+        "death"
+      ],
+      "attack": [
+        "idle",
+        "run",
+        "death"
+      ],
+      "death": []
+    }
+  },
+  "animations": {
+    "idle": {
+      "sheetFile": "characters/pirate-octopus/idle.png",
+      "atlasFile": "characters/pirate-octopus/idle.json",
+      "style": "ready_blade",
+      "loop": true,
+      "fps": 7.32,
+      "totalDurationMs": 1640,
+      "frameDurationMs": 137,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "breathPeakFrame": 3,
+        "breathExhaleFrame": 9
+      },
+      "bytes": 438806
+    },
+    "run": {
+      "sheetFile": "characters/pirate-octopus/run.png",
+      "atlasFile": "characters/pirate-octopus/run.json",
+      "style": "slither_glide",
+      "loop": true,
+      "fps": 28.64,
+      "totalDurationMs": 419,
+      "frameDurationMs": 35,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "footfallFrames": [
+          0,
+          6
+        ]
+      },
+      "bytes": 445796
+    },
+    "attack": {
+      "sheetFile": "characters/pirate-octopus/attack.png",
+      "atlasFile": "characters/pirate-octopus/attack.json",
+      "style": "dual_flintlock",
+      "loop": false,
+      "fps": 13.19,
+      "totalDurationMs": 910,
+      "frameDurationMs": 76,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "prepEndFrame": 3,
+        "impactFrame": 6,
+        "recoveryStartFrame": 6
+      },
+      "bytes": 222544
+    },
+    "death": {
+      "sheetFile": "characters/pirate-octopus/death.png",
+      "atlasFile": "characters/pirate-octopus/death.json",
+      "style": "slime_splat",
+      "loop": false,
+      "fps": 12.23,
+      "totalDurationMs": 981,
+      "frameDurationMs": 82,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "staggerEndFrame": 2,
+        "groundImpactFrame": 6,
+        "restFrame": 11
+      },
+      "bytes": 172077
+    }
+  }
+}

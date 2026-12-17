@@ -1,0 +1,208 @@
+{
+  "id": "pumpkin-executioner",
+  "name": "Pumpkin Executioner",
+  "assetPath": "/assets/aistudio/u-pumpkin_46eca892.webp",
+  "sourceDimensions": {
+    "width": 295,
+    "height": 346
+  },
+  "rarity": "Uncommon",
+  "role": "Melee",
+  "nativeFacing": "right",
+  "accentColor": "#EA580C",
+  "secondaryColor": "#FACC15",
+  "attackName": "Harvest Guillotine",
+  "attackStyle": "whirlwind_axe",
+  "damageRange": [
+    45,
+    60
+  ],
+  "durationMs": 1090,
+  "impactMoment": 0.5,
+  "sfxProfile": "slash",
+  "description": "Flares with jack-o-lantern fire and swings its colossal battleaxe in an ember-lit arc.",
+  "profiles": {
+    "idle": {
+      "style": "heavy_breathe",
+      "cycleMs": 2176,
+      "breathAmp": 0.046200000000000005,
+      "weaponSwayAmp": 0.0755,
+      "headLookAmp": 0.0516,
+      "weightShiftAmp": 0.026799999999999997,
+      "phaseSeed": 1.8849555921538759
+    },
+    "run": {
+      "gait": "heavy_stomp",
+      "speedPxPerSec": 192,
+      "strideLengthPx": 102,
+      "bounceAmp": 0.075,
+      "leanAngle": 0.13,
+      "armSwingAmp": 1.08,
+      "legSwingAmp": 0.96,
+      "bodyBobTilt": 0.085,
+      "dustColor": "rgba(134, 114, 84, 0.45)"
+    },
+    "battle": {
+      "prepEnd": 0.32,
+      "strikeEnd": 0.58,
+      "hitStopMs": 90,
+      "weaponZone": "right_heavy",
+      "approachMelee": true,
+      "windupPull": 1.54,
+      "strikeWhip": 1.7,
+      "jumpArc": 0.38,
+      "recoilStep": 0.03,
+      "uniqueTwist": 0.13
+    },
+    "death": {
+      "style": "heroic_topple",
+      "durationMs": 1077,
+      "groundHitMoment": 0.62,
+      "fallDirection": -1,
+      "bounceAmp": 0.1338,
+      "particleColor": "#EA580C",
+      "twistSeed": 0.23
+    }
+  },
+  "transitions": {
+    "stateBlendDurationMs": 175,
+    "barrageBlendDurationMs": 165,
+    "blendEasing": "easeInOutCubic",
+    "turnSmoothingRate": 14,
+    "defaultFacing": "right",
+    "states": [
+      "idle",
+      "run",
+      "attack",
+      "death"
+    ],
+    "transitions": {
+      "idle": [
+        "run",
+        "attack",
+        "death"
+      ],
+      "run": [
+        "idle",
+        "attack",
+        "death"
+      ],
+      "attack": [
+        "idle",
+        "run",
+        "death"
+      ],
+      "death": []
+    }
+  },
+  "animations": {
+    "idle": {
+      "sheetFile": "characters/pumpkin-executioner/idle.png",
+      "atlasFile": "characters/pumpkin-executioner/idle.json",
+      "style": "heavy_breathe",
+      "loop": true,
+      "fps": 5.51,
+      "totalDurationMs": 2176,
+      "frameDurationMs": 181,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "breathPeakFrame": 3,
+        "breathExhaleFrame": 9
+      },
+      "bytes": 359783
+    },
+    "run": {
+      "sheetFile": "characters/pumpkin-executioner/run.png",
+      "atlasFile": "characters/pumpkin-executioner/run.json",
+      "style": "heavy_stomp",
+      "loop": true,
+      "fps": 22.6,
+      "totalDurationMs": 531,
+      "frameDurationMs": 44,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "footfallFrames": [
+          0,
+          6
+        ]
+      },
+      "bytes": 371749
+    },
+    "attack": {
+      "sheetFile": "characters/pumpkin-executioner/attack.png",
+      "atlasFile": "characters/pumpkin-executioner/attack.json",
+      "style": "whirlwind_axe",
+      "loop": false,
+      "fps": 11.01,
+      "totalDurationMs": 1090,
+      "frameDurationMs": 91,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "prepEndFrame": 4,
+        "impactFrame": 6,
+        "recoveryStartFrame": 6
+      },
+      "bytes": 445736
+    },
+    "death": {
+      "sheetFile": "characters/pumpkin-executioner/death.png",
+      "atlasFile": "characters/pumpkin-executioner/death.json",
+      "style": "heroic_topple",
+      "loop": false,
+      "fps": 11.14,
+      "totalDurationMs": 1077,
+      "frameDurationMs": 90,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "staggerEndFrame": 2,
+        "groundImpactFrame": 7,
+        "restFrame": 11
+      },
+      "bytes": 361598
+    }
+  }
+}

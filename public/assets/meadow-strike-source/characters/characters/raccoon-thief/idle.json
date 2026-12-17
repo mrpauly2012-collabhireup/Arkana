@@ -1,0 +1,153 @@
+{
+  "characterId": "raccoon-thief",
+  "characterName": "Raccoon Thief",
+  "sourceSprite": "/assets/aistudio/c28_1ec2cef8.webp",
+  "nativeFacing": "right",
+  "animationType": "idle",
+  "style": "nimble_bounce",
+  "loop": true,
+  "fps": 7.86,
+  "totalDurationMs": 1527,
+  "frameDurationMs": 127,
+  "frameCount": 12,
+  "cellWidth": 256,
+  "cellHeight": 256,
+  "columns": 6,
+  "rows": 2,
+  "sheetWidth": 1536,
+  "sheetHeight": 512,
+  "anchorNormalized": {
+    "x": 0.5,
+    "y": 0.78
+  },
+  "spriteScaleRatio": 0.48,
+  "frameOrder": "left-to-right, top-to-bottom",
+  "backdrop": "transparent",
+  "includeShadow": false,
+  "keyEvents": {
+    "breathPeakFrame": 3,
+    "breathExhaleFrame": 9
+  },
+  "frames": [
+    {
+      "index": 0,
+      "name": "raccoon-thief_idle_00",
+      "progress": 0,
+      "durationMs": 127,
+      "x": 0,
+      "y": 0,
+      "w": 256,
+      "h": 256
+    },
+    {
+      "index": 1,
+      "name": "raccoon-thief_idle_01",
+      "progress": 0.0833,
+      "durationMs": 127,
+      "x": 256,
+      "y": 0,
+      "w": 256,
+      "h": 256
+    },
+    {
+      "index": 2,
+      "name": "raccoon-thief_idle_02",
+      "progress": 0.1667,
+      "durationMs": 127,
+      "x": 512,
+      "y": 0,
+      "w": 256,
+      "h": 256
+    },
+    {
+      "index": 3,
+      "name": "raccoon-thief_idle_03",
+      "progress": 0.25,
+      "durationMs": 127,
+      "x": 768,
+      "y": 0,
+      "w": 256,
+      "h": 256
+    },
+    {
+      "index": 4,
+      "name": "raccoon-thief_idle_04",
+      "progress": 0.3333,
+      "durationMs": 127,
+      "x": 1024,
+      "y": 0,
+      "w": 256,
+      "h": 256
+    },
+    {
+      "index": 5,
+      "name": "raccoon-thief_idle_05",
+      "progress": 0.4167,
+      "durationMs": 127,
+      "x": 1280,
+      "y": 0,
+      "w": 256,
+      "h": 256
+    },
+    {
+      "index": 6,
+      "name": "raccoon-thief_idle_06",
+      "progress": 0.5,
+      "durationMs": 127,
+      "x": 0,
+      "y": 256,
+      "w": 256,
+      "h": 256
+    },
+    {
+      "index": 7,
+      "name": "raccoon-thief_idle_07",
+      "progress": 0.5833,
+      "durationMs": 127,
+      "x": 256,
+      "y": 256,
+      "w": 256,
+      "h": 256
+    },
+    {
+      "index": 8,
+      "name": "raccoon-thief_idle_08",
+      "progress": 0.6667,
+      "durationMs": 127,
+      "x": 512,
+      "y": 256,
+      "w": 256,
+      "h": 256
+    },
+    {
+      "index": 9,
+      "name": "raccoon-thief_idle_09",
+      "progress": 0.75,
+      "durationMs": 127,
+      "x": 768,
+      "y": 256,
+      "w": 256,
+      "h": 256
+    },
+    {
+      "index": 10,
+      "name": "raccoon-thief_idle_10",
+      "progress": 0.8333,
+      "durationMs": 127,
+      "x": 1024,
+      "y": 256,
+      "w": 256,
+      "h": 256
+    },
+    {
+      "index": 11,
+      "name": "raccoon-thief_idle_11",
+      "progress": 0.9167,
+      "durationMs": 127,
+      "x": 1280,
+      "y": 256,
+      "w": 256,
+      "h": 256
+    }
+  ]
+}

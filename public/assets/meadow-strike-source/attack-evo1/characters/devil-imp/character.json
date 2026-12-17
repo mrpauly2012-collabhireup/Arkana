@@ -1,0 +1,149 @@
+{
+  "id": "devil-imp",
+  "name": "Devil Imp",
+  "assetPath": "/assets/aistudio/c-imp_c33f6b29.webp",
+  "sourceDimensions": {
+    "width": 320,
+    "height": 298
+  },
+  "rarity": "Common",
+  "role": "Melee",
+  "nativeFacing": "right",
+  "accentColor": "#EF4444",
+  "secondaryColor": "#F97316",
+  "attackName": "Pitchfork Jab",
+  "attackStyle": "spear_thrust",
+  "damageRange": [
+    27,
+    36
+  ],
+  "durationMs": 775,
+  "impactMoment": 0.44,
+  "sfxProfile": "fire",
+  "description": "Hops mischievously forward and pokes with a blazing crimson trident barrage.",
+  "profiles": {
+    "idle": {
+      "style": "nimble_bounce",
+      "cycleMs": 1450,
+      "breathAmp": 0.03264,
+      "weaponSwayAmp": 0.1224,
+      "headLookAmp": 0.06504,
+      "weightShiftAmp": 0.033519999999999994,
+      "phaseSeed": 4.523893421169302
+    },
+    "run": {
+      "gait": "nimble_scamper",
+      "speedPxPerSec": 288,
+      "strideLengthPx": 88,
+      "bounceAmp": 0.115,
+      "leanAngle": 0.18,
+      "armSwingAmp": 1.05,
+      "legSwingAmp": 1.28,
+      "bodyBobTilt": 0.05,
+      "dustColor": "rgba(220, 232, 198, 0.58)"
+    },
+    "battle": {
+      "prepEnd": 0.21,
+      "strikeEnd": 0.66,
+      "hitStopMs": 42,
+      "weaponZone": "right_blade",
+      "approachMelee": true,
+      "windupPull": 1.08,
+      "strikeWhip": 1.44,
+      "jumpArc": 0.18,
+      "recoilStep": 0.05,
+      "uniqueTwist": 0.21
+    },
+    "death": {
+      "style": "dramatic_collapse",
+      "durationMs": 1015,
+      "groundHitMoment": 0.58,
+      "fallDirection": 1,
+      "bounceAmp": 0.1482,
+      "particleColor": "#EF4444",
+      "twistSeed": 0.47
+    }
+  },
+  "transitions": {
+    "stateBlendDurationMs": 175,
+    "barrageBlendDurationMs": 165,
+    "blendEasing": "easeInOutCubic",
+    "turnSmoothingRate": 14,
+    "defaultFacing": "right",
+    "states": [
+      "idle",
+      "run",
+      "attack",
+      "hit",
+      "death",
+      "special"
+    ],
+    "transitions": {
+      "idle": [
+        "run",
+        "attack",
+        "special",
+        "hit",
+        "death"
+      ],
+      "run": [
+        "idle",
+        "attack",
+        "special",
+        "hit",
+        "death"
+      ],
+      "attack": [
+        "idle",
+        "run",
+        "special",
+        "hit",
+        "death"
+      ],
+      "special": [
+        "idle",
+        "run",
+        "attack",
+        "hit",
+        "death"
+      ],
+      "hit": [
+        "idle",
+        "run",
+        "attack",
+        "special",
+        "death"
+      ],
+      "death": []
+    }
+  },
+  "animations": {
+    "attack": {
+      "sheetFile": "characters/devil-imp/attack.png",
+      "atlasFile": "characters/devil-imp/attack.json",
+      "style": "spear_thrust",
+      "loop": false,
+      "fps": 15.48,
+      "totalDurationMs": 775,
+      "frameDurationMs": 65,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.8
+      },
+      "spriteScaleRatio": 0.42,
+      "keyEvents": {
+        "prepEndFrame": 2,
+        "impactFrame": 5,
+        "recoveryStartFrame": 7
+      },
+      "bytes": 256018
+    }
+  }
+}

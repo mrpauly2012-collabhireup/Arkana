@@ -1,0 +1,155 @@
+{
+  "characterId": "slime-knight",
+  "characterName": "Slime Knight",
+  "sourceSprite": "/assets/aistudio/c-jelly_8a0f2b05.webp",
+  "nativeFacing": "right",
+  "animationType": "run",
+  "style": "wobble_bounce",
+  "loop": true,
+  "fps": 24.54,
+  "totalDurationMs": 489,
+  "frameDurationMs": 41,
+  "frameCount": 12,
+  "cellWidth": 256,
+  "cellHeight": 256,
+  "columns": 6,
+  "rows": 2,
+  "sheetWidth": 1536,
+  "sheetHeight": 512,
+  "anchorNormalized": {
+    "x": 0.5,
+    "y": 0.78
+  },
+  "spriteScaleRatio": 0.48,
+  "frameOrder": "left-to-right, top-to-bottom",
+  "backdrop": "transparent",
+  "includeShadow": false,
+  "keyEvents": {
+    "footfallFrames": [
+      0,
+      6
+    ]
+  },
+  "frames": [
+    {
+      "index": 0,
+      "name": "slime-knight_run_00",
+      "progress": 0,
+      "durationMs": 41,
+      "x": 0,
+      "y": 0,
+      "w": 256,
+      "h": 256
+    },
+    {
+      "index": 1,
+      "name": "slime-knight_run_01",
+      "progress": 0.0833,
+      "durationMs": 41,
+      "x": 256,
+      "y": 0,
+      "w": 256,
+      "h": 256
+    },
+    {
+      "index": 2,
+      "name": "slime-knight_run_02",
+      "progress": 0.1667,
+      "durationMs": 41,
+      "x": 512,
+      "y": 0,
+      "w": 256,
+      "h": 256
+    },
+    {
+      "index": 3,
+      "name": "slime-knight_run_03",
+      "progress": 0.25,
+      "durationMs": 41,
+      "x": 768,
+      "y": 0,
+      "w": 256,
+      "h": 256
+    },
+    {
+      "index": 4,
+      "name": "slime-knight_run_04",
+      "progress": 0.3333,
+      "durationMs": 41,
+      "x": 1024,
+      "y": 0,
+      "w": 256,
+      "h": 256
+    },
+    {
+      "index": 5,
+      "name": "slime-knight_run_05",
+      "progress": 0.4167,
+      "durationMs": 41,
+      "x": 1280,
+      "y": 0,
+      "w": 256,
+      "h": 256
+    },
+    {
+      "index": 6,
+      "name": "slime-knight_run_06",
+      "progress": 0.5,
+      "durationMs": 41,
+      "x": 0,
+      "y": 256,
+      "w": 256,
+      "h": 256
+    },
+    {
+      "index": 7,
+      "name": "slime-knight_run_07",
+      "progress": 0.5833,
+      "durationMs": 41,
+      "x": 256,
+      "y": 256,
+      "w": 256,
+      "h": 256
+    },
+    {
+      "index": 8,
+      "name": "slime-knight_run_08",
+      "progress": 0.6667,
+      "durationMs": 41,
+      "x": 512,
+      "y": 256,
+      "w": 256,
+      "h": 256
+    },
+    {
+      "index": 9,
+      "name": "slime-knight_run_09",
+      "progress": 0.75,
+      "durationMs": 41,
+      "x": 768,
+      "y": 256,
+      "w": 256,
+      "h": 256
+    },
+    {
+      "index": 10,
+      "name": "slime-knight_run_10",
+      "progress": 0.8333,
+      "durationMs": 41,
+      "x": 1024,
+      "y": 256,
+      "w": 256,
+      "h": 256
+    },
+    {
+      "index": 11,
+      "name": "slime-knight_run_11",
+      "progress": 0.9167,
+      "durationMs": 41,
+      "x": 1280,
+      "y": 256,
+      "w": 256,
+      "h": 256
+    }
+  ]
+}

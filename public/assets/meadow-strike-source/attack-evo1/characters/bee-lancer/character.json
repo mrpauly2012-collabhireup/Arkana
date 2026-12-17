@@ -1,0 +1,149 @@
+{
+  "id": "bee-lancer",
+  "name": "Bee Lancer",
+  "assetPath": "/assets/aistudio/c15_67a67bf4.webp",
+  "sourceDimensions": {
+    "width": 245,
+    "height": 252
+  },
+  "rarity": "Common",
+  "role": "Melee",
+  "nativeFacing": "right",
+  "accentColor": "#EAB308",
+  "secondaryColor": "#FEF9C3",
+  "attackName": "Stinger Triple Thrust",
+  "attackStyle": "spear_thrust",
+  "damageRange": [
+    26,
+    34
+  ],
+  "durationMs": 790,
+  "impactMoment": 0.45,
+  "sfxProfile": "slash",
+  "description": "Hovers into range and unleashes three razor-fast golden spear thrusts.",
+  "profiles": {
+    "idle": {
+      "style": "hover_bob",
+      "cycleMs": 1725,
+      "breathAmp": 0.02568,
+      "weaponSwayAmp": 0.0963,
+      "headLookAmp": 0.04648,
+      "weightShiftAmp": 0.015,
+      "phaseSeed": 0.8796459430051422
+    },
+    "run": {
+      "gait": "hover_flutter",
+      "speedPxPerSec": 295,
+      "strideLengthPx": 96,
+      "bounceAmp": 0.055,
+      "leanAngle": 0.22,
+      "armSwingAmp": 0.85,
+      "legSwingAmp": 0.72,
+      "bodyBobTilt": 0.035,
+      "dustColor": "#EAB30855"
+    },
+    "battle": {
+      "prepEnd": 0.2,
+      "strikeEnd": 0.68,
+      "hitStopMs": 42,
+      "weaponZone": "right_blade",
+      "approachMelee": true,
+      "windupPull": 1.05,
+      "strikeWhip": 1.48,
+      "jumpArc": 0.14,
+      "recoilStep": 0.05,
+      "uniqueTwist": 0.96
+    },
+    "death": {
+      "style": "aerial_spiral",
+      "durationMs": 1180,
+      "groundHitMoment": 0.66,
+      "fallDirection": -1,
+      "bounceAmp": 0.15,
+      "particleColor": "#EAB308",
+      "twistSeed": 0.5
+    }
+  },
+  "transitions": {
+    "stateBlendDurationMs": 175,
+    "barrageBlendDurationMs": 165,
+    "blendEasing": "easeInOutCubic",
+    "turnSmoothingRate": 14,
+    "defaultFacing": "right",
+    "states": [
+      "idle",
+      "run",
+      "attack",
+      "hit",
+      "death",
+      "special"
+    ],
+    "transitions": {
+      "idle": [
+        "run",
+        "attack",
+        "special",
+        "hit",
+        "death"
+      ],
+      "run": [
+        "idle",
+        "attack",
+        "special",
+        "hit",
+        "death"
+      ],
+      "attack": [
+        "idle",
+        "run",
+        "special",
+        "hit",
+        "death"
+      ],
+      "special": [
+        "idle",
+        "run",
+        "attack",
+        "hit",
+        "death"
+      ],
+      "hit": [
+        "idle",
+        "run",
+        "attack",
+        "special",
+        "death"
+      ],
+      "death": []
+    }
+  },
+  "animations": {
+    "attack": {
+      "sheetFile": "characters/bee-lancer/attack.png",
+      "atlasFile": "characters/bee-lancer/attack.json",
+      "style": "spear_thrust",
+      "loop": false,
+      "fps": 15.19,
+      "totalDurationMs": 790,
+      "frameDurationMs": 66,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.8
+      },
+      "spriteScaleRatio": 0.42,
+      "keyEvents": {
+        "prepEndFrame": 2,
+        "impactFrame": 5,
+        "recoveryStartFrame": 7
+      },
+      "bytes": 236585
+    }
+  }
+}

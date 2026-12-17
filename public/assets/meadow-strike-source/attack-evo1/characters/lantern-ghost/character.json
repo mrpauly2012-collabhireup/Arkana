@@ -1,0 +1,149 @@
+{
+  "id": "lantern-ghost",
+  "name": "Lantern Ghost",
+  "assetPath": "/assets/aistudio/c13_17366581.webp",
+  "sourceDimensions": {
+    "width": 275,
+    "height": 265
+  },
+  "rarity": "Common",
+  "role": "Magic",
+  "nativeFacing": "right",
+  "accentColor": "#F59E0B",
+  "secondaryColor": "#38BDF8",
+  "attackName": "Soulfire Lantern",
+  "attackStyle": "lantern_wisp",
+  "damageRange": [
+    24,
+    33
+  ],
+  "durationMs": 985,
+  "impactMoment": 0.58,
+  "sfxProfile": "magic",
+  "description": "Swings its warm spirit lantern to release seeking golden-blue soulfire wisps.",
+  "profiles": {
+    "idle": {
+      "style": "hover_bob",
+      "cycleMs": 1933,
+      "breathAmp": 0.03348,
+      "weaponSwayAmp": 0.09265000000000001,
+      "headLookAmp": 0.06728,
+      "weightShiftAmp": 0.015,
+      "phaseSeed": 4.9637163926718735
+    },
+    "run": {
+      "gait": "hover_flutter",
+      "speedPxPerSec": 215,
+      "strideLengthPx": 105,
+      "bounceAmp": 0.065,
+      "leanAngle": 0.16,
+      "armSwingAmp": 0.68,
+      "legSwingAmp": 0.62,
+      "bodyBobTilt": 0.04,
+      "dustColor": "#F59E0B55"
+    },
+    "battle": {
+      "prepEnd": 0.3,
+      "strikeEnd": 0.64,
+      "hitStopMs": 36,
+      "weaponZone": "staff_cast",
+      "approachMelee": false,
+      "windupPull": 0.96,
+      "strikeWhip": 1.15,
+      "jumpArc": 0.16,
+      "recoilStep": 0.08,
+      "uniqueTwist": 0.22
+    },
+    "death": {
+      "style": "spirit_dissipate",
+      "durationMs": 1137,
+      "groundHitMoment": 0.72,
+      "fallDirection": 1,
+      "bounceAmp": 0.1452,
+      "particleColor": "#F59E0B",
+      "twistSeed": 0.42
+    }
+  },
+  "transitions": {
+    "stateBlendDurationMs": 175,
+    "barrageBlendDurationMs": 165,
+    "blendEasing": "easeInOutCubic",
+    "turnSmoothingRate": 14,
+    "defaultFacing": "right",
+    "states": [
+      "idle",
+      "run",
+      "attack",
+      "hit",
+      "death",
+      "special"
+    ],
+    "transitions": {
+      "idle": [
+        "run",
+        "attack",
+        "special",
+        "hit",
+        "death"
+      ],
+      "run": [
+        "idle",
+        "attack",
+        "special",
+        "hit",
+        "death"
+      ],
+      "attack": [
+        "idle",
+        "run",
+        "special",
+        "hit",
+        "death"
+      ],
+      "special": [
+        "idle",
+        "run",
+        "attack",
+        "hit",
+        "death"
+      ],
+      "hit": [
+        "idle",
+        "run",
+        "attack",
+        "special",
+        "death"
+      ],
+      "death": []
+    }
+  },
+  "animations": {
+    "attack": {
+      "sheetFile": "characters/lantern-ghost/attack.png",
+      "atlasFile": "characters/lantern-ghost/attack.json",
+      "style": "lantern_wisp",
+      "loop": false,
+      "fps": 12.18,
+      "totalDurationMs": 985,
+      "frameDurationMs": 82,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.8
+      },
+      "spriteScaleRatio": 0.42,
+      "keyEvents": {
+        "prepEndFrame": 3,
+        "impactFrame": 6,
+        "recoveryStartFrame": 7
+      },
+      "bytes": 327999
+    }
+  }
+}

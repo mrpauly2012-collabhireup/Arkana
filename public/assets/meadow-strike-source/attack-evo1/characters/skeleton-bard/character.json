@@ -1,0 +1,149 @@
+{
+  "id": "skeleton-bard",
+  "name": "Skeleton Bard",
+  "assetPath": "/assets/aistudio/c11__1__6f6d4f9b.webp",
+  "sourceDimensions": {
+    "width": 203,
+    "height": 226
+  },
+  "rarity": "Common",
+  "role": "Magic",
+  "nativeFacing": "right",
+  "accentColor": "#9333EA",
+  "secondaryColor": "#FBBF24",
+  "attackName": "Phantom Lute Chord",
+  "attackStyle": "bard_chord",
+  "damageRange": [
+    20,
+    29
+  ],
+  "durationMs": 970,
+  "impactMoment": 0.56,
+  "sfxProfile": "chord",
+  "description": "Strums a resonant spectral power chord that launches sonic rings and glowing notes.",
+  "profiles": {
+    "idle": {
+      "style": "bard_groove",
+      "cycleMs": 1322,
+      "breathAmp": 0.02484,
+      "weaponSwayAmp": 0.09315,
+      "headLookAmp": 0.04424,
+      "weightShiftAmp": 0.023119999999999998,
+      "phaseSeed": 0.4398229715025711
+    },
+    "run": {
+      "gait": "nimble_scamper",
+      "speedPxPerSec": 238,
+      "strideLengthPx": 88,
+      "bounceAmp": 0.105,
+      "leanAngle": 0.09,
+      "armSwingAmp": 0.72,
+      "legSwingAmp": 1.15,
+      "bodyBobTilt": 0.075,
+      "dustColor": "rgba(220, 232, 198, 0.58)"
+    },
+    "battle": {
+      "prepEnd": 0.25,
+      "strikeEnd": 0.62,
+      "hitStopMs": 36,
+      "weaponZone": "lute_hands",
+      "approachMelee": false,
+      "windupPull": 0.95,
+      "strikeWhip": 1.15,
+      "jumpArc": 0.18,
+      "recoilStep": 0.1,
+      "uniqueTwist": 0.74
+    },
+    "death": {
+      "style": "dramatic_collapse",
+      "durationMs": 1073,
+      "groundHitMoment": 0.58,
+      "fallDirection": -1,
+      "bounceAmp": 0.1698,
+      "particleColor": "#9333EA",
+      "twistSeed": 0.83
+    }
+  },
+  "transitions": {
+    "stateBlendDurationMs": 175,
+    "barrageBlendDurationMs": 165,
+    "blendEasing": "easeInOutCubic",
+    "turnSmoothingRate": 14,
+    "defaultFacing": "right",
+    "states": [
+      "idle",
+      "run",
+      "attack",
+      "hit",
+      "death",
+      "special"
+    ],
+    "transitions": {
+      "idle": [
+        "run",
+        "attack",
+        "special",
+        "hit",
+        "death"
+      ],
+      "run": [
+        "idle",
+        "attack",
+        "special",
+        "hit",
+        "death"
+      ],
+      "attack": [
+        "idle",
+        "run",
+        "special",
+        "hit",
+        "death"
+      ],
+      "special": [
+        "idle",
+        "run",
+        "attack",
+        "hit",
+        "death"
+      ],
+      "hit": [
+        "idle",
+        "run",
+        "attack",
+        "special",
+        "death"
+      ],
+      "death": []
+    }
+  },
+  "animations": {
+    "attack": {
+      "sheetFile": "characters/skeleton-bard/attack.png",
+      "atlasFile": "characters/skeleton-bard/attack.json",
+      "style": "bard_chord",
+      "loop": false,
+      "fps": 12.37,
+      "totalDurationMs": 970,
+      "frameDurationMs": 81,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.8
+      },
+      "spriteScaleRatio": 0.42,
+      "keyEvents": {
+        "prepEndFrame": 3,
+        "impactFrame": 6,
+        "recoveryStartFrame": 7
+      },
+      "bytes": 292160
+    }
+  }
+}

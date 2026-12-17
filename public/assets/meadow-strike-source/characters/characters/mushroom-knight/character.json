@@ -1,0 +1,208 @@
+{
+  "id": "mushroom-knight",
+  "name": "Mushroom Knight",
+  "assetPath": "/assets/aistudio/u-knight_345a89ae.webp",
+  "sourceDimensions": {
+    "width": 255,
+    "height": 298
+  },
+  "rarity": "Uncommon",
+  "role": "Melee",
+  "nativeFacing": "right",
+  "accentColor": "#DC2626",
+  "secondaryColor": "#FDE68A",
+  "attackName": "Toadstool Valor Strike",
+  "attackStyle": "sword_slash",
+  "damageRange": [
+    36,
+    48
+  ],
+  "durationMs": 865,
+  "impactMoment": 0.45,
+  "sfxProfile": "slash",
+  "description": "Charges bravely forward with a crisp broadsword strike trailing bright crimson spores.",
+  "profiles": {
+    "idle": {
+      "style": "ready_blade",
+      "cycleMs": 1803,
+      "breathAmp": 0.03312,
+      "weaponSwayAmp": 0.1242,
+      "headLookAmp": 0.06632,
+      "weightShiftAmp": 0.034159999999999996,
+      "phaseSeed": 4.775220833456485
+    },
+    "run": {
+      "gait": "march_stride",
+      "speedPxPerSec": 224,
+      "strideLengthPx": 88,
+      "bounceAmp": 0.095,
+      "leanAngle": 0.14,
+      "armSwingAmp": 0.94,
+      "legSwingAmp": 1.08,
+      "bodyBobTilt": 0.065,
+      "dustColor": "rgba(220, 232, 198, 0.58)"
+    },
+    "battle": {
+      "prepEnd": 0.25,
+      "strikeEnd": 0.52,
+      "hitStopMs": 64,
+      "weaponZone": "right_blade",
+      "approachMelee": true,
+      "windupPull": 1.26,
+      "strikeWhip": 1.5,
+      "jumpArc": 0.2,
+      "recoilStep": 0.04,
+      "uniqueTwist": 0.39
+    },
+    "death": {
+      "style": "heroic_topple",
+      "durationMs": 1155,
+      "groundHitMoment": 0.62,
+      "fallDirection": -1,
+      "bounceAmp": 0.16319999999999998,
+      "particleColor": "#DC2626",
+      "twistSeed": 0.72
+    }
+  },
+  "transitions": {
+    "stateBlendDurationMs": 175,
+    "barrageBlendDurationMs": 165,
+    "blendEasing": "easeInOutCubic",
+    "turnSmoothingRate": 14,
+    "defaultFacing": "right",
+    "states": [
+      "idle",
+      "run",
+      "attack",
+      "death"
+    ],
+    "transitions": {
+      "idle": [
+        "run",
+        "attack",
+        "death"
+      ],
+      "run": [
+        "idle",
+        "attack",
+        "death"
+      ],
+      "attack": [
+        "idle",
+        "run",
+        "death"
+      ],
+      "death": []
+    }
+  },
+  "animations": {
+    "idle": {
+      "sheetFile": "characters/mushroom-knight/idle.png",
+      "atlasFile": "characters/mushroom-knight/idle.json",
+      "style": "ready_blade",
+      "loop": true,
+      "fps": 6.66,
+      "totalDurationMs": 1803,
+      "frameDurationMs": 150,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "breathPeakFrame": 3,
+        "breathExhaleFrame": 9
+      },
+      "bytes": 380893
+    },
+    "run": {
+      "sheetFile": "characters/mushroom-knight/run.png",
+      "atlasFile": "characters/mushroom-knight/run.json",
+      "style": "march_stride",
+      "loop": true,
+      "fps": 30.53,
+      "totalDurationMs": 393,
+      "frameDurationMs": 33,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "footfallFrames": [
+          0,
+          6
+        ]
+      },
+      "bytes": 387512
+    },
+    "attack": {
+      "sheetFile": "characters/mushroom-knight/attack.png",
+      "atlasFile": "characters/mushroom-knight/attack.json",
+      "style": "sword_slash",
+      "loop": false,
+      "fps": 13.87,
+      "totalDurationMs": 865,
+      "frameDurationMs": 72,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "prepEndFrame": 3,
+        "impactFrame": 5,
+        "recoveryStartFrame": 6
+      },
+      "bytes": 434254
+    },
+    "death": {
+      "sheetFile": "characters/mushroom-knight/death.png",
+      "atlasFile": "characters/mushroom-knight/death.json",
+      "style": "heroic_topple",
+      "loop": false,
+      "fps": 10.39,
+      "totalDurationMs": 1155,
+      "frameDurationMs": 96,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "staggerEndFrame": 2,
+        "groundImpactFrame": 7,
+        "restFrame": 11
+      },
+      "bytes": 383432
+    }
+  }
+}

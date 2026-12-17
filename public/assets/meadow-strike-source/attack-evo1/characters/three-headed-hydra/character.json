@@ -1,0 +1,149 @@
+{
+  "id": "three-headed-hydra",
+  "name": "Three-Headed Hydra",
+  "assetPath": "/assets/aistudio/u-hydra_6df13857.webp",
+  "sourceDimensions": {
+    "width": 252,
+    "height": 219
+  },
+  "rarity": "Uncommon",
+  "role": "Ranged",
+  "nativeFacing": "right",
+  "accentColor": "#22C55E",
+  "secondaryColor": "#A3E635",
+  "attackName": "Triple Venom Fang",
+  "attackStyle": "hydra_venom",
+  "damageRange": [
+    41,
+    56
+  ],
+  "durationMs": 1005,
+  "impactMoment": 0.54,
+  "sfxProfile": "venom",
+  "description": "All three snapping heads recoil and launch a synchronized triple volley of acid venom.",
+  "profiles": {
+    "idle": {
+      "style": "heavy_breathe",
+      "cycleMs": 2211,
+      "breathAmp": 0.047740000000000005,
+      "weaponSwayAmp": 0.07935,
+      "headLookAmp": 0.05512,
+      "weightShiftAmp": 0.02856,
+      "phaseSeed": 2.57610597594363
+    },
+    "run": {
+      "gait": "heavy_stomp",
+      "speedPxPerSec": 186,
+      "strideLengthPx": 100,
+      "bounceAmp": 0.075,
+      "leanAngle": 0.11,
+      "armSwingAmp": 0.96,
+      "legSwingAmp": 0.92,
+      "bodyBobTilt": 0.085,
+      "dustColor": "rgba(134, 114, 84, 0.45)"
+    },
+    "battle": {
+      "prepEnd": 0.27,
+      "strikeEnd": 0.67,
+      "hitStopMs": 50,
+      "weaponZone": "breath_head",
+      "approachMelee": false,
+      "windupPull": 1.24,
+      "strikeWhip": 1.38,
+      "jumpArc": 0.1,
+      "recoilStep": 0.12,
+      "uniqueTwist": 0.65
+    },
+    "death": {
+      "style": "aerial_spiral",
+      "durationMs": 1150,
+      "groundHitMoment": 0.66,
+      "fallDirection": 1,
+      "bounceAmp": 0.1386,
+      "particleColor": "#22C55E",
+      "twistSeed": 0.31
+    }
+  },
+  "transitions": {
+    "stateBlendDurationMs": 175,
+    "barrageBlendDurationMs": 165,
+    "blendEasing": "easeInOutCubic",
+    "turnSmoothingRate": 14,
+    "defaultFacing": "right",
+    "states": [
+      "idle",
+      "run",
+      "attack",
+      "hit",
+      "death",
+      "special"
+    ],
+    "transitions": {
+      "idle": [
+        "run",
+        "attack",
+        "special",
+        "hit",
+        "death"
+      ],
+      "run": [
+        "idle",
+        "attack",
+        "special",
+        "hit",
+        "death"
+      ],
+      "attack": [
+        "idle",
+        "run",
+        "special",
+        "hit",
+        "death"
+      ],
+      "special": [
+        "idle",
+        "run",
+        "attack",
+        "hit",
+        "death"
+      ],
+      "hit": [
+        "idle",
+        "run",
+        "attack",
+        "special",
+        "death"
+      ],
+      "death": []
+    }
+  },
+  "animations": {
+    "attack": {
+      "sheetFile": "characters/three-headed-hydra/attack.png",
+      "atlasFile": "characters/three-headed-hydra/attack.json",
+      "style": "hydra_venom",
+      "loop": false,
+      "fps": 11.94,
+      "totalDurationMs": 1005,
+      "frameDurationMs": 84,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.8
+      },
+      "spriteScaleRatio": 0.42,
+      "keyEvents": {
+        "prepEndFrame": 3,
+        "impactFrame": 6,
+        "recoveryStartFrame": 7
+      },
+      "bytes": 625861
+    }
+  }
+}

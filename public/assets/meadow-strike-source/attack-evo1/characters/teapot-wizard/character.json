@@ -1,0 +1,149 @@
+{
+  "id": "teapot-wizard",
+  "name": "Teapot Wizard",
+  "assetPath": "/assets/aistudio/c17_230f2590.webp",
+  "sourceDimensions": {
+    "width": 255,
+    "height": 232
+  },
+  "rarity": "Common",
+  "role": "Magic",
+  "nativeFacing": "right",
+  "accentColor": "#A855F7",
+  "secondaryColor": "#FDE68A",
+  "attackName": "Arcane Steam Brew",
+  "attackStyle": "arcane_steam",
+  "damageRange": [
+    24,
+    34
+  ],
+  "durationMs": 990,
+  "impactMoment": 0.55,
+  "sfxProfile": "magic",
+  "description": "Channels its amethyst orb to blast pressurized arcane steam and shimmering magic bolts.",
+  "profiles": {
+    "idle": {
+      "style": "caster_channel",
+      "cycleMs": 1943,
+      "breathAmp": 0.03012,
+      "weaponSwayAmp": 0.08285000000000001,
+      "headLookAmp": 0.058320000000000004,
+      "weightShiftAmp": 0.03016,
+      "phaseSeed": 3.204424506661589
+    },
+    "run": {
+      "gait": "bouncy_hop",
+      "speedPxPerSec": 196,
+      "strideLengthPx": 74,
+      "bounceAmp": 0.11,
+      "leanAngle": 0.09,
+      "armSwingAmp": 0.78,
+      "legSwingAmp": 0.98,
+      "bodyBobTilt": 0.08,
+      "dustColor": "rgba(220, 232, 198, 0.58)"
+    },
+    "battle": {
+      "prepEnd": 0.29,
+      "strikeEnd": 0.67,
+      "hitStopMs": 38,
+      "weaponZone": "staff_cast",
+      "approachMelee": false,
+      "windupPull": 1.02,
+      "strikeWhip": 1.18,
+      "jumpArc": 0.13,
+      "recoilStep": 0.14,
+      "uniqueTwist": 0.7
+    },
+    "death": {
+      "style": "dramatic_collapse",
+      "durationMs": 1046,
+      "groundHitMoment": 0.58,
+      "fallDirection": -1,
+      "bounceAmp": 0.1596,
+      "particleColor": "#A855F7",
+      "twistSeed": 0.66
+    }
+  },
+  "transitions": {
+    "stateBlendDurationMs": 175,
+    "barrageBlendDurationMs": 165,
+    "blendEasing": "easeInOutCubic",
+    "turnSmoothingRate": 14,
+    "defaultFacing": "right",
+    "states": [
+      "idle",
+      "run",
+      "attack",
+      "hit",
+      "death",
+      "special"
+    ],
+    "transitions": {
+      "idle": [
+        "run",
+        "attack",
+        "special",
+        "hit",
+        "death"
+      ],
+      "run": [
+        "idle",
+        "attack",
+        "special",
+        "hit",
+        "death"
+      ],
+      "attack": [
+        "idle",
+        "run",
+        "special",
+        "hit",
+        "death"
+      ],
+      "special": [
+        "idle",
+        "run",
+        "attack",
+        "hit",
+        "death"
+      ],
+      "hit": [
+        "idle",
+        "run",
+        "attack",
+        "special",
+        "death"
+      ],
+      "death": []
+    }
+  },
+  "animations": {
+    "attack": {
+      "sheetFile": "characters/teapot-wizard/attack.png",
+      "atlasFile": "characters/teapot-wizard/attack.json",
+      "style": "arcane_steam",
+      "loop": false,
+      "fps": 12.12,
+      "totalDurationMs": 990,
+      "frameDurationMs": 83,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.8
+      },
+      "spriteScaleRatio": 0.42,
+      "keyEvents": {
+        "prepEndFrame": 3,
+        "impactFrame": 6,
+        "recoveryStartFrame": 7
+      },
+      "bytes": 319339
+    }
+  }
+}

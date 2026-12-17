@@ -1,0 +1,208 @@
+{
+  "id": "wisp-lantern-ghost",
+  "name": "Wisp Guide",
+  "assetPath": "/assets/aistudio/c19__1__bc46645d.webp",
+  "sourceDimensions": {
+    "width": 227,
+    "height": 229
+  },
+  "rarity": "Common",
+  "role": "Magic",
+  "nativeFacing": "right",
+  "accentColor": "#06B6D4",
+  "secondaryColor": "#FDE047",
+  "attackName": "Spectral Wisp Volley",
+  "attackStyle": "lantern_wisp",
+  "damageRange": [
+    26,
+    35
+  ],
+  "durationMs": 935,
+  "impactMoment": 0.55,
+  "sfxProfile": "magic",
+  "description": "Glides forward and conjures a cluster of glowing cyan spectral wisps from its lantern.",
+  "profiles": {
+    "idle": {
+      "style": "hover_bob",
+      "cycleMs": 1888,
+      "breathAmp": 0.0318,
+      "weaponSwayAmp": 0.08775000000000001,
+      "headLookAmp": 0.06280000000000001,
+      "weightShiftAmp": 0.015,
+      "phaseSeed": 4.084070449666731
+    },
+    "run": {
+      "gait": "hover_flutter",
+      "speedPxPerSec": 228,
+      "strideLengthPx": 112,
+      "bounceAmp": 0.07,
+      "leanAngle": 0.18,
+      "armSwingAmp": 0.72,
+      "legSwingAmp": 0.68,
+      "bodyBobTilt": 0.035,
+      "dustColor": "#06B6D455"
+    },
+    "battle": {
+      "prepEnd": 0.27,
+      "strikeEnd": 0.62,
+      "hitStopMs": 38,
+      "weaponZone": "staff_cast",
+      "approachMelee": false,
+      "windupPull": 1,
+      "strikeWhip": 1.2,
+      "jumpArc": 0.2,
+      "recoilStep": 0.09,
+      "uniqueTwist": 0.81
+    },
+    "death": {
+      "style": "spirit_dissipate",
+      "durationMs": 1192,
+      "groundHitMoment": 0.72,
+      "fallDirection": -1,
+      "bounceAmp": 0.1656,
+      "particleColor": "#06B6D4",
+      "twistSeed": 0.76
+    }
+  },
+  "transitions": {
+    "stateBlendDurationMs": 175,
+    "barrageBlendDurationMs": 165,
+    "blendEasing": "easeInOutCubic",
+    "turnSmoothingRate": 14,
+    "defaultFacing": "right",
+    "states": [
+      "idle",
+      "run",
+      "attack",
+      "death"
+    ],
+    "transitions": {
+      "idle": [
+        "run",
+        "attack",
+        "death"
+      ],
+      "run": [
+        "idle",
+        "attack",
+        "death"
+      ],
+      "attack": [
+        "idle",
+        "run",
+        "death"
+      ],
+      "death": []
+    }
+  },
+  "animations": {
+    "idle": {
+      "sheetFile": "characters/wisp-lantern-ghost/idle.png",
+      "atlasFile": "characters/wisp-lantern-ghost/idle.json",
+      "style": "hover_bob",
+      "loop": true,
+      "fps": 6.36,
+      "totalDurationMs": 1888,
+      "frameDurationMs": 157,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "breathPeakFrame": 3,
+        "breathExhaleFrame": 9
+      },
+      "bytes": 375242
+    },
+    "run": {
+      "sheetFile": "characters/wisp-lantern-ghost/run.png",
+      "atlasFile": "characters/wisp-lantern-ghost/run.json",
+      "style": "hover_flutter",
+      "loop": true,
+      "fps": 24.44,
+      "totalDurationMs": 491,
+      "frameDurationMs": 41,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "footfallFrames": [
+          0,
+          6
+        ]
+      },
+      "bytes": 318127
+    },
+    "attack": {
+      "sheetFile": "characters/wisp-lantern-ghost/attack.png",
+      "atlasFile": "characters/wisp-lantern-ghost/attack.json",
+      "style": "lantern_wisp",
+      "loop": false,
+      "fps": 12.83,
+      "totalDurationMs": 935,
+      "frameDurationMs": 78,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "prepEndFrame": 3,
+        "impactFrame": 6,
+        "recoveryStartFrame": 7
+      },
+      "bytes": 431252
+    },
+    "death": {
+      "sheetFile": "characters/wisp-lantern-ghost/death.png",
+      "atlasFile": "characters/wisp-lantern-ghost/death.json",
+      "style": "spirit_dissipate",
+      "loop": false,
+      "fps": 10.07,
+      "totalDurationMs": 1192,
+      "frameDurationMs": 99,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "staggerEndFrame": 2,
+        "groundImpactFrame": 8,
+        "restFrame": 11
+      },
+      "bytes": 129143
+    }
+  }
+}

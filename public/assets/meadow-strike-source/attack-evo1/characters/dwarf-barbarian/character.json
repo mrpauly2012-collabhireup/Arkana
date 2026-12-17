@@ -1,0 +1,149 @@
+{
+  "id": "dwarf-barbarian",
+  "name": "Dwarf Barbarian",
+  "assetPath": "/assets/aistudio/c-barb_e6a2538b.webp",
+  "sourceDimensions": {
+    "width": 414,
+    "height": 320
+  },
+  "rarity": "Common",
+  "role": "Melee",
+  "nativeFacing": "right",
+  "accentColor": "#DC2626",
+  "secondaryColor": "#F97316",
+  "attackName": "Whirlwind Cleave",
+  "attackStyle": "whirlwind_axe",
+  "damageRange": [
+    38,
+    52
+  ],
+  "durationMs": 1010,
+  "impactMoment": 0.49,
+  "sfxProfile": "slash",
+  "description": "Launches into a ferocious berserker leap, cleaving with a massive twin-blade arc.",
+  "profiles": {
+    "idle": {
+      "style": "heavy_breathe",
+      "cycleMs": 2086,
+      "breathAmp": 0.042280000000000005,
+      "weaponSwayAmp": 0.06570000000000001,
+      "headLookAmp": 0.042640000000000004,
+      "weightShiftAmp": 0.02232,
+      "phaseSeed": 0.12566370614359174
+    },
+    "run": {
+      "gait": "heavy_stomp",
+      "speedPxPerSec": 214,
+      "strideLengthPx": 96,
+      "bounceAmp": 0.095,
+      "leanAngle": 0.15,
+      "armSwingAmp": 1.15,
+      "legSwingAmp": 1.06,
+      "bodyBobTilt": 0.09,
+      "dustColor": "rgba(134, 114, 84, 0.45)"
+    },
+    "battle": {
+      "prepEnd": 0.27,
+      "strikeEnd": 0.56,
+      "hitStopMs": 86,
+      "weaponZone": "right_heavy",
+      "approachMelee": true,
+      "windupPull": 1.5,
+      "strikeWhip": 1.68,
+      "jumpArc": 0.46,
+      "recoilStep": 0.04,
+      "uniqueTwist": 0.73
+    },
+    "death": {
+      "style": "heroic_topple",
+      "durationMs": 1058,
+      "groundHitMoment": 0.62,
+      "fallDirection": -1,
+      "bounceAmp": 0.1266,
+      "particleColor": "#DC2626",
+      "twistSeed": 0.11
+    }
+  },
+  "transitions": {
+    "stateBlendDurationMs": 175,
+    "barrageBlendDurationMs": 165,
+    "blendEasing": "easeInOutCubic",
+    "turnSmoothingRate": 14,
+    "defaultFacing": "right",
+    "states": [
+      "idle",
+      "run",
+      "attack",
+      "hit",
+      "death",
+      "special"
+    ],
+    "transitions": {
+      "idle": [
+        "run",
+        "attack",
+        "special",
+        "hit",
+        "death"
+      ],
+      "run": [
+        "idle",
+        "attack",
+        "special",
+        "hit",
+        "death"
+      ],
+      "attack": [
+        "idle",
+        "run",
+        "special",
+        "hit",
+        "death"
+      ],
+      "special": [
+        "idle",
+        "run",
+        "attack",
+        "hit",
+        "death"
+      ],
+      "hit": [
+        "idle",
+        "run",
+        "attack",
+        "special",
+        "death"
+      ],
+      "death": []
+    }
+  },
+  "animations": {
+    "attack": {
+      "sheetFile": "characters/dwarf-barbarian/attack.png",
+      "atlasFile": "characters/dwarf-barbarian/attack.json",
+      "style": "whirlwind_axe",
+      "loop": false,
+      "fps": 11.88,
+      "totalDurationMs": 1010,
+      "frameDurationMs": 84,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.8
+      },
+      "spriteScaleRatio": 0.42,
+      "keyEvents": {
+        "prepEndFrame": 3,
+        "impactFrame": 5,
+        "recoveryStartFrame": 6
+      },
+      "bytes": 536020
+    }
+  }
+}

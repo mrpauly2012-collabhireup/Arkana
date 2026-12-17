@@ -1,0 +1,149 @@
+{
+  "id": "mystic-moth",
+  "name": "Mystic Moth",
+  "assetPath": "/assets/aistudio/u-moth_dc83a56c.webp",
+  "sourceDimensions": {
+    "width": 305,
+    "height": 323
+  },
+  "rarity": "Uncommon",
+  "role": "Magic",
+  "nativeFacing": "right",
+  "accentColor": "#A855F7",
+  "secondaryColor": "#F0ABFC",
+  "attackName": "Lunar Dust Barrage",
+  "attackStyle": "lunar_moth",
+  "damageRange": [
+    37,
+    50
+  ],
+  "durationMs": 1000,
+  "impactMoment": 0.56,
+  "sfxProfile": "magic",
+  "description": "Rises on luminous violet wings to sweep a glittering wave of psychic lunar orbs.",
+  "profiles": {
+    "idle": {
+      "style": "hover_bob",
+      "cycleMs": 1843,
+      "breathAmp": 0.03012,
+      "weaponSwayAmp": 0.08285000000000001,
+      "headLookAmp": 0.058320000000000004,
+      "weightShiftAmp": 0.015,
+      "phaseSeed": 3.204424506661589
+    },
+    "run": {
+      "gait": "hover_flutter",
+      "speedPxPerSec": 238,
+      "strideLengthPx": 110,
+      "bounceAmp": 0.08,
+      "leanAngle": 0.14,
+      "armSwingAmp": 0.98,
+      "legSwingAmp": 0.65,
+      "bodyBobTilt": 0.04,
+      "dustColor": "#A855F755"
+    },
+    "battle": {
+      "prepEnd": 0.29,
+      "strikeEnd": 0.66,
+      "hitStopMs": 42,
+      "weaponZone": "staff_cast",
+      "approachMelee": false,
+      "windupPull": 1.14,
+      "strikeWhip": 1.28,
+      "jumpArc": 0.28,
+      "recoilStep": 0.09,
+      "uniqueTwist": 0.76
+    },
+    "death": {
+      "style": "aerial_spiral",
+      "durationMs": 1150,
+      "groundHitMoment": 0.66,
+      "fallDirection": 1,
+      "bounceAmp": 0.1386,
+      "particleColor": "#A855F7",
+      "twistSeed": 0.31
+    }
+  },
+  "transitions": {
+    "stateBlendDurationMs": 175,
+    "barrageBlendDurationMs": 165,
+    "blendEasing": "easeInOutCubic",
+    "turnSmoothingRate": 14,
+    "defaultFacing": "right",
+    "states": [
+      "idle",
+      "run",
+      "attack",
+      "hit",
+      "death",
+      "special"
+    ],
+    "transitions": {
+      "idle": [
+        "run",
+        "attack",
+        "special",
+        "hit",
+        "death"
+      ],
+      "run": [
+        "idle",
+        "attack",
+        "special",
+        "hit",
+        "death"
+      ],
+      "attack": [
+        "idle",
+        "run",
+        "special",
+        "hit",
+        "death"
+      ],
+      "special": [
+        "idle",
+        "run",
+        "attack",
+        "hit",
+        "death"
+      ],
+      "hit": [
+        "idle",
+        "run",
+        "attack",
+        "special",
+        "death"
+      ],
+      "death": []
+    }
+  },
+  "animations": {
+    "attack": {
+      "sheetFile": "characters/mystic-moth/attack.png",
+      "atlasFile": "characters/mystic-moth/attack.json",
+      "style": "lunar_moth",
+      "loop": false,
+      "fps": 12,
+      "totalDurationMs": 1000,
+      "frameDurationMs": 83,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.8
+      },
+      "spriteScaleRatio": 0.42,
+      "keyEvents": {
+        "prepEndFrame": 3,
+        "impactFrame": 6,
+        "recoveryStartFrame": 7
+      },
+      "bytes": 420564
+    }
+  }
+}

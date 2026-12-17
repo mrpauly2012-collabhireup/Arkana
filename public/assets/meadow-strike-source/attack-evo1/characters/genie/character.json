@@ -1,0 +1,149 @@
+{
+  "id": "genie",
+  "name": "Genie",
+  "assetPath": "/src/assets/images/legendary_voodoo_genie_1797376412367.jpg",
+  "sourceDimensions": {
+    "width": 347,
+    "height": 482
+  },
+  "rarity": "Legendary",
+  "role": "Magic",
+  "nativeFacing": "right",
+  "accentColor": "#06B6D4",
+  "secondaryColor": "#FACC15",
+  "attackName": "Sapphire Vortex Orb",
+  "attackStyle": "genie_bolt",
+  "damageRange": [
+    50,
+    68
+  ],
+  "durationMs": 1000,
+  "impactMoment": 0.52,
+  "sfxProfile": "magic",
+  "description": "Hurls a crackling sapphire vortex orb from his palm while hovering above his golden magic bottle.",
+  "profiles": {
+    "idle": {
+      "style": "hover_bob",
+      "cycleMs": 1706,
+      "breathAmp": 0.02496,
+      "weaponSwayAmp": 0.0678,
+      "headLookAmp": 0.04456,
+      "weightShiftAmp": 0.015,
+      "phaseSeed": 0.5026548245743669
+    },
+    "run": {
+      "gait": "hover_flutter",
+      "speedPxPerSec": 214,
+      "strideLengthPx": 104,
+      "bounceAmp": 0.06,
+      "leanAngle": 0.14,
+      "armSwingAmp": 0.64,
+      "legSwingAmp": 0.35,
+      "bodyBobTilt": 0.06,
+      "dustColor": "#06B6D455"
+    },
+    "battle": {
+      "prepEnd": 0.24,
+      "strikeEnd": 0.6,
+      "hitStopMs": 48,
+      "weaponZone": "staff_cast",
+      "approachMelee": false,
+      "windupPull": 1.22,
+      "strikeWhip": 1.48,
+      "jumpArc": 0.16,
+      "recoilStep": 0.1,
+      "uniqueTwist": 0.57
+    },
+    "death": {
+      "style": "spirit_dissipate",
+      "durationMs": 1121,
+      "groundHitMoment": 0.72,
+      "fallDirection": -1,
+      "bounceAmp": 0.1392,
+      "particleColor": "#06B6D4",
+      "twistSeed": 0.32
+    }
+  },
+  "transitions": {
+    "stateBlendDurationMs": 175,
+    "barrageBlendDurationMs": 165,
+    "blendEasing": "easeInOutCubic",
+    "turnSmoothingRate": 14,
+    "defaultFacing": "right",
+    "states": [
+      "idle",
+      "run",
+      "attack",
+      "hit",
+      "death",
+      "special"
+    ],
+    "transitions": {
+      "idle": [
+        "run",
+        "attack",
+        "special",
+        "hit",
+        "death"
+      ],
+      "run": [
+        "idle",
+        "attack",
+        "special",
+        "hit",
+        "death"
+      ],
+      "attack": [
+        "idle",
+        "run",
+        "special",
+        "hit",
+        "death"
+      ],
+      "special": [
+        "idle",
+        "run",
+        "attack",
+        "hit",
+        "death"
+      ],
+      "hit": [
+        "idle",
+        "run",
+        "attack",
+        "special",
+        "death"
+      ],
+      "death": []
+    }
+  },
+  "animations": {
+    "attack": {
+      "sheetFile": "characters/genie/attack.png",
+      "atlasFile": "characters/genie/attack.json",
+      "style": "genie_bolt",
+      "loop": false,
+      "fps": 12,
+      "totalDurationMs": 1000,
+      "frameDurationMs": 83,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.8
+      },
+      "spriteScaleRatio": 0.42,
+      "keyEvents": {
+        "prepEndFrame": 3,
+        "impactFrame": 6,
+        "recoveryStartFrame": 7
+      },
+      "bytes": 286474
+    }
+  }
+}

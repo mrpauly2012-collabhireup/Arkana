@@ -1,0 +1,208 @@
+{
+  "id": "ruby-whelp",
+  "name": "Ruby Whelp",
+  "assetPath": "/assets/aistudio/c-dragon_f29f80d2.webp",
+  "sourceDimensions": {
+    "width": 391,
+    "height": 296
+  },
+  "rarity": "Common",
+  "role": "Magic",
+  "nativeFacing": "right",
+  "accentColor": "#EF4444",
+  "secondaryColor": "#FACC15",
+  "attackName": "Dragonfire Breath",
+  "attackStyle": "dragon_breath",
+  "damageRange": [
+    33,
+    45
+  ],
+  "durationMs": 1025,
+  "impactMoment": 0.51,
+  "sfxProfile": "fire",
+  "description": "Puffs up its cheeks and exhales a roaring stream of golden-crimson dragonfire.",
+  "profiles": {
+    "idle": {
+      "style": "wing_hover",
+      "cycleMs": 1470,
+      "breathAmp": 0.02436,
+      "weaponSwayAmp": 0.06605,
+      "headLookAmp": 0.042960000000000005,
+      "weightShiftAmp": 0.015,
+      "phaseSeed": 0.18849555921538758
+    },
+    "run": {
+      "gait": "wing_glide",
+      "speedPxPerSec": 254,
+      "strideLengthPx": 104,
+      "bounceAmp": 0.1,
+      "leanAngle": 0.14,
+      "armSwingAmp": 1.05,
+      "legSwingAmp": 0.85,
+      "bodyBobTilt": 0.05,
+      "dustColor": "#EF444455"
+    },
+    "battle": {
+      "prepEnd": 0.26,
+      "strikeEnd": 0.72,
+      "hitStopMs": 44,
+      "weaponZone": "breath_head",
+      "approachMelee": false,
+      "windupPull": 1.14,
+      "strikeWhip": 1.28,
+      "jumpArc": 0.22,
+      "recoilStep": 0.12,
+      "uniqueTwist": 0.47
+    },
+    "death": {
+      "style": "aerial_spiral",
+      "durationMs": 1233,
+      "groundHitMoment": 0.66,
+      "fallDirection": -1,
+      "bounceAmp": 0.1698,
+      "particleColor": "#EF4444",
+      "twistSeed": 0.83
+    }
+  },
+  "transitions": {
+    "stateBlendDurationMs": 175,
+    "barrageBlendDurationMs": 165,
+    "blendEasing": "easeInOutCubic",
+    "turnSmoothingRate": 14,
+    "defaultFacing": "right",
+    "states": [
+      "idle",
+      "run",
+      "attack",
+      "death"
+    ],
+    "transitions": {
+      "idle": [
+        "run",
+        "attack",
+        "death"
+      ],
+      "run": [
+        "idle",
+        "attack",
+        "death"
+      ],
+      "attack": [
+        "idle",
+        "run",
+        "death"
+      ],
+      "death": []
+    }
+  },
+  "animations": {
+    "idle": {
+      "sheetFile": "characters/ruby-whelp/idle.png",
+      "atlasFile": "characters/ruby-whelp/idle.json",
+      "style": "wing_hover",
+      "loop": true,
+      "fps": 8.16,
+      "totalDurationMs": 1470,
+      "frameDurationMs": 123,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "breathPeakFrame": 3,
+        "breathExhaleFrame": 9
+      },
+      "bytes": 396031
+    },
+    "run": {
+      "sheetFile": "characters/ruby-whelp/run.png",
+      "atlasFile": "characters/ruby-whelp/run.json",
+      "style": "wing_glide",
+      "loop": true,
+      "fps": 29.34,
+      "totalDurationMs": 409,
+      "frameDurationMs": 34,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "footfallFrames": [
+          0,
+          6
+        ]
+      },
+      "bytes": 431482
+    },
+    "attack": {
+      "sheetFile": "characters/ruby-whelp/attack.png",
+      "atlasFile": "characters/ruby-whelp/attack.json",
+      "style": "dragon_breath",
+      "loop": false,
+      "fps": 11.71,
+      "totalDurationMs": 1025,
+      "frameDurationMs": 85,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "prepEndFrame": 3,
+        "impactFrame": 6,
+        "recoveryStartFrame": 8
+      },
+      "bytes": 209957
+    },
+    "death": {
+      "sheetFile": "characters/ruby-whelp/death.png",
+      "atlasFile": "characters/ruby-whelp/death.json",
+      "style": "aerial_spiral",
+      "loop": false,
+      "fps": 9.73,
+      "totalDurationMs": 1233,
+      "frameDurationMs": 103,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "staggerEndFrame": 2,
+        "groundImpactFrame": 7,
+        "restFrame": 11
+      },
+      "bytes": 96319
+    }
+  }
+}

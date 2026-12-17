@@ -1,0 +1,208 @@
+{
+  "id": "goblin-archer",
+  "name": "Goblin Archer",
+  "assetPath": "/assets/aistudio/c-archer_1048f217.webp",
+  "sourceDimensions": {
+    "width": 328,
+    "height": 260
+  },
+  "rarity": "Common",
+  "role": "Ranged",
+  "nativeFacing": "right",
+  "accentColor": "#65A30D",
+  "secondaryColor": "#D97706",
+  "attackName": "Barbed Arrow Barrage",
+  "attackStyle": "arrow_shot",
+  "damageRange": [
+    25,
+    36
+  ],
+  "durationMs": 825,
+  "impactMoment": 0.51,
+  "sfxProfile": "bow",
+  "description": "Grins wickedly and snaps off a rapid double-shot of barbed wooden arrows.",
+  "profiles": {
+    "idle": {
+      "style": "nimble_bounce",
+      "cycleMs": 1300,
+      "breathAmp": 0.027,
+      "weaponSwayAmp": 0.07375000000000001,
+      "headLookAmp": 0.05,
+      "weightShiftAmp": 0.026,
+      "phaseSeed": 1.5707963267948966
+    },
+    "run": {
+      "gait": "nimble_scamper",
+      "speedPxPerSec": 276,
+      "strideLengthPx": 84,
+      "bounceAmp": 0.105,
+      "leanAngle": 0.17,
+      "armSwingAmp": 0.94,
+      "legSwingAmp": 1.28,
+      "bodyBobTilt": 0.065,
+      "dustColor": "rgba(220, 232, 198, 0.58)"
+    },
+    "battle": {
+      "prepEnd": 0.28,
+      "strikeEnd": 0.56,
+      "hitStopMs": 34,
+      "weaponZone": "bow_sling",
+      "approachMelee": false,
+      "windupPull": 1.22,
+      "strikeWhip": 1.26,
+      "jumpArc": 0.08,
+      "recoilStep": 0.15,
+      "uniqueTwist": 0.36
+    },
+    "death": {
+      "style": "dramatic_collapse",
+      "durationMs": 1076,
+      "groundHitMoment": 0.58,
+      "fallDirection": -1,
+      "bounceAmp": 0.17099999999999999,
+      "particleColor": "#65A30D",
+      "twistSeed": 0.85
+    }
+  },
+  "transitions": {
+    "stateBlendDurationMs": 175,
+    "barrageBlendDurationMs": 165,
+    "blendEasing": "easeInOutCubic",
+    "turnSmoothingRate": 14,
+    "defaultFacing": "right",
+    "states": [
+      "idle",
+      "run",
+      "attack",
+      "death"
+    ],
+    "transitions": {
+      "idle": [
+        "run",
+        "attack",
+        "death"
+      ],
+      "run": [
+        "idle",
+        "attack",
+        "death"
+      ],
+      "attack": [
+        "idle",
+        "run",
+        "death"
+      ],
+      "death": []
+    }
+  },
+  "animations": {
+    "idle": {
+      "sheetFile": "characters/goblin-archer/idle.png",
+      "atlasFile": "characters/goblin-archer/idle.json",
+      "style": "nimble_bounce",
+      "loop": true,
+      "fps": 9.23,
+      "totalDurationMs": 1300,
+      "frameDurationMs": 108,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "breathPeakFrame": 3,
+        "breathExhaleFrame": 9
+      },
+      "bytes": 484795
+    },
+    "run": {
+      "sheetFile": "characters/goblin-archer/run.png",
+      "atlasFile": "characters/goblin-archer/run.json",
+      "style": "nimble_scamper",
+      "loop": true,
+      "fps": 39.47,
+      "totalDurationMs": 304,
+      "frameDurationMs": 25,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "footfallFrames": [
+          0,
+          6
+        ]
+      },
+      "bytes": 464359
+    },
+    "attack": {
+      "sheetFile": "characters/goblin-archer/attack.png",
+      "atlasFile": "characters/goblin-archer/attack.json",
+      "style": "arrow_shot",
+      "loop": false,
+      "fps": 14.55,
+      "totalDurationMs": 825,
+      "frameDurationMs": 69,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "prepEndFrame": 3,
+        "impactFrame": 6,
+        "recoveryStartFrame": 6
+      },
+      "bytes": 227636
+    },
+    "death": {
+      "sheetFile": "characters/goblin-archer/death.png",
+      "atlasFile": "characters/goblin-archer/death.json",
+      "style": "dramatic_collapse",
+      "loop": false,
+      "fps": 11.15,
+      "totalDurationMs": 1076,
+      "frameDurationMs": 90,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "staggerEndFrame": 2,
+        "groundImpactFrame": 6,
+        "restFrame": 11
+      },
+      "bytes": 106387
+    }
+  }
+}

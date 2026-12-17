@@ -1,0 +1,149 @@
+{
+  "id": "parasite",
+  "name": "Parasite",
+  "assetPath": "/src/assets/images/legendary_parasite_porcupine_1797376401972.jpg",
+  "sourceDimensions": {
+    "width": 358,
+    "height": 400
+  },
+  "rarity": "Legendary",
+  "role": "Melee",
+  "nativeFacing": "right",
+  "accentColor": "#A855F7",
+  "secondaryColor": "#F43F5E",
+  "attackName": "Symbiote Tentacle Bite",
+  "attackStyle": "parasite_bite",
+  "damageRange": [
+    44,
+    58
+  ],
+  "durationMs": 920,
+  "impactMoment": 0.48,
+  "sfxProfile": "chomp",
+  "description": "Lunges forward with wriggling violet tentacles to latch and snap with venomous symbiote jaws.",
+  "profiles": {
+    "idle": {
+      "style": "ready_blade",
+      "cycleMs": 1746,
+      "breathAmp": 0.03096,
+      "weaponSwayAmp": 0.0853,
+      "headLookAmp": 0.06056,
+      "weightShiftAmp": 0.03128,
+      "phaseSeed": 3.64424747816416
+    },
+    "run": {
+      "gait": "bouncy_hop",
+      "speedPxPerSec": 228,
+      "strideLengthPx": 88,
+      "bounceAmp": 0.14,
+      "leanAngle": 0.15,
+      "armSwingAmp": 0.85,
+      "legSwingAmp": 1.15,
+      "bodyBobTilt": 0.11,
+      "dustColor": "rgba(220, 232, 198, 0.58)"
+    },
+    "battle": {
+      "prepEnd": 0.24,
+      "strikeEnd": 0.58,
+      "hitStopMs": 60,
+      "weaponZone": "jaws_body",
+      "approachMelee": true,
+      "windupPull": 1.25,
+      "strikeWhip": 1.56,
+      "jumpArc": 0.38,
+      "recoilStep": 0.05,
+      "uniqueTwist": 0.98
+    },
+    "death": {
+      "style": "dramatic_collapse",
+      "durationMs": 969,
+      "groundHitMoment": 0.58,
+      "fallDirection": 1,
+      "bounceAmp": 0.1308,
+      "particleColor": "#A855F7",
+      "twistSeed": 0.18
+    }
+  },
+  "transitions": {
+    "stateBlendDurationMs": 175,
+    "barrageBlendDurationMs": 165,
+    "blendEasing": "easeInOutCubic",
+    "turnSmoothingRate": 14,
+    "defaultFacing": "right",
+    "states": [
+      "idle",
+      "run",
+      "attack",
+      "hit",
+      "death",
+      "special"
+    ],
+    "transitions": {
+      "idle": [
+        "run",
+        "attack",
+        "special",
+        "hit",
+        "death"
+      ],
+      "run": [
+        "idle",
+        "attack",
+        "special",
+        "hit",
+        "death"
+      ],
+      "attack": [
+        "idle",
+        "run",
+        "special",
+        "hit",
+        "death"
+      ],
+      "special": [
+        "idle",
+        "run",
+        "attack",
+        "hit",
+        "death"
+      ],
+      "hit": [
+        "idle",
+        "run",
+        "attack",
+        "special",
+        "death"
+      ],
+      "death": []
+    }
+  },
+  "animations": {
+    "attack": {
+      "sheetFile": "characters/parasite/attack.png",
+      "atlasFile": "characters/parasite/attack.json",
+      "style": "parasite_bite",
+      "loop": false,
+      "fps": 13.04,
+      "totalDurationMs": 920,
+      "frameDurationMs": 77,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.8
+      },
+      "spriteScaleRatio": 0.42,
+      "keyEvents": {
+        "prepEndFrame": 3,
+        "impactFrame": 5,
+        "recoveryStartFrame": 6
+      },
+      "bytes": 263072
+    }
+  }
+}

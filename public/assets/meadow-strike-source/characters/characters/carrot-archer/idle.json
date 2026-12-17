@@ -1,0 +1,153 @@
+{
+  "characterId": "carrot-archer",
+  "characterName": "Carrot Archer",
+  "sourceSprite": "/assets/aistudio/c22_9c6458ee.webp",
+  "nativeFacing": "right",
+  "animationType": "idle",
+  "style": "nimble_bounce",
+  "loop": true,
+  "fps": 8.94,
+  "totalDurationMs": 1342,
+  "frameDurationMs": 112,
+  "frameCount": 12,
+  "cellWidth": 256,
+  "cellHeight": 256,
+  "columns": 6,
+  "rows": 2,
+  "sheetWidth": 1536,
+  "sheetHeight": 512,
+  "anchorNormalized": {
+    "x": 0.5,
+    "y": 0.78
+  },
+  "spriteScaleRatio": 0.48,
+  "frameOrder": "left-to-right, top-to-bottom",
+  "backdrop": "transparent",
+  "includeShadow": false,
+  "keyEvents": {
+    "breathPeakFrame": 3,
+    "breathExhaleFrame": 9
+  },
+  "frames": [
+    {
+      "index": 0,
+      "name": "carrot-archer_idle_00",
+      "progress": 0,
+      "durationMs": 112,
+      "x": 0,
+      "y": 0,
+      "w": 256,
+      "h": 256
+    },
+    {
+      "index": 1,
+      "name": "carrot-archer_idle_01",
+      "progress": 0.0833,
+      "durationMs": 112,
+      "x": 256,
+      "y": 0,
+      "w": 256,
+      "h": 256
+    },
+    {
+      "index": 2,
+      "name": "carrot-archer_idle_02",
+      "progress": 0.1667,
+      "durationMs": 112,
+      "x": 512,
+      "y": 0,
+      "w": 256,
+      "h": 256
+    },
+    {
+      "index": 3,
+      "name": "carrot-archer_idle_03",
+      "progress": 0.25,
+      "durationMs": 112,
+      "x": 768,
+      "y": 0,
+      "w": 256,
+      "h": 256
+    },
+    {
+      "index": 4,
+      "name": "carrot-archer_idle_04",
+      "progress": 0.3333,
+      "durationMs": 112,
+      "x": 1024,
+      "y": 0,
+      "w": 256,
+      "h": 256
+    },
+    {
+      "index": 5,
+      "name": "carrot-archer_idle_05",
+      "progress": 0.4167,
+      "durationMs": 112,
+      "x": 1280,
+      "y": 0,
+      "w": 256,
+      "h": 256
+    },
+    {
+      "index": 6,
+      "name": "carrot-archer_idle_06",
+      "progress": 0.5,
+      "durationMs": 112,
+      "x": 0,
+      "y": 256,
+      "w": 256,
+      "h": 256
+    },
+    {
+      "index": 7,
+      "name": "carrot-archer_idle_07",
+      "progress": 0.5833,
+      "durationMs": 112,
+      "x": 256,
+      "y": 256,
+      "w": 256,
+      "h": 256
+    },
+    {
+      "index": 8,
+      "name": "carrot-archer_idle_08",
+      "progress": 0.6667,
+      "durationMs": 112,
+      "x": 512,
+      "y": 256,
+      "w": 256,
+      "h": 256
+    },
+    {
+      "index": 9,
+      "name": "carrot-archer_idle_09",
+      "progress": 0.75,
+      "durationMs": 112,
+      "x": 768,
+      "y": 256,
+      "w": 256,
+      "h": 256
+    },
+    {
+      "index": 10,
+      "name": "carrot-archer_idle_10",
+      "progress": 0.8333,
+      "durationMs": 112,
+      "x": 1024,
+      "y": 256,
+      "w": 256,
+      "h": 256
+    },
+    {
+      "index": 11,
+      "name": "carrot-archer_idle_11",
+      "progress": 0.9167,
+      "durationMs": 112,
+      "x": 1280,
+      "y": 256,
+      "w": 256,
+      "h": 256
+    }
+  ]
+}

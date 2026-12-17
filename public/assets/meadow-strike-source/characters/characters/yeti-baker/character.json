@@ -1,0 +1,208 @@
+{
+  "id": "yeti-baker",
+  "name": "Yeti Baker",
+  "assetPath": "/assets/aistudio/c24_66b04899.webp",
+  "sourceDimensions": {
+    "width": 251,
+    "height": 256
+  },
+  "rarity": "Common",
+  "role": "Melee",
+  "nativeFacing": "right",
+  "accentColor": "#38BDF8",
+  "secondaryColor": "#F59E0B",
+  "attackName": "Frosty Rolling Slam",
+  "attackStyle": "frost_slam",
+  "damageRange": [
+    34,
+    44
+  ],
+  "durationMs": 1085,
+  "impactMoment": 0.53,
+  "sfxProfile": "heavy_slam",
+  "description": "Swings its giant rolling pin with a snowy puff of flour and chilling frost crystals.",
+  "profiles": {
+    "idle": {
+      "style": "heavy_breathe",
+      "cycleMs": 2314,
+      "breathAmp": 0.05222,
+      "weaponSwayAmp": 0.09055,
+      "headLookAmp": 0.06536,
+      "weightShiftAmp": 0.03368,
+      "phaseSeed": 4.586725274241098
+    },
+    "run": {
+      "gait": "heavy_stomp",
+      "speedPxPerSec": 184,
+      "strideLengthPx": 102,
+      "bounceAmp": 0.085,
+      "leanAngle": 0.09,
+      "armSwingAmp": 1.02,
+      "legSwingAmp": 0.92,
+      "bodyBobTilt": 0.105,
+      "dustColor": "rgba(134, 114, 84, 0.45)"
+    },
+    "battle": {
+      "prepEnd": 0.31,
+      "strikeEnd": 0.58,
+      "hitStopMs": 82,
+      "weaponZone": "right_heavy",
+      "approachMelee": true,
+      "windupPull": 1.36,
+      "strikeWhip": 1.52,
+      "jumpArc": 0.32,
+      "recoilStep": 0.04,
+      "uniqueTwist": 0.77
+    },
+    "death": {
+      "style": "heavy_crumble",
+      "durationMs": 1272,
+      "groundHitMoment": 0.54,
+      "fallDirection": 1,
+      "bounceAmp": 0.08,
+      "particleColor": "#38BDF8",
+      "twistSeed": 0.7
+    }
+  },
+  "transitions": {
+    "stateBlendDurationMs": 175,
+    "barrageBlendDurationMs": 165,
+    "blendEasing": "easeInOutCubic",
+    "turnSmoothingRate": 14,
+    "defaultFacing": "right",
+    "states": [
+      "idle",
+      "run",
+      "attack",
+      "death"
+    ],
+    "transitions": {
+      "idle": [
+        "run",
+        "attack",
+        "death"
+      ],
+      "run": [
+        "idle",
+        "attack",
+        "death"
+      ],
+      "attack": [
+        "idle",
+        "run",
+        "death"
+      ],
+      "death": []
+    }
+  },
+  "animations": {
+    "idle": {
+      "sheetFile": "characters/yeti-baker/idle.png",
+      "atlasFile": "characters/yeti-baker/idle.json",
+      "style": "heavy_breathe",
+      "loop": true,
+      "fps": 5.19,
+      "totalDurationMs": 2314,
+      "frameDurationMs": 193,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "breathPeakFrame": 3,
+        "breathExhaleFrame": 9
+      },
+      "bytes": 416429
+    },
+    "run": {
+      "sheetFile": "characters/yeti-baker/run.png",
+      "atlasFile": "characters/yeti-baker/run.json",
+      "style": "heavy_stomp",
+      "loop": true,
+      "fps": 21.66,
+      "totalDurationMs": 554,
+      "frameDurationMs": 46,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "footfallFrames": [
+          0,
+          6
+        ]
+      },
+      "bytes": 478529
+    },
+    "attack": {
+      "sheetFile": "characters/yeti-baker/attack.png",
+      "atlasFile": "characters/yeti-baker/attack.json",
+      "style": "frost_slam",
+      "loop": false,
+      "fps": 11.06,
+      "totalDurationMs": 1085,
+      "frameDurationMs": 90,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "prepEndFrame": 3,
+        "impactFrame": 6,
+        "recoveryStartFrame": 6
+      },
+      "bytes": 231729
+    },
+    "death": {
+      "sheetFile": "characters/yeti-baker/death.png",
+      "atlasFile": "characters/yeti-baker/death.json",
+      "style": "heavy_crumble",
+      "loop": false,
+      "fps": 9.43,
+      "totalDurationMs": 1272,
+      "frameDurationMs": 106,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "staggerEndFrame": 2,
+        "groundImpactFrame": 6,
+        "restFrame": 11
+      },
+      "bytes": 171366
+    }
+  }
+}

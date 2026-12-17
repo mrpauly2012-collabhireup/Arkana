@@ -1,0 +1,208 @@
+{
+  "id": "samurai-snail",
+  "name": "Samurai Snail",
+  "assetPath": "/assets/aistudio/c10_e3cbcc46.webp",
+  "sourceDimensions": {
+    "width": 277,
+    "height": 243
+  },
+  "rarity": "Common",
+  "role": "Melee",
+  "nativeFacing": "right",
+  "accentColor": "#EF4444",
+  "secondaryColor": "#FDE68A",
+  "attackName": "Iaido Katana Slash",
+  "attackStyle": "katana_slash",
+  "damageRange": [
+    30,
+    42
+  ],
+  "durationMs": 810,
+  "impactMoment": 0.43,
+  "sfxProfile": "slash",
+  "description": "Coils tightly inside its shell before dashing forward with a gleaming crimson crescent.",
+  "profiles": {
+    "idle": {
+      "style": "ready_blade",
+      "cycleMs": 1765,
+      "breathAmp": 0.03168,
+      "weaponSwayAmp": 0.11879999999999999,
+      "headLookAmp": 0.06248000000000001,
+      "weightShiftAmp": 0.03224,
+      "phaseSeed": 4.0212385965949355
+    },
+    "run": {
+      "gait": "slither_glide",
+      "speedPxPerSec": 162,
+      "strideLengthPx": 74,
+      "bounceAmp": 0.025,
+      "leanAngle": 0.11,
+      "armSwingAmp": 0.62,
+      "legSwingAmp": 0.55,
+      "bodyBobTilt": 0.03,
+      "dustColor": "rgba(187, 247, 208, 0.55)"
+    },
+    "battle": {
+      "prepEnd": 0.29,
+      "strikeEnd": 0.5,
+      "hitStopMs": 74,
+      "weaponZone": "right_blade",
+      "approachMelee": true,
+      "windupPull": 1.25,
+      "strikeWhip": 1.55,
+      "jumpArc": 0.11,
+      "recoilStep": 0.04,
+      "uniqueTwist": 0.37
+    },
+    "death": {
+      "style": "shell_retreat",
+      "durationMs": 1038,
+      "groundHitMoment": 0.56,
+      "fallDirection": -1,
+      "bounceAmp": 0.1344,
+      "particleColor": "#EF4444",
+      "twistSeed": 0.24
+    }
+  },
+  "transitions": {
+    "stateBlendDurationMs": 175,
+    "barrageBlendDurationMs": 165,
+    "blendEasing": "easeInOutCubic",
+    "turnSmoothingRate": 14,
+    "defaultFacing": "right",
+    "states": [
+      "idle",
+      "run",
+      "attack",
+      "death"
+    ],
+    "transitions": {
+      "idle": [
+        "run",
+        "attack",
+        "death"
+      ],
+      "run": [
+        "idle",
+        "attack",
+        "death"
+      ],
+      "attack": [
+        "idle",
+        "run",
+        "death"
+      ],
+      "death": []
+    }
+  },
+  "animations": {
+    "idle": {
+      "sheetFile": "characters/samurai-snail/idle.png",
+      "atlasFile": "characters/samurai-snail/idle.json",
+      "style": "ready_blade",
+      "loop": true,
+      "fps": 6.8,
+      "totalDurationMs": 1765,
+      "frameDurationMs": 147,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "breathPeakFrame": 3,
+        "breathExhaleFrame": 9
+      },
+      "bytes": 392793
+    },
+    "run": {
+      "sheetFile": "characters/samurai-snail/run.png",
+      "atlasFile": "characters/samurai-snail/run.json",
+      "style": "slither_glide",
+      "loop": true,
+      "fps": 26.26,
+      "totalDurationMs": 457,
+      "frameDurationMs": 38,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "footfallFrames": [
+          0,
+          6
+        ]
+      },
+      "bytes": 381852
+    },
+    "attack": {
+      "sheetFile": "characters/samurai-snail/attack.png",
+      "atlasFile": "characters/samurai-snail/attack.json",
+      "style": "katana_slash",
+      "loop": false,
+      "fps": 14.81,
+      "totalDurationMs": 810,
+      "frameDurationMs": 68,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "prepEndFrame": 3,
+        "impactFrame": 5,
+        "recoveryStartFrame": 6
+      },
+      "bytes": 200686
+    },
+    "death": {
+      "sheetFile": "characters/samurai-snail/death.png",
+      "atlasFile": "characters/samurai-snail/death.json",
+      "style": "shell_retreat",
+      "loop": false,
+      "fps": 11.56,
+      "totalDurationMs": 1038,
+      "frameDurationMs": 87,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "staggerEndFrame": 2,
+        "groundImpactFrame": 6,
+        "restFrame": 11
+      },
+      "bytes": 149715
+    }
+  }
+}

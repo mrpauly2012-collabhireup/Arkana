@@ -1,0 +1,208 @@
+{
+  "id": "fox-rogue",
+  "name": "Fox Rogue",
+  "assetPath": "/assets/aistudio/c18_f683ec9f.webp",
+  "sourceDimensions": {
+    "width": 254,
+    "height": 232
+  },
+  "rarity": "Common",
+  "role": "Melee",
+  "nativeFacing": "right",
+  "accentColor": "#EA580C",
+  "secondaryColor": "#E2E8F0",
+  "attackName": "Twin Fang Flurry",
+  "attackStyle": "twin_daggers",
+  "damageRange": [
+    32,
+    41
+  ],
+  "durationMs": 690,
+  "impactMoment": 0.42,
+  "sfxProfile": "slash",
+  "description": "Blink-dashes forward with crisp twin X-dagger slashes and streaking afterimages.",
+  "profiles": {
+    "idle": {
+      "style": "nimble_bounce",
+      "cycleMs": 1441,
+      "breathAmp": 0.03228,
+      "weaponSwayAmp": 0.12104999999999999,
+      "headLookAmp": 0.06408,
+      "weightShiftAmp": 0.03304,
+      "phaseSeed": 4.335397861953914
+    },
+    "run": {
+      "gait": "stealth_dash",
+      "speedPxPerSec": 336,
+      "strideLengthPx": 106,
+      "bounceAmp": 0.075,
+      "leanAngle": 0.26,
+      "armSwingAmp": 1.12,
+      "legSwingAmp": 1.36,
+      "bodyBobTilt": 0.03,
+      "dustColor": "rgba(220, 232, 198, 0.58)"
+    },
+    "battle": {
+      "prepEnd": 0.19,
+      "strikeEnd": 0.52,
+      "hitStopMs": 48,
+      "weaponZone": "dual_weapons",
+      "approachMelee": true,
+      "windupPull": 1.18,
+      "strikeWhip": 1.62,
+      "jumpArc": 0.16,
+      "recoilStep": 0.05,
+      "uniqueTwist": 0.44
+    },
+    "death": {
+      "style": "dramatic_collapse",
+      "durationMs": 988,
+      "groundHitMoment": 0.58,
+      "fallDirection": 1,
+      "bounceAmp": 0.13799999999999998,
+      "particleColor": "#EA580C",
+      "twistSeed": 0.3
+    }
+  },
+  "transitions": {
+    "stateBlendDurationMs": 175,
+    "barrageBlendDurationMs": 165,
+    "blendEasing": "easeInOutCubic",
+    "turnSmoothingRate": 14,
+    "defaultFacing": "right",
+    "states": [
+      "idle",
+      "run",
+      "attack",
+      "death"
+    ],
+    "transitions": {
+      "idle": [
+        "run",
+        "attack",
+        "death"
+      ],
+      "run": [
+        "idle",
+        "attack",
+        "death"
+      ],
+      "attack": [
+        "idle",
+        "run",
+        "death"
+      ],
+      "death": []
+    }
+  },
+  "animations": {
+    "idle": {
+      "sheetFile": "characters/fox-rogue/idle.png",
+      "atlasFile": "characters/fox-rogue/idle.json",
+      "style": "nimble_bounce",
+      "loop": true,
+      "fps": 8.33,
+      "totalDurationMs": 1441,
+      "frameDurationMs": 120,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "breathPeakFrame": 3,
+        "breathExhaleFrame": 9
+      },
+      "bytes": 366894
+    },
+    "run": {
+      "sheetFile": "characters/fox-rogue/run.png",
+      "atlasFile": "characters/fox-rogue/run.json",
+      "style": "stealth_dash",
+      "loop": true,
+      "fps": 38.1,
+      "totalDurationMs": 315,
+      "frameDurationMs": 26,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "footfallFrames": [
+          0,
+          6
+        ]
+      },
+      "bytes": 370107
+    },
+    "attack": {
+      "sheetFile": "characters/fox-rogue/attack.png",
+      "atlasFile": "characters/fox-rogue/attack.json",
+      "style": "twin_daggers",
+      "loop": false,
+      "fps": 17.39,
+      "totalDurationMs": 690,
+      "frameDurationMs": 58,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "prepEndFrame": 2,
+        "impactFrame": 5,
+        "recoveryStartFrame": 6
+      },
+      "bytes": 181657
+    },
+    "death": {
+      "sheetFile": "characters/fox-rogue/death.png",
+      "atlasFile": "characters/fox-rogue/death.json",
+      "style": "dramatic_collapse",
+      "loop": false,
+      "fps": 12.15,
+      "totalDurationMs": 988,
+      "frameDurationMs": 82,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "staggerEndFrame": 2,
+        "groundImpactFrame": 6,
+        "restFrame": 11
+      },
+      "bytes": 150344
+    }
+  }
+}

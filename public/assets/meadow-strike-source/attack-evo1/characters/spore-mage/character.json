@@ -1,0 +1,149 @@
+{
+  "id": "spore-mage",
+  "name": "Spore Mage",
+  "assetPath": "/assets/aistudio/c-shroom_23f113ff.webp",
+  "sourceDimensions": {
+    "width": 345,
+    "height": 305
+  },
+  "rarity": "Common",
+  "role": "Magic",
+  "nativeFacing": "right",
+  "accentColor": "#14B8A6",
+  "secondaryColor": "#F43F5E",
+  "attackName": "Luminescent Spore Nova",
+  "attackStyle": "spore_nova",
+  "damageRange": [
+    25,
+    36
+  ],
+  "durationMs": 950,
+  "impactMoment": 0.54,
+  "sfxProfile": "magic",
+  "description": "Bounces happily to release a glowing teal wave of enchanted forest spores.",
+  "profiles": {
+    "idle": {
+      "style": "caster_channel",
+      "cycleMs": 1975,
+      "breathAmp": 0.03132,
+      "weaponSwayAmp": 0.08635000000000001,
+      "headLookAmp": 0.061520000000000005,
+      "weightShiftAmp": 0.03176,
+      "phaseSeed": 3.8327430373795477
+    },
+    "run": {
+      "gait": "bouncy_hop",
+      "speedPxPerSec": 204,
+      "strideLengthPx": 80,
+      "bounceAmp": 0.125,
+      "leanAngle": 0.07,
+      "armSwingAmp": 0.84,
+      "legSwingAmp": 1,
+      "bodyBobTilt": 0.08,
+      "dustColor": "rgba(220, 232, 198, 0.58)"
+    },
+    "battle": {
+      "prepEnd": 0.27,
+      "strikeEnd": 0.64,
+      "hitStopMs": 38,
+      "weaponZone": "staff_cast",
+      "approachMelee": false,
+      "windupPull": 1.06,
+      "strikeWhip": 1.24,
+      "jumpArc": 0.24,
+      "recoilStep": 0.07,
+      "uniqueTwist": 0.69
+    },
+    "death": {
+      "style": "dramatic_collapse",
+      "durationMs": 1017,
+      "groundHitMoment": 0.58,
+      "fallDirection": -1,
+      "bounceAmp": 0.1488,
+      "particleColor": "#14B8A6",
+      "twistSeed": 0.48
+    }
+  },
+  "transitions": {
+    "stateBlendDurationMs": 175,
+    "barrageBlendDurationMs": 165,
+    "blendEasing": "easeInOutCubic",
+    "turnSmoothingRate": 14,
+    "defaultFacing": "right",
+    "states": [
+      "idle",
+      "run",
+      "attack",
+      "hit",
+      "death",
+      "special"
+    ],
+    "transitions": {
+      "idle": [
+        "run",
+        "attack",
+        "special",
+        "hit",
+        "death"
+      ],
+      "run": [
+        "idle",
+        "attack",
+        "special",
+        "hit",
+        "death"
+      ],
+      "attack": [
+        "idle",
+        "run",
+        "special",
+        "hit",
+        "death"
+      ],
+      "special": [
+        "idle",
+        "run",
+        "attack",
+        "hit",
+        "death"
+      ],
+      "hit": [
+        "idle",
+        "run",
+        "attack",
+        "special",
+        "death"
+      ],
+      "death": []
+    }
+  },
+  "animations": {
+    "attack": {
+      "sheetFile": "characters/spore-mage/attack.png",
+      "atlasFile": "characters/spore-mage/attack.json",
+      "style": "spore_nova",
+      "loop": false,
+      "fps": 12.63,
+      "totalDurationMs": 950,
+      "frameDurationMs": 79,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.8
+      },
+      "spriteScaleRatio": 0.42,
+      "keyEvents": {
+        "prepEndFrame": 3,
+        "impactFrame": 6,
+        "recoveryStartFrame": 7
+      },
+      "bytes": 348688
+    }
+  }
+}

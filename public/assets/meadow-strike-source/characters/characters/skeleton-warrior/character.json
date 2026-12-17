@@ -1,0 +1,208 @@
+{
+  "id": "skeleton-warrior",
+  "name": "Skeleton Warrior",
+  "assetPath": "/assets/aistudio/c-skel_c4fdabe7.webp",
+  "sourceDimensions": {
+    "width": 273,
+    "height": 337
+  },
+  "rarity": "Common",
+  "role": "Melee",
+  "nativeFacing": "right",
+  "accentColor": "#D97706",
+  "secondaryColor": "#E5E7EB",
+  "attackName": "Rattle Cleave",
+  "attackStyle": "sword_slash",
+  "damageRange": [
+    28,
+    38
+  ],
+  "durationMs": 805,
+  "impactMoment": 0.45,
+  "sfxProfile": "slash",
+  "description": "Bounds forward with chaotic bone-rattling momentum to hack with its notched blade.",
+  "profiles": {
+    "idle": {
+      "style": "nimble_bounce",
+      "cycleMs": 1239,
+      "breathAmp": 0.02472,
+      "weaponSwayAmp": 0.09269999999999999,
+      "headLookAmp": 0.04392,
+      "weightShiftAmp": 0.022959999999999998,
+      "phaseSeed": 0.37699111843077515
+    },
+    "run": {
+      "gait": "nimble_scamper",
+      "speedPxPerSec": 268,
+      "strideLengthPx": 92,
+      "bounceAmp": 0.115,
+      "leanAngle": 0.16,
+      "armSwingAmp": 1.18,
+      "legSwingAmp": 1.3,
+      "bodyBobTilt": 0.07,
+      "dustColor": "rgba(220, 232, 198, 0.58)"
+    },
+    "battle": {
+      "prepEnd": 0.23,
+      "strikeEnd": 0.51,
+      "hitStopMs": 56,
+      "weaponZone": "right_blade",
+      "approachMelee": true,
+      "windupPull": 1.34,
+      "strikeWhip": 1.54,
+      "jumpArc": 0.22,
+      "recoilStep": 0.05,
+      "uniqueTwist": 0.06
+    },
+    "death": {
+      "style": "dramatic_collapse",
+      "durationMs": 951,
+      "groundHitMoment": 0.58,
+      "fallDirection": -1,
+      "bounceAmp": 0.12419999999999999,
+      "particleColor": "#D97706",
+      "twistSeed": 0.07
+    }
+  },
+  "transitions": {
+    "stateBlendDurationMs": 175,
+    "barrageBlendDurationMs": 165,
+    "blendEasing": "easeInOutCubic",
+    "turnSmoothingRate": 14,
+    "defaultFacing": "right",
+    "states": [
+      "idle",
+      "run",
+      "attack",
+      "death"
+    ],
+    "transitions": {
+      "idle": [
+        "run",
+        "attack",
+        "death"
+      ],
+      "run": [
+        "idle",
+        "attack",
+        "death"
+      ],
+      "attack": [
+        "idle",
+        "run",
+        "death"
+      ],
+      "death": []
+    }
+  },
+  "animations": {
+    "idle": {
+      "sheetFile": "characters/skeleton-warrior/idle.png",
+      "atlasFile": "characters/skeleton-warrior/idle.json",
+      "style": "nimble_bounce",
+      "loop": true,
+      "fps": 9.69,
+      "totalDurationMs": 1239,
+      "frameDurationMs": 103,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "breathPeakFrame": 3,
+        "breathExhaleFrame": 9
+      },
+      "bytes": 371609
+    },
+    "run": {
+      "sheetFile": "characters/skeleton-warrior/run.png",
+      "atlasFile": "characters/skeleton-warrior/run.json",
+      "style": "nimble_scamper",
+      "loop": true,
+      "fps": 34.99,
+      "totalDurationMs": 343,
+      "frameDurationMs": 29,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "footfallFrames": [
+          0,
+          6
+        ]
+      },
+      "bytes": 375659
+    },
+    "attack": {
+      "sheetFile": "characters/skeleton-warrior/attack.png",
+      "atlasFile": "characters/skeleton-warrior/attack.json",
+      "style": "sword_slash",
+      "loop": false,
+      "fps": 14.91,
+      "totalDurationMs": 805,
+      "frameDurationMs": 67,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "prepEndFrame": 3,
+        "impactFrame": 5,
+        "recoveryStartFrame": 6
+      },
+      "bytes": 458422
+    },
+    "death": {
+      "sheetFile": "characters/skeleton-warrior/death.png",
+      "atlasFile": "characters/skeleton-warrior/death.json",
+      "style": "dramatic_collapse",
+      "loop": false,
+      "fps": 12.62,
+      "totalDurationMs": 951,
+      "frameDurationMs": 79,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "staggerEndFrame": 2,
+        "groundImpactFrame": 6,
+        "restFrame": 11
+      },
+      "bytes": 373075
+    }
+  }
+}

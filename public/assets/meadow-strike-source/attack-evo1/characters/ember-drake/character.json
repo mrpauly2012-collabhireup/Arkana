@@ -1,0 +1,149 @@
+{
+  "id": "ember-drake",
+  "name": "Ember Drake",
+  "assetPath": "/assets/aistudio/u-dragon_013bb4c9.webp",
+  "sourceDimensions": {
+    "width": 281,
+    "height": 253
+  },
+  "rarity": "Uncommon",
+  "role": "Magic",
+  "nativeFacing": "right",
+  "accentColor": "#F97316",
+  "secondaryColor": "#FEF08A",
+  "attackName": "Inferno Swoop",
+  "attackStyle": "dragon_breath",
+  "damageRange": [
+    40,
+    54
+  ],
+  "durationMs": 965,
+  "impactMoment": 0.5,
+  "sfxProfile": "fire",
+  "description": "Surges upward on beating wings and scorches the clearing with intense dragonfire.",
+  "profiles": {
+    "idle": {
+      "style": "wing_hover",
+      "cycleMs": 1758,
+      "breathAmp": 0.035160000000000004,
+      "weaponSwayAmp": 0.09755,
+      "headLookAmp": 0.07176,
+      "weightShiftAmp": 0.015,
+      "phaseSeed": 5.843362335677016
+    },
+    "run": {
+      "gait": "wing_glide",
+      "speedPxPerSec": 292,
+      "strideLengthPx": 118,
+      "bounceAmp": 0.105,
+      "leanAngle": 0.19,
+      "armSwingAmp": 1.18,
+      "legSwingAmp": 0.76,
+      "bodyBobTilt": 0.04,
+      "dustColor": "#F9731655"
+    },
+    "battle": {
+      "prepEnd": 0.25,
+      "strikeEnd": 0.71,
+      "hitStopMs": 48,
+      "weaponZone": "breath_head",
+      "approachMelee": false,
+      "windupPull": 1.2,
+      "strikeWhip": 1.34,
+      "jumpArc": 0.34,
+      "recoilStep": 0.11,
+      "uniqueTwist": 0.54
+    },
+    "death": {
+      "style": "aerial_spiral",
+      "durationMs": 1242,
+      "groundHitMoment": 0.66,
+      "fallDirection": 1,
+      "bounceAmp": 0.1734,
+      "particleColor": "#F97316",
+      "twistSeed": 0.89
+    }
+  },
+  "transitions": {
+    "stateBlendDurationMs": 175,
+    "barrageBlendDurationMs": 165,
+    "blendEasing": "easeInOutCubic",
+    "turnSmoothingRate": 14,
+    "defaultFacing": "right",
+    "states": [
+      "idle",
+      "run",
+      "attack",
+      "hit",
+      "death",
+      "special"
+    ],
+    "transitions": {
+      "idle": [
+        "run",
+        "attack",
+        "special",
+        "hit",
+        "death"
+      ],
+      "run": [
+        "idle",
+        "attack",
+        "special",
+        "hit",
+        "death"
+      ],
+      "attack": [
+        "idle",
+        "run",
+        "special",
+        "hit",
+        "death"
+      ],
+      "special": [
+        "idle",
+        "run",
+        "attack",
+        "hit",
+        "death"
+      ],
+      "hit": [
+        "idle",
+        "run",
+        "attack",
+        "special",
+        "death"
+      ],
+      "death": []
+    }
+  },
+  "animations": {
+    "attack": {
+      "sheetFile": "characters/ember-drake/attack.png",
+      "atlasFile": "characters/ember-drake/attack.json",
+      "style": "dragon_breath",
+      "loop": false,
+      "fps": 12.44,
+      "totalDurationMs": 965,
+      "frameDurationMs": 80,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.8
+      },
+      "spriteScaleRatio": 0.42,
+      "keyEvents": {
+        "prepEndFrame": 3,
+        "impactFrame": 6,
+        "recoveryStartFrame": 8
+      },
+      "bytes": 454563
+    }
+  }
+}

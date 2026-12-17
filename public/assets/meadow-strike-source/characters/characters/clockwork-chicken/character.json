@@ -1,0 +1,208 @@
+{
+  "id": "clockwork-chicken",
+  "name": "Clockwork Chicken",
+  "assetPath": "/assets/aistudio/u-chicken_95ccb051.webp",
+  "sourceDimensions": {
+    "width": 231,
+    "height": 321
+  },
+  "rarity": "Uncommon",
+  "role": "Melee",
+  "nativeFacing": "left",
+  "accentColor": "#D97706",
+  "secondaryColor": "#DC2626",
+  "attackName": "Wind-Up Peck Blitz",
+  "attackStyle": "clockwork_peck",
+  "damageRange": [
+    33,
+    44
+  ],
+  "durationMs": 845,
+  "impactMoment": 0.49,
+  "sfxProfile": "peck",
+  "description": "Cranks its brass wind-up key before rocketing forward in a rapid mechanical peck blitz.",
+  "profiles": {
+    "idle": {
+      "style": "clockwork_tick",
+      "cycleMs": 1326,
+      "breathAmp": 0.030240000000000003,
+      "weaponSwayAmp": 0.0832,
+      "headLookAmp": 0.058640000000000005,
+      "weightShiftAmp": 0.03032,
+      "phaseSeed": 3.267256359733385
+    },
+    "run": {
+      "gait": "mechanical_scurry",
+      "speedPxPerSec": 278,
+      "strideLengthPx": 68,
+      "bounceAmp": 0.075,
+      "leanAngle": 0.15,
+      "armSwingAmp": 0.65,
+      "legSwingAmp": 1.38,
+      "bodyBobTilt": 0.045,
+      "dustColor": "rgba(220, 232, 198, 0.58)"
+    },
+    "battle": {
+      "prepEnd": 0.24,
+      "strikeEnd": 0.7,
+      "hitStopMs": 44,
+      "weaponZone": "jaws_body",
+      "approachMelee": true,
+      "windupPull": 1.15,
+      "strikeWhip": 1.5,
+      "jumpArc": 0.12,
+      "recoilStep": 0.06,
+      "uniqueTwist": 0.17
+    },
+    "death": {
+      "style": "buoyant_deflate",
+      "durationMs": 1023,
+      "groundHitMoment": 0.64,
+      "fallDirection": -1,
+      "bounceAmp": 0.1248,
+      "particleColor": "#D97706",
+      "twistSeed": 0.08
+    }
+  },
+  "transitions": {
+    "stateBlendDurationMs": 175,
+    "barrageBlendDurationMs": 165,
+    "blendEasing": "easeInOutCubic",
+    "turnSmoothingRate": 14,
+    "defaultFacing": "right",
+    "states": [
+      "idle",
+      "run",
+      "attack",
+      "death"
+    ],
+    "transitions": {
+      "idle": [
+        "run",
+        "attack",
+        "death"
+      ],
+      "run": [
+        "idle",
+        "attack",
+        "death"
+      ],
+      "attack": [
+        "idle",
+        "run",
+        "death"
+      ],
+      "death": []
+    }
+  },
+  "animations": {
+    "idle": {
+      "sheetFile": "characters/clockwork-chicken/idle.png",
+      "atlasFile": "characters/clockwork-chicken/idle.json",
+      "style": "clockwork_tick",
+      "loop": true,
+      "fps": 9.05,
+      "totalDurationMs": 1326,
+      "frameDurationMs": 111,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "breathPeakFrame": 3,
+        "breathExhaleFrame": 9
+      },
+      "bytes": 311608
+    },
+    "run": {
+      "sheetFile": "characters/clockwork-chicken/run.png",
+      "atlasFile": "characters/clockwork-chicken/run.json",
+      "style": "mechanical_scurry",
+      "loop": true,
+      "fps": 48.98,
+      "totalDurationMs": 245,
+      "frameDurationMs": 20,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "footfallFrames": [
+          0,
+          6
+        ]
+      },
+      "bytes": 316484
+    },
+    "attack": {
+      "sheetFile": "characters/clockwork-chicken/attack.png",
+      "atlasFile": "characters/clockwork-chicken/attack.json",
+      "style": "clockwork_peck",
+      "loop": false,
+      "fps": 14.2,
+      "totalDurationMs": 845,
+      "frameDurationMs": 70,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "prepEndFrame": 3,
+        "impactFrame": 5,
+        "recoveryStartFrame": 8
+      },
+      "bytes": 327178
+    },
+    "death": {
+      "sheetFile": "characters/clockwork-chicken/death.png",
+      "atlasFile": "characters/clockwork-chicken/death.json",
+      "style": "buoyant_deflate",
+      "loop": false,
+      "fps": 11.73,
+      "totalDurationMs": 1023,
+      "frameDurationMs": 85,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "staggerEndFrame": 2,
+        "groundImpactFrame": 7,
+        "restFrame": 11
+      },
+      "bytes": 320003
+    }
+  }
+}

@@ -1,0 +1,208 @@
+{
+  "id": "boxer-slime",
+  "name": "Boxer Slime",
+  "assetPath": "/assets/aistudio/u-slime_7e11cdb2.webp",
+  "sourceDimensions": {
+    "width": 253,
+    "height": 232
+  },
+  "rarity": "Uncommon",
+  "role": "Melee",
+  "nativeFacing": "right",
+  "accentColor": "#EF4444",
+  "secondaryColor": "#06B6D4",
+  "attackName": "Rapid Jab Combo",
+  "attackStyle": "boxing_combo",
+  "damageRange": [
+    34,
+    46
+  ],
+  "durationMs": 860,
+  "impactMoment": 0.44,
+  "sfxProfile": "punch",
+  "description": "Bobs with bouncy footwork before unloading a 1-2-3 red-glove knockout flurry.",
+  "profiles": {
+    "idle": {
+      "style": "jelly_jiggle",
+      "cycleMs": 1478,
+      "breathAmp": 0.04718,
+      "weaponSwayAmp": 0.07795,
+      "headLookAmp": 0.05384,
+      "weightShiftAmp": 0.02792,
+      "phaseSeed": 2.324778563656447
+    },
+    "run": {
+      "gait": "wobble_bounce",
+      "speedPxPerSec": 236,
+      "strideLengthPx": 82,
+      "bounceAmp": 0.135,
+      "leanAngle": 0.12,
+      "armSwingAmp": 1.24,
+      "legSwingAmp": 0.85,
+      "bodyBobTilt": 0.085,
+      "dustColor": "rgba(187, 247, 208, 0.55)"
+    },
+    "battle": {
+      "prepEnd": 0.18,
+      "strikeEnd": 0.72,
+      "hitStopMs": 52,
+      "weaponZone": "boxing_gloves",
+      "approachMelee": true,
+      "windupPull": 1.15,
+      "strikeWhip": 1.56,
+      "jumpArc": 0.16,
+      "recoilStep": 0.05,
+      "uniqueTwist": 0.5
+    },
+    "death": {
+      "style": "slime_splat",
+      "durationMs": 925,
+      "groundHitMoment": 0.52,
+      "fallDirection": -1,
+      "bounceAmp": 0.18,
+      "particleColor": "#EF4444",
+      "twistSeed": 0.28
+    }
+  },
+  "transitions": {
+    "stateBlendDurationMs": 175,
+    "barrageBlendDurationMs": 165,
+    "blendEasing": "easeInOutCubic",
+    "turnSmoothingRate": 14,
+    "defaultFacing": "right",
+    "states": [
+      "idle",
+      "run",
+      "attack",
+      "death"
+    ],
+    "transitions": {
+      "idle": [
+        "run",
+        "attack",
+        "death"
+      ],
+      "run": [
+        "idle",
+        "attack",
+        "death"
+      ],
+      "attack": [
+        "idle",
+        "run",
+        "death"
+      ],
+      "death": []
+    }
+  },
+  "animations": {
+    "idle": {
+      "sheetFile": "characters/boxer-slime/idle.png",
+      "atlasFile": "characters/boxer-slime/idle.json",
+      "style": "jelly_jiggle",
+      "loop": true,
+      "fps": 8.12,
+      "totalDurationMs": 1478,
+      "frameDurationMs": 123,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "breathPeakFrame": 3,
+        "breathExhaleFrame": 9
+      },
+      "bytes": 358131
+    },
+    "run": {
+      "sheetFile": "characters/boxer-slime/run.png",
+      "atlasFile": "characters/boxer-slime/run.json",
+      "style": "wobble_bounce",
+      "loop": true,
+      "fps": 34.58,
+      "totalDurationMs": 347,
+      "frameDurationMs": 29,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "footfallFrames": [
+          0,
+          6
+        ]
+      },
+      "bytes": 365738
+    },
+    "attack": {
+      "sheetFile": "characters/boxer-slime/attack.png",
+      "atlasFile": "characters/boxer-slime/attack.json",
+      "style": "boxing_combo",
+      "loop": false,
+      "fps": 13.95,
+      "totalDurationMs": 860,
+      "frameDurationMs": 72,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "prepEndFrame": 2,
+        "impactFrame": 5,
+        "recoveryStartFrame": 8
+      },
+      "bytes": 371676
+    },
+    "death": {
+      "sheetFile": "characters/boxer-slime/death.png",
+      "atlasFile": "characters/boxer-slime/death.json",
+      "style": "slime_splat",
+      "loop": false,
+      "fps": 12.97,
+      "totalDurationMs": 925,
+      "frameDurationMs": 77,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "spriteScaleRatio": 0.48,
+      "keyEvents": {
+        "staggerEndFrame": 2,
+        "groundImpactFrame": 6,
+        "restFrame": 11
+      },
+      "bytes": 285446
+    }
+  }
+}

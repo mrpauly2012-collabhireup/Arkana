@@ -1,0 +1,149 @@
+{
+  "id": "engineer",
+  "name": "Engineer",
+  "assetPath": "/src/assets/images/legendary_glue_engineer_1797376408724.jpg",
+  "sourceDimensions": {
+    "width": 363,
+    "height": 456
+  },
+  "rarity": "Legendary",
+  "role": "Ranged",
+  "nativeFacing": "right",
+  "accentColor": "#F59E0B",
+  "secondaryColor": "#38BDF8",
+  "attackName": "Heavy Wrench Smash",
+  "attackStyle": "engineer_wrench",
+  "damageRange": [
+    46,
+    62
+  ],
+  "durationMs": 950,
+  "impactMoment": 0.49,
+  "sfxProfile": "pan",
+  "description": "Swings his chunky steel wrench in a spark-flying blow while calibrating his clockwork turret pack.",
+  "profiles": {
+    "idle": {
+      "style": "ready_blade",
+      "cycleMs": 1794,
+      "breathAmp": 0.03276,
+      "weaponSwayAmp": 0.12284999999999999,
+      "headLookAmp": 0.06536,
+      "weightShiftAmp": 0.03368,
+      "phaseSeed": 4.586725274241098
+    },
+    "run": {
+      "gait": "march_stride",
+      "speedPxPerSec": 198,
+      "strideLengthPx": 92,
+      "bounceAmp": 0.1,
+      "leanAngle": 0.12,
+      "armSwingAmp": 0.8,
+      "legSwingAmp": 1.05,
+      "bodyBobTilt": 0.07,
+      "dustColor": "rgba(220, 232, 198, 0.58)"
+    },
+    "battle": {
+      "prepEnd": 0.25,
+      "strikeEnd": 0.58,
+      "hitStopMs": 58,
+      "weaponZone": "right_blade",
+      "approachMelee": true,
+      "windupPull": 1.28,
+      "strikeWhip": 1.52,
+      "jumpArc": 0.16,
+      "recoilStep": 0.05,
+      "uniqueTwist": 0.83
+    },
+    "death": {
+      "style": "heroic_topple",
+      "durationMs": 1187,
+      "groundHitMoment": 0.62,
+      "fallDirection": -1,
+      "bounceAmp": 0.1752,
+      "particleColor": "#F59E0B",
+      "twistSeed": 0.92
+    }
+  },
+  "transitions": {
+    "stateBlendDurationMs": 175,
+    "barrageBlendDurationMs": 165,
+    "blendEasing": "easeInOutCubic",
+    "turnSmoothingRate": 14,
+    "defaultFacing": "right",
+    "states": [
+      "idle",
+      "run",
+      "attack",
+      "hit",
+      "death",
+      "special"
+    ],
+    "transitions": {
+      "idle": [
+        "run",
+        "attack",
+        "special",
+        "hit",
+        "death"
+      ],
+      "run": [
+        "idle",
+        "attack",
+        "special",
+        "hit",
+        "death"
+      ],
+      "attack": [
+        "idle",
+        "run",
+        "special",
+        "hit",
+        "death"
+      ],
+      "special": [
+        "idle",
+        "run",
+        "attack",
+        "hit",
+        "death"
+      ],
+      "hit": [
+        "idle",
+        "run",
+        "attack",
+        "special",
+        "death"
+      ],
+      "death": []
+    }
+  },
+  "animations": {
+    "attack": {
+      "sheetFile": "characters/engineer/attack.png",
+      "atlasFile": "characters/engineer/attack.json",
+      "style": "engineer_wrench",
+      "loop": false,
+      "fps": 12.63,
+      "totalDurationMs": 950,
+      "frameDurationMs": 79,
+      "frameCount": 12,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "sheetWidth": 1536,
+      "sheetHeight": 512,
+      "anchorNormalized": {
+        "x": 0.5,
+        "y": 0.8
+      },
+      "spriteScaleRatio": 0.42,
+      "keyEvents": {
+        "prepEndFrame": 3,
+        "impactFrame": 5,
+        "recoveryStartFrame": 6
+      },
+      "bytes": 278273
+    }
+  }
+}
