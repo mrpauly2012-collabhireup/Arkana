@@ -44,7 +44,7 @@ import {
   StarLevelBadge,
 } from './CartoonUnitCard';
 import { UnitPortrait } from './UnitPortrait';
-import { getMainHeroDeploymentConfig, MAIN_HEROES } from '../game/mainHeroRoster';
+import { MAIN_HEROES } from '../game/mainHeroRoster';
 
 interface CollectionScreenProps {
   discoveredUnits: string[];
@@ -56,7 +56,6 @@ interface CollectionScreenProps {
   selectedMainHeroId?: string | null;
   initialTab?: 'units' | 'heroes';
   onSelectMainHero?: (heroId: string) => void;
-  onStartMainHeroDuel?: () => void;
   unallocatedUnitExp?: number;
   essence: number;
   unallocatedMasteryXp: number;
@@ -94,7 +93,6 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
   selectedMainHeroId = null,
   initialTab = 'units',
   onSelectMainHero,
-  onStartMainHeroDuel,
   unallocatedUnitExp = 0,
   essence,
   unallocatedMasteryXp,
@@ -119,8 +117,6 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
   const activeFactionLabel =
     FACTION_TABS.find((t) => t.id === factionFilter)?.label ?? `All (${CHARACTERS.length})`;
 
-  const duelReadyHeroCount = MAIN_HEROES.filter((hero) => getMainHeroDeploymentConfig(hero.id) !== null).length;
-  const mainHeroAiDuelReady = duelReadyHeroCount >= 2;
 
   const getProg = (charId: string): UnitProgressionState => {
     const existing = unitProgression[charId];
