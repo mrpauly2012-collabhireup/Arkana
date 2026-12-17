@@ -293,15 +293,15 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
                         <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-xl border-2 border-amber-300/70 bg-gradient-to-br from-[#59418e] to-[#17102f] p-1">
                           {(() => {
                             return hero.visualCharacterId ? (
-                              <UnitPortrait characterId={hero.visualCharacterId} size={68} animate={false} className="drop-shadow-[0_3px_3px_rgba(0,0,0,0.65)]" />
+                              <UnitPortrait characterId={hero.visualCharacterId} size={44} animate={false} className="drop-shadow-[0_3px_3px_rgba(0,0,0,0.65)]" />
                             ) : (
                               <Crown className="h-8 w-8 text-amber-300" />
                             );
                           })()}
                         </div>
                         <div className="min-w-0">
-                          <h3 className="font-display text-base font-black text-white">{hero.name}</h3>
-                          <p className="text-xs font-bold text-amber-200">{hero.category}</p>
+                          <h3 className="font-display text-xs sm:text-sm font-black leading-tight text-white">{hero.name}</h3>
+                          <p className="text-[10px] font-bold text-amber-200">{hero.category}</p>
                         </div>
                       </div>
                       <span className="shrink-0 rounded-lg border border-white/20 bg-black/20 px-2 py-1 text-[10px] font-black text-violet-100">LV {level}</span>
