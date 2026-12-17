@@ -251,21 +251,6 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
               </button>
             );
           })}
-          <button
-            type="button"
-            onClick={() => {
-              sound.playClick();
-              setCollectionTab('heroes');
-              setSelected(null);
-            }}
-            className={`px-3.5 py-1.5 rounded-2xl border-[2.5px] border-amber-300 text-xs sm:text-sm font-display font-black whitespace-nowrap shrink-0 transition-all cursor-pointer active:translate-y-0.5 ${
-              collectionTab === 'heroes'
-                ? 'bg-gradient-to-b from-amber-300 to-amber-500 text-[#251754] shadow-[0_3px_0_#181026]'
-                : 'bg-gradient-to-b from-amber-500 to-amber-700 text-white shadow-[0_3px_0_#181026] hover:brightness-110'
-            }`}
-          >
-            Main Heroes ({MAIN_HEROES.length})
-          </button>
         </div>
       </header>
 
@@ -284,40 +269,10 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
               <p className="mt-2 text-xs font-black uppercase tracking-wide text-amber-200">
                 Weapons are separate inventory equipment · Heroes start with empty hands
               </p>
-              <div className="mt-4 rounded-2xl border border-white/15 bg-black/20 p-3">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div>
-                    <p className="text-sm font-black uppercase tracking-wide text-white">1v1 Main Hero Duel · AI opponent</p>
-                    <p className="mt-1 text-xs leading-relaxed text-violet-100">
-                      Playable duel: your selected Main Hero faces one AI-controlled Main Hero on the existing battlefield.
-                    </p>
-                  </div>
-                  <span className={`rounded-lg border px-2 py-1 text-[10px] font-black uppercase ${mainHeroAiDuelReady ? 'border-emerald-300/40 text-emerald-200' : 'border-amber-300/40 text-amber-200'}`}>
-                    {mainHeroAiDuelReady ? 'Deployment profiles ready' : 'In development'}
-                  </span>
-                </div>
-                {!mainHeroAiDuelReady && (
-                  <p className="mt-2 text-[10px] font-semibold leading-relaxed text-amber-100">
-                    This mode is not launchable yet. It requires two complete Hero designs and a dedicated duel launch flow using the existing battlefield and combat engine.
-                  </p>
-                )}
-              </div>
-                {mainHeroAiDuelReady && (
-                  <button
-                    type="button"
-                    disabled={!selectedMainHeroId || !onStartMainHeroDuel}
-                    onClick={() => {
-                      sound.playClick();
-                      onStartMainHeroDuel?.();
-                    }}
-                    className="mt-3 w-full rounded-xl border-[2px] border-[#181026] bg-gradient-to-b from-emerald-400 to-emerald-600 px-4 py-3 text-sm font-display font-black text-white shadow-[0_3px_0_#181026] disabled:cursor-not-allowed disabled:opacity-50"
-                  >
-                    START 1v1 MAIN HERO DUEL
-                  </button>
-                )}
+              <p className="mt-3 text-xs font-semibold text-violet-100">Select your preferred Main Hero here. The 1v1 Hero Duel is available from Colosseum game modes.</p>
             </section>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+            <div className="grid grid-cols-4 gap-2 sm:gap-3">
               {MAIN_HEROES.map((hero) => {
                 const progress = mainHeroProgress[hero.id];
                 const level = progress?.level ?? 1;
@@ -535,7 +490,7 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
             <p className="mt-2 text-sm font-semibold text-purple-100">The roster has been cleared. No locked or unlocked units are available.</p>
           </div>
         ) : (
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-2.5 gap-y-5 sm:gap-x-4 sm:gap-y-6">
+        <div className="grid grid-cols-4 gap-x-1.5 gap-y-3 sm:gap-x-3 sm:gap-y-5">
           {filtered.map((char) => {
             const prog = getProg(char.id);
             const lineLabel = getCombatLineLabel(getUnitCombatLine(char));
