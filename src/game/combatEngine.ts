@@ -1103,8 +1103,23 @@ export class CombatEngine {
 
     switch (cfg.archetype) {
       case 'royal_warlord': {
-        for (const ally of aiUnits.slice(0, 5)) {
+        // Sovereign Bastion: nearby royal guards brace behind the boss's protective aura.
+        for (const ally of aiUnits.filter((ally) => ally.uid !== u.uid).slice(0, 5)) {
+          ally.damageReduction = Math.max(ally.damageReduction, 0.22);
+          ally.damageReductionTimer = Math.max(ally.damageReductionTimer, 3.25);
+          this.effects.push({
+            id: this.nextId('fx'),
+            kind: 'buff_aura',
+            x: ally.x,
+            y: ally.y - 8,
+            radius: 30,
+            color: '#facc15',
+            age: 0,
+            duration: 0.62,
+          });
         }
+        u.damageReduction = Math.max(u.damageReduction, 0.16);
+        u.damageReductionTimer = Math.max(u.damageReductionTimer, 3.25);
         const target = nearestUnit(u, playerUnits);
         const tx = target.x;
         const ty = target.y;
@@ -1138,7 +1153,21 @@ export class CombatEngine {
       }
 
       case 'forest_guardian': {
-        this.applyHeal(u, Math.round(u.maxHp * 0.025));
+        // Brambleheart's regeneration intensifies in its final phase; Thorn Armor
+        // briefly reduces incoming damage while the Rootquake is being prepared.
+        this.applyHeal(u, Math.round(u.maxHp * (u.bossPhase === 3 ? 0.055 : 0.025)));
+        u.damageReduction = Math.max(u.damageReduction, u.bossPhase === 3 ? 0.38 : 0.28);
+        u.damageReductionTimer = Math.max(u.damageReductionTimer, 3.4);
+        this.effects.push({
+          id: this.nextId('fx'),
+          kind: 'buff_aura',
+          x: u.x,
+          y: u.y - 10,
+          radius: 58,
+          color: '#22c55e',
+          age: 0,
+          duration: 0.72,
+        });
         const bx = u.x;
         const by = u.y;
         this.queueBossTelegraph(
@@ -1206,6 +1235,21 @@ export class CombatEngine {
       }
 
       case 'desert_colossus': {
+        // Solar Phalanx: Solarius grants the front of his army a temporary radiant guard.
+        for (const ally of aiUnits.filter((ally) => ally.uid !== u.uid).slice(0, 6)) {
+          ally.damageReduction = Math.max(ally.damageReduction, 0.18);
+          ally.damageReductionTimer = Math.max(ally.damageReductionTimer, 3.2);
+          this.effects.push({
+            id: this.nextId('fx'),
+            kind: 'buff_aura',
+            x: ally.x,
+            y: ally.y - 8,
+            radius: 28,
+            color: '#f59e0b',
+            age: 0,
+            duration: 0.58,
+          });
+        }
         const shots = u.bossPhase === 3 ? 3 : 2;
         const targets: Array<{ x: number; y: number }> = [];
         for (let i = 0; i < shots; i++) {
@@ -1295,6 +1339,19 @@ export class CombatEngine {
       }
 
       case 'ice_dragon': {
+        // Glacial Scale Armor hardens Cryovex while its freezing breath charges.
+        u.damageReduction = Math.max(u.damageReduction, 0.3);
+        u.damageReductionTimer = Math.max(u.damageReductionTimer, 3.6);
+        this.effects.push({
+          id: this.nextId('fx'),
+          kind: 'buff_aura',
+          x: u.x,
+          y: u.y - 12,
+          radius: 62,
+          color: '#38bdf8',
+          age: 0,
+          duration: 0.7,
+        });
         const target = nearestUnit(u, playerUnits);
         const tx = target.x;
         const ty = target.y;
@@ -1335,6 +1392,23 @@ export class CombatEngine {
       }
 
       case 'arcane_construct': {
+        // Quantum Barrier: VEX-9 reinforces its nearby drones and vanguard before chaining arcs.
+        for (const ally of aiUnits.filter((ally) => ally.uid !== u.uid).slice(0, 6)) {
+          ally.damageReduction = Math.max(ally.damageReduction, 0.2);
+          ally.damageReductionTimer = Math.max(ally.damageReductionTimer, 3.0);
+          this.effects.push({
+            id: this.nextId('fx'),
+            kind: 'level_glow',
+            x: ally.x,
+            y: ally.y - 8,
+            radius: 30,
+            color: '#22d3ee',
+            age: 0,
+            duration: 0.6,
+          });
+        }
+        u.damageReduction = Math.max(u.damageReduction, 0.16);
+        u.damageReductionTimer = Math.max(u.damageReductionTimer, 3.0);
         const previewTargets = [...playerUnits]
           .sort((a, b) => Math.hypot(a.x - u.x, a.y - u.y) - Math.hypot(b.x - u.x, b.y - u.y))
           .slice(0, u.bossPhase === 3 ? 4 : 3);
