@@ -164,6 +164,7 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
   const [challengeHud, setChallengeHud] = useState<ChallengeHudSnapshot | null>(null);
   const [battleResult, setBattleResult] = useState<BattleStats | null>(null);
   const playerMainHeroHud = mainHeroHuds.find((hero) => hero.team === 'player' && hero.alive) ?? null;
+  const aiMainHeroHud = mainHeroHuds.find((hero) => hero.team === 'ai' && hero.alive) ?? null;
   const playerMainHeroAbility = playerMainHeroHud ? MAIN_HERO_SIGNATURE_ABILITIES[playerMainHeroHud.heroId] : undefined;
   const playerMainHeroAbilityRequiresTroops = Boolean(isMainHeroDuel && playerMainHeroHud?.heroId === 'witch_doctor');
 
@@ -1009,6 +1010,13 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
                 }`}
               />
             ))}
+            {playerMainHeroHud && (
+              <div className="ml-1 flex items-center gap-[2px]" role="img" aria-label={`Your Main Hero health: ${Math.round((playerMainHeroHud.hp / Math.max(1, playerMainHeroHud.maxHp)) * 100)} percent`} title={`Main Hero · ${playerMainHeroHud.hp.toLocaleString()} / ${playerMainHeroHud.maxHp.toLocaleString()} HP`}>
+                {Array.from({ length: 5 }, (_, i) => (
+                  <span key={i} className={`h-3 w-1.5 skew-x-[-12deg] rounded-[2px] ${playerMainHeroHud.hp / Math.max(1, playerMainHeroHud.maxHp) * 5 > i ? 'bg-sky-300 shadow-[0_0_4px_rgba(125,211,252,0.8)]' : 'bg-slate-700'}`} />
+                ))}
+              </div>
+            )}
           </div>
 
           {postPhase === 'fighting' && (
@@ -1058,6 +1066,13 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
                 }`}
               />
             ))}
+            {aiMainHeroHud && (
+              <div className="ml-1 flex items-center gap-[2px]" role="img" aria-label={`Opponent Main Hero health: ${Math.round((aiMainHeroHud.hp / Math.max(1, aiMainHeroHud.maxHp)) * 100)} percent`} title={`Opponent Main Hero · ${aiMainHeroHud.hp.toLocaleString()} / ${aiMainHeroHud.maxHp.toLocaleString()} HP`}>
+                {Array.from({ length: 5 }, (_, i) => (
+                  <span key={i} className={`h-3 w-1.5 skew-x-[-12deg] rounded-[2px] ${aiMainHeroHud.hp / Math.max(1, aiMainHeroHud.maxHp) * 5 > i ? 'bg-rose-300 shadow-[0_0_4px_rgba(253,164,175,0.8)]' : 'bg-slate-700'}`} />
+                ))}
+              </div>
+            )}
           </div>
         </div>
 
