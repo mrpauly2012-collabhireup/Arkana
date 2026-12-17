@@ -1892,6 +1892,10 @@ export class CombatEngine {
       u.abilityCooldown = Math.max(0, u.abilityCooldown - clampedDt);
       if (u.isMainHero) {
         u.mainHeroActive2Cooldown = Math.max(0, (u.mainHeroActive2Cooldown ?? 0) - clampedDt);
+        if (u.team === 'ai' && u.mainHeroId && u.abilityCooldown <= 0 && this.hasMainHeroSignatureAbility(u.mainHeroId)) {
+          this.activateMainHeroActive(u.uid, 1);
+          if (u.dead) continue;
+        }
       }
 
       // Acquire / Validate target with crowd-aware distribution so units don't dogpile one foe
@@ -3589,6 +3593,13 @@ export class CombatEngine {
       if (target.isMainHero && target.mainHeroId) {
         const heroStats = this.mainHeroBattleStats.get(`${target.team}:${target.mainHeroId}`);
         if (heroStats) heroStats.damageReceived += dmg;
+        if (target.mainHeroId === 'voodoo_doll' && target.mainHeroPinnedTargetUids?.length && source?.mainHeroId !== 'voodoo_doll') {
+          const reflected = Math.max(1, Math.round(dmg * 0.22));
+          for (const pinnedUid of target.mainHeroPinnedTargetUids) {
+            const pinnedTarget = this.units.find((unit) => unit.uid === pinnedUid && !unit.dead && unit.team !== target.team);
+            if (pinnedTarget) this.applyDamage(target, pinnedTarget, reflected);
+          }
+        }
       }
       if (source?.isMainHero && source.mainHeroId) {
         const heroStats = this.mainHeroBattleStats.get(`${source.team}:${source.mainHeroId}`);
@@ -3883,19 +3894,162 @@ export class CombatEngine {
     return this.addMainHeroUnit(unit);
   }
 
-  /** Starts the independently timed cooldown for one player-controlled Main Hero active. */
-  activateMainHeroActive(heroUid: string, slot: 1 | 2): boolean {
-    const hero = this.units.find((unit) => unit.uid === heroUid && unit.isMainHero);
-    if (!hero || hero.dead) return false;
+  /** True only for heroes whose signature ability has already been designed and approved. */
+  private hasMainHeroSignatureAbility(heroId: string): boolean {
+    return [
+      'the_bickering_chefs',
+      'blue_genie',
+      'crazy_scientist',
+      'voodoo_doll',
+      'witch_doctor',
+      'crazy_cat_lady',
+      'walking_termite_nest',
+    ].includes(heroId);
+  }
 
-    if (slot === 1) {
-      if (hero.abilityCooldown > 0) return false;
-      hero.abilityCooldown = Math.max(0, hero.abilityMaxCooldown);
+  /** Adds small battlefield allies for the Cat Lady and Termite Nest signature abilities. */
+  private spawnMainHeroMinions(hero: CombatUnit, count: number, hpRatio: number, damageRatio: number): void {
+    for (let index = 0; index < count; index += 1) {
+      const hp = Math.max(35, Math.round(hero.maxHp * hpRatio));
+      this.units.push({
+        ...hero,
+        uid: this.nextId('HERO_SWARM'),
+        mainHeroId: undefined,
+        mainHeroName: undefined,
+        mainHeroLevel: undefined,
+        isMainHero: false,
+        equippedWeaponIds: undefined,
+        mainHeroAttackType: undefined,
+        mainHeroResistances: undefined,
+        mainHeroActive2Cooldown: undefined,
+        mainHeroActive2MaxCooldown: undefined,
+        mainHeroUltimateUsesRemaining: undefined,
+        mainHeroPinnedTargetUids: undefined,
+        hp,
+        maxHp: hp,
+        armor: 0,
+        shield: 0,
+        damage: Math.max(8, Math.round(hero.damage * damageRatio)),
+        attackSpeed: 1.25,
+        moveSpeed: hero.moveSpeed * 1.25,
+        radius: Math.max(7, hero.radius * 0.46),
+        bossScale: undefined,
+        isSummon: true,
+        isFlying: false,
+        isStationary: false,
+        attackCooldown: 0.12 + index * 0.08,
+        abilityCooldown: 999,
+        abilityMaxCooldown: 999,
+        abilityUnlocked: false,
+        abilityRank: 0,
+        targetUid: null,
+        animState: 'idle',
+        animTimer: 0,
+        actionAnimDuration: undefined,
+        hitFlash: 0,
+        deathTimer: 0,
+        dead: false,
+        poisonTimer: 0,
+        poisonDps: 0,
+        chillTimer: 0,
+        buffTimer: 0,
+        buffAtkSpdMult: 1,
+        buffDmgMult: 1,
+        stunTimer: 0,
+        knockbackVx: 0,
+        knockbackVy: 0,
+        damageReduction: 0,
+        damageReductionTimer: 0,
+        shieldVisualTimer: 0,
+        seed: Math.random() * 10,
+      });
+    }
+  }
+
+  /** Resolves the approved signature ability without inventing abilities for undecided heroes. */
+  private castMainHeroSignatureAbility(hero: CombatUnit): boolean {
+    const heroId = hero.mainHeroId;
+    if (!heroId || !this.hasMainHeroSignatureAbility(heroId)) return false;
+    const enemies = this.units.filter(
+      (unit) => unit.team !== hero.team && !unit.dead && !unit.vanished && !unit.siegeStructure
+    );
+    if (heroId === 'crazy_cat_lady') {
+      this.spawnMainHeroMinions(hero, 3, 0.16, 0.24);
+      this.effects.push({ id: this.nextId('fx'), kind: 'explosion', x: hero.x, y: hero.y - 8, radius: 62, color: '#f9a8d4', age: 0, duration: 0.42 });
+      return true;
+    }
+    if (heroId === 'walking_termite_nest') {
+      this.spawnMainHeroMinions(hero, 6, 0.085, 0.13);
+      this.effects.push({ id: this.nextId('fx'), kind: 'explosion', x: hero.x, y: hero.y - 8, radius: 78, color: '#a3a34b', age: 0, duration: 0.48 });
+      return true;
+    }
+    if (enemies.length === 0) return false;
+
+    if (heroId === 'the_bickering_chefs') {
+      const centre = [...enemies].sort((a, b) => Math.hypot(a.x - hero.x, a.y - hero.y) - Math.hypot(b.x - hero.x, b.y - hero.y))[0];
+      const targets = enemies.filter((unit) => Math.hypot(unit.x - centre.x, unit.y - centre.y) <= 118);
+      for (const target of targets) this.applyDamage(hero, target, hero.damage * 1.35);
+      this.effects.push({ id: this.nextId('fx'), kind: 'explosion', x: centre.x, y: centre.y - 8, radius: 118, color: '#fb923c', age: 0, duration: 0.45 });
       return true;
     }
 
-    if ((hero.mainHeroActive2Cooldown ?? 0) > 0) return false;
-    hero.mainHeroActive2Cooldown = Math.max(0, hero.mainHeroActive2MaxCooldown ?? 0);
+    if (heroId === 'blue_genie') {
+      const targets = [...enemies].sort((a, b) => Math.hypot(a.x - hero.x, a.y - hero.y) - Math.hypot(b.x - hero.x, b.y - hero.y)).slice(0, 5);
+      for (const target of targets) {
+        this.applyDamage(hero, target, hero.damage * 0.72);
+        target.stunTimer = Math.max(target.stunTimer, 1.8);
+        this.effects.push({ id: this.nextId('fx'), kind: 'explosion', x: target.x, y: target.y - 8, radius: 38, color: '#38bdf8', age: 0, duration: 0.38 });
+      }
+      return true;
+    }
+
+    if (heroId === 'crazy_scientist') {
+      const centre = [...enemies].sort((a, b) => Math.hypot(a.x - hero.x, a.y - hero.y) - Math.hypot(b.x - hero.x, b.y - hero.y))[0];
+      const targets = enemies.filter((unit) => Math.hypot(unit.x - centre.x, unit.y - centre.y) <= 126);
+      for (const target of targets) {
+        this.applyDamage(hero, target, hero.damage * 0.5);
+        target.chillTimer = Math.max(target.chillTimer ?? 0, 3.2);
+        target.stunTimer = Math.max(target.stunTimer, 0.35);
+      }
+      this.effects.push({ id: this.nextId('fx'), kind: 'poison_pool', x: centre.x, y: centre.y, radius: 126, color: '#a3e635', age: 0, duration: 1.1 });
+      return true;
+    }
+
+    if (heroId === 'voodoo_doll') {
+      const targets = [...enemies].sort((a, b) => Math.hypot(a.x - hero.x, a.y - hero.y) - Math.hypot(b.x - hero.x, b.y - hero.y)).slice(0, 3);
+      hero.mainHeroPinnedTargetUids = targets.map((target) => target.uid);
+      for (const target of targets) {
+        this.applyDamage(hero, target, hero.damage * 0.28);
+        this.effects.push({ id: this.nextId('fx'), kind: 'slash', x: target.x, y: target.y - 8, radius: 24, color: '#c084fc', age: 0, duration: 0.32 });
+      }
+      return targets.length > 0;
+    }
+
+    if (heroId === 'witch_doctor') {
+      const targets = [...enemies]
+        .filter((unit) => !unit.isMainHero)
+        .sort((a, b) => Math.hypot(a.x - hero.x, a.y - hero.y) - Math.hypot(b.x - hero.x, b.y - hero.y))
+        .slice(0, 4);
+      if (targets.length === 0) return false;
+      for (const target of targets) {
+        target.team = hero.team;
+        target.buffTimer = Math.max(target.buffTimer, 8);
+        target.buffDmgMult = Math.max(target.buffDmgMult, 1.12);
+      }
+      this.effects.push({ id: this.nextId('fx'), kind: 'explosion', x: hero.x, y: hero.y - 8, radius: 76, color: '#a78bfa', age: 0, duration: 0.55 });
+      this.killUnit(hero);
+      return true;
+    }
+
+    return false;
+  }
+
+  /** Casts a defined signature ability; undecided hero abilities remain unavailable rather than invented. */
+  activateMainHeroActive(heroUid: string, slot: 1 | 2): boolean {
+    const hero = this.units.find((unit) => unit.uid === heroUid && unit.isMainHero);
+    if (!hero || hero.dead || slot !== 1 || hero.abilityCooldown > 0) return false;
+    if (!this.castMainHeroSignatureAbility(hero)) return false;
+    hero.abilityCooldown = Math.max(0, hero.abilityMaxCooldown);
     return true;
   }
 
@@ -4027,6 +4181,7 @@ export class CombatEngine {
     return this.units
       .filter((unit) => unit.isMainHero && unit.mainHeroId)
       .map((unit) => ({
+        uid: unit.uid,
         heroId: unit.mainHeroId!,
         name: unit.mainHeroName ?? unit.mainHeroId!,
         level: unit.mainHeroLevel ?? 1,
