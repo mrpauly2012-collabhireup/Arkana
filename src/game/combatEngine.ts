@@ -1895,7 +1895,8 @@ export class CombatEngine {
       u.abilityCooldown = Math.max(0, u.abilityCooldown - clampedDt);
       if (u.isMainHero) {
         u.mainHeroActive2Cooldown = Math.max(0, (u.mainHeroActive2Cooldown ?? 0) - clampedDt);
-        if (u.team === 'ai' && u.mainHeroId && u.abilityCooldown <= 0 && this.hasMainHeroSignatureAbility(u.mainHeroId)) {
+        const hasPossessionTargets = u.mainHeroId !== 'witch_doctor' || this.units.some((enemy) => enemy.team !== u.team && !enemy.dead && !enemy.isMainHero && !enemy.siegeStructure);
+        if (u.team === 'ai' && u.mainHeroId && u.abilityCooldown <= 0 && hasPossessionTargets && this.hasMainHeroSignatureAbility(u.mainHeroId)) {
           this.activateMainHeroActive(u.uid, 1);
           if (u.dead) continue;
         }
