@@ -28,6 +28,7 @@ export interface BattleCanvasRenderOptions {
   landscapeView?: boolean;
   siegeRouteCount?: number;
   decorativeFeatureId?: ShopCosmeticId;
+  characterSkinId?: ShopCosmeticId;
 }
 
 interface BiomeSkyPalette {
@@ -283,10 +284,10 @@ export function renderBattleCanvas(
   airSortBuf.sort(compareUnitY);
 
   for (let i = 0; i < groundSortBuf.length; i++) {
-    drawCombatUnitWithHud(ctx, groundSortBuf[i], time, playerCosmeticId, isLiveCombat);
+    drawCombatUnitWithHud(ctx, groundSortBuf[i], time, playerCosmeticId, isLiveCombat, renderOpts?.characterSkinId);
   }
   for (let i = 0; i < airSortBuf.length; i++) {
-    drawCombatUnitWithHud(ctx, airSortBuf[i], time, playerCosmeticId, isLiveCombat);
+    drawCombatUnitWithHud(ctx, airSortBuf[i], time, playerCosmeticId, isLiveCombat, renderOpts?.characterSkinId);
   }
 
   // 5. Projectiles
@@ -1854,7 +1855,8 @@ function drawCombatUnitWithHud(
   u: CombatUnit,
   time: number,
   playerCosmeticId: CosmeticId = 'none',
-  isLiveCombat = false
+  isLiveCombat = false,
+  characterSkinId?: ShopCosmeticId
 ) {
   if (u.vanished) return;
   if (u.siegeStructure) {
@@ -1931,6 +1933,20 @@ function drawCombatUnitWithHud(
     ctx.restore();
   }
 
+  ctx.save();
+  if (u.team === 'player' && characterSkinId) {
+    const skinFilters: Partial<Record<ShopCosmeticId, string>> = {
+      skin_ember_kin: 'sepia(.35) saturate(1.65) hue-rotate(-18deg)',
+      skin_frostborn: 'hue-rotate(155deg) saturate(.9) brightness(1.12)',
+      skin_verdant: 'hue-rotate(65deg) saturate(1.35)',
+      skin_royal: 'sepia(.55) saturate(1.45) brightness(1.08)',
+      skin_astral: 'hue-rotate(235deg) saturate(1.45)',
+      skin_obsidian: 'grayscale(.58) brightness(.76) contrast(1.28)',
+      skin_coral: 'hue-rotate(315deg) saturate(1.35)',
+      skin_prismatic: 'saturate(1.9) hue-rotate(28deg)',
+    };
+    ctx.filter = skinFilters[characterSkinId] ?? 'none';
+  }
   drawCartoonUnit(ctx, def, u.evoLevel, {
     x: u.x,
     y: u.y - dropH,
@@ -1962,6 +1978,7 @@ function drawCombatUnitWithHud(
     actionAnimDuration: u.actionAnimDuration,
     moveSpeed: u.moveSpeed * ((u.chillTimer ?? 0) > 0 ? 0.65 : 1),
   });
+  ctx.restore();
 
   // Radiant golden/arcane transformation pillar & aura during evolution
   if (evoFlash > 0.02) {
