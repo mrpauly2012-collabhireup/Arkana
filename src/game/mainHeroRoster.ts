@@ -308,6 +308,38 @@ export const MAIN_HEROES: MainHeroDefinition[] = [
 ];
 
 
+/** Approved signature abilities whose concepts have already been defined. */
+export const MAIN_HERO_SIGNATURE_ABILITIES: Record<string, { name: string; description: string }> = {
+  the_bickering_chefs: {
+    name: 'Bickering Banquet',
+    description: 'The two chefs unleash a magical food blast against nearby enemies.',
+  },
+  blue_genie: {
+    name: 'Genie Lamp Capture',
+    description: 'The flying lamp traps and damages up to five enemies.',
+  },
+  crazy_scientist: {
+    name: 'Runaway Oil Spill',
+    description: 'The broken machine spills oil, damaging nearby enemies and making them slip.',
+  },
+  voodoo_doll: {
+    name: 'Pin Curse',
+    description: 'Pins up to three enemies; damage dealt to the doll is partly reflected onto them.',
+  },
+  witch_doctor: {
+    name: 'Possession Sacrifice',
+    description: 'Sacrifices the Witch Doctor to possess up to four enemy troops until they are defeated.',
+  },
+  crazy_cat_lady: {
+    name: 'Cat Swarm',
+    description: 'Throws three small cat allies onto the battlefield.',
+  },
+  walking_termite_nest: {
+    name: 'Termite Swarm',
+    description: 'Releases a larger swarm of six small termite allies.',
+  },
+};
+
 /**
  * First playable deployment profiles for the approved Main Hero roster.
  * These are deliberately separate from regular-unit progression and use the
