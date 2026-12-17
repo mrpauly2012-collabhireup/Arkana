@@ -51,6 +51,7 @@ export interface BossHudSnapshot {
   phase: 1 | 2 | 3;
   maxPhases: 2 | 3;
   phaseName: string;
+  phaseDescription?: string;
   accentColor: string;
   alive: boolean;
   enraged?: boolean;
@@ -4242,6 +4243,7 @@ export class CombatEngine {
       phase,
       maxPhases: cfg.maxPhases,
       phaseName: boss.bossEnraged ? 'ENRAGED!' : cfg.phaseNames[phase - 1] ?? `Phase ${phase}`,
+      phaseDescription: cfg.phaseDescriptions[phase - 1] ?? '',
       accentColor: boss.bossEnraged ? '#ef4444' : cfg.accentColor,
       alive: !boss.dead,
       enraged: Boolean(boss.bossEnraged),
