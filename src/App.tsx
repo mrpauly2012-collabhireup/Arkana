@@ -87,9 +87,6 @@ const BattleScreen = lazy(() =>
 const ShopScreen = lazy(() =>
   import('./components/ShopScreen').then((m) => ({ default: m.ShopScreen }))
 );
-const CharacterCreatorScreen = lazy(() =>
-  import('./components/CharacterCreatorScreen').then((m) => ({ default: m.CharacterCreatorScreen }))
-);
 const CollectionScreen = lazy(() =>
   import('./components/CollectionScreen').then((m) => ({ default: m.CollectionScreen }))
 );
@@ -664,7 +661,6 @@ export default function App() {
           onOpenCollection={() => setScreen('collection')}
           onOpenHeroes={() => setScreen('heroes')}
           onOpenShop={() => setScreen('shop')}
-          onOpenCharacterCreator={() => setScreen('character_creator')}
           onOpenSettings={() => setSettingsOpen(true)}
         />
       )}
@@ -677,6 +673,8 @@ export default function App() {
               selectedMutators={arenaCustomMutators}
               onToggleMutator={handleToggleArenaMutator}
               onSelectMode={handleSelectArenaMode}
+              mainHeroDuelReady={Boolean(progress.selectedMainHeroId && getMainHeroDeploymentConfig(progress.selectedMainHeroId))}
+              onStartMainHeroDuel={startMainHeroDuel}
               onBack={() => setScreen('home')}
             />
           )}
@@ -785,10 +783,6 @@ export default function App() {
               onMatchEnded={handleMatchEnded}
               onExitToHome={() => setScreen(activeStoryBattle ? 'story_map' : 'home')}
             />
-          )}
-
-          {screen === 'character_creator' && (
-            <CharacterCreatorScreen onBack={() => setScreen('home')} />
           )}
 
           {screen === 'shop' && (
