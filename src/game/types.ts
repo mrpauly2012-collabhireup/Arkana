@@ -350,6 +350,7 @@ export interface MainHeroBattleState {
 }
 
 export interface MainHeroHudSnapshot {
+  uid: string;
   heroId: string;
   name: string;
   level: number;
@@ -399,6 +400,8 @@ export interface CombatUnit {
   mainHeroActive2Cooldown?: number;
   mainHeroActive2MaxCooldown?: number;
   mainHeroUltimateUsesRemaining?: number;
+  /** Enemy unit IDs currently pinned by the Voodoo Doll's signature ability. */
+  mainHeroPinnedTargetUids?: string[];
   team: 'player' | 'ai';
   evoLevel: number;
   combatLine?: CombatLine;
