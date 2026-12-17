@@ -74,6 +74,7 @@ interface BattleScreenProps {
   playerCosmeticId?: CosmeticId;
   deploymentEffectId?: ShopCosmeticId;
   attackEffectId?: ShopCosmeticId;
+  spellEffectId?: ShopCosmeticId;
   battlefieldThemeId?: ShopCosmeticId;
   decorativeFeatureId?: ShopCosmeticId;
   characterSkinId?: ShopCosmeticId;
@@ -116,6 +117,7 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
   playerCosmeticId = 'none',
   deploymentEffectId,
   attackEffectId,
+  spellEffectId,
   battlefieldThemeId,
   decorativeFeatureId,
   characterSkinId,
@@ -293,6 +295,7 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
       disableSynergies: Boolean(storyBattle),
       deploymentEffectId,
       attackEffectId,
+      spellEffectId,
     });
     const previousMainHeroStates = mainHeroBattleStateRef.current;
     const deployForTeam = (
@@ -411,7 +414,7 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
       clearTimeout(t3);
       clearTimeout(t4);
     };
-  }, [round, playerArmy, aiArmy, storyBattle, deploymentEffectId, attackEffectId, battlefieldThemeId, decorativeFeatureId, playerLives, aiLives, playerMainHeroConfig?.heroId, playerMainHeroConfig?.visualCharacterId, playerMainHeroConfig?.stats, aiMainHeroConfig?.heroId, aiMainHeroConfig?.visualCharacterId, aiMainHeroConfig?.stats]);
+  }, [round, playerArmy, aiArmy, storyBattle, deploymentEffectId, attackEffectId, spellEffectId, battlefieldThemeId, decorativeFeatureId, playerLives, aiLives, playerMainHeroConfig?.heroId, playerMainHeroConfig?.visualCharacterId, playerMainHeroConfig?.stats, aiMainHeroConfig?.heroId, aiMainHeroConfig?.visualCharacterId, aiMainHeroConfig?.stats]);
 
   // Main 60fps simulation & HTML5 Canvas render loop (handles both live battle and live army-growth stage)
   useEffect(() => {
