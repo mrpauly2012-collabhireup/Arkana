@@ -996,6 +996,7 @@ export type AppScreen =
   | 'collection'
   | 'heroes'
   | 'shop'
+  | 'character_creator'
   | 'match_end'
   | 'arena_hub'
   | 'arena_roster'
