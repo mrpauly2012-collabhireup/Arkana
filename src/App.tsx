@@ -773,6 +773,7 @@ export default function App() {
               aiMainHeroConfig={isMainHeroDuel && mainHeroDuelOpponentId ? getMainHeroDeploymentConfig(mainHeroDuelOpponentId, [], progress.mainHeroProgress?.[mainHeroDuelOpponentId]?.level ?? 1) : null}
               deploymentEffectId={progress.shopCosmetics?.equipped?.deployment_effect}
               attackEffectId={progress.shopCosmetics?.equipped?.attack_effect}
+              spellEffectId={progress.shopCosmetics?.equipped?.spell_effect}
               battlefieldThemeId={progress.shopCosmetics?.equipped?.battlefield_theme}
               decorativeFeatureId={progress.shopCosmetics?.equipped?.decorative_feature}
               characterSkinId={progress.shopCosmetics?.equipped?.character_skin}
