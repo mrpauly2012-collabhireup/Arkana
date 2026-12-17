@@ -3614,7 +3614,7 @@ export class CombatEngine {
         const targetStat = this.playerUnitStats.get(target.characterId);
         if (targetStat) targetStat.damageReceived += dmg;
       }
-      const impactEffectId = sourceAttackType === 'magic' ? (this.spellEffectId ?? this.attackEffectId) : this.attackEffectId;
+      const impactEffectId = sourceAttackType === 'magic' || sourceAttackType === 'aoe' ? (this.spellEffectId ?? this.attackEffectId) : this.attackEffectId;
       if (source?.team === 'player' && impactEffectId) {
         let kind: VisualEffect['kind'] = 'slash';
         let color = '#facc15';
