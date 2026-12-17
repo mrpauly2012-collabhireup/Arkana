@@ -8,7 +8,7 @@
   UnitMasteryDef,
   UnitRarity,
 } from './types';
-import { ROSEBUD_54_CHARACTERS } from './rosebud54Roster';
+import { ROSEBUD_REGULAR_CHARACTERS, ROSEBUD_MAIN_HERO_CHARACTERS } from './rosebud54Roster';
 
 /**
  * Balanced battlefield visual scale progression across Levels 1 to 5:
@@ -219,10 +219,10 @@ export const UNCOMMON_VISUAL_THEME = {
   sunburstColor: 'rgba(232, 255, 220, 0.65)',
 };
 
-export const CHARACTERS: CharacterDef[] = ROSEBUD_54_CHARACTERS;
+export const CHARACTERS: CharacterDef[] = ROSEBUD_REGULAR_CHARACTERS;
 
 const PRIMARY_CHARACTER_MAP: Record<string, CharacterDef> = Object.fromEntries(
-  CHARACTERS.map((c) => [c.id, c])
+  [...CHARACTERS, ...ROSEBUD_MAIN_HERO_CHARACTERS].map((c) => [c.id, c])
 );
 
 // Compatibility aliases keep the existing Story Campaign and boss encounters valid.
