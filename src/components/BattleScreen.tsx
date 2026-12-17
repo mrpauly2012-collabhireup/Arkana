@@ -1151,9 +1151,11 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
               HP {hero.hp.toLocaleString()} / {hero.maxHp.toLocaleString()}
             </div>
             <div className="mt-1 flex flex-wrap justify-between gap-2 text-[9px] font-black uppercase text-slate-300">
-              <span>Active 1: {hero.active1Cooldown.toFixed(1)}s</span>
-              <span>Active 2: {hero.active2Cooldown.toFixed(1)}s</span>
-              <span>Ultimate: {hero.ultimateUsesRemaining}/2</span>
+              {MAIN_HERO_SIGNATURE_ABILITIES[hero.heroId] ? (
+                <span>Signature ability: {hero.active1Cooldown > 0 ? `READY IN ${hero.active1Cooldown.toFixed(1)}s` : 'READY'}</span>
+              ) : (
+                <span>Signature ability: design pending</span>
+              )}
             </div>
           </div>
         ))}
