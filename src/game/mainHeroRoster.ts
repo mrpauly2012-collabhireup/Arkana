@@ -32,6 +32,7 @@ export interface MainHeroDefinition {
 export const MAIN_HERO_BATTLE_RULES = {
   maxOnBattlefieldPerTeam: 1,
   deployWhenTeamLivesRemaining: 2,
+  deployWhenTeamLivesRemainingInThreeLifeBattle: 1,
   entersAsAdditionalUnit: true,
   remainsUntilDefeated: true,
   respawnsAfterDefeat: false,
