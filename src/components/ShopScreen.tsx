@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useState } from 'react';
 import { ArrowLeft, BookOpen, Check, Coins, Gem, Sparkles } from 'lucide-react';
 import { PlayerProgress, CosmeticId, ShopCosmeticCategory, ShopCosmeticId } from '../game/types';
 import { sound } from '../game/sound';
@@ -76,6 +76,14 @@ const ITEMS: ShopItem[] = [
   { id: 'castle_frostkeep', slot: 'castle_appearance', name: 'Frostkeep Fortress', description: 'A cool ice-blue castle appearance for Horde Siege.', currency: 'gems', price: 155, accent: 'from-cyan-200 to-blue-900' },
   { id: 'decorative_fireflies', slot: 'decorative_feature', name: 'Firefly Festival', description: 'Tiny golden fireflies drifting around the battlefield edges.', currency: 'gold', price: 580, accent: 'from-lime-200 to-amber-700' },
   { id: 'decorative_crystals', slot: 'decorative_feature', name: 'Crystal Garden', description: 'Colourful little crystals decorating the battlefield edges.', currency: 'gems', price: 105, accent: 'from-cyan-200 to-fuchsia-800' },
+  { id: 'skin_ember_kin', slot: 'character_skin', name: 'Emberkin Skin', description: 'A warm volcanic colour treatment for your battlefield characters.', currency: 'gold', price: 720, accent: 'from-orange-300 to-red-800', portraitCharacterId: 'cinderkip' },
+  { id: 'skin_frostborn', slot: 'character_skin', name: 'Frostborn Skin', description: 'An icy blue transformation with a crisp winter sheen.', currency: 'gold', price: 760, accent: 'from-cyan-200 to-blue-800', portraitCharacterId: 'rimebell' },
+  { id: 'skin_verdant', slot: 'character_skin', name: 'Verdant Skin', description: 'A bright woodland palette for your deployed army.', currency: 'gold', price: 790, accent: 'from-lime-300 to-emerald-900', portraitCharacterId: 'mosswall_colossus' },
+  { id: 'skin_royal', slot: 'character_skin', name: 'Royal Gold Skin', description: 'A gilded champion finish for your battlefield characters.', currency: 'gold', price: 820, accent: 'from-yellow-200 to-amber-800', portraitCharacterId: 'starshield_squire' },
+  { id: 'skin_astral', slot: 'character_skin', name: 'Astral Skin', description: 'A cosmic violet transformation with luminous colour.', currency: 'gems', price: 115, accent: 'from-violet-300 to-indigo-950', portraitCharacterId: 'moonmuffin_arcanist' },
+  { id: 'skin_obsidian', slot: 'character_skin', name: 'Obsidian Skin', description: 'A dark stone finish with a powerful shadowed contrast.', currency: 'gems', price: 125, accent: 'from-slate-300 to-slate-950', portraitCharacterId: 'grudgecleaver' },
+  { id: 'skin_coral', slot: 'character_skin', name: 'Coral Reef Skin', description: 'A vivid ocean-inspired transformation.', currency: 'gems', price: 120, accent: 'from-rose-300 to-teal-800', portraitCharacterId: 'coral_oracle' },
+  { id: 'skin_prismatic', slot: 'character_skin', name: 'Prismatic Skin', description: 'A bright multi-colour finish for a rare champion look.', currency: 'gems', price: 165, accent: 'from-fuchsia-300 to-cyan-800', portraitCharacterId: 'prismatic_bastion' },
 ];
 
 
@@ -187,32 +195,10 @@ interface ShopScreenProps {
   onBack: () => void;
 }
 
-function dailyFeaturedItem(now = Date.now()): ShopItem {
-  const day = Math.floor(now / 86400000);
-  return ITEMS[day % ITEMS.length];
-}
-
-function weeklyFeaturedItem(now = Date.now()): ShopItem {
-  // Rotate at 00:00 UTC every Monday and keep the weekly feature distinct from today's item.
-  const mondayEpoch = Date.UTC(1970, 0, 5);
-  const week = Math.floor((now - mondayEpoch) / 604800000);
-  const day = Math.floor(now / 86400000);
-  const dailyIndex = day % ITEMS.length;
-  const weeklyIndex = (week * 7 + Math.floor(ITEMS.length / 2)) % ITEMS.length;
-  return ITEMS[weeklyIndex === dailyIndex ? (weeklyIndex + 1) % ITEMS.length : weeklyIndex];
-}
-
 export const ShopScreen: React.FC<ShopScreenProps> = ({ progress, onUpdateProgress, onBack }) => {
   const [category, setCategory] = useState<'all' | 'gold' | 'gems'>('all');
   const [itemType, setItemType] = useState<'all' | 'army_aura' | 'progression' | ShopCosmeticCategory>('all');
   const [notice, setNotice] = useState('');
-  const [rotationNow, setRotationNow] = useState(() => Date.now());
-  useEffect(() => {
-    const timer = window.setInterval(() => setRotationNow(Date.now()), 30_000);
-    return () => window.clearInterval(timer);
-  }, []);
-  const featured = useMemo(() => dailyFeaturedItem(rotationNow), [rotationNow]);
-  const weeklyFeatured = useMemo(() => weeklyFeaturedItem(rotationNow), [rotationNow]);
   const owned = progress.story.unlockedCosmetics;
   const visibleItems = ITEMS.filter((item) => {
     const matchesCurrency = category === 'all' || item.currency === category;
@@ -287,25 +273,6 @@ export const ShopScreen: React.FC<ShopScreenProps> = ({ progress, onUpdateProgre
           </div>
         </header>
 
-        <section className="mb-5 grid grid-cols-1 md:grid-cols-2 gap-3">
-          <div className="rounded-2xl border-2 border-amber-300/70 bg-gradient-to-r from-amber-500/20 to-fuchsia-500/20 p-4">
-            <div className="flex items-center gap-2 text-amber-200 font-black text-xs tracking-widest"><Sparkles size={16}/> DAILY FEATURE</div>
-            <div className="mt-1 flex flex-wrap items-center justify-between gap-3">
-              <div><h2 className="text-xl font-black">{featured.name}</h2><p className="text-sm text-slate-200">{featured.description}</p></div>
-              <span className="rounded-xl bg-slate-950/70 px-3 py-2 font-black">{featured.price} {featured.currency === 'gold' ? 'Gold' : 'Gems'}</span>
-            </div>
-            <p className="mt-2 text-xs text-amber-100/80">Changes every day.</p>
-          </div>
-          <div className="rounded-2xl border-2 border-violet-300/70 bg-gradient-to-r from-violet-500/20 to-cyan-500/20 p-4">
-            <div className="flex items-center gap-2 text-violet-200 font-black text-xs tracking-widest"><Sparkles size={16}/> WEEKLY FEATURE</div>
-            <div className="mt-1 flex flex-wrap items-center justify-between gap-3">
-              <div><h2 className="text-xl font-black">{weeklyFeatured.name}</h2><p className="text-sm text-slate-200">{weeklyFeatured.description}</p></div>
-              <span className="rounded-xl bg-slate-950/70 px-3 py-2 font-black">{weeklyFeatured.price} {weeklyFeatured.currency === 'gold' ? 'Gold' : 'Gems'}</span>
-            </div>
-            <p className="mt-2 text-xs text-violet-100/80">Changes every Monday (UTC).</p>
-          </div>
-        </section>
-
         <nav className="mb-4 flex gap-2">
           {(['all', 'gold', 'gems'] as const).map((value) => <button key={value} onClick={() => setCategory(value)} className={`rounded-xl border-2 px-4 py-2 font-black capitalize ${category === value ? 'border-amber-300 bg-amber-400 text-slate-950' : 'border-slate-700 bg-slate-900/70'}`}>{value === 'all' ? 'All items' : value === 'gold' ? 'Gold shop' : 'Gem shop'}</button>)}
         </nav>
@@ -316,7 +283,7 @@ export const ShopScreen: React.FC<ShopScreenProps> = ({ progress, onUpdateProgre
             ['profile_frame', 'Frames'], ['player_banner', 'Banners'], ['victory_animation', 'Victory Effects'],
             ['deployment_effect', 'Deployment'], ['attack_effect', 'Attack Effects'],
             ['battlefield_theme', 'Battlefields'], ['castle_appearance', 'Castles'],
-            ['commander_portrait', 'Portraits'], ['decorative_feature', 'Decorations'],
+            ['commander_portrait', 'Portraits'], ['decorative_feature', 'Decorations'], ['character_skin', 'Skins'],
           ] as const).map(([value, label]) => (
             <button key={value} onClick={() => setItemType(value)} className={`shrink-0 rounded-xl border-2 px-3 py-2 text-xs font-black ${itemType === value ? 'border-cyan-200 bg-cyan-300 text-slate-950' : 'border-slate-700 bg-slate-900/70 text-white'}`}>{label}</button>
           ))}
@@ -335,7 +302,7 @@ export const ShopScreen: React.FC<ShopScreenProps> = ({ progress, onUpdateProgre
               <div className={`h-3 bg-gradient-to-r ${item.accent}`}/>
               <div className="p-4">
                 <div className={`mb-3 h-28 rounded-xl bg-gradient-to-br ${item.accent} flex items-center justify-center overflow-hidden shadow-inner`}><ShopArtwork item={item} /></div>
-                <div className="mb-1 text-[9px] font-black uppercase tracking-widest text-violet-200">{item.slot === 'profile_frame' ? 'Profile Frame' : item.slot === 'player_banner' ? 'Player Banner' : item.slot === 'victory_animation' ? 'Victory Animation' : item.slot === 'deployment_effect' ? 'Deployment Effect' : item.slot === 'attack_effect' ? 'Attack / Hit Effect' : item.slot === 'battlefield_theme' ? 'Battlefield Theme' : item.slot === 'castle_appearance' ? 'Castle Appearance' : item.slot === 'commander_portrait' ? 'Commander Portrait' : item.slot === 'decorative_feature' ? 'Decorative Feature' : isToken ? 'Progression Token' : 'Army Aura'}</div>
+                <div className="mb-1 text-[9px] font-black uppercase tracking-widest text-violet-200">{item.slot === 'profile_frame' ? 'Profile Frame' : item.slot === 'player_banner' ? 'Player Banner' : item.slot === 'victory_animation' ? 'Victory Animation' : item.slot === 'deployment_effect' ? 'Deployment Effect' : item.slot === 'attack_effect' ? 'Attack / Hit Effect' : item.slot === 'battlefield_theme' ? 'Battlefield Theme' : item.slot === 'castle_appearance' ? 'Castle Appearance' : item.slot === 'commander_portrait' ? 'Commander Portrait' : item.slot === 'decorative_feature' ? 'Decorative Feature' : item.slot === 'character_skin' ? 'Character Skin' : isToken ? 'Progression Token' : 'Army Aura'}</div>
                 <div className="flex items-start justify-between gap-2"><h3 className="font-black text-lg">{item.name}</h3>{isOwned && <span className="text-emerald-300 text-xs font-black">OWNED</span>}</div>
                 <p className="min-h-10 text-sm text-slate-300">{item.description}</p>
                 <div className="mt-3 flex items-center justify-between gap-2">
