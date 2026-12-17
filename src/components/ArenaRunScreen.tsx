@@ -705,6 +705,8 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
               prev.phase === nextBoss.phase &&
               prev.alive === nextBoss.alive &&
               prev.enraged === nextBoss.enraged &&
+              prev.phaseName === nextBoss.phaseName &&
+              prev.phaseDescription === nextBoss.phaseDescription &&
               prev.incomingTelegraphLabel === nextBoss.incomingTelegraphLabel
             ) {
               return prev;
@@ -1194,6 +1196,11 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
                   Phase {bossHud.phase}/{bossHud.maxPhases} · {bossHud.phaseName}
                 </span>
               </div>
+              {bossHud.phaseDescription && (
+                <p className="mt-1 text-[9px] sm:text-[10px] leading-snug text-slate-300/90 line-clamp-2">
+                  {bossHud.phaseDescription}
+                </p>
+              )}
               <div className="relative mt-1 h-3 w-full rounded-full bg-slate-900 border border-slate-700 overflow-hidden">
                 <div
                   className={`h-full transition-all duration-150 ${
