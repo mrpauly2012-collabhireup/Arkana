@@ -4369,17 +4369,18 @@ export function computeArmyRowFormationPositions(
     unitIndices: number[];
   }
 
-  const buildRowsForCapOffset = (capBonus: number): StrictUnitRow[] => {
+  const buildRows = (): StrictUnitRow[] => {
     const rows: StrictUnitRow[] = [];
     for (const sq of orderedSquads) {
       const def = CHARACTER_MAP[sq.characterId]!;
       const line = getUnitCombatLine(def);
       const topEvo = Math.max(1, ...sq.unitLevels);
       const visScale = getLevelVisualScale(topEvo);
-      // Adapted per-row capacities so enlarged sprites have clear breathing room and zero overlap
-      const baseCap = visScale >= 1.48 ? 4 : visScale >= 1.16 ? 5 : 6;
-      const cap = Math.min(8, baseCap + capBonus);
-      const rowCounts = computeStrictUnitRowCounts(sq.unitLevels.length, cap);
+      // Base artwork scale classifies small units independently of their temporary evolution size.
+      // Small units: 12 per row. Medium and large units: 10 per row.
+      const isSmallUnit = (def.spriteScale ?? 1) <= 1.0;
+      const rowCapacity = isSmallUnit ? 12 : 10;
+      const rowCounts = computeStrictUnitRowCounts(sq.unitLevels.length, rowCapacity);
       let cursor = 0;
       for (const countInRow of rowCounts) {
         const indices: number[] = [];
@@ -4397,12 +4398,7 @@ export function computeArmyRowFormationPositions(
     return rows;
   };
 
-  let allRows = buildRowsForCapOffset(0);
-  const minSafeRowGap = mode === 'combat' ? 66 : team === 'player' ? 58 : 50;
-  for (let bonus = 1; bonus <= 2; bonus++) {
-    if (allRows.length <= 1 || availableDepth / (allRows.length - 1) >= minSafeRowGap) break;
-    allRows = buildRowsForCapOffset(bonus);
-  }
+  const allRows = buildRows();
 
   // 3. Compute weighted vertical gaps: extra clear band separation whenever the CombatLine transitions!
   const gapWeights: number[] = [];
