@@ -8,7 +8,7 @@ import {
 } from './game/matchManager';
 import { useOfflineManager } from './game/offlineManager';
 import { preloadCharacterSprites } from './game/characterSprites';
-import { DEFAULT_MAIN_HERO_PROGRESS, getMainHeroDeploymentConfig } from './game/mainHeroRoster';
+import { DEFAULT_MAIN_HERO_PROGRESS, getMainHeroDeploymentConfig, MAIN_HEROES } from './game/mainHeroRoster';
 import { sound } from './game/sound';
 import { CHARACTERS } from './game/roster';
 import {
@@ -49,6 +49,16 @@ import {
   UnitExpGainSummary,
   UnitStatUpgradeType,
 } from './game/types';
+
+function chooseOpponentMainHeroId(playerHeroId: string | null | undefined): string | null {
+  if (!playerHeroId) return null;
+  // The original approved roster is the first ten entries. Do not select later placeholder concepts.
+  const candidates = MAIN_HEROES.slice(0, 10).filter(
+    (hero) => hero.id !== playerHeroId && getMainHeroDeploymentConfig(hero.id)
+  );
+  if (candidates.length === 0) return null;
+  return candidates[Math.floor(Math.random() * candidates.length)].id;
+}
 
 function applyMainHeroBattleProgress(progress: PlayerProgress, stats: BattleStats): PlayerProgress {
   const nextMainHeroProgress = {
@@ -119,6 +129,7 @@ export default function App() {
   const [screen, setScreen] = useState<AppScreen>('home');
   const [isMainHeroDuel, setIsMainHeroDuel] = useState(false);
   const [mainHeroDuelOpponentId, setMainHeroDuelOpponentId] = useState<string | null>(null);
+  const [aiMainHeroId, setAiMainHeroId] = useState<string | null>(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
 
   // Active Match State (shared between standard Play Battle & Story Mode)
@@ -214,6 +225,7 @@ export default function App() {
   const startNewMatch = () => {
     setIsMainHeroDuel(false);
     setMainHeroDuelOpponentId(null);
+    setAiMainHeroId(chooseOpponentMainHeroId(progress.selectedMainHeroId));
     if (CHARACTERS.length === 0) return;
     setActiveStoryBattle(null);
     const enemyName = randomAiName();
@@ -237,19 +249,21 @@ export default function App() {
    * (un-deployed so they visibly pick alongside the player!) and opens RosterSelectScreen.
    */
   const startStoryBattle = (battle: StoryBattleNode) => {
+    setAiMainHeroId(chooseOpponentMainHeroId(progress.selectedMainHeroId));
     const baseBattle = STORY_BATTLE_MAP[battle.id] ?? battle;
     const storyDifficulty = progress.story.storyDifficulty ?? 'normal';
     const difficultySettings = {
-      easy: { enemyBonus: -15, smartness: -0.12, playerLives: 1, stageSteps: -1, rewardMult: 0.85 },
-      normal: { enemyBonus: 0, smartness: 0, playerLives: 0, stageSteps: 0, rewardMult: 1 },
-      hard: { enemyBonus: 18, smartness: 0.08, playerLives: -1, stageSteps: 1, rewardMult: 1.15 },
-      nightmare: { enemyBonus: 35, smartness: 0.15, playerLives: -2, stageSteps: 2, rewardMult: 1.3 },
+      easy: { enemyBonus: -15, smartness: -0.12, stageSteps: -1, rewardMult: 0.85 },
+      normal: { enemyBonus: 0, smartness: 0, stageSteps: 0, rewardMult: 1 },
+      hard: { enemyBonus: 18, smartness: 0.08, stageSteps: 1, rewardMult: 1.15 },
+      nightmare: { enemyBonus: 35, smartness: 0.15, stageSteps: 2, rewardMult: 1.3 },
     }[storyDifficulty];
     const scaleReward = (value: number) => Math.round(value * difficultySettings.rewardMult);
     const configuredBattle: StoryBattleNode = {
       ...baseBattle,
       difficulty: Math.max(1, Math.min(8, baseBattle.difficulty + difficultySettings.stageSteps)),
-      playerLives: Math.max(1, baseBattle.playerLives + difficultySettings.playerLives),
+      // Story battles always give both teams the same configured number of lives.
+      playerLives: baseBattle.enemyLives,
       enemyBonusHpPct: baseBattle.enemyBonusHpPct + difficultySettings.enemyBonus,
       enemyBonusDmgPct: baseBattle.enemyBonusDmgPct + difficultySettings.enemyBonus,
       enemyAiSmartness: Math.max(0.4, Math.min(1, baseBattle.enemyAiSmartness + difficultySettings.smartness)),
@@ -555,7 +569,7 @@ export default function App() {
   };
 
   const startMainHeroDuel = () => {
-    const heroIds = Object.keys(DEFAULT_MAIN_HERO_PROGRESS);
+    const heroIds = MAIN_HEROES.slice(0, 10).map((hero) => hero.id);
     const playerHeroId = progress.selectedMainHeroId;
     if (!playerHeroId || !getMainHeroDeploymentConfig(playerHeroId)) return;
     const opponents = heroIds.filter((id) => id !== playerHeroId && getMainHeroDeploymentConfig(id));
@@ -563,6 +577,7 @@ export default function App() {
     const opponentId = opponents[Math.floor(Math.random() * opponents.length)];
     setIsMainHeroDuel(true);
     setMainHeroDuelOpponentId(opponentId);
+    setAiMainHeroId(null);
     setActiveStoryBattle(null);
     setPlayerArmy(createEmptyArmy('player', progress.playerName, []));
     setAiArmy(createEmptyArmy('ai', 'Main Hero Challenger', []));
@@ -768,7 +783,13 @@ export default function App() {
               masteryLevels={Object.fromEntries(Object.entries(progress.unitProgression ?? {}).map(([id, unit]) => [id, unit.masteryLevel ?? 1]))}
               playerMainHeroConfig={progress.selectedMainHeroId ? getMainHeroDeploymentConfig(progress.selectedMainHeroId, (progress.mainHeroProgress?.[progress.selectedMainHeroId]?.equippedWeaponIds ?? []).filter((weaponId) => (progress.mainHeroWeaponInventory ?? []).includes(weaponId)), progress.mainHeroProgress?.[progress.selectedMainHeroId]?.level ?? 1) : null}
               isMainHeroDuel={isMainHeroDuel}
-              aiMainHeroConfig={isMainHeroDuel && mainHeroDuelOpponentId ? getMainHeroDeploymentConfig(mainHeroDuelOpponentId, [], progress.mainHeroProgress?.[mainHeroDuelOpponentId]?.level ?? 1) : null}
+              aiMainHeroConfig={
+                isMainHeroDuel && mainHeroDuelOpponentId
+                  ? getMainHeroDeploymentConfig(mainHeroDuelOpponentId, [], progress.mainHeroProgress?.[mainHeroDuelOpponentId]?.level ?? 1)
+                  : aiMainHeroId
+                    ? getMainHeroDeploymentConfig(aiMainHeroId, [], progress.mainHeroProgress?.[aiMainHeroId]?.level ?? 1)
+                    : null
+              }
               deploymentEffectId={progress.shopCosmetics?.equipped?.deployment_effect}
               attackEffectId={progress.shopCosmetics?.equipped?.attack_effect}
               spellEffectId={progress.shopCosmetics?.equipped?.spell_effect}
