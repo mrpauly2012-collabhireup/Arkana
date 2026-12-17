@@ -31,6 +31,8 @@ interface ArenaHubScreenProps {
   selectedMutators: ArenaMutatorId[];
   onToggleMutator: (id: ArenaMutatorId) => void;
   onSelectMode: (mode: ArenaModeId, mutators: ArenaMutatorId[], options?: { kingOfHillRounds?: number | 'all' }) => void;
+  mainHeroDuelReady: boolean;
+  onStartMainHeroDuel: () => void;
   onBack: () => void;
 }
 
@@ -39,6 +41,8 @@ export const ArenaHubScreen: React.FC<ArenaHubScreenProps> = ({
   selectedMutators,
   onToggleMutator,
   onSelectMode,
+  mainHeroDuelReady,
+  onStartMainHeroDuel,
   onBack,
 }) => {
   const arena = progress.arena;
@@ -105,6 +109,17 @@ export const ArenaHubScreen: React.FC<ArenaHubScreenProps> = ({
       {/* Scrollable Hub Body */}
       <main className="flex-1 overflow-y-auto px-3 sm:px-5 py-4">
         <div className="max-w-5xl mx-auto space-y-4 pb-6">
+          {/* Main Hero Duel is a game mode, not a collection action. */}
+          <section className="rounded-[24px] border-[3px] border-[#181026] bg-gradient-to-br from-[#1e3a8a] via-[#312266] to-[#581c87] p-4 shadow-[0_6px_0_#181026] flex flex-col sm:flex-row items-center gap-3">
+            <div className="h-16 w-16 shrink-0 rounded-2xl border-2 border-sky-200/70 bg-[#181026]/45 flex items-center justify-center"><Swords className="h-9 w-9 text-sky-200" /></div>
+            <div className="min-w-0 flex-1 text-center sm:text-left">
+              <div className="text-[10px] font-black uppercase tracking-[0.16em] text-sky-200">Main Hero Mode</div>
+              <h2 className="font-display text-xl font-black text-white">1v1 Hero Duel</h2>
+              <p className="text-xs font-semibold text-violet-100">Choose your Main Hero in Heroes, then fight one AI-controlled Main Hero. No regular troops.</p>
+              {!mainHeroDuelReady && <p className="mt-1 text-[10px] font-bold text-amber-200">Select a deployable Main Hero first.</p>}
+            </div>
+            <button type="button" disabled={!mainHeroDuelReady} onClick={() => { sound.playDraftPick(); onStartMainHeroDuel(); }} className="shrink-0 rounded-xl border-[2.5px] border-[#181026] bg-gradient-to-b from-sky-300 to-blue-600 px-5 py-3 font-display text-sm font-black text-white shadow-[0_4px_0_#181026] disabled:cursor-not-allowed disabled:opacity-45">PLAY 1v1 DUEL</button>
+          </section>
           {/* Personal Arena Records Ribbon */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
             <div className="rounded-2xl bg-[#251754]/90 border-[2.5px] border-[#181026] shadow-[0_4px_0_#181026] px-3 py-2 flex items-center gap-2.5">
