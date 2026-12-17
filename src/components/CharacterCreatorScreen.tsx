@@ -3,7 +3,7 @@ import { ArrowLeft, Download, Dices, Save, Sparkles, WandSparkles } from 'lucide
 
 type Silhouette = 'round' | 'tall' | 'wide' | 'slime' | 'winged' | 'beast' | 'mech' | 'small';
 type CreatorAnimation = 'idle' | 'walk' | 'attack' | 'ability' | 'hit' | 'death';
-type CreatorLayer = 'back-gear' | 'body' | 'head' | 'armour' | 'weapon';
+type CreatorLayer = 'back-gear' | 'legs' | 'body' | 'left-arm' | 'right-arm' | 'head' | 'armour' | 'weapon' | 'feet';
 
 interface ShapeOption { id: string; label: string; silhouette: Silhouette; }
 interface CharacterDraft {
@@ -131,10 +131,14 @@ function buildLayeredSvg(draft: CharacterDraft, onlyLayer?: CreatorLayer): strin
   const armourMarkup = draft.armour === 'No Armour' ? '' : '<path d="M116 183 Q160 202 204 183 L215 255 Q160 285 105 255Z" fill="' + secondary + '" stroke="#20152f" stroke-width="9" stroke-linejoin="round"/><path d="M132 199L160 215L188 199L182 250L138 250Z" fill="' + accent + '" stroke="#20152f" stroke-width="6"/>';
   const groups: Record<CreatorLayer, string> = {
     'back-gear': '<g id="layer-back-gear" data-editable-layer="back-gear">' + backMarkup + '</g>',
-    body: '<g id="layer-body" data-editable-layer="body"><path d="M121 274L111 325L145 325L155 285 M199 274L209 325L175 325L165 285" fill="' + secondary + '" stroke="#20152f" stroke-width="11" stroke-linejoin="round"/><path d="' + bodyPath + '" fill="' + primary + '" stroke="#20152f" stroke-width="11" stroke-linejoin="round"/><path d="M105 215Q160 235 215 215" fill="none" stroke="' + accent + '" stroke-width="8" opacity=".8"/></g>',
+    legs: '<g id="layer-legs" data-editable-layer="legs" class="limb-legs"><path d="M125 267L113 315L145 319L157 278 M195 267L207 315L175 319L163 278" fill="' + secondary + '" stroke="#20152f" stroke-width="11" stroke-linejoin="round"/></g>',
+    body: '<g id="layer-body" data-editable-layer="body"><path d="' + bodyPath + '" fill="' + primary + '" stroke="#20152f" stroke-width="11" stroke-linejoin="round"/><path d="M105 215Q160 235 215 215" fill="none" stroke="' + accent + '" stroke-width="8" opacity=".8"/></g>',
+    'left-arm': '<g id="layer-left-arm" data-editable-layer="left-arm" class="limb-left"><path d="M111 183Q78 202 83 247L105 259Q124 227 137 208Z" fill="' + primary + '" stroke="#20152f" stroke-width="10" stroke-linejoin="round"/><ellipse cx="95" cy="250" rx="16" ry="13" fill="' + skin + '" stroke="#20152f" stroke-width="7"/></g>',
+    'right-arm': '<g id="layer-right-arm" data-editable-layer="right-arm" class="limb-right"><path d="M209 183Q242 202 237 247L215 259Q196 227 183 208Z" fill="' + primary + '" stroke="#20152f" stroke-width="10" stroke-linejoin="round"/><ellipse cx="225" cy="250" rx="16" ry="13" fill="' + skin + '" stroke="#20152f" stroke-width="7"/></g>',
     head: '<g id="layer-head" data-editable-layer="head">' + hornMarkup + '<ellipse cx="160" cy="112" rx="58" ry="55" fill="' + skin + '" stroke="#20152f" stroke-width="11"/><ellipse cx="139" cy="112" rx="10" ry="14" fill="#fff" stroke="#20152f" stroke-width="5"/><ellipse cx="181" cy="112" rx="10" ry="14" fill="#fff" stroke="#20152f" stroke-width="5"/><circle cx="141" cy="114" r="5" fill="#20152f"/><circle cx="183" cy="114" r="5" fill="#20152f"/><path d="M143 142Q160 154 177 142" fill="none" stroke="#20152f" stroke-width="6" stroke-linecap="round"/>' + (isMech ? '<path d="M111 100L209 100" stroke="' + accent + '" stroke-width="7"/>' : '') + '</g>',
     armour: '<g id="layer-armour" data-editable-layer="armour">' + armourMarkup + '</g>',
-    weapon: '<g id="layer-weapon" data-editable-layer="weapon"><path d="M203 215Q225 199 241 211L249 244Q229 254 211 242Z" fill="' + skin + '" stroke="#20152f" stroke-width="8"/>' + weaponMarkup + '</g>',
+    weapon: '<g id="layer-weapon" data-editable-layer="weapon">' + weaponMarkup + '</g>',
+    feet: '<g id="layer-feet" data-editable-layer="feet"><path d="M108 310Q94 321 102 337L151 337Q158 323 145 316Z M172 316Q159 323 166 337L215 337Q223 321 209 310Z" fill="' + accent + '" stroke="#20152f" stroke-width="9" stroke-linejoin="round"/></g>',
   };
   const animation = draft.animation;
   const chosen = onlyLayer ? groups[onlyLayer] : Object.values(groups).join('');
@@ -149,6 +153,11 @@ function buildLayeredSvg(draft: CharacterDraft, onlyLayer?: CreatorLayer): strin
     @keyframes abilityPulse{0%,100%{filter:drop-shadow(0 0 0 ${accent})}50%{filter:drop-shadow(0 0 16px ${accent})}}
     @keyframes hitShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
     @keyframes deathFall{0%{transform:rotate(0)}100%{transform:rotate(80deg) translateY(32px)}}
+    @keyframes limbIdle{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+    @keyframes limbWalk{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(12deg)}}
+    @keyframes limbAttack{0%,100%{transform:rotate(0)}35%{transform:rotate(-24deg)}75%{transform:rotate(20deg)}}
+    .limb-left,.limb-right{transform-box:fill-box;transform-origin:center;animation:${animation === 'walk' ? 'limbWalk' : animation === 'attack' || animation === 'ability' ? 'limbAttack' : 'limbIdle'} .55s ease-in-out infinite alternate}
+    .limb-legs{transform-box:fill-box;transform-origin:center;animation:${animation === 'walk' ? 'limbWalk' : 'limbIdle'} .65s ease-in-out infinite alternate}
     .character-rig{transform-origin:160px 300px;animation:${animation === 'idle' ? 'idleBob' : animation === 'walk' ? 'walkBob' : animation === 'attack' ? 'attackSwing' : animation === 'ability' ? 'abilityPulse' : animation === 'hit' ? 'hitShake' : 'deathFall'} .85s ease-in-out infinite alternate}
     [data-editable-layer]{stroke-linecap:round;stroke-linejoin:round}
   </style>
@@ -232,7 +241,7 @@ export const CharacterCreatorScreen: React.FC<CharacterCreatorScreenProps> = ({ 
             </div>
             <div className="sm:col-span-2 rounded-xl border border-white/15 bg-black/20 p-3">
               <p className="mb-2 text-[10px] font-black uppercase tracking-wider text-amber-200">Export individual editable layers</p>
-              <div className="flex flex-wrap gap-2">{(['back-gear','body','head','armour','weapon'] as CreatorLayer[]).map((layer) => <button key={layer} type="button" onClick={() => exportLayer(layer)} className="rounded-lg border border-white/20 bg-[#423078] px-3 py-2 text-[10px] font-black uppercase">{layer}</button>)}</div>
+              <div className="flex flex-wrap gap-2">{(['back-gear','legs','body','left-arm','right-arm','head','armour','weapon','feet'] as CreatorLayer[]).map((layer) => <button key={layer} type="button" onClick={() => exportLayer(layer)} className="rounded-lg border border-white/20 bg-[#423078] px-3 py-2 text-[10px] font-black uppercase">{layer}</button>)}</div>
             </div>
           </section>
 
