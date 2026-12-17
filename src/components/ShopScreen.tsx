@@ -84,6 +84,10 @@ const ITEMS: ShopItem[] = [
   { id: 'skin_obsidian', slot: 'character_skin', name: 'Obsidian Skin', description: 'A dark stone finish with a powerful shadowed contrast.', currency: 'gems', price: 125, accent: 'from-slate-300 to-slate-950', portraitCharacterId: 'grudgecleaver' },
   { id: 'skin_coral', slot: 'character_skin', name: 'Coral Reef Skin', description: 'A vivid ocean-inspired transformation.', currency: 'gems', price: 120, accent: 'from-rose-300 to-teal-800', portraitCharacterId: 'coral_oracle' },
   { id: 'skin_prismatic', slot: 'character_skin', name: 'Prismatic Skin', description: 'A bright multi-colour finish for a rare champion look.', currency: 'gems', price: 165, accent: 'from-fuchsia-300 to-cyan-800', portraitCharacterId: 'prismatic_bastion' },
+  { id: 'spell_arcane', slot: 'spell_effect', name: 'Arcane Spellburst', description: 'A violet magical flare when your characters cast spells.', currency: 'gold', price: 640, accent: 'from-fuchsia-300 to-violet-900', portraitCharacterId: 'moonmuffin_arcanist' },
+  { id: 'spell_frost', slot: 'spell_effect', name: 'Frost Sigil', description: 'A bright icy burst on magical attacks and spell impacts.', currency: 'gold', price: 680, accent: 'from-cyan-200 to-blue-900', portraitCharacterId: 'rimebell' },
+  { id: 'spell_ember', slot: 'spell_effect', name: 'Ember Glyph', description: 'A fiery orange spell impact with glowing sparks.', currency: 'gems', price: 105, accent: 'from-orange-300 to-red-900', portraitCharacterId: 'cinderkip' },
+  { id: 'spell_storm', slot: 'spell_effect', name: 'Storm Rune', description: 'A sharp electric-blue magical burst on spell casts.', currency: 'gems', price: 125, accent: 'from-sky-200 to-indigo-900', portraitCharacterId: 'tickbeak' },
 ];
 
 
@@ -283,7 +287,7 @@ export const ShopScreen: React.FC<ShopScreenProps> = ({ progress, onUpdateProgre
             ['profile_frame', 'Frames'], ['player_banner', 'Banners'], ['victory_animation', 'Victory Effects'],
             ['deployment_effect', 'Deployment'], ['attack_effect', 'Attack Effects'],
             ['battlefield_theme', 'Battlefields'], ['castle_appearance', 'Castles'],
-            ['commander_portrait', 'Portraits'], ['decorative_feature', 'Decorations'], ['character_skin', 'Skins'],
+            ['commander_portrait', 'Portraits'], ['decorative_feature', 'Decorations'], ['character_skin', 'Skins'], ['spell_effect', 'Spell Effects'],
           ] as const).map(([value, label]) => (
             <button key={value} onClick={() => setItemType(value)} className={`shrink-0 rounded-xl border-2 px-3 py-2 text-xs font-black ${itemType === value ? 'border-cyan-200 bg-cyan-300 text-slate-950' : 'border-slate-700 bg-slate-900/70 text-white'}`}>{label}</button>
           ))}
@@ -302,7 +306,7 @@ export const ShopScreen: React.FC<ShopScreenProps> = ({ progress, onUpdateProgre
               <div className={`h-3 bg-gradient-to-r ${item.accent}`}/>
               <div className="p-4">
                 <div className={`mb-3 h-28 rounded-xl bg-gradient-to-br ${item.accent} flex items-center justify-center overflow-hidden shadow-inner`}><ShopArtwork item={item} /></div>
-                <div className="mb-1 text-[9px] font-black uppercase tracking-widest text-violet-200">{item.slot === 'profile_frame' ? 'Profile Frame' : item.slot === 'player_banner' ? 'Player Banner' : item.slot === 'victory_animation' ? 'Victory Animation' : item.slot === 'deployment_effect' ? 'Deployment Effect' : item.slot === 'attack_effect' ? 'Attack / Hit Effect' : item.slot === 'battlefield_theme' ? 'Battlefield Theme' : item.slot === 'castle_appearance' ? 'Castle Appearance' : item.slot === 'commander_portrait' ? 'Commander Portrait' : item.slot === 'decorative_feature' ? 'Decorative Feature' : item.slot === 'character_skin' ? 'Character Skin' : isToken ? 'Progression Token' : 'Army Aura'}</div>
+                <div className="mb-1 text-[9px] font-black uppercase tracking-widest text-violet-200">{item.slot === 'profile_frame' ? 'Profile Frame' : item.slot === 'player_banner' ? 'Player Banner' : item.slot === 'victory_animation' ? 'Victory Animation' : item.slot === 'deployment_effect' ? 'Deployment Effect' : item.slot === 'attack_effect' ? 'Attack / Hit Effect' : item.slot === 'battlefield_theme' ? 'Battlefield Theme' : item.slot === 'castle_appearance' ? 'Castle Appearance' : item.slot === 'commander_portrait' ? 'Commander Portrait' : item.slot === 'decorative_feature' ? 'Decorative Feature' : item.slot === 'character_skin' ? 'Character Skin' : item.slot === 'spell_effect' ? 'Spell Effect' : isToken ? 'Progression Token' : 'Army Aura'}</div>
                 <div className="flex items-start justify-between gap-2"><h3 className="font-black text-lg">{item.name}</h3>{isOwned && <span className="text-emerald-300 text-xs font-black">OWNED</span>}</div>
                 <p className="min-h-10 text-sm text-slate-300">{item.description}</p>
                 <div className="mt-3 flex items-center justify-between gap-2">
