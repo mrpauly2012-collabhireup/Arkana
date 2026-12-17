@@ -165,6 +165,7 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
   const [battleResult, setBattleResult] = useState<BattleStats | null>(null);
   const playerMainHeroHud = mainHeroHuds.find((hero) => hero.team === 'player' && hero.alive) ?? null;
   const playerMainHeroAbility = playerMainHeroHud ? MAIN_HERO_SIGNATURE_ABILITIES[playerMainHeroHud.heroId] : undefined;
+  const playerMainHeroAbilityRequiresTroops = Boolean(isMainHeroDuel && playerMainHeroHud?.heroId === 'witch_doctor');
 
   // Continuous 4-step live-battlefield reward & recurring Pre-Round Preview state.
   const [postPhase, setPostPhase] = useState<PostBattlePhase>('fighting');
@@ -1164,7 +1165,7 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
           <div className="pointer-events-auto absolute bottom-[66px] left-1/2 z-20 flex w-[min(94vw,430px)] -translate-x-1/2 items-center gap-2 rounded-2xl border-2 border-amber-300/80 bg-slate-950/95 p-2 shadow-[0_4px_18px_rgba(0,0,0,0.55)]">
             <button
               type="button"
-              disabled={playerMainHeroHud.active1Cooldown > 0 || paused}
+              disabled={playerMainHeroAbilityRequiresTroops || playerMainHeroHud.active1Cooldown > 0 || paused}
               onClick={() => {
                 sound.playClick();
                 const engine = engineRef.current;
@@ -1174,9 +1175,11 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
               }}
               className="shrink-0 rounded-xl border-2 border-amber-200 bg-gradient-to-b from-amber-300 to-orange-500 px-3 py-2 text-[11px] font-black text-slate-950 shadow-[0_2px_0_#78350f] disabled:cursor-not-allowed disabled:opacity-50"
             >
-              {playerMainHeroHud.active1Cooldown > 0
-                ? `READY IN ${playerMainHeroHud.active1Cooldown.toFixed(1)}s`
-                : `CAST ${playerMainHeroAbility.name}`}
+              {playerMainHeroAbilityRequiresTroops
+                ? 'REQUIRES ENEMY TROOPS'
+                : playerMainHeroHud.active1Cooldown > 0
+                  ? `READY IN ${playerMainHeroHud.active1Cooldown.toFixed(1)}s`
+                  : `CAST ${playerMainHeroAbility.name}`}
             </button>
             <span className="min-w-0 text-[10px] font-semibold leading-tight text-violet-100">
               {playerMainHeroAbility.description}
