@@ -274,9 +274,10 @@ export class CombatEngine {
           attackSpeed: atkSpd,
           moveSpeed: stats.moveSpeed * mutatorMoveMult,
           attackRange: def.attackRange,
-          radius: computeCombatCollisionRadius(def.radius, evoLevel),
+          radius: computeCombatCollisionRadius(def.radius, evoLevel) * (sq.isMainHero ? 1.3 : 1),
           isFlying: def.isFlying,
           isStationary: def.isStationary,
+          isMainHero: Boolean(sq.isMainHero),
           attackCooldown: 0.15 + Math.random() * 0.25,
           abilityCooldown: abilityMaxCd * (0.48 + Math.random() * 0.28),
           abilityMaxCooldown: abilityMaxCd,
@@ -3690,6 +3691,8 @@ export class CombatEngine {
       bossDefeated: this.bossDefeated,
       wavesCleared: this.challengeConfig?.waves ? this.currentWaveIdx + 1 : undefined,
       playerHpRemainingRatio: clamp(survivingPlayerHp / Math.max(1, this.playerStartingMaxHpSum), 0, 1),
+      playerMainHeroDefeated: this.units.some((u) => u.team === 'player' && u.isMainHero && u.dead),
+      aiMainHeroDefeated: this.units.some((u) => u.team === 'ai' && u.isMainHero && u.dead),
       unitCombatStats,
     };
   }
