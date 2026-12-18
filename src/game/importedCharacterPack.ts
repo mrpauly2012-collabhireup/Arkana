@@ -32,13 +32,14 @@ export function buildImportedStandardRoster(templates: CharacterDef[]): Characte
     if (!template) throw new Error(`Missing combat template for imported role: ${asset.role}`);
     const gameId = templates[index]?.id ?? `pack_${asset.id}`;
     importedGameIds.set(gameId, asset);
+    const identityTemplate = templates[index % templates.length];
     const evolutions = template.evolutions.map((tier, tierIndex) => ({
       ...tier,
       title: tierIndex === 0 ? asset.name : tierIndex === 1 ? `${asset.name} Veteran` : tierIndex === 2 ? `${asset.name} Ascendant` : tierIndex === 3 ? `Ascended ${asset.name}` : `Mythic ${asset.name}`,
       visualNote: tierIndex === 0 ? asset.description : `Imported ${asset.name} animation artwork; combat progression retains the existing level ${tier.level} template multipliers.`,
     })) as CharacterDef['evolutions'];
     return {
-      ...template, id: gameId, name: asset.name, rarity: RARITY_MAP[asset.rarity] ?? template.rarity,
+      ...template, id: gameId, name: asset.name, faction: identityTemplate.faction, synergyTags: [...identityTemplate.synergyTags], rarity: RARITY_MAP[asset.rarity] ?? template.rarity,
       palette: { ...template.palette, primary: asset.accentColor, secondary: asset.secondaryColor, accent: asset.accentColor, weapon: asset.secondaryColor, glow: asset.accentColor },
       evolutions,
     };
@@ -50,4 +51,15 @@ export function getImportedAssetForGameCharacter(characterId: string): ImportedC
 }
 export function getImportedMainHeroAsset(heroId: string): ImportedCharacterAsset | undefined {
   return IMPORTED_MAIN_HERO_ASSETS.find((asset) => asset.id === heroId);
+}
+
+/** IDs of the 54 standard imported units using their live game/save identifiers. */
+export function getImportedGameCharacterIds(): string[] {
+  return Array.from(importedGameIds.keys());
+}
+
+/** Static URL for a supplied hero sheet; hero combat integration remains a separate system. */
+export function getImportedMainHeroSpriteUrl(heroId: string, state: 'idle' | 'run' | 'attack' | 'death'): string | undefined {
+  const asset = getImportedMainHeroAsset(heroId);
+  return asset ? `/assets/arkana-character-pack/sprites/${asset.id}/${state}.webp` : undefined;
 }
