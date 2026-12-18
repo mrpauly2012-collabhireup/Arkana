@@ -139,17 +139,29 @@ export function addDraftedCharacter(
 /** Adds one selected Main Hero as an additional, single-unit squad without using a normal roster slot. */
 export function addMainHeroToArmy(army: ArmyState, heroId: string): ArmyState {
   const def = CHARACTER_MAP[heroId];
-  if (!def?.isMainHero || army.squads.some((squad) => squad.isMainHero)) return army;
+  if (
+    !def?.isMainHero ||
+    army.mainHeroStatus === 'defeated' ||
+    army.mainHeroId ||
+    army.squads.some((squad) => squad.isMainHero)
+  ) return army;
   const heroSquad = createSquadFromDef(def, false);
   return {
     ...army,
+    mainHeroId: heroId,
+    mainHeroStatus: 'deployed',
     squads: [...army.squads, { ...heroSquad, isMainHero: true, unitLevels: [1] }],
   };
 }
 
 /** A defeated Main Hero is removed permanently from the match army and cannot re-enter. */
 export function removeDefeatedMainHero(army: ArmyState): ArmyState {
-  return { ...army, squads: army.squads.filter((squad) => !squad.isMainHero) };
+  if (!army.squads.some((squad) => squad.isMainHero)) return army;
+  return {
+    ...army,
+    mainHeroStatus: 'defeated',
+    squads: army.squads.filter((squad) => !squad.isMainHero),
+  };
 }
 
 /**
