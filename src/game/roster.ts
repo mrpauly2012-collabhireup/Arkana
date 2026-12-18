@@ -1,4 +1,4 @@
-import { buildImportedStandardRoster } from './importedCharacterPack';
+import { buildImportedMainHeroRoster, buildImportedStandardRoster } from './importedCharacterPack';
 import {
   CharacterDef,
   CombatLine,
@@ -1568,8 +1568,11 @@ const BASE_CHARACTERS: CharacterDef[] = [
 // Imported archive replaces the original visual roster. Existing IDs remain mapped in the same positions.
 export const CHARACTERS: CharacterDef[] = buildImportedStandardRoster(BASE_CHARACTERS);
 
+/** Main Heroes remain separate from the 54-unit ordinary recruitment/draft roster. */
+export const MAIN_HERO_CHARACTERS: CharacterDef[] = buildImportedMainHeroRoster(BASE_CHARACTERS);
+
 export const CHARACTER_MAP: Record<string, CharacterDef> = Object.fromEntries(
-  CHARACTERS.map((c) => [c.id, c])
+  [...CHARACTERS, ...MAIN_HERO_CHARACTERS].map((c) => [c.id, c])
 );
 
 export const SYNERGIES: SynergyBonus[] = [
