@@ -107,7 +107,7 @@ export function getImportedMainHeroGameCharacterIds(): string[] {
   return Array.from(importedMainHeroGameIds.keys());
 }
 
-/** Static URL for a supplied hero sheet; hero combat integration remains a separate system. */
+/** Static URL for a supplied Main Hero sheet; hero definitions remain separate from the 54-unit roster. */
 export function getImportedMainHeroSpriteUrl(heroId: string, state: 'idle' | 'run' | 'attack' | 'death'): string | undefined {
   const asset = getImportedMainHeroAsset(heroId);
   return asset ? `/assets/arkana-character-pack/sprites/${asset.id}/${state}.webp` : undefined;
