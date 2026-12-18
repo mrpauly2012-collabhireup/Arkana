@@ -1353,7 +1353,7 @@ function drawCrateCluster(ctx: CanvasRenderingContext2D, x: number, y: number) {
  * (~50 CSS px on standard mobile phones) as bold, readable cartoon figures across all classes,
  * while higher levels and bosses remain proportional and unclipped inside the 640x920 arena.
  */
-export const BATTLEFIELD_UNIT_VISUAL_BOOST = 1.72;
+export const BATTLEFIELD_UNIT_VISUAL_BOOST = 1.25;
 export const BATTLEFIELD_UNIT_BASE_SCALE = 1.0 * BATTLEFIELD_UNIT_VISUAL_BOOST;
 
 export function getBattlefieldUnitRenderScale(evoLevel: number, popScale = 1, bossScale = 1): number {
