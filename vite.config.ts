@@ -28,7 +28,6 @@ export default defineConfig(() => {
           theme_color: '#0ea5e9',
           background_color: '#0f172a',
           display: 'standalone',
-          orientation: 'portrait',
           start_url: '/',
           scope: '/',
           icons: [
@@ -53,7 +52,7 @@ export default defineConfig(() => {
           ],
         },
         workbox: {
-          globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2,json,webp,jpg,jpeg,gif,mp3,ogg,wav}'],
+          globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2,json}'],
           globIgnores: [
             '**/assets/aistudio/**',
             '**/assets/arkana-approved-unit-art/source-sheets/**',
@@ -70,23 +69,6 @@ export default defineConfig(() => {
                 cacheName: 'arkana-approved-art-cache',
                 expiration: {
                   maxEntries: 600,
-                  maxAgeSeconds: 60 * 60 * 24 * 90,
-                },
-                cacheableResponse: {
-                  statuses: [0, 200],
-                },
-              },
-            },
-            {
-              // The manual offline downloader writes to this exact cache. NetworkFirst
-              // serves those saved files when the device has no connection.
-              urlPattern: /^https:\/\/akarnaoffline\.netlify\.app\/.*/i,
-              handler: 'NetworkFirst',
-              options: {
-                cacheName: 'arkana-offline-assets-v1',
-                networkTimeoutSeconds: 3,
-                expiration: {
-                  maxEntries: 2500,
                   maxAgeSeconds: 60 * 60 * 24 * 90,
                 },
                 cacheableResponse: {

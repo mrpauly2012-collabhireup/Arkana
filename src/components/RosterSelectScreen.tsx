@@ -92,26 +92,6 @@ export const RosterSelectScreen: React.FC<RosterSelectScreenProps> = ({
 
   const ready = selectedIds.length === 4;
 
-  if (CHARACTERS.length === 0) {
-    return (
-      <div className="h-dvh w-full bg-arkana-stars flex flex-col items-center justify-center gap-5 px-6 text-center text-white">
-        <div className="max-w-md rounded-3xl border-[3px] border-[#181026] bg-[#251754]/95 p-7 shadow-[0_6px_0_#181026]">
-          <h1 className="font-display text-2xl font-black">Roster being prepared</h1>
-          <p className="mt-3 text-sm font-semibold text-[#e9d5ff]">
-            The previous units have been cleared. The 47 approved characters will be added here when their artwork and animation assets are ready.
-          </p>
-          <button
-            type="button"
-            onClick={onBack}
-            className="mt-6 rounded-xl border-2 border-[#181026] bg-gradient-to-b from-[#fde047] to-[#f59e0b] px-6 py-3 font-display font-black text-[#181026]"
-          >
-            Back
-          </button>
-        </div>
-      </div>
-    );
-  }
-
   return (
     <div className="h-dvh w-full bg-arkana-stars flex flex-col overflow-hidden text-white select-none">
       {/* Top Bar */}

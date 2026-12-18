@@ -9,7 +9,6 @@ import {
 import { useOfflineManager } from './game/offlineManager';
 import { preloadCharacterSprites } from './game/characterSprites';
 import { sound } from './game/sound';
-import { CHARACTERS } from './game/roster';
 import {
   allocateUnitExp,
   ArenaRunRecordInput,
@@ -167,7 +166,6 @@ export default function App() {
    * their 4 raw units side-by-side before fighting Round 1 with zero pre-battle rewards.
    */
   const startNewMatch = () => {
-    if (CHARACTERS.length === 0) return;
     setActiveStoryBattle(null);
     const enemyName = randomAiName();
     const freshPlayer = createEmptyArmy('player', progress.playerName, []);
@@ -448,14 +446,12 @@ export default function App() {
   };
 
   const handleSelectArenaMode = (mode: ArenaModeId, mutators: ArenaMutatorId[]) => {
-    if (CHARACTERS.length === 0) return;
     setArenaMode(mode);
     setArenaActiveMutators(mutators);
     setScreen('arena_roster');
   };
 
   const handleConfirmArenaRoster = (rosterIds: string[]) => {
-    if (CHARACTERS.length === 0 || rosterIds.length !== 4) return;
     const clean = rosterIds.slice(0, 4);
     setArenaTeamIds(clean);
     const mergedDiscovered = Array.from(new Set([...progress.discoveredUnits, ...clean]));
@@ -482,13 +478,8 @@ export default function App() {
           progress={progress}
           offline={offline}
           onPlayBattle={startNewMatch}
-          canPlayBattle={CHARACTERS.length > 0}
-          onOpenStoryMode={() => {
-            if (CHARACTERS.length > 0) setScreen('story_map');
-          }}
-          onOpenArena={() => {
-            if (CHARACTERS.length > 0) setScreen('arena_hub');
-          }}
+          onOpenStoryMode={() => setScreen('story_map')}
+          onOpenArena={() => setScreen('arena_hub')}
           onOpenCollection={() => setScreen('collection')}
           onOpenSettings={() => setSettingsOpen(true)}
         />
@@ -590,6 +581,7 @@ export default function App() {
               eligibleOwnedUnitIds={progress.discoveredUnits}
               initialSpeed={progress.settings.battleSpeed}
               soundEnabled={progress.settings.soundEnabled}
+              showDamageNumbers={progress.settings.showDamageNumbers}
               onToggleSound={toggleSound}
               onCompleteRewardsAfterBattle={handleCompleteRewardsAfterBattle}
               onMatchEnded={handleMatchEnded}
