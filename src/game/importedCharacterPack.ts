@@ -73,8 +73,9 @@ export function buildImportedStandardRoster(templates: CharacterDef[]): Characte
   return IMPORTED_STANDARD_UNIT_ASSETS.map((asset, index) => {
     const pool = candidates[asset.role];
     const template = pool[roleCursors[asset.role]++ % pool.length];
-    const identityTemplate = templates[index % templates.length];
-    const gameId = templates[index]?.id ?? `pack_${asset.id}`;
+    // Imported identities use namespaced IDs so no existing Story Mode, boss, summon,
+    // or character-specific combat reference is redirected to a different character.
+    const gameId = `pack_${asset.id}`;
 
     importedGameIds.set(gameId, asset);
 
@@ -100,8 +101,8 @@ export function buildImportedStandardRoster(templates: CharacterDef[]): Characte
       ...template,
       id: gameId,
       name: asset.name,
-      faction: identityTemplate.faction,
-      synergyTags: [...identityTemplate.synergyTags],
+      faction: template.faction,
+      synergyTags: [...template.synergyTags],
       rarity: RARITY_MAP[asset.rarity] ?? template.rarity,
       palette: {
         ...template.palette,
