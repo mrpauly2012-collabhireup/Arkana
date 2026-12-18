@@ -146,7 +146,7 @@ export type BodyArchetype =
   | 'medic'
   | 'mech';
 
-export type UnitRarity = 'common' | 'rare' | 'epic' | 'legendary';
+export type UnitRarity = 'common' | 'uncommon' | 'rare' | 'epic' | 'legendary';
 
 export interface CharacterDef {
   id: string;
@@ -275,7 +275,7 @@ export interface RewardCard {
   description: string;
   characterId?: string;
   synergyId?: string;
-  rarity: 'common' | 'rare' | 'epic' | 'legendary';
+  rarity: UnitRarity;
   beforeText: string;
   afterText: string;
   currentEvoLevel?: number;

@@ -1,3 +1,4 @@
+import { buildImportedStandardRoster } from './importedCharacterPack';
 import {
   CharacterDef,
   CombatLine,
@@ -131,6 +132,20 @@ export const RARITY_META: Record<
     sunburstColor: 'rgba(255, 255, 255, 0.65)',
     glowShadow: '0 5px 0 #1b1328, 0 10px 18px rgba(15, 10, 30, 0.34)',
   },
+  uncommon: {
+    label: 'Uncommon',
+    frameGradient: 'from-[#9cf774] via-[#4de052] to-[#1aa83a]',
+    cardBodyGradient: 'from-[#9af674] via-[#50df55] to-[#1da93d]',
+    innerRimColor: 'rgba(232, 255, 220, 0.88)',
+    borderColor: '#122b18',
+    ribbonBg: 'bg-[#147a2e]',
+    ribbonText: 'text-white',
+    gemColor: '#4ade80',
+    gemHighlight: '#e8ffdc',
+    badgeBg: 'bg-green-600',
+    sunburstColor: 'rgba(232, 255, 220, 0.65)',
+    glowShadow: '0 5px 0 #122b18, 0 10px 18px rgba(21, 128, 61, 0.34)',
+  },
   rare: {
     label: 'Rare',
     frameGradient: 'from-[#8ce0ff] via-[#34a2ff] to-[#1666eb]',
@@ -186,7 +201,7 @@ export const UNCOMMON_VISUAL_THEME = {
   sunburstColor: 'rgba(232, 255, 220, 0.65)',
 };
 
-export const CHARACTERS: CharacterDef[] = [
+const BASE_CHARACTERS: CharacterDef[] = [
   // ======================== FANTASY KINGDOMS (6) ========================
   {
     id: 'stoneguard',
@@ -1550,8 +1565,15 @@ export const CHARACTERS: CharacterDef[] = [
   },
 ];
 
+/**
+ * The 54 imported units are the complete selectable standard-unit roster.
+ * The original 30 definitions remain available only through CHARACTER_MAP so
+ * existing Story Mode, boss, summon, and saved-character references still resolve.
+ */
+export const CHARACTERS: CharacterDef[] = buildImportedStandardRoster(BASE_CHARACTERS);
+
 export const CHARACTER_MAP: Record<string, CharacterDef> = Object.fromEntries(
-  CHARACTERS.map((c) => [c.id, c])
+  [...BASE_CHARACTERS, ...CHARACTERS].map((c) => [c.id, c])
 );
 
 export const SYNERGIES: SynergyBonus[] = [
