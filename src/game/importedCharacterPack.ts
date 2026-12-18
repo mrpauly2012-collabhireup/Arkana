@@ -19,17 +19,19 @@ const importedGameIds = new Map<string, ImportedCharacterAsset>();
 
 /** Copy approved combat values from the current role templates; only identity and palette change. */
 export function buildImportedStandardRoster(templates: CharacterDef[]): CharacterDef[] {
-  const byId = new Map(templates.map((item) => [item.id, item]));
-  const roleTemplates: Record<ImportedPackRole, CharacterDef | undefined> = {
-    melee: byId.get('dread_reaver'), magic: byId.get('blazeling'), ranged: byId.get('skybow'),
+  const candidates: Record<ImportedPackRole, CharacterDef[]> = {
+    melee: templates.filter((item) => item.attackType === 'melee' && !item.isStationary),
+    magic: templates.filter((item) => item.attackType === 'magic' || item.attackType === 'heal'),
+    ranged: templates.filter((item) => item.attackType === 'ranged' || item.attackType === 'laser' || item.attackType === 'aoe'),
   };
-  if (templates.length < 30 || !roleTemplates.melee || !roleTemplates.magic || !roleTemplates.ranged) {
-    throw new Error('Imported roster requires the current 30-character baseline and melee, magic, and ranged templates.');
+  if (templates.length < 30 || Object.values(candidates).some((list) => list.length === 0)) {
+    throw new Error('Imported roster requires the current 30-character baseline and melee, magic, and ranged combat templates.');
   }
+  const roleCursors: Record<ImportedPackRole, number> = { melee: 0, magic: 0, ranged: 0 };
   importedGameIds.clear();
   return IMPORTED_STANDARD_UNIT_ASSETS.map((asset, index) => {
-    const template = roleTemplates[asset.role];
-    if (!template) throw new Error(`Missing combat template for imported role: ${asset.role}`);
+    const pool = candidates[asset.role];
+    const template = pool[roleCursors[asset.role]++ % pool.length];
     const gameId = templates[index]?.id ?? `pack_${asset.id}`;
     importedGameIds.set(gameId, asset);
     const identityTemplate = templates[index % templates.length];
