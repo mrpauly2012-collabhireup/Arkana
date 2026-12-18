@@ -3747,23 +3747,23 @@ export function computeArmyRowFormationPositions(
   const usableW = maxX - minX;
   const flipY = team === 'player' ? 1 : -1;
 
-  // Safe vertical zones accounting for foot-anchored enlarged sprites.
-  // Combat starts with a clear 352-unit gap between opposing front rows (player y=636, AI y=284),
-  // so melee and ranged units visibly advance before the first engagement.
-  // Staging uses the same face-to-face spacing while keeping each side in its own half.
+  // Safe vertical zones accounting for foot-anchored sprites.
+  // Live combat starts with the player's frontline lower on their half and the AI frontline
+  // higher on its half, leaving a wide central approach lane before units engage.
+  // The player's formation is deliberately compressed toward its own end; staging remains unchanged.
   const zoneFrontY =
     mode === 'combat'
       ? team === 'player'
-        ? 636
-        : 284
+        ? 730
+        : 230
       : team === 'player'
       ? 634
       : 282;
   const zoneRearY =
     mode === 'combat'
       ? team === 'player'
-        ? 886
-        : 84
+        ? 870
+        : 110
       : team === 'player'
       ? 884
       : 80;
@@ -3849,7 +3849,7 @@ export function computeArmyRowFormationPositions(
   }
 
   const totalWeight = gapWeights.reduce((s, w) => s + w, 0);
-  const preferredUnitGap = mode === 'combat' ? 88 : team === 'player' ? 78 : 68;
+  const preferredUnitGap = mode === 'combat' ? 66 : team === 'player' ? 78 : 68;
   const rawTotalDepth = totalWeight * preferredUnitGap;
   const scaleFactorY = rawTotalDepth > availableDepth && rawTotalDepth > 0 ? availableDepth / rawTotalDepth : 1;
   const actualDepth = rawTotalDepth * scaleFactorY;
@@ -3871,7 +3871,7 @@ export function computeArmyRowFormationPositions(
     if (!arr) return;
 
     // Horizontal spacing adapted to enlarged sprite widths so units stay crisply separated
-    const preferredStepX = (mode === 'combat' ? 104 : 96) * row.maxScale;
+    const preferredStepX = (mode === 'combat' ? 96 : 96) * row.maxScale;
     const stepX = inRow > 1 ? Math.min(preferredStepX, usableW / (inRow - 1)) : preferredStepX;
     // Slight alternating X stagger when consecutive rows share parity so rear units peek cleanly between shoulders
     const staggerX = rIdx > 0 && inRow > 1 && inRow < 6 ? (rIdx % 2 === 1 ? 14 : -14) : 0;
