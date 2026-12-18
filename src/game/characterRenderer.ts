@@ -2,6 +2,7 @@ import { AnimationState, CharacterDef, CosmeticId, MAX_EVOLUTION_LEVEL } from '.
 import { getRosebudSpriteImage } from './rosebudSpriteLoader';
 import { getRosebudAtlasFrame } from './rosebudAnimationManifest';
 import { getArkanaAnimationFrame } from './arkanaCharacterAnimationManifest';
+import { MAIN_HERO_ARTWORK_FOLDERS } from './mainHeroRoster';
 import { drawLayeredCharacter } from './articulatedSpriteRig';
 import { getLayeredCharacterRig } from './articulatedSpriteRigs';
 import { evaluateRigPose, LimbPose } from './characterRig';
@@ -38,6 +39,8 @@ export interface RenderUnitOptions {
   scale?: number;
   facing?: number; // 1 = right, -1 = left
   team?: 'player' | 'ai' | 'neutral';
+  /** Exact approved Main Hero identity for its dedicated sprite animation set. */
+  mainHeroId?: string;
   animState?: AnimationState;
   animTime?: number;
   hitFlash?: number;
@@ -1574,6 +1577,41 @@ function getRosebudOpaqueBounds(image: HTMLImageElement): RosebudOpaqueBounds {
   }
 }
 
+function getMainHeroSpriteFrame(
+  heroId: string,
+  state: AnimationState,
+  elapsedSeconds: number,
+  deathProgress?: number
+): { src: string; x: number; y: number; width: number; height: number; anchorX: number; anchorY: number; facing: 1 | -1 } | null {
+  const folder = MAIN_HERO_ARTWORK_FOLDERS[heroId];
+  if (!folder) return null;
+
+  const animation = state === 'walk' ? 'run' : state === 'ability' ? 'attack' : state === 'hit' ? 'idle' : state;
+  if (animation !== 'idle' && animation !== 'run' && animation !== 'attack' && animation !== 'death') return null;
+
+  const durationMs = animation === 'idle' ? 1500 : animation === 'run' ? 700 : animation === 'attack' ? 1000 : 1100;
+  const frameCount = 12;
+  const columns = 6;
+  const frameDurationMs = durationMs / frameCount;
+  const elapsedMs = animation === 'death' && deathProgress !== undefined
+    ? Math.max(0, Math.min(1, deathProgress)) * durationMs
+    : Math.max(0, elapsedSeconds * 1000);
+  const frameIndex = animation === 'idle' || animation === 'run'
+    ? Math.floor(elapsedMs / frameDurationMs) % frameCount
+    : Math.min(frameCount - 1, Math.floor(elapsedMs / frameDurationMs));
+
+  return {
+    src: `/assets/meadow-strike-source/characters/characters/${folder}/${animation}.png`,
+    x: (frameIndex % columns) * 256,
+    y: Math.floor(frameIndex / columns) * 256,
+    width: 256,
+    height: 256,
+    anchorX: 0.5,
+    anchorY: 0.78,
+    facing: 1,
+  };
+}
+
 export function drawCartoonUnit(
   ctx: CanvasRenderingContext2D,
   def: CharacterDef,
@@ -1598,7 +1636,9 @@ export function drawCartoonUnit(
   // Combat action timers count upward from zero, so use them directly as elapsed time.
   const animationTime = t;
   const arkanaAnimationFrame = !opts.isSummon
-    ? getArkanaAnimationFrame(def.id, state, animationTime, opts.deathProgress)
+    ? (opts.mainHeroId
+        ? getMainHeroSpriteFrame(opts.mainHeroId, state, animationTime, opts.deathProgress)
+        : getArkanaAnimationFrame(def.id, state, animationTime, opts.deathProgress))
     : null;
   // Exported sheets are drawn facing right by default, except the few marked as native-left.
   const facing = (opts.facing ?? 1) * (arkanaAnimationFrame?.facing ?? 1);
