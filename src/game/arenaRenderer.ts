@@ -281,11 +281,11 @@ export function renderBattleCanvas(
     }
   }
 
-  // 7. Damage & Heal Floating Indicators
-  if (showDamageNumbers) {
-    for (let i = 0; i < floatingTexts.length; i++) {
-      drawFloatingText(ctx, floatingTexts[i]);
-    }
+  // 7. Non-numeric battle announcements only. Damage and healing values are never drawn.
+  for (let i = 0; i < floatingTexts.length; i++) {
+    const label = floatingTexts[i].text.trim();
+    const isNumericCombatValue = /^[+-]?\d[\d,]*(?:\.\d+)?!?$/.test(label);
+    if (!isNumericCombatValue) drawFloatingText(ctx, floatingTexts[i]);
   }
 
   // 8. Lightweight ambient biome particles (snowflakes, embers, firefly spores, astral motes)
