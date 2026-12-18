@@ -3807,7 +3807,7 @@ export function computeArmyRowFormationPositions(
       const def = CHARACTER_MAP[sq.characterId]!;
       const line = getUnitCombatLine(def);
       const topEvo = Math.max(1, ...sq.unitLevels);
-      const visScale = getLevelVisualScale(topEvo);
+      const visScale = getLevelVisualScale(topEvo) * (sq.isMainHero ? 1.32 : 1);
       // Adapted per-row capacities so enlarged sprites have clear breathing room and zero overlap
       const baseCap = visScale >= 1.48 ? 4 : visScale >= 1.16 ? 5 : 6;
       const cap = Math.min(8, baseCap + capBonus);
@@ -3977,9 +3977,10 @@ function makeStageUnit(
     attackSpeed: stats.attackSpeed * totalSpdBonus * (1 + sq.bonusAtkSpdPct / 100),
     moveSpeed: stats.moveSpeed,
     attackRange: def.attackRange,
-    radius: computeCombatCollisionRadius(def.radius, evoLevel),
+    radius: computeCombatCollisionRadius(def.radius, evoLevel) * (sq.isMainHero ? 1.3 : 1),
     isFlying: def.isFlying,
     isStationary: def.isStationary,
+    isMainHero: Boolean(sq.isMainHero),
     attackCooldown: 0,
     abilityCooldown: 0,
     abilityMaxCooldown: def.abilityCooldown,
