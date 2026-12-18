@@ -82,6 +82,20 @@ export const MAIN_HERO_DESIGN_RULES = {
   exactOpposingProfilesAssigned: false,
 } as const;
 
+/** Exact artwork folders supplied for the ten approved temporary Main Heroes. */
+export const MAIN_HERO_ARTWORK_FOLDERS: Record<string, string> = {
+  giant_mammoth: 'arkana-01-giant-mammoth',
+  green_ogre_destroyer: 'arkana-02-giant-ogre',
+  the_bickering_chefs: 'arkana-03-two-headed-chefs',
+  monster_centaur: 'arkana-04-monster-centaur',
+  blue_genie: 'arkana-05-blue-genie',
+  crazy_scientist: 'arkana-06-crazy-scientist',
+  voodoo_doll: 'arkana-07-voodoo-doll',
+  witch_doctor: 'arkana-08-witch-doctor',
+  crazy_cat_lady: 'arkana-09-crazy-cat-lady',
+  walking_termite_nest: 'arkana-10-walking-termite-nest',
+};
+
 export const MAIN_HERO_CATEGORIES: MainHeroCategory[] = [
   'Tank',
   'Melee',
