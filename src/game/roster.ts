@@ -1565,7 +1565,14 @@ const BASE_CHARACTERS: CharacterDef[] = [
   },
 ];
 
-export const CHARACTERS: CharacterDef[] = buildImportedStandardRoster(BASE_CHARACTERS);
+/**
+ * Preserve the existing approved 30-unit roster and Story Mode identities.
+ * The 54 imported standard units are additive and use namespaced IDs.
+ */
+export const CHARACTERS: CharacterDef[] = [
+  ...BASE_CHARACTERS,
+  ...buildImportedStandardRoster(BASE_CHARACTERS),
+];
 
 export const CHARACTER_MAP: Record<string, CharacterDef> = Object.fromEntries(
   CHARACTERS.map((c) => [c.id, c])
