@@ -1953,6 +1953,7 @@ function drawCombatUnitWithHud(
     scale: BATTLEFIELD_UNIT_BASE_SCALE * popScale * bossScale,
     facing: u.facing,
     team: u.team,
+    mainHeroId: u.isMainHero ? u.mainHeroId : undefined,
     animState: u.animState,
     animTime:
       u.animState === 'attack' || u.animState === 'ability' || u.animState === 'hit'
@@ -1960,7 +1961,7 @@ function drawCombatUnitWithHud(
         : time + u.seed,
     hitFlash: u.hitFlash,
     deathProgress: u.dead
-      ? Math.min(1, u.deathTimer / (getArkanaAnimationDuration(u.characterId, 'death') ?? 0.5))
+      ? Math.min(1, u.deathTimer / (u.isMainHero ? 1.1 : (getArkanaAnimationDuration(u.characterId, 'death') ?? 0.5)))
       : undefined,
     shield: (u.shieldVisualTimer ?? 0) > 0 ? u.shield : 0,
     bastionActive: u.damageReductionTimer > 0,
