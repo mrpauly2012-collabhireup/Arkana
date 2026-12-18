@@ -3809,7 +3809,7 @@ export function computeArmyRowFormationPositions(
       const topEvo = Math.max(1, ...sq.unitLevels);
       const visScale = getLevelVisualScale(topEvo);
       // Adapted per-row capacities so enlarged sprites have clear breathing room and zero overlap
-      const baseCap = visScale >= 1.48 ? 4 : visScale >= 1.16 ? 5 : 7;
+      const baseCap = visScale >= 1.48 ? 4 : visScale >= 1.16 ? 5 : 6;
       const cap = Math.min(8, baseCap + capBonus);
       const rowCounts = computeStrictUnitRowCounts(sq.unitLevels.length, cap);
       let cursor = 0;
@@ -3869,7 +3869,7 @@ export function computeArmyRowFormationPositions(
     if (!arr) return;
 
     // Horizontal spacing adapted to enlarged sprite widths so units stay crisply separated
-    const preferredStepX = (mode === 'combat' ? 104 : 96) * row.maxScale;
+    const preferredStepX = (mode === 'combat' ? 112 : 104) * row.maxScale;
     const stepX = inRow > 1 ? Math.min(preferredStepX, usableW / (inRow - 1)) : preferredStepX;
     // Brick-pattern stagger keeps rear ranks visible without breaking their horizontal rows.
     const staggerAmount = Math.min(18, stepX * 0.22);
