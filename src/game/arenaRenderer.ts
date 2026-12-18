@@ -1375,14 +1375,14 @@ function drawCombatUnitWithHud(
 
   const dropH = u.spawnDropHeight ?? 0;
   const popScale = u.spawnScale ?? 1;
-  const rawBossScale = u.bossScale ?? 1;
+  const rawBossScale = u.isMainHero ? Math.max(u.bossScale ?? 1, 1.32) : u.bossScale ?? 1;
   const bossScale = rawBossScale > 1 ? Math.min(1.32, rawBossScale) : rawBossScale;
   const levelScale = getLevelVisualScale(u.evoLevel);
   const effectiveRenderScale = BATTLEFIELD_UNIT_BASE_SCALE * levelScale * bossScale;
   const evoFlash = u.evoFlash ?? 0;
 
   // Subtle team-colored base indicator scaled cleanly to unit footprint
-  if (isLiveCombat && !u.dead && !u.isBossUnit && dropH <= 0.5) {
+  if (isLiveCombat && !u.dead && !u.isBossUnit && !u.isMainHero && dropH <= 0.5) {
     const ringScale = Math.min(2.6, effectiveRenderScale * 0.76);
     ctx.save();
     ctx.strokeStyle =
