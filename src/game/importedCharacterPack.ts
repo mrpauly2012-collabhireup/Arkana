@@ -21,7 +21,7 @@ const importedGameIds = new Map<string, ImportedCharacterAsset>();
 export function buildImportedStandardRoster(templates: CharacterDef[]): CharacterDef[] {
   const candidates: Record<ImportedPackRole, CharacterDef[]> = {
     melee: templates.filter((item) => item.attackType === 'melee' && !item.isStationary),
-    magic: templates.filter((item) => item.attackType === 'magic' || item.attackType === 'heal'),
+    magic: templates.filter((item) => item.attackType === 'magic'),
     ranged: templates.filter((item) => item.attackType === 'ranged' || item.attackType === 'laser' || item.attackType === 'aoe'),
   };
   if (templates.length < 30 || Object.values(candidates).some((list) => list.length === 0)) {
