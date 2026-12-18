@@ -148,6 +148,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 {progress.settings.soundEnabled ? 'On' : 'Off'}
               </button>
             </div>
+          </div>
 
           {/* DOWNLOAD GAME / OFFLINE PLAY SECTION */}
           <div className="bg-white border-2 border-sky-200 rounded-2xl p-3.5 space-y-3">
