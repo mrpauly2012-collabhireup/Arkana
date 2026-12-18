@@ -149,57 +149,6 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               </button>
             </div>
 
-            <div className="flex items-center justify-between pt-2 border-t border-slate-100">
-              <span className="text-sm font-bold text-slate-800">Default Battle Speed</span>
-              <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-xl">
-                {([1, 2, 3] as const).map((spd) => (
-                  <button
-                    key={spd}
-                    type="button"
-                    onClick={() => {
-                      sound.playClick();
-                      onUpdateProgress({
-                        ...progress,
-                        settings: { ...progress.settings, battleSpeed: spd },
-                      });
-                    }}
-                    className={`px-3 py-1 rounded-lg text-xs font-num font-bold cursor-pointer ${
-                      progress.settings.battleSpeed === spd
-                        ? 'bg-blue-600 text-white'
-                        : 'text-slate-600'
-                    }`}
-                  >
-                    {spd}×
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="flex items-center justify-between pt-2 border-t border-slate-100">
-              <span className="text-sm font-bold text-slate-800">Floating Damage Numbers</span>
-              <button
-                type="button"
-                onClick={() => {
-                  sound.playClick();
-                  onUpdateProgress({
-                    ...progress,
-                    settings: {
-                      ...progress.settings,
-                      showDamageNumbers: !progress.settings.showDamageNumbers,
-                    },
-                  });
-                }}
-                className={`px-3.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer ${
-                  progress.settings.showDamageNumbers
-                    ? 'bg-emerald-500 text-white'
-                    : 'bg-slate-200 text-slate-600'
-                }`}
-              >
-                {progress.settings.showDamageNumbers ? 'Shown' : 'Hidden'}
-              </button>
-            </div>
-          </div>
-
           {/* DOWNLOAD GAME / OFFLINE PLAY SECTION */}
           <div className="bg-white border-2 border-sky-200 rounded-2xl p-3.5 space-y-3">
             <div className="flex items-center justify-between gap-2">
