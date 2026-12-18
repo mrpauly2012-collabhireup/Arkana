@@ -1566,16 +1566,14 @@ const BASE_CHARACTERS: CharacterDef[] = [
 ];
 
 /**
- * Preserve the existing approved 30-unit roster and Story Mode identities.
- * The 54 imported standard units are additive and use namespaced IDs.
+ * The 54 imported units are the complete selectable standard-unit roster.
+ * The original 30 definitions remain available only through CHARACTER_MAP so
+ * existing Story Mode, boss, summon, and saved-character references still resolve.
  */
-export const CHARACTERS: CharacterDef[] = [
-  ...BASE_CHARACTERS,
-  ...buildImportedStandardRoster(BASE_CHARACTERS),
-];
+export const CHARACTERS: CharacterDef[] = buildImportedStandardRoster(BASE_CHARACTERS);
 
 export const CHARACTER_MAP: Record<string, CharacterDef> = Object.fromEntries(
-  CHARACTERS.map((c) => [c.id, c])
+  [...BASE_CHARACTERS, ...CHARACTERS].map((c) => [c.id, c])
 );
 
 export const SYNERGIES: SynergyBonus[] = [
