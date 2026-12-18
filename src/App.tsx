@@ -642,9 +642,7 @@ export default function App() {
               playerCosmeticId={progress.story.equippedCosmeticId}
               unlockedRareCards={progress.story.unlockedRareCards}
               eligibleOwnedUnitIds={progress.discoveredUnits}
-              initialSpeed={progress.settings.battleSpeed}
               soundEnabled={progress.settings.soundEnabled}
-              showDamageNumbers={progress.settings.showDamageNumbers}
               onToggleSound={toggleSound}
               onCompleteRewardsAfterBattle={handleCompleteRewardsAfterBattle}
               onMatchEnded={handleMatchEnded}
