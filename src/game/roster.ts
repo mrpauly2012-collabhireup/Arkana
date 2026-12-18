@@ -1,3 +1,4 @@
+import { buildImportedStandardRoster } from './importedCharacterPack';
 import {
   CharacterDef,
   CombatLine,
@@ -186,7 +187,7 @@ export const UNCOMMON_VISUAL_THEME = {
   sunburstColor: 'rgba(232, 255, 220, 0.65)',
 };
 
-export const CHARACTERS: CharacterDef[] = [
+const BASE_CHARACTERS: CharacterDef[] = [
   // ======================== FANTASY KINGDOMS (6) ========================
   {
     id: 'stoneguard',
@@ -1549,6 +1550,9 @@ export const CHARACTERS: CharacterDef[] = [
     synergyTags: ['arcane', 'swift', 'kingdoms'],
   },
 ];
+
+// Imported archive replaces the original visual roster. Existing IDs remain mapped in the same positions.
+export const CHARACTERS: CharacterDef[] = buildImportedStandardRoster(BASE_CHARACTERS);
 
 export const CHARACTER_MAP: Record<string, CharacterDef> = Object.fromEntries(
   CHARACTERS.map((c) => [c.id, c])
