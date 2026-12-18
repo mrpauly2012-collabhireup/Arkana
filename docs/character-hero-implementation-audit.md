@@ -31,7 +31,7 @@ The current source contains 30 standard playable character definitions in `src/g
 | `volt_turret` | Bombardier | Frost & Arcane | Engineer | 3 |
 | `pulse_drone` | Nightblade Assassin | Frost & Arcane | Melee | 3 |
 | `nano_medic` | Forest Guardian | Frost & Arcane | Healer | 3 |
-| `mech_striker` | Master Bombardier | Frost & Arcane | Engineer | 3 |
+| `mech_striker` | Master Bombardier | Frost & Arcane | Engineer | 1 |
 | `echo_whisper_bat` | Echo Whisper Bat | Monsters | Support | 3 |
 | `river_otter_mystic` | River Otter Mystic | Kingdoms | Support | 3 |
 | `sandstorm_scorpion` | Sandstorm Scorpion | Chaos | Melee | 3 |
