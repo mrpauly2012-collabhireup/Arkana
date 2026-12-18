@@ -4395,8 +4395,8 @@ export function computeArmyRowFormationPositions(
   const zoneFrontY =
     mode === 'combat'
       ? team === 'player'
-        ? 556
-        : 364
+        ? 620
+        : 300
       : team === 'player'
       ? 634
       : 282;
