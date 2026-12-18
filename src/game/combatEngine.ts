@@ -3747,13 +3747,15 @@ export function computeArmyRowFormationPositions(
   const usableW = maxX - minX;
   const flipY = team === 'player' ? 1 : -1;
 
-  // Safe vertical zones accounting for foot-anchored enlarged sprites:
-  // Preserves exact frontline engagement distance while giving front/mid/rear ranks generous visual breathing room.
+  // Safe vertical zones accounting for foot-anchored enlarged sprites.
+  // Combat starts with a clear 352-unit gap between opposing front rows (player y=636, AI y=284),
+  // so melee and ranged units visibly advance before the first engagement.
+  // Staging uses the same face-to-face spacing while keeping each side in its own half.
   const zoneFrontY =
     mode === 'combat'
       ? team === 'player'
-        ? 556
-        : 364
+        ? 636
+        : 284
       : team === 'player'
       ? 634
       : 282;
