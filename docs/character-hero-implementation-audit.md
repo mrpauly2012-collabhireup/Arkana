@@ -1,70 +1,103 @@
 # ARKANA: SHATTERED REALMS — Character and Main Hero implementation audit
 
-Audit target: `implementation/main-hero-foundation`, based on the current tested battle-HUD branch.
+Audit branch: `implementation/main-hero-foundation`
 
-## Current standard character roster
+## Standard unit roster — 54 units integrated
 
-The current source contains 30 standard playable character definitions in `src/game/roster.ts`. The approved sprite manifest contains 30 corresponding character entries in `src/game/approvedSpritesManifest.ts`. The manifest's `formCount` describes the available artwork forms; it does not change the game's separate evolution-level rules.
+The supplied character pack is verified in its own manifest as containing 64 character designs: 10 entries marked as Main Heroes and 54 entries marked as standard units. This branch integrates the **54 standard units only** into the normal playable roster.
 
-| Internal ID | Current name | Faction | Combat role | Artwork forms |
-|---|---|---|---|---:|
-| `stoneguard` | Orc Warrior | Kingdoms | Tank | 3 |
-| `skybow` | Frost Archer | Kingdoms | Archer | 3 |
-| `blazeling` | Gravity Mage | Kingdoms | Mage | 3 |
-| `sunblade` | Dark Paladin | Kingdoms | Frontline | 3 |
-| `sylph_mender` | Mushroom Druid | Kingdoms | Healer | 3 |
-| `valkyr_lancer` | Wind Sprite | Kingdoms | Flying | 3 |
-| `scrap_imp` | Shadow Assassin | Chaos | Swarm | 3 |
-| `dread_reaver` | Soul Harvester | Chaos | Melee | 3 |
-| `hex_caller` | Necromancer | Chaos | Summoner | 3 |
-| `cinder_fiend` | Mirage Djinn | Chaos | Flying | 3 |
-| `plague_thrower` | Bombardier Goblin | Chaos | Support | 3 |
-| `obsidian_brute` | Ogre Brute | Chaos | Tank | 3 |
-| `frost_wolf` | Frost Wolf | Monsters | Swarm | 3 |
-| `moss_golem` | Crystal Golem | Monsters | Tank | 3 |
-| `gel_hopper` | Dire Wolf | Monsters | Swarm | 3 |
-| `ember_drake` | Frost Giant | Monsters | Frontline | 3 |
-| `thorn_weaver` | Vine Snapdragon | Monsters | Support | 3 |
-| `storm_wasp` | Soul Archer | Monsters | Archer | 1 |
-| `aegis_bot` | Terraturtle | Frost & Arcane | Tank | 3 |
-| `rail_vanguard` | Gravity Wizkid | Frost & Arcane | Mage | 3 |
-| `volt_turret` | Bombardier | Frost & Arcane | Engineer | 3 |
-| `pulse_drone` | Nightblade Assassin | Frost & Arcane | Melee | 3 |
-| `nano_medic` | Forest Guardian | Frost & Arcane | Healer | 3 |
-| `mech_striker` | Master Bombardier | Frost & Arcane | Engineer | 1 |
-| `echo_whisper_bat` | Echo Whisper Bat | Monsters | Support | 3 |
-| `river_otter_mystic` | River Otter Mystic | Kingdoms | Support | 3 |
-| `sandstorm_scorpion` | Sandstorm Scorpion | Chaos | Melee | 3 |
-| `spikeshell_ranger` | Spikeshell Ranger | Monsters | Archer | 3 |
-| `clockwork_jester` | Clockwork Jester | Frost & Arcane | Support | 3 |
-| `chrono_pixie` | Chrono Pixie | Kingdoms | Support | 3 |
+- `src/game/importedCharacterPack.ts` contains the 54 standard-unit identities and source animation metadata.
+- `public/assets/arkana-character-pack/sprites/` contains 216 WebP animation sheets: four states per standard unit (idle, run, attack and death).
+- `src/game/characterSprites.ts` resolves those sheets into the existing battlefield and portrait renderer.
+- `src/game/roster.ts` builds the normal `CHARACTERS` list from the 54 pack entries. Existing draft, collection and AI selection systems consume that list.
+- The first 30 pack units reuse the existing 30 character IDs so existing saves and Story Mode references remain resolvable. The remaining 24 use new `pack_<asset-id>` IDs.
+- Imported troop sprite height is normalized to 50 renderer units, close to the existing roster's approximately 41–52 unit values. The earlier import attempt's 123-unit height is not used, avoiding oversized standard troops.
 
-Source-of-truth fields are the live `roster.ts` definitions and `approvedSpritesManifest.ts`. This audit does not change unit identities, stats, attack data, faction membership, evolution rules, or artwork.
+### Integrated standard-unit mapping
+
+| # | Pack asset ID | Unit name | Game ID | Pack family | Rarity |
+|---:|---|---|---|---|---|
+| 01 | `mimic-chest` | Mimic Chest | `stoneguard` | melee | common |
+| 02 | `samurai-snail` | Samurai Snail | `skybow` | melee | common |
+| 03 | `skeleton-bard` | Skeleton Bard | `blazeling` | magic | common |
+| 04 | `cactus-bard` | Cactus Bard | `sunblade` | ranged | common |
+| 05 | `flame-sprite` | Flame Sprite | `sylph_mender` | melee | common |
+| 06 | `owl-alchemist` | Owl Alchemist | `valkyr_lancer` | ranged | common |
+| 07 | `lantern-ghost` | Lantern Ghost | `scrap_imp` | magic | common |
+| 08 | `crystal-golem` | Crystal Golem | `dread_reaver` | melee | common |
+| 09 | `bee-lancer` | Bee Lancer | `hex_caller` | melee | common |
+| 10 | `pirate-octopus` | Pirate Octopus | `cinder_fiend` | ranged | common |
+| 11 | `teapot-wizard` | Teapot Wizard | `plague_thrower` | magic | common |
+| 12 | `cactus-sheriff` | Cactus Sheriff | `obsidian_brute` | ranged | common |
+| 13 | `fox-rogue` | Fox Rogue | `frost_wolf` | melee | common |
+| 14 | `wisp-lantern-ghost` | Wisp Guide | `moss_golem` | magic | common |
+| 15 | `moss-troll` | Moss Troll | `gel_hopper` | melee | common |
+| 16 | `badger-paladin` | Badger Paladin | `ember_drake` | melee | common |
+| 17 | `jellyfish-cleric` | Jellyfish Cleric | `thorn_weaver` | magic | common |
+| 18 | `luminescent-jellyfish` | Prism Jellyfish | `storm_wasp` | magic | common |
+| 19 | `rat-ninja` | Rat Ninja | `aegis_bot` | ranged | common |
+| 20 | `carrot-archer` | Carrot Archer | `rail_vanguard` | ranged | common |
+| 21 | `beetle-knight` | Beetle Knight | `volt_turret` | melee | common |
+| 22 | `yeti-baker` | Yeti Baker | `pulse_drone` | melee | common |
+| 23 | `ember-imp` | Ember Imp | `nano_medic` | magic | common |
+| 24 | `hedgehog-cannoneer` | Hedgehog Cannoneer | `mech_striker` | ranged | common |
+| 25 | `cloud-whale` | Cloud Whale | `echo_whisper_bat` | magic | common |
+| 26 | `raccoon-thief` | Raccoon Thief | `river_otter_mystic` | ranged | common |
+| 27 | `sunflower-druid` | Sunflower Druid | `sandstorm_scorpion` | magic | common |
+| 28 | `stone-gargoyle` | Stone Gargoyle | `spikeshell_ranger` | melee | common |
+| 29 | `goblin-archer` | Goblin Archer | `clockwork_jester` | ranged | common |
+| 30 | `dwarf-barbarian` | Dwarf Barbarian | `chrono_pixie` | melee | common |
+| 31 | `shadow-cat` | Shadow Cat | `pack_shadow-cat` | melee | common |
+| 32 | `ruby-whelp` | Ruby Whelp | `pack_ruby-whelp` | magic | common |
+| 33 | `moss-golem` | Moss Golem | `pack_moss-golem` | melee | common |
+| 34 | `devil-imp` | Devil Imp | `pack_devil-imp` | melee | common |
+| 35 | `slime-knight` | Slime Knight | `pack_slime-knight` | melee | common |
+| 36 | `iron-knight` | Iron Knight | `pack_iron-knight` | melee | common |
+| 37 | `arcane-wizard` | Arcane Wizard | `pack_arcane-wizard` | magic | common |
+| 38 | `spore-mage` | Spore Mage | `pack_spore-mage` | magic | common |
+| 39 | `skeleton-warrior` | Skeleton Warrior | `pack_skeleton-warrior` | melee | common |
+| 40 | `queen-bee` | Queen Bee | `pack_queen-bee` | magic | uncommon |
+| 41 | `goblin-chef` | Goblin Chef | `pack_goblin-chef` | melee | uncommon |
+| 42 | `clockwork-chicken` | Clockwork Chicken | `pack_clockwork-chicken` | melee | uncommon |
+| 43 | `ember-drake` | Ember Drake | `pack_ember-drake` | magic | uncommon |
+| 44 | `reaper-ghost` | Reaper Ghost | `pack_reaper-ghost` | melee | uncommon |
+| 45 | `frost-golem` | Frost Golem | `pack_frost-golem` | melee | uncommon |
+| 46 | `three-headed-hydra` | Three-Headed Hydra | `pack_three-headed-hydra` | ranged | uncommon |
+| 47 | `chaos-jester` | Chaos Jester | `pack_chaos-jester` | magic | uncommon |
+| 48 | `mushroom-knight` | Mushroom Knight | `pack_mushroom-knight` | melee | uncommon |
+| 49 | `mystic-moth` | Mystic Moth | `pack_mystic-moth` | magic | uncommon |
+| 50 | `pumpkin-executioner` | Pumpkin Executioner | `pack_pumpkin-executioner` | melee | uncommon |
+| 51 | `boxer-slime` | Boxer Slime | `pack_boxer-slime` | melee | uncommon |
+| 52 | `ronin-snail` | Ronin Snail | `pack_ronin-snail` | melee | uncommon |
+| 53 | `shogun-snail` | Shogun Snail | `pack_shogun-snail` | melee | uncommon |
+| 54 | `king-toad` | King Toad | `pack_king-toad` | magic | uncommon |
+
+### Combat-data boundary
+
+The source pack provides identities, broad attack families (Melee, Magic, Ranged), rarity, palette, animation metadata, attack names/styles and descriptive text. It does **not** provide the game's full faction assignment or complete ARKANA combat-stat definitions.
+
+To keep the 54 units playable without inventing a new balance model:
+- Each imported unit uses an existing role-matched combat template for HP, damage, armour, attack speed, movement speed, attack range, collision radius, lane/role and ability execution.
+- The existing 30-template faction and synergy-tag assignment is retained by roster position; the source pack itself does not define factions.
+- The pack's attack names, styles, damage ranges, descriptions and animation metadata remain available in the imported asset registry, but bespoke ability execution and unit-by-unit balance are not claimed as complete.
+
+These inherited values are a compatibility baseline for the playable roster, not final individually approved balance values. They can be tuned as a separate balancing pass without replacing the supplied artwork.
 
 ## Approved Main Hero contract
 
+The approved Main Hero rules remain separate from the standard-unit roster:
+
 - 12 Main Heroes in total.
-- Exactly two Main Heroes in each category: Tank, Melee, Mage, Troop Support, Summoner, and Ranged.
+- Exactly two Main Heroes in each category: Tank, Melee, Mage, Troop Support, Summoner and Ranged.
 - No Assassin Main Hero category.
 - A team may have at most one Main Hero on the battlefield.
 - A Main Hero joins as an additional unit and does not consume a regular squad slot.
 - Main Heroes are boss-sized.
 
-The contract is recorded in `src/game/mainHeroRoster.ts`. It intentionally does not create fake or provisional heroes.
+The contract is recorded in `src/game/mainHeroRoster.ts`. The supplied pack's first ten hero assets have **not** been presented as the completed Main Hero roster because ten does not satisfy the approved twelve-hero requirement. Individual hero names, approved category assignments, final stats, abilities and final integration remain outstanding.
 
-## What is not yet approved or present in this branch
+## Scope and verification
 
-- Individual Main Hero names, IDs, category assignments, and final designs/artwork.
-- Main Hero-specific stats, movement values, attack-type resistance values, ability definitions/cooldowns, and bonus reward amounts.
-- The precise point in a match when a player receives or selects a Main Hero.
-- The runtime selection screen, persistence, deployment, combat, defeat handling, and results/reward integration.
+This branch integrates the 54 standard-unit identities and sprite sheets, and records the approved 12-hero contract. It does not change the battle HUD, formation logic, combat engine algorithms, or the existing arena layout.
 
-Those items must be implemented from the approved specifications, not inferred from an asset pack.
-
-## Separate imported 64-character pack — not adopted
-
-The unmerged `import-character-pack-v1` branch contains a separate 64-character pack: 10 entries designated as Main Heroes and 54 as standard units. That does not match the approved 12-Main-Hero requirement and the pack's proposed roster code derives combat values from existing role templates. It is therefore not merged or copied into this branch. Its sprite assets remain available on that unmerged branch and are not deleted by this work.
-
-## Scope of this branch
-
-This is a preparatory contract and audit only. It leaves the tested battle HUD, formations, current 30-unit roster, combat balance, and existing sprite rendering untouched. It does not claim that Main Heroes are implemented or playable.
+Source-level audit confirms 54 standard-unit records, 54 asset folders, and 216 matching animation sheets. TypeScript and production build checks have **not yet** been run against this branch locally. They remain required before merging.
