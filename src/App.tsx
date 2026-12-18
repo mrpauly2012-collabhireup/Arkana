@@ -590,7 +590,6 @@ export default function App() {
               eligibleOwnedUnitIds={progress.discoveredUnits}
               initialSpeed={progress.settings.battleSpeed}
               soundEnabled={progress.settings.soundEnabled}
-              showDamageNumbers={progress.settings.showDamageNumbers}
               onToggleSound={toggleSound}
               onCompleteRewardsAfterBattle={handleCompleteRewardsAfterBattle}
               onMatchEnded={handleMatchEnded}
