@@ -770,6 +770,7 @@ export type AppScreen =
   | 'roster_select'
   | 'draft'
   | 'battle'
+  | 'hero_select'
   | 'collection'
   | 'match_end'
   | 'arena_hub'
