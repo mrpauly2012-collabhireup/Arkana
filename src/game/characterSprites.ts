@@ -877,7 +877,7 @@ const IMPORTED_ANIMATION_STATE: Record<AnimationState, 'idle' | 'run' | 'attack'
   walk: 'run',
   attack: 'attack',
   ability: 'attack',
-  hit: 'attack',
+  hit: 'idle',
   death: 'death',
 };
 
@@ -979,10 +979,14 @@ export function getApprovedAnimatedFrame(
   deathProgress?: number,
   outlineVariant: SpriteOutlineVariant = 'neutral'
 ): ApprovedFrameDrawSpec | null {
-  const importedFrame = getImportedAnimatedFrame(
-    characterId, state, animTime, actionAnimDuration, deathProgress, outlineVariant
-  );
-  if (importedFrame) return importedFrame;
+  const importedAsset = getImportedAssetForGameCharacter(characterId);
+  if (importedAsset) {
+    // Imported identities must never silently fall back to the replaced legacy artwork.
+    // A missing image stays on the renderer's procedural fallback until the supplied pack is installed.
+    return getImportedAnimatedFrame(
+      characterId, state, animTime, actionAnimDuration, deathProgress, outlineVariant
+    );
+  }
 
   const entry = APPROVED_MAPPED_SPRITES[characterId];
   if (!entry) return null;
