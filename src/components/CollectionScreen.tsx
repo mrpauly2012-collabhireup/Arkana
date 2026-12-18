@@ -15,6 +15,7 @@ import {
 import { APPROVED_MAPPED_SPRITES } from '../game/approvedSpritesManifest';
 import {
   CHARACTERS,
+  MAIN_HERO_CHARACTERS,
   FACTION_META,
   getCombatLineLabel,
   getExpRequiredForNextLevel,
@@ -51,12 +52,13 @@ interface CollectionScreenProps {
   onBack: () => void;
 }
 
-const FACTION_TABS: Array<{ id: 'all' | FactionId; label: string }> = [
+const FACTION_TABS: Array<{ id: 'all' | FactionId | 'heroes'; label: string }> = [
   { id: 'all', label: `All (${CHARACTERS.length})` },
   { id: 'kingdoms', label: 'Kingdoms' },
   { id: 'chaos', label: 'Chaos' },
   { id: 'monsters', label: 'Monsters' },
   { id: 'scifi', label: 'Frost & Arcane' },
+  { id: 'heroes', label: `Heroes (${MAIN_HERO_CHARACTERS.length})` },
 ];
 
 const ANIM_PREVIEW_STATES: AnimationState[] = [
@@ -77,15 +79,17 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
   onSelectUnitMastery,
   onBack,
 }) => {
-  const [factionFilter, setFactionFilter] = useState<'all' | FactionId>('all');
+  const [factionFilter, setFactionFilter] = useState<'all' | FactionId | 'heroes'>('all');
   const [selected, setSelected] = useState<CharacterDef | null>(null);
   const [previewEvo, setPreviewEvo] = useState<number>(1);
   const [previewAnim, setPreviewAnim] = useState<AnimationState>('idle');
 
   const filtered =
-    factionFilter === 'all'
-      ? CHARACTERS
-      : CHARACTERS.filter((c) => c.faction === factionFilter);
+    factionFilter === 'heroes'
+      ? MAIN_HERO_CHARACTERS
+      : factionFilter === 'all'
+        ? CHARACTERS
+        : CHARACTERS.filter((c) => c.faction === factionFilter);
 
   const activeFactionLabel =
     FACTION_TABS.find((t) => t.id === factionFilter)?.label ?? `All (${CHARACTERS.length})`;
@@ -142,10 +146,14 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
                 <h1 className="font-display font-black text-sm sm:text-lg text-white text-stroke-cartoon leading-tight truncate">
                   {factionFilter === 'all'
                     ? 'Unit Collection'
-                    : `${activeFactionLabel} - Unit Collection`}
+                    : factionFilter === 'heroes'
+                      ? 'Main Heroes'
+                      : `${activeFactionLabel} - Unit Collection`}
                 </h1>
                 <p className="text-[10px] sm:text-[11px] text-[#f3e8ff] font-bold leading-none mt-0.5 truncate">
-                  {CHARACTERS.length} Units · {discoveredUnits.length} Drafted · Lv.1–Lv.5 Mastery
+                  {factionFilter === 'heroes'
+                    ? `${MAIN_HERO_CHARACTERS.length} Main Heroes · Unlock at 2 lives remaining`
+                    : `${CHARACTERS.length} Units · ${discoveredUnits.length} Drafted · Lv.1–Lv.5 Mastery`}
                 </p>
               </div>
             </div>
