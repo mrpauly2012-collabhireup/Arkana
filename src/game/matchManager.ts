@@ -136,6 +136,22 @@ export function addDraftedCharacter(
   return { ...army, squads, activeSynergyIds: [] };
 }
 
+/** Adds one selected Main Hero as an additional, single-unit squad without using a normal roster slot. */
+export function addMainHeroToArmy(army: ArmyState, heroId: string): ArmyState {
+  const def = CHARACTER_MAP[heroId];
+  if (!def?.isMainHero || army.squads.some((squad) => squad.isMainHero)) return army;
+  const heroSquad = createSquadFromDef(def, false);
+  return {
+    ...army,
+    squads: [...army.squads, { ...heroSquad, isMainHero: true, unitLevels: [1] }],
+  };
+}
+
+/** A defeated Main Hero is removed permanently from the match army and cannot re-enter. */
+export function removeDefeatedMainHero(army: ArmyState): ArmyState {
+  return { ...army, squads: army.squads.filter((squad) => !squad.isMainHero) };
+}
+
 /**
  * Generates 3 unique random character cards excluding already-drafted character IDs
  * using an unbiased Fisher-Yates shuffle.
