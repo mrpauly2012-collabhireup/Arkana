@@ -4,7 +4,7 @@ import { getApprovedVfxSprite } from './characterSprites';
 import { CombatUnit, CosmeticId, FloatingText, Projectile, StoryRegionId, VisualEffect } from './types';
 
 export const ARENA_W = 640;
-export const ARENA_H = 920;
+export const ARENA_H = 1060;
 
 export type ArenaBiomeTheme = StoryRegionId | 'colosseum';
 
