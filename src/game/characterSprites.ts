@@ -5,7 +5,7 @@ import {
   ApprovedVfxMeta,
 } from './approvedSpritesManifest';
 import { AnimationState } from './types';
-import { getImportedAssetForGameCharacter, getImportedGameCharacterIds } from './importedCharacterPack';
+import { getImportedAssetForGameCharacter, getImportedGameCharacterIds, getImportedMainHeroGameCharacterIds } from './importedCharacterPack';
 
 /**
  * Approved 2D Sprite-Sheet Asset Registry, Frame Animator, Outline Refiner & Preloader.
@@ -961,7 +961,7 @@ export function hasCharacterSpriteAsset(characterId: string): boolean {
  * Returns all roster character IDs backed by verified approved sprite sheets.
  */
 export function getRegisteredSpriteCharacterIds(): string[] {
-  return Array.from(new Set([...Object.keys(APPROVED_MAPPED_SPRITES), ...getImportedGameCharacterIds()]));
+  return Array.from(new Set([...Object.keys(APPROVED_MAPPED_SPRITES), ...getImportedGameCharacterIds(), ...getImportedMainHeroGameCharacterIds()]));
 }
 
 /**
