@@ -146,7 +146,7 @@ export type BodyArchetype =
   | 'medic'
   | 'mech';
 
-export type UnitRarity = 'common' | 'rare' | 'epic' | 'legendary';
+export type UnitRarity = 'common' | 'uncommon' | 'rare' | 'epic' | 'legendary';
 
 export interface CharacterDef {
   id: string;
@@ -179,6 +179,8 @@ export interface CharacterDef {
   palette: CharacterPalette;
   evolutions: [EvolutionTier, EvolutionTier, EvolutionTier, EvolutionTier, EvolutionTier];
   synergyTags: string[];
+  /** True only for one of the separate selectable Main Hero characters. */
+  isMainHero?: boolean;
 }
 
 export interface SquadState {
@@ -197,6 +199,8 @@ export interface SquadState {
   masteryIds?: string[];
   /** Match-time EXP accumulated toward next unit level */
   unitExp?: number;
+  /** Marks the single additional Main Hero slot; never counted as an ordinary troop squad. */
+  isMainHero?: boolean;
 }
 
 export interface SynergyBonus {
@@ -223,6 +227,9 @@ export interface ArmyState {
   globalDmgBonusPct: number;
   globalAtkSpdPct: number;
   startShieldBonus: number;
+  /** Selected one-time Main Hero identity and match availability state. */
+  mainHeroId?: string;
+  mainHeroStatus?: 'deployed' | 'defeated';
 }
 
 export interface StartingFormationOption {
@@ -275,7 +282,7 @@ export interface RewardCard {
   description: string;
   characterId?: string;
   synergyId?: string;
-  rarity: 'common' | 'rare' | 'epic' | 'legendary';
+  rarity: UnitRarity;
   beforeText: string;
   afterText: string;
   currentEvoLevel?: number;
@@ -318,6 +325,7 @@ export interface CombatUnit {
   isFlying: boolean;
   isStationary: boolean;
   isSummon?: boolean;
+  isMainHero?: boolean;
   attackCooldown: number;
   abilityCooldown: number;
   abilityMaxCooldown: number;
@@ -468,6 +476,9 @@ export interface BattleStats {
   playerHpRemainingRatio?: number;
   /** Per-character combat contributions for deployed player units (drives combat EXP awards) */
   unitCombatStats?: Record<string, UnitBattleContribution>;
+  /** True when a team's once-per-match Main Hero was defeated in this battle. */
+  playerMainHeroDefeated?: boolean;
+  aiMainHeroDefeated?: boolean;
 }
 
 export type BossModifierKind =
@@ -759,6 +770,7 @@ export type AppScreen =
   | 'roster_select'
   | 'draft'
   | 'battle'
+  | 'hero_select'
   | 'collection'
   | 'match_end'
   | 'arena_hub'

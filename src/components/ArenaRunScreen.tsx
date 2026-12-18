@@ -9,8 +9,6 @@ import {
   Gem,
   Heart,
   Home,
-  Pause,
-  Play,
   RotateCcw,
   Shield,
   Skull,
@@ -146,8 +144,7 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
   const [bankedXp, setBankedXp] = useState(0);
 
   const [countdown, setCountdown] = useState<BattleCountdownPhase>('3');
-  const [paused, setPaused] = useState(false);
-  const [speed, setSpeed] = useState<1 | 2 | 3>(progress.settings.battleSpeed);
+  const [speed, setSpeed] = useState<1 | 2>(1);
   const [aliveCounts, setAliveCounts] = useState({ player: 0, ai: 0 });
   const [momentum, setMomentum] = useState<BattleMomentumSnapshot>({
     elapsedSec: 0,
@@ -198,11 +195,9 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
   const shakeControlsRef = useRef(shakeControls);
   shakeControlsRef.current = shakeControls;
 
-  const pausedRef = useRef(paused);
   const speedRef = useRef(speed);
   const fightingRef = useRef(false);
   const phaseRef = useRef<ArenaPhase>(phase);
-  const damageNumRef = useRef(progress.settings.showDamageNumbers);
   const cosmeticRef = useRef<CosmeticId>(progress.story.equippedCosmeticId);
   const unlockedRareCardsRef = useRef<RareCampaignCardId[]>(progress.story.unlockedRareCards);
   const eligibleOwnedRef = useRef<string[]>(progress.discoveredUnits);
@@ -216,10 +211,8 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
   const bankedXpRef = useRef(bankedXp);
   const onPersistRef = useRef(onPersistRunResult);
 
-  pausedRef.current = paused;
   speedRef.current = speed;
   phaseRef.current = phase;
-  damageNumRef.current = progress.settings.showDamageNumbers;
   cosmeticRef.current = progress.story.equippedCosmeticId;
   unlockedRareCardsRef.current = progress.story.unlockedRareCards;
   eligibleOwnedRef.current = progress.discoveredUnits;
@@ -524,7 +517,7 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
 
       const engine = engineRef.current;
       if (engine && phaseRef.current === 'fighting') {
-        if (!pausedRef.current && !waveFinishedHandled) {
+        if (!waveFinishedHandled) {
           visualTime += rawDt;
           if (fightingRef.current && !engine.finished) {
             const steps = speedRef.current;
@@ -650,7 +643,7 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
           engine.projectiles,
           engine.effects,
           engine.floatingTexts,
-          damageNumRef.current,
+          false,
           cosmeticRef.current,
           liveCombatInsetsRef.current,
           { biomeTheme, isLiveCombat: true }
@@ -670,21 +663,12 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
     };
   }, [waveNumber, phase, mode, modeMeta.maxWaves, mutators, dailyDateKey]);
 
-  // Desktop keyboard shortcuts during live Arena wave combat (Space = Pause, 1/2/3 = Speed, M = Mute)
+  // Desktop keyboard shortcut retained only for mute; Arena battles cannot be paused.
   useEffect(() => {
     if (phase !== 'fighting') return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
-      if (e.code === 'Space') {
-        e.preventDefault();
-        sound.playClick();
-        setPaused((p) => !p);
-      } else if (e.key === '1' || e.key === '2' || e.key === '3') {
-        sound.playClick();
-        setSpeed(Number(e.key) as 1 | 2 | 3);
-      } else if (e.key === 'm' || e.key === 'M') {
-        onToggleSound();
-      }
+      if (e.key === 'm' || e.key === 'M') onToggleSound();
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
@@ -847,31 +831,16 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
             </div>
 
             {phase === 'fighting' && (
-              <div className="flex-1 min-w-[110px] max-w-[190px] flex flex-col items-center gap-0.5">
-                <div className="w-full h-2 rounded-full bg-slate-950/75 border border-slate-700/90 overflow-hidden flex shadow-inner">
-                  <div
-                    className="h-full bg-gradient-to-r from-sky-400 to-blue-500 transition-[width] duration-150"
-                    style={{
-                      width: `${
-                        momentum.playerHpPct + momentum.aiHpPct > 0
-                          ? (momentum.playerHpPct / (momentum.playerHpPct + momentum.aiHpPct)) * 100
-                          : 50
-                      }%`,
-                    }}
-                  />
-                  <div className="h-full flex-1 bg-gradient-to-r from-rose-500 to-red-600" />
-                </div>
-                <div className="flex items-center gap-1.5 text-[9.5px] font-num font-bold text-white text-stroke-sm leading-none">
-                  <span>
-                    {Math.floor(momentum.elapsedSec / 60)}:
-                    {String(momentum.elapsedSec % 60).padStart(2, '0')}
+              <div className="flex-1 min-w-[80px] flex items-center justify-center gap-1.5 text-[9.5px] font-num font-bold text-white text-stroke-sm leading-none">
+                <span>
+                  {Math.floor(momentum.elapsedSec / 60)}:
+                  {String(momentum.elapsedSec % 60).padStart(2, '0')}
+                </span>
+                {momentum.overtime && (
+                  <span className="px-1.5 py-0.5 rounded bg-orange-600 border border-amber-300 text-[8.5px] font-display uppercase text-amber-100 animate-pulse">
+                    OVERTIME
                   </span>
-                  {momentum.overtime && (
-                    <span className="px-1.5 py-0.5 rounded bg-orange-600 border border-amber-300 text-[8.5px] font-display uppercase text-amber-100 animate-pulse">
-                      OVERTIME
-                    </span>
-                  )}
-                </div>
+                )}
               </div>
             )}
 
@@ -893,64 +862,28 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
             </div>
           </div>
 
-          {/* LIVE BOSS HEALTH, PHASE, ENRAGE & TELEGRAPH BAR */}
+          {/* BOSS PHASE & TELEGRAPH STATUS — no boss health bar or HP values */}
           {phase === 'fighting' && bossHud && bossHud.alive && (
-            <div
-              className={`mt-1.5 w-full max-w-md bg-slate-950/92 border-2 rounded-2xl px-2.5 py-1.5 shadow-[0_4px_14px_rgba(15,23,42,0.65)] ${
-                bossHud.enraged
-                  ? 'border-rose-500 ring-2 ring-rose-500/45'
-                  : 'border-amber-400/90'
-              }`}
-            >
+            <div className={`mt-1.5 w-full max-w-md bg-slate-950/92 border-2 rounded-2xl px-2.5 py-1.5 shadow-[0_4px_14px_rgba(15,23,42,0.65)] ${
+              bossHud.enraged ? 'border-rose-500 ring-2 ring-rose-500/45' : 'border-amber-400/90'
+            }`}>
               <div className="flex items-center justify-between gap-2 text-[10px] sm:text-xs font-extrabold">
                 <span className="inline-flex items-center gap-1 text-amber-300 truncate">
                   <Skull className="w-3.5 h-3.5 text-rose-400 shrink-0" />
                   <span className="font-display truncate">{bossHud.name}</span>
-                  {bossHud.enraged && (
-                    <span className="ml-1 px-1.5 py-0.5 rounded-md bg-rose-600 text-[9px] font-black uppercase text-white animate-pulse">
-                      ENRAGED
-                    </span>
-                  )}
+                  {bossHud.enraged && <span className="ml-1 px-1.5 py-0.5 rounded-md bg-rose-600 text-[9px] font-black uppercase text-white animate-pulse">ENRAGED</span>}
                 </span>
                 <span className="text-rose-200 uppercase tracking-wide shrink-0">
                   Phase {bossHud.phase}/{bossHud.maxPhases} · {bossHud.phaseName}
                 </span>
               </div>
-              <div className="relative mt-1 h-3 w-full rounded-full bg-slate-900 border border-slate-700 overflow-hidden">
-                <div
-                  className={`h-full transition-all duration-150 ${
-                    bossHud.enraged
-                      ? 'bg-gradient-to-r from-red-700 via-rose-500 to-amber-400'
-                      : bossHud.phase === 3
-                        ? 'bg-gradient-to-r from-fuchsia-500 via-pink-500 to-rose-500'
-                        : bossHud.phase === 2
-                          ? 'bg-gradient-to-r from-orange-500 via-amber-500 to-rose-500'
-                          : 'bg-gradient-to-r from-rose-600 via-red-500 to-amber-500'
-                  }`}
-                  style={{
-                    width: `${Math.max(2, Math.min(100, (bossHud.hp / Math.max(1, bossHud.maxHp)) * 100))}%`,
-                  }}
-                />
-                <div className="absolute top-0 bottom-0 left-[65%] w-[2px] bg-amber-200/90" />
-                {bossHud.maxPhases >= 3 && (
-                  <div className="absolute top-0 bottom-0 left-[30%] w-[2px] bg-amber-200/90" />
+              <div className="mt-1 flex items-center justify-end gap-2">
+                {bossHud.incomingTelegraphLabel && (
+                  <span className="px-1.5 py-0.5 rounded bg-amber-500/25 border border-amber-300/80 text-amber-200 font-display uppercase tracking-wide text-[9px] animate-pulse">
+                    ! {bossHud.incomingTelegraphLabel}
+                  </span>
                 )}
-                <div className="absolute top-0 bottom-0 left-[20%] w-[2px] bg-rose-400/90" />
-              </div>
-              <div className="mt-0.5 flex items-center justify-between gap-2 text-[9.5px] font-num font-bold text-slate-300">
-                <span>
-                  HP {bossHud.hp.toLocaleString()} / {bossHud.maxHp.toLocaleString()}
-                </span>
-                <div className="flex items-center gap-2 shrink-0">
-                  {bossHud.incomingTelegraphLabel && (
-                    <span className="px-1.5 py-0.5 rounded bg-amber-500/25 border border-amber-300/80 text-amber-200 font-display uppercase tracking-wide text-[9px] animate-pulse">
-                      ! {bossHud.incomingTelegraphLabel}
-                    </span>
-                  )}
-                  {bossHud.shield > 0 && (
-                    <span className="text-sky-300">Shield +{bossHud.shield}</span>
-                  )}
-                </div>
+                {bossHud.shield > 0 && <span className="text-[9.5px] font-num font-bold text-sky-300">Shield +{bossHud.shield}</span>}
               </div>
             </div>
           )}
@@ -1004,12 +937,13 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
               type="button"
               onClick={() => {
                 sound.playClick();
-                setPaused(true);
+                onBackToArenaHub();
               }}
+              aria-label="Exit Arena run"
               className="h-11 px-3 rounded-2xl bg-slate-900/90 hover:bg-slate-900 border-2 border-amber-300/70 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-[0_3px_0_#0f172a] cursor-pointer active:translate-y-0.5"
             >
               <Home className="w-4 h-4" />
-              <span className="hidden sm:inline">Menu</span>
+              <span className="hidden sm:inline">Exit</span>
             </button>
           </div>
 
@@ -1023,84 +957,24 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
             </div>
           </div>
 
-          {/* 1x / 2x / 3x Speed & Pause */}
+          {/* The only Arena battle-speed control: x2 toggle */}
           <div className="flex items-center gap-1.5 pointer-events-auto">
             <button
               type="button"
               onClick={() => {
                 sound.playClick();
-                setSpeed((s) => (s === 1 ? 2 : s === 2 ? 3 : 1));
+                setSpeed((current) => current === 1 ? 2 : 1);
               }}
-              aria-label={`Battle speed ${speed}x`}
-              className={`h-11 px-3 sm:px-3.5 rounded-2xl border-2 border-slate-900 font-display font-bold text-sm sm:text-base flex items-center gap-1 shadow-[0_3px_0_#0f172a] cursor-pointer active:translate-y-0.5 ${
-                speed === 3
-                  ? 'bg-gradient-to-b from-fuchsia-400 via-purple-600 to-indigo-700 text-white ring-2 ring-amber-300'
-                  : speed === 2
-                    ? 'bg-gradient-to-b from-sky-300 via-blue-500 to-blue-600 text-white ring-2 ring-amber-300'
-                    : 'bg-gradient-to-b from-sky-400 to-blue-600 text-white'
+              aria-label={speed === 2 ? 'Turn x2 speed off' : 'Turn x2 speed on'}
+              aria-pressed={speed === 2}
+              className={`h-11 px-4 sm:px-5 rounded-2xl border-2 border-slate-900 font-display font-bold text-sm sm:text-base flex items-center gap-1.5 shadow-[0_3px_0_#0f172a] cursor-pointer active:translate-y-0.5 ${
+                speed === 2
+                  ? 'bg-gradient-to-b from-sky-300 via-blue-500 to-blue-600 text-white ring-2 ring-amber-300'
+                  : 'bg-gradient-to-b from-sky-400 to-blue-600 text-white'
               }`}
             >
-              <span className="font-num">{speed}×</span>
+              <span className="font-num">x2 SPEED</span>
               <FastForward className="w-3.5 h-3.5" />
-            </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                sound.playClick();
-                setPaused((p) => !p);
-              }}
-              aria-label={paused ? 'Resume' : 'Pause'}
-              className="h-11 w-11 rounded-2xl bg-gradient-to-b from-amber-300 via-amber-400 to-orange-500 border-2 border-slate-900 text-slate-950 flex items-center justify-center shadow-[0_3px_0_#0f172a] cursor-pointer active:translate-y-0.5"
-            >
-              {paused ? <Play className="w-5 h-5 fill-slate-950" /> : <Pause className="w-5 h-5" />}
-            </button>
-          </div>
-        </div>
-      )}
-
-      {/* Paused Overlay */}
-      {paused && phase === 'fighting' && (
-        <div className="absolute inset-0 z-40 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl game-card-frame p-6 max-w-xs w-full text-center space-y-3">
-            <h2 className="font-display font-bold text-2xl text-slate-900">Arena Paused</h2>
-            <p className="text-xs font-bold text-slate-500">
-              {wavesCleared > 0
-                ? `You have cleared ${wavesCleared} ${wavesCleared === 1 ? 'wave' : 'waves'} (${bankedGold} Gold banked).`
-                : 'Your squad is mid-battle!'}
-            </p>
-            <button
-              type="button"
-              onClick={() => {
-                sound.playClick();
-                setPaused(false);
-              }}
-              className="btn-game-gold w-full py-3 rounded-2xl font-display font-bold text-lg text-slate-950 cursor-pointer"
-            >
-              Resume Wave {waveNumber}
-            </button>
-            {wavesCleared > 0 && (
-              <button
-                type="button"
-                onClick={() => {
-                  sound.playClick();
-                  setPaused(false);
-                  finalizeRun('claimed');
-                }}
-                className="btn-game-emerald w-full py-2.5 rounded-xl font-display font-bold text-sm text-white cursor-pointer"
-              >
-                Retreat & Claim Banked Loot
-              </button>
-            )}
-            <button
-              type="button"
-              onClick={() => {
-                sound.playClick();
-                onBackToArenaHub();
-              }}
-              className="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 font-bold text-sm text-slate-700 cursor-pointer"
-            >
-              Exit to Arena Hub
             </button>
           </div>
         </div>

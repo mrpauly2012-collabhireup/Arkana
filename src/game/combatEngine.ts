@@ -274,9 +274,10 @@ export class CombatEngine {
           attackSpeed: atkSpd,
           moveSpeed: stats.moveSpeed * mutatorMoveMult,
           attackRange: def.attackRange,
-          radius: computeCombatCollisionRadius(def.radius, evoLevel),
+          radius: computeCombatCollisionRadius(def.radius, evoLevel) * (sq.isMainHero ? 1.3 : 1),
           isFlying: def.isFlying,
           isStationary: def.isStationary,
+          isMainHero: Boolean(sq.isMainHero),
           attackCooldown: 0.15 + Math.random() * 0.25,
           abilityCooldown: abilityMaxCd * (0.48 + Math.random() * 0.28),
           abilityMaxCooldown: abilityMaxCd,
@@ -3690,6 +3691,8 @@ export class CombatEngine {
       bossDefeated: this.bossDefeated,
       wavesCleared: this.challengeConfig?.waves ? this.currentWaveIdx + 1 : undefined,
       playerHpRemainingRatio: clamp(survivingPlayerHp / Math.max(1, this.playerStartingMaxHpSum), 0, 1),
+      playerMainHeroDefeated: this.units.some((u) => u.team === 'player' && u.isMainHero && u.dead),
+      aiMainHeroDefeated: this.units.some((u) => u.team === 'ai' && u.isMainHero && u.dead),
       unitCombatStats,
     };
   }
@@ -3744,21 +3747,23 @@ export function computeArmyRowFormationPositions(
   const usableW = maxX - minX;
   const flipY = team === 'player' ? 1 : -1;
 
-  // Safe vertical zones accounting for foot-anchored enlarged sprites:
-  // Preserves exact frontline engagement distance while giving front/mid/rear ranks generous visual breathing room.
+  // Safe vertical zones accounting for foot-anchored sprites.
+  // Live combat starts with the player's frontline lower on their half and the AI frontline
+  // higher on its half, leaving a wide central approach lane before units engage.
+  // The player's formation is deliberately compressed toward its own end; staging remains unchanged.
   const zoneFrontY =
     mode === 'combat'
       ? team === 'player'
-        ? 556
-        : 364
+        ? 730
+        : 230
       : team === 'player'
       ? 634
       : 282;
   const zoneRearY =
     mode === 'combat'
       ? team === 'player'
-        ? 886
-        : 84
+        ? 870
+        : 110
       : team === 'player'
       ? 884
       : 80;
@@ -3804,7 +3809,7 @@ export function computeArmyRowFormationPositions(
       const def = CHARACTER_MAP[sq.characterId]!;
       const line = getUnitCombatLine(def);
       const topEvo = Math.max(1, ...sq.unitLevels);
-      const visScale = getLevelVisualScale(topEvo);
+      const visScale = getLevelVisualScale(topEvo) * (sq.isMainHero ? 1.32 : 1);
       // Adapted per-row capacities so enlarged sprites have clear breathing room and zero overlap
       const baseCap = visScale >= 1.48 ? 4 : visScale >= 1.16 ? 5 : 6;
       const cap = Math.min(8, baseCap + capBonus);
@@ -3844,7 +3849,7 @@ export function computeArmyRowFormationPositions(
   }
 
   const totalWeight = gapWeights.reduce((s, w) => s + w, 0);
-  const preferredUnitGap = mode === 'combat' ? 88 : team === 'player' ? 78 : 68;
+  const preferredUnitGap = mode === 'combat' ? 66 : team === 'player' ? 78 : 68;
   const rawTotalDepth = totalWeight * preferredUnitGap;
   const scaleFactorY = rawTotalDepth > availableDepth && rawTotalDepth > 0 ? availableDepth / rawTotalDepth : 1;
   const actualDepth = rawTotalDepth * scaleFactorY;
@@ -3866,7 +3871,7 @@ export function computeArmyRowFormationPositions(
     if (!arr) return;
 
     // Horizontal spacing adapted to enlarged sprite widths so units stay crisply separated
-    const preferredStepX = (mode === 'combat' ? 104 : 96) * row.maxScale;
+    const preferredStepX = (mode === 'combat' ? 96 : 96) * row.maxScale;
     const stepX = inRow > 1 ? Math.min(preferredStepX, usableW / (inRow - 1)) : preferredStepX;
     // Slight alternating X stagger when consecutive rows share parity so rear units peek cleanly between shoulders
     const staggerX = rIdx > 0 && inRow > 1 && inRow < 6 ? (rIdx % 2 === 1 ? 14 : -14) : 0;
@@ -3974,9 +3979,10 @@ function makeStageUnit(
     attackSpeed: stats.attackSpeed * totalSpdBonus * (1 + sq.bonusAtkSpdPct / 100),
     moveSpeed: stats.moveSpeed,
     attackRange: def.attackRange,
-    radius: computeCombatCollisionRadius(def.radius, evoLevel),
+    radius: computeCombatCollisionRadius(def.radius, evoLevel) * (sq.isMainHero ? 1.3 : 1),
     isFlying: def.isFlying,
     isStationary: def.isStationary,
+    isMainHero: Boolean(sq.isMainHero),
     attackCooldown: 0,
     abilityCooldown: 0,
     abilityMaxCooldown: def.abilityCooldown,

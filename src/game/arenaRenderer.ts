@@ -205,7 +205,7 @@ export function renderBattleCanvas(
   projectiles: Projectile[],
   effects: VisualEffect[],
   floatingTexts: FloatingText[],
-  showDamageNumbers: boolean,
+  _showDamageNumbers: boolean,
   playerCosmeticId: CosmeticId = 'none',
   viewportInsets?: ArenaViewportInsets,
   renderOpts?: BattleCanvasRenderOptions
@@ -281,11 +281,11 @@ export function renderBattleCanvas(
     }
   }
 
-  // 7. Damage & Heal Floating Indicators
-  if (showDamageNumbers) {
-    for (let i = 0; i < floatingTexts.length; i++) {
-      drawFloatingText(ctx, floatingTexts[i]);
-    }
+  // 7. Non-numeric battle announcements only. Damage and healing values are never drawn.
+  for (let i = 0; i < floatingTexts.length; i++) {
+    const label = floatingTexts[i].text.trim();
+    const isNumericCombatValue = /^[+-]?\d[\d,]*(?:\.\d+)?!?$/.test(label);
+    if (!isNumericCombatValue) drawFloatingText(ctx, floatingTexts[i]);
   }
 
   // 8. Lightweight ambient biome particles (snowflakes, embers, firefly spores, astral motes)
@@ -1353,7 +1353,7 @@ function drawCrateCluster(ctx: CanvasRenderingContext2D, x: number, y: number) {
  * (~50 CSS px on standard mobile phones) as bold, readable cartoon figures across all classes,
  * while higher levels and bosses remain proportional and unclipped inside the 640x920 arena.
  */
-export const BATTLEFIELD_UNIT_VISUAL_BOOST = 1.72;
+export const BATTLEFIELD_UNIT_VISUAL_BOOST = 1.25;
 export const BATTLEFIELD_UNIT_BASE_SCALE = 1.0 * BATTLEFIELD_UNIT_VISUAL_BOOST;
 
 export function getBattlefieldUnitRenderScale(evoLevel: number, popScale = 1, bossScale = 1): number {
@@ -1375,14 +1375,14 @@ function drawCombatUnitWithHud(
 
   const dropH = u.spawnDropHeight ?? 0;
   const popScale = u.spawnScale ?? 1;
-  const rawBossScale = u.bossScale ?? 1;
+  const rawBossScale = u.isMainHero ? Math.max(u.bossScale ?? 1, 1.32) : u.bossScale ?? 1;
   const bossScale = rawBossScale > 1 ? Math.min(1.32, rawBossScale) : rawBossScale;
   const levelScale = getLevelVisualScale(u.evoLevel);
   const effectiveRenderScale = BATTLEFIELD_UNIT_BASE_SCALE * levelScale * bossScale;
   const evoFlash = u.evoFlash ?? 0;
 
   // Subtle team-colored base indicator scaled cleanly to unit footprint
-  if (isLiveCombat && !u.dead && !u.isBossUnit && dropH <= 0.5) {
+  if (isLiveCombat && !u.dead && !u.isBossUnit && !u.isMainHero && dropH <= 0.5) {
     const ringScale = Math.min(2.6, effectiveRenderScale * 0.76);
     ctx.save();
     ctx.strokeStyle =

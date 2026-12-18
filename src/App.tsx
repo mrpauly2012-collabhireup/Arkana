@@ -3,11 +3,14 @@ import { WifiOff } from 'lucide-react';
 import { HomeScreen } from './components/HomeScreen';
 import { ARENA_MODE_MAP, ARENA_MUTATOR_MAP } from './game/arenaMode';
 import {
+  addMainHeroToArmy,
   createEmptyArmy,
   randomAiName,
+  removeDefeatedMainHero,
 } from './game/matchManager';
 import { useOfflineManager } from './game/offlineManager';
 import { preloadCharacterSprites } from './game/characterSprites';
+import { MAIN_HERO_CHARACTERS } from './game/roster';
 import { sound } from './game/sound';
 import {
   allocateUnitExp,
@@ -51,6 +54,9 @@ const BattleScreen = lazy(() =>
 const CollectionScreen = lazy(() =>
   import('./components/CollectionScreen').then((m) => ({ default: m.CollectionScreen }))
 );
+const HeroSelectionScreen = lazy(() =>
+  import('./components/HeroSelectionScreen').then((m) => ({ default: m.HeroSelectionScreen }))
+);
 const DraftScreen = lazy(() =>
   import('./components/DraftScreen').then((m) => ({ default: m.DraftScreen }))
 );
@@ -91,6 +97,19 @@ export default function App() {
     createEmptyArmy('player', progress.playerName)
   );
   const [aiArmy, setAiArmy] = useState<ArmyState>(() => createEmptyArmy('ai', 'NovaStrike'));
+  const [pendingHeroSelection, setPendingHeroSelection] = useState<{
+    playerArmy: ArmyState;
+    aiArmy: ArmyState;
+    nextScreen: 'draft' | 'battle';
+  } | null>(null);
+
+  const addAiMainHeroAtTwoLives = (army: ArmyState, remainingLives: number): ArmyState => {
+    if (remainingLives !== 2 || army.mainHeroId || army.mainHeroStatus === 'defeated') return army;
+    const options = MAIN_HERO_CHARACTERS;
+    if (options.length === 0) return army;
+    const chosen = options[Math.floor(Math.random() * options.length)];
+    return addMainHeroToArmy(army, chosen.id);
+  };
 
   // Arena Mode State
   const [arenaMode, setArenaMode] = useState<ArenaModeId>('endless_survival');
@@ -167,6 +186,7 @@ export default function App() {
    */
   const startNewMatch = () => {
     setActiveStoryBattle(null);
+    setPendingHeroSelection(null);
     const enemyName = randomAiName();
     const freshPlayer = createEmptyArmy('player', progress.playerName, []);
     const freshAi = createEmptyArmy('ai', enemyName, []);
@@ -188,6 +208,7 @@ export default function App() {
    */
   const startStoryBattle = (battle: StoryBattleNode) => {
     setActiveStoryBattle(battle);
+    setPendingHeroSelection(null);
     const storyEnemyRoster = [...battle.enemyRoster];
     const freshPlayer = createEmptyArmy('player', progress.playerName, []);
     const storyEnemy: ArmyState = {
@@ -215,8 +236,11 @@ export default function App() {
    */
   const handleConfirmRoster = (rosterIds: string[]) => {
     const cleanRoster = rosterIds.slice(0, 4);
+    const nextPlayerArmy = createEmptyArmy('player', progress.playerName, cleanRoster);
+    const nextAiArmy = addAiMainHeroAtTwoLives(aiArmy, aiLives);
     setPlayerRosterIds(cleanRoster);
-    setPlayerArmy(createEmptyArmy('player', progress.playerName, cleanRoster));
+    setPlayerArmy(nextPlayerArmy);
+    setAiArmy(nextAiArmy);
 
     const mergedDiscovered = Array.from(new Set([...progress.discoveredUnits, ...cleanRoster]));
     if (mergedDiscovered.length !== progress.discoveredUnits.length) {
@@ -226,6 +250,12 @@ export default function App() {
       });
     }
 
+    // Story stages can begin with two lives; unlock the same one-time choice before drafting.
+    if (playerLives === 2 && !nextPlayerArmy.mainHeroId && nextPlayerArmy.mainHeroStatus !== 'defeated') {
+      setPendingHeroSelection({ playerArmy: nextPlayerArmy, aiArmy: nextAiArmy, nextScreen: 'draft' });
+      setScreen('hero_select');
+      return;
+    }
     setScreen('draft');
   };
 
@@ -319,8 +349,17 @@ export default function App() {
     setPlayerLives(nextPlayerLives);
     setAiLives(nextAiLives);
 
-    setPlayerArmy(updatedPlayerArmy);
-    setAiArmy(updatedAiArmy);
+    // A dead Main Hero is removed now and marked permanently unavailable for the rest of this match.
+    const playerArmyAfterBattle = stats.playerMainHeroDefeated
+      ? removeDefeatedMainHero(updatedPlayerArmy)
+      : updatedPlayerArmy;
+    const aiArmyAfterBattle = stats.aiMainHeroDefeated
+      ? removeDefeatedMainHero(updatedAiArmy)
+      : updatedAiArmy;
+    const aiArmyWithUnlock = addAiMainHeroAtTwoLives(aiArmyAfterBattle, nextAiLives);
+
+    setPlayerArmy(playerArmyAfterBattle);
+    setAiArmy(aiArmyWithUnlock);
 
     const expAward = awardUnitBattleExp(
       progress,
@@ -334,11 +373,35 @@ export default function App() {
 
     const mergedEvos = mergeEvolutionDiscoveries(
       expAward.next.discoveredEvolutions,
-      updatedPlayerArmy
+      playerArmyAfterBattle
     );
     handleUpdateProgress({ ...expAward.next, discoveredEvolutions: mergedEvos });
 
     setRound((r) => r + 1);
+
+    // Player chooses exactly once when their life total first reaches two.
+    if (
+      nextPlayerLives === 2 &&
+      !playerArmyAfterBattle.mainHeroId &&
+      playerArmyAfterBattle.mainHeroStatus !== 'defeated'
+    ) {
+      setPendingHeroSelection({
+        playerArmy: playerArmyAfterBattle,
+        aiArmy: aiArmyWithUnlock,
+        nextScreen: 'battle',
+      });
+      setScreen('hero_select');
+    }
+  };
+
+  const handleSelectMainHero = (heroId: string) => {
+    if (!pendingHeroSelection) return;
+    const playerArmyWithHero = addMainHeroToArmy(pendingHeroSelection.playerArmy, heroId);
+    if (playerArmyWithHero.mainHeroId !== heroId) return;
+    setPlayerArmy(playerArmyWithHero);
+    setAiArmy(pendingHeroSelection.aiArmy);
+    setPendingHeroSelection(null);
+    setScreen(pendingHeroSelection.nextScreen);
   };
 
   const handleMatchEnded = (stats: BattleStats) => {
@@ -579,14 +642,16 @@ export default function App() {
               playerCosmeticId={progress.story.equippedCosmeticId}
               unlockedRareCards={progress.story.unlockedRareCards}
               eligibleOwnedUnitIds={progress.discoveredUnits}
-              initialSpeed={progress.settings.battleSpeed}
               soundEnabled={progress.settings.soundEnabled}
-              showDamageNumbers={progress.settings.showDamageNumbers}
               onToggleSound={toggleSound}
               onCompleteRewardsAfterBattle={handleCompleteRewardsAfterBattle}
               onMatchEnded={handleMatchEnded}
               onExitToHome={() => setScreen(activeStoryBattle ? 'story_map' : 'home')}
             />
+          )}
+
+          {screen === 'hero_select' && (
+            <HeroSelectionScreen onSelectHero={handleSelectMainHero} />
           )}
 
           {screen === 'collection' && (
