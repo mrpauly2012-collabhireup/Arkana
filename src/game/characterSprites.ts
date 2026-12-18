@@ -931,7 +931,7 @@ function getImportedAnimatedFrame(
         sh: 256,
         anchorX: 128,
         anchorY: 199.68,
-        localHeight: 50,
+        localHeight: 46.5,
         refFrameH: 256,
       };
     }
@@ -954,7 +954,7 @@ function getImportedAnimatedFrame(
     anchorX: 128,
     anchorY: 199.68,
     // Keep imported standard troops at the same battlefield height as the existing roster.
-    localHeight: 50,
+    localHeight: 46.5,
     refFrameH: 256,
   };
 }
