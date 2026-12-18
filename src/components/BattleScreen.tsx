@@ -1258,18 +1258,14 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
                 <div className="font-num text-sm font-bold text-slate-900 mt-0.5">
                   {battleResult.playerSurvivors}/{battleResult.playerStartUnits} Survived
                 </div>
-                <div className="font-num text-xs text-slate-500">
-                  {battleResult.damageDealtByPlayer.toLocaleString()} DMG
-                </div>
+
               </div>
               <div className="text-right">
                 <div className="text-[11px] font-bold text-rose-700">{aiArmy.name}</div>
                 <div className="font-num text-sm font-bold text-slate-900 mt-0.5">
                   {battleResult.aiSurvivors}/{battleResult.aiStartUnits} Survived
                 </div>
-                <div className="font-num text-xs text-slate-500">
-                  {battleResult.damageDealtByAi.toLocaleString()} DMG
-                </div>
+
               </div>
             </div>
 
