@@ -865,9 +865,6 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
               )}
             </div>
           )}
-              </div>
-            </div>
-          )}
 
           {storyBattle?.bossModifier && postPhase === 'fighting' && (
             <div className="hidden md:flex items-center gap-1 bg-rose-950/85 text-amber-200 border border-amber-300/70 px-2.5 py-0.5 rounded-full text-[10px] font-bold shadow shrink-0">
