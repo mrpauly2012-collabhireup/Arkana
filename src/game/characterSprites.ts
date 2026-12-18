@@ -5,7 +5,7 @@ import {
   ApprovedVfxMeta,
 } from './approvedSpritesManifest';
 import { AnimationState } from './types';
-import { getImportedAssetForGameCharacter } from './importedCharacterPack';
+import { getImportedAssetForGameCharacter, getImportedGameCharacterIds } from './importedCharacterPack';
 
 /**
  * Approved 2D Sprite-Sheet Asset Registry, Frame Animator, Outline Refiner & Preloader.
@@ -844,6 +844,21 @@ function warmUnitFormCombatStrips(
 ): void {
   const key = `${characterId}:${evo}:${variant}`;
   if (warmedForms.has(key)) return;
+  const importedAsset = getImportedAssetForGameCharacter(characterId);
+  if (importedAsset) {
+    warmedForms.add(key);
+    for (const state of ['idle', 'run', 'attack', 'death'] as const) {
+      requestImage(
+        `/assets/arkana-character-pack/sprites/${importedAsset.id}/${state}.webp`,
+        characterId,
+        false,
+        false,
+        variant,
+        256
+      );
+    }
+    return;
+  }
   const entry = APPROVED_MAPPED_SPRITES[characterId];
   if (!entry) return;
   const form = entry.forms[evo];
@@ -909,13 +924,13 @@ function getImportedAnimatedFrame(
       const index = getImportedFrameIndex(idle, 'idle', animTime, actionAnimDuration);
       return {
         image: idleLoaded.image,
-        sx: (index % idle.columns) * 256,
-        sy: Math.floor(index / idle.columns) * 256,
+        sx: (index % 6) * 256,
+        sy: Math.floor(index / 6) * 256,
         sw: 256,
         sh: 256,
         anchorX: 128,
         anchorY: 199.68,
-        localHeight: 48,
+        localHeight: 123,
         refFrameH: 256,
       };
     }
@@ -924,13 +939,13 @@ function getImportedAnimatedFrame(
   const index = getImportedFrameIndex(animation, animationState, animTime, actionAnimDuration, deathProgress);
   return {
     image: loaded.image,
-    sx: (index % animation.columns) * 256,
-    sy: Math.floor(index / animation.columns) * 256,
+    sx: (index % 6) * 256,
+    sy: Math.floor(index / 6) * 256,
     sw: 256,
     sh: 256,
     anchorX: 128,
     anchorY: 199.68,
-    localHeight: 48,
+    localHeight: 123,
     refFrameH: 256,
   };
 }
@@ -946,8 +961,7 @@ export function hasCharacterSpriteAsset(characterId: string): boolean {
  * Returns all roster character IDs backed by verified approved sprite sheets.
  */
 export function getRegisteredSpriteCharacterIds(): string[] {
-  return Array.from(new Set([...Object.keys(APPROVED_MAPPED_SPRITES), ...Array.from({ length: 54 }, (_, i) => i)]))
-    .filter((id) => typeof id === 'string');
+  return Array.from(new Set([...Object.keys(APPROVED_MAPPED_SPRITES), ...getImportedGameCharacterIds()]));
 }
 
 /**
@@ -1072,17 +1086,22 @@ const HOME_SHOWCASE_PRELOAD_IDS = [
 export function preloadCharacterSprites(): void {
   if (typeof Image === 'undefined') return;
   for (const charId of HOME_SHOWCASE_PRELOAD_IDS) {
+    const importedAsset = getImportedAssetForGameCharacter(charId);
+    if (importedAsset) {
+      requestImage(
+        `/assets/arkana-character-pack/sprites/${importedAsset.id}/idle.webp`,
+        charId,
+        true,
+        false,
+        'neutral',
+        256
+      );
+      continue;
+    }
     const entry = APPROVED_MAPPED_SPRITES[charId];
     const form = entry?.forms[3] ?? entry?.forms[1];
     if (form?.animations.idle) {
-      requestImage(
-        form.animations.idle.src,
-        charId,
-        true,
-        true,
-        'neutral',
-        form.animations.idle.frameW
-      );
+      requestImage(form.animations.idle.src,charId,true,true,'neutral',form.animations.idle.frameW);
     }
   }
 }
