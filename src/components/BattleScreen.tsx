@@ -178,8 +178,7 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
   unlockedRareCardsRef.current = unlockedRareCards;
   eligibleOwnedUnitIdsRef.current = eligibleOwnedUnitIds;
 
-  // Safe vertical camera insets during between-round rewards, Pre-Round Preview, and live combat
-  // (including extra top clearance whenever a Giant Boss HP bar is active).
+  // Safe vertical camera insets during between-round rewards, Pre-Round Preview, and live combat.
   const stageInsetsRef = useRef<ArenaViewportInsets | undefined>(undefined);
   stageInsetsRef.current =
     postPhase === 'pre_round_preview'
@@ -562,7 +561,7 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
     onCompleteRewardsRef.current(stats, workingArmyRef.current, workingAiArmyRef.current);
   };
 
-  // Recurring Pre-Round Preview auto-start timer (pauses cleanly while inspecting/comparing armies!)
+  // Recurring Pre-Round Preview auto-start timer (holds while inspecting/comparing armies).
   useEffect(() => {
     if (postPhase !== 'pre_round_preview') return;
     if (armyOverviewOpen || changesDrawerOpen) return;
@@ -1035,7 +1034,7 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
             exit={{ opacity: 0, y: 16 }}
             className="absolute bottom-1.5 left-1.5 right-1.5 z-30 max-w-2xl mx-auto pointer-events-none flex flex-col gap-1.5"
           >
-            {/* Expandable Compact Round N+1 Changes Summary Drawer (Pauses auto-start while open!) */}
+            {/* Expandable Compact Round N+1 Changes Summary Drawer (holds auto-start while open). */}
             <AnimatePresence>
               {changesDrawerOpen && (
                 <motion.div
@@ -1157,7 +1156,7 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
         )}
       </AnimatePresence>
 
-      {/* Bottom Fantasy Control Bar (Sound/Home left, Wood-and-Gold Round Bar center, Glossy 2x & Pause right) */}
+      {/* Bottom Fantasy Control Bar (Sound/Home left, Round indicator center, x2 speed right). */}
       {postPhase === 'fighting' && !battleResult && (
         <div className="absolute bottom-2.5 left-2.5 right-2.5 z-20 max-w-3xl mx-auto flex items-center justify-between gap-2 pointer-events-none">
           <div className="flex items-center gap-1.5 pointer-events-auto">
