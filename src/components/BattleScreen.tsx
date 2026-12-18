@@ -313,7 +313,7 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
         ? storyBattle?.playerLives ?? 5
         : storyBattle?.enemyLives ?? 5;
       const deploymentThreshold = startingLives === 3 ? 1 : 2;
-      if (!previousState && remainingLives !== deploymentThreshold && !isMainHeroDuel) return;
+      if (!previousState && remainingLives > deploymentThreshold && !isMainHeroDuel) return;
 
       engine.deployMainHero({
         ...config,
