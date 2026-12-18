@@ -2,51 +2,51 @@
 
 Audit branch: `implementation/main-hero-foundation`
 
-## Standard unit roster — 54 units integrated
+## Standard unit roster — 84 total (30 existing + 54 imported)
 
-The supplied character pack is verified in its own manifest as containing 64 character designs: 10 entries marked as Main Heroes and 54 entries marked as standard units. This branch integrates the **54 standard units only** into the normal playable roster.
+The existing **30 playable units remain unchanged**, with their original IDs, stats, roles, abilities, artwork and Story Mode references preserved. The supplied character pack adds a further **54 standard units**, for 84 standard units in the shared Draft / Collection roster.
 
-- `src/game/importedCharacterPack.ts` contains the 54 standard-unit identities and source animation metadata.
-- `public/assets/arkana-character-pack/sprites/` contains 216 WebP animation sheets: four states per standard unit (idle, run, attack and death).
-- `src/game/characterSprites.ts` resolves those sheets into the existing battlefield and portrait renderer.
-- `src/game/roster.ts` builds the normal `CHARACTERS` list from the 54 pack entries. Existing draft, collection and AI selection systems consume that list.
-- The first 30 pack units reuse the existing 30 character IDs so existing saves and Story Mode references remain resolvable. The remaining 24 use new `pack_<asset-id>` IDs.
-- Imported troop sprite height is normalized to 50 renderer units, close to the existing roster's approximately 41–52 unit values. The earlier import attempt's 123-unit height is not used, avoiding oversized standard troops.
+- `src/game/importedCharacterPack.ts` contains the 54 imported unit identities and animation metadata.
+- `public/assets/arkana-character-pack/sprites/` contains 216 WebP animation sheets: four states per imported unit (idle, run, attack and death).
+- `src/game/characterSprites.ts` resolves those sheets in the shared battlefield and portrait renderer.
+- `src/game/roster.ts` keeps the existing `BASE_CHARACTERS` and appends the 54 imported units to `CHARACTERS`.
+- Every imported unit uses a new namespaced ID, `pack_<asset-id>`. None of the original 30 IDs are reused or repointed.
+- Imported troop sprite height is normalized to 50 renderer units, close to the existing roster's approximately 41–52 unit values. The earlier import attempt's 123-unit height is not used.
 
-### Integrated standard-unit mapping
+### Imported standard-unit mapping
 
 | # | Pack asset ID | Unit name | Game ID | Pack family | Rarity |
 |---:|---|---|---|---|---|
-| 01 | `mimic-chest` | Mimic Chest | `stoneguard` | melee | common |
-| 02 | `samurai-snail` | Samurai Snail | `skybow` | melee | common |
-| 03 | `skeleton-bard` | Skeleton Bard | `blazeling` | magic | common |
-| 04 | `cactus-bard` | Cactus Bard | `sunblade` | ranged | common |
-| 05 | `flame-sprite` | Flame Sprite | `sylph_mender` | melee | common |
-| 06 | `owl-alchemist` | Owl Alchemist | `valkyr_lancer` | ranged | common |
-| 07 | `lantern-ghost` | Lantern Ghost | `scrap_imp` | magic | common |
-| 08 | `crystal-golem` | Crystal Golem | `dread_reaver` | melee | common |
-| 09 | `bee-lancer` | Bee Lancer | `hex_caller` | melee | common |
-| 10 | `pirate-octopus` | Pirate Octopus | `cinder_fiend` | ranged | common |
-| 11 | `teapot-wizard` | Teapot Wizard | `plague_thrower` | magic | common |
-| 12 | `cactus-sheriff` | Cactus Sheriff | `obsidian_brute` | ranged | common |
-| 13 | `fox-rogue` | Fox Rogue | `frost_wolf` | melee | common |
-| 14 | `wisp-lantern-ghost` | Wisp Guide | `moss_golem` | magic | common |
-| 15 | `moss-troll` | Moss Troll | `gel_hopper` | melee | common |
-| 16 | `badger-paladin` | Badger Paladin | `ember_drake` | melee | common |
-| 17 | `jellyfish-cleric` | Jellyfish Cleric | `thorn_weaver` | magic | common |
-| 18 | `luminescent-jellyfish` | Prism Jellyfish | `storm_wasp` | magic | common |
-| 19 | `rat-ninja` | Rat Ninja | `aegis_bot` | ranged | common |
-| 20 | `carrot-archer` | Carrot Archer | `rail_vanguard` | ranged | common |
-| 21 | `beetle-knight` | Beetle Knight | `volt_turret` | melee | common |
-| 22 | `yeti-baker` | Yeti Baker | `pulse_drone` | melee | common |
-| 23 | `ember-imp` | Ember Imp | `nano_medic` | magic | common |
-| 24 | `hedgehog-cannoneer` | Hedgehog Cannoneer | `mech_striker` | ranged | common |
-| 25 | `cloud-whale` | Cloud Whale | `echo_whisper_bat` | magic | common |
-| 26 | `raccoon-thief` | Raccoon Thief | `river_otter_mystic` | ranged | common |
-| 27 | `sunflower-druid` | Sunflower Druid | `sandstorm_scorpion` | magic | common |
-| 28 | `stone-gargoyle` | Stone Gargoyle | `spikeshell_ranger` | melee | common |
-| 29 | `goblin-archer` | Goblin Archer | `clockwork_jester` | ranged | common |
-| 30 | `dwarf-barbarian` | Dwarf Barbarian | `chrono_pixie` | melee | common |
+| 01 | `mimic-chest` | Mimic Chest | `pack_mimic-chest` | melee | common |
+| 02 | `samurai-snail` | Samurai Snail | `pack_samurai-snail` | melee | common |
+| 03 | `skeleton-bard` | Skeleton Bard | `pack_skeleton-bard` | magic | common |
+| 04 | `cactus-bard` | Cactus Bard | `pack_cactus-bard` | ranged | common |
+| 05 | `flame-sprite` | Flame Sprite | `pack_flame-sprite` | melee | common |
+| 06 | `owl-alchemist` | Owl Alchemist | `pack_owl-alchemist` | ranged | common |
+| 07 | `lantern-ghost` | Lantern Ghost | `pack_lantern-ghost` | magic | common |
+| 08 | `crystal-golem` | Crystal Golem | `pack_crystal-golem` | melee | common |
+| 09 | `bee-lancer` | Bee Lancer | `pack_bee-lancer` | melee | common |
+| 10 | `pirate-octopus` | Pirate Octopus | `pack_pirate-octopus` | ranged | common |
+| 11 | `teapot-wizard` | Teapot Wizard | `pack_teapot-wizard` | magic | common |
+| 12 | `cactus-sheriff` | Cactus Sheriff | `pack_cactus-sheriff` | ranged | common |
+| 13 | `fox-rogue` | Fox Rogue | `pack_fox-rogue` | melee | common |
+| 14 | `wisp-lantern-ghost` | Wisp Guide | `pack_wisp-lantern-ghost` | magic | common |
+| 15 | `moss-troll` | Moss Troll | `pack_moss-troll` | melee | common |
+| 16 | `badger-paladin` | Badger Paladin | `pack_badger-paladin` | melee | common |
+| 17 | `jellyfish-cleric` | Jellyfish Cleric | `pack_jellyfish-cleric` | magic | common |
+| 18 | `luminescent-jellyfish` | Prism Jellyfish | `pack_luminescent-jellyfish` | magic | common |
+| 19 | `rat-ninja` | Rat Ninja | `pack_rat-ninja` | ranged | common |
+| 20 | `carrot-archer` | Carrot Archer | `pack_carrot-archer` | ranged | common |
+| 21 | `beetle-knight` | Beetle Knight | `pack_beetle-knight` | melee | common |
+| 22 | `yeti-baker` | Yeti Baker | `pack_yeti-baker` | melee | common |
+| 23 | `ember-imp` | Ember Imp | `pack_ember-imp` | magic | common |
+| 24 | `hedgehog-cannoneer` | Hedgehog Cannoneer | `pack_hedgehog-cannoneer` | ranged | common |
+| 25 | `cloud-whale` | Cloud Whale | `pack_cloud-whale` | magic | common |
+| 26 | `raccoon-thief` | Raccoon Thief | `pack_raccoon-thief` | ranged | common |
+| 27 | `sunflower-druid` | Sunflower Druid | `pack_sunflower-druid` | magic | common |
+| 28 | `stone-gargoyle` | Stone Gargoyle | `pack_stone-gargoyle` | melee | common |
+| 29 | `goblin-archer` | Goblin Archer | `pack_goblin-archer` | ranged | common |
+| 30 | `dwarf-barbarian` | Dwarf Barbarian | `pack_dwarf-barbarian` | melee | common |
 | 31 | `shadow-cat` | Shadow Cat | `pack_shadow-cat` | melee | common |
 | 32 | `ruby-whelp` | Ruby Whelp | `pack_ruby-whelp` | magic | common |
 | 33 | `moss-golem` | Moss Golem | `pack_moss-golem` | melee | common |
@@ -74,14 +74,14 @@ The supplied character pack is verified in its own manifest as containing 64 cha
 
 ### Combat-data boundary
 
-The source pack provides identities, broad attack families (Melee, Magic, Ranged), rarity, palette, animation metadata, attack names/styles and descriptive text. It does **not** provide the game's full faction assignment or complete ARKANA combat-stat definitions.
+The source pack provides identities, broad attack families (Melee, Magic, Ranged), rarity, palette, animation metadata, attack names/styles, damage ranges and descriptive text. It does **not** provide ARKANA's full faction assignments or complete game-combat definitions.
 
-To keep the 54 units playable without inventing a new balance model:
-- Each imported unit uses an existing role-matched combat template for HP, damage, armour, attack speed, movement speed, attack range, collision radius, lane/role and ability execution.
-- The existing 30-template faction and synergy-tag assignment is retained by roster position; the source pack itself does not define factions.
-- The pack's attack names, styles, damage ranges, descriptions and animation metadata remain available in the imported asset registry, but bespoke ability execution and unit-by-unit balance are not claimed as complete.
+To keep imported units playable without redirecting or changing existing characters:
+- Each imported unit uses a role-matched existing character template as a compatibility baseline for HP, damage, armour, attack speed, movement, attack range, collision, lane/role and executable ability behaviour.
+- Faction and synergy tags are inherited from that same role-matched template because the source pack does not define factions.
+- Pack attack names, styles, damage ranges, descriptions and animation metadata are retained in the imported asset registry, but bespoke ability execution and per-unit balance are not claimed complete.
 
-These inherited values are a compatibility baseline for the playable roster, not final individually approved balance values. They can be tuned as a separate balancing pass without replacing the supplied artwork.
+These inherited values are provisional compatibility baselines, not final individually approved balance values. The 30 pre-existing units remain byte-for-byte unchanged in their gameplay definitions.
 
 ## Approved Main Hero contract
 
