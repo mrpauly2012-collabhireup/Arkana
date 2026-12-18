@@ -47,10 +47,8 @@ export const HeroSelectionScreen: React.FC<HeroSelectionScreenProps> = ({ onSele
                   <UnitPortrait characterId={hero.id} size={124} />
                 </div>
                 <div className="font-display font-black text-sm sm:text-base leading-tight">{hero.name}</div>
-                <div className={`mt-1 inline-flex rounded-full px-2.5 py-1 text-[10px] font-black border-2 ${active ? 'border-amber-800 bg-amber-200' : 'border-slate-800 bg-slate-300'}`}>
-                  {hero.role}
-                </div>
-                <p className={`mt-2 text-[10px] sm:text-[11px] font-bold leading-snug ${active ? 'text-amber-950' : 'text-slate-700'}`}>{hero.abilityName}</p>
+                <p className={`mt-2 text-[10px] sm:text-[11px] font-black leading-snug ${active ? 'text-amber-950' : 'text-slate-700'}`}>{hero.abilityName}</p>
+                <p className={`mt-1 text-[9px] sm:text-[10px] font-semibold leading-snug line-clamp-3 ${active ? 'text-amber-950/85' : 'text-slate-600'}`}>{hero.abilityDesc}</p>
               </button>
             );
           })}
