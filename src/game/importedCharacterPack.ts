@@ -16,6 +16,7 @@ const RARITY_MAP: Record<string, CharacterDef['rarity']> = {
   common: 'common', uncommon: 'uncommon', rare: 'rare', epic: 'epic', legendary: 'legendary'
 };
 const importedGameIds = new Map<string, ImportedCharacterAsset>();
+const importedMainHeroGameIds = new Map<string, ImportedCharacterAsset>();
 
 /** Copy approved combat values from the current role templates; only identity and palette change. */
 export function buildImportedStandardRoster(templates: CharacterDef[]): CharacterDef[] {
@@ -48,8 +49,50 @@ export function buildImportedStandardRoster(templates: CharacterDef[]): Characte
   });
 }
 
+/** Build the ten separate Main Hero definitions from their matching melee/magic/ranged templates.
+ * Heroes are deliberately NOT added to the ordinary 54-unit CHARACTERS array. */
+export function buildImportedMainHeroRoster(templates: CharacterDef[]): CharacterDef[] {
+  const candidates: Record<ImportedPackRole, CharacterDef[]> = {
+    melee: templates.filter((item) => item.attackType === 'melee' && !item.isStationary),
+    magic: templates.filter((item) => item.attackType === 'magic'),
+    ranged: templates.filter((item) => item.attackType === 'ranged' || item.attackType === 'laser' || item.attackType === 'aoe'),
+  };
+  if (Object.values(candidates).some((list) => list.length === 0)) {
+    throw new Error('Main Hero roster requires melee, magic, and ranged combat templates.');
+  }
+  const roleCursors: Record<ImportedPackRole, number> = { melee: 0, magic: 0, ranged: 0 };
+  importedMainHeroGameIds.clear();
+  return IMPORTED_MAIN_HERO_ASSETS.map((asset) => {
+    const pool = candidates[asset.role];
+    const template = pool[roleCursors[asset.role]++ % pool.length];
+    importedMainHeroGameIds.set(asset.id, asset);
+    const evolutions = template.evolutions.map((tier, tierIndex) => ({
+      ...tier,
+      title: tierIndex === 0 ? asset.name : tierIndex === 1 ? `${asset.name} Ascendant` : tierIndex === 2 ? `${asset.name} Exalted` : tierIndex === 3 ? `${asset.name} Sovereign` : `${asset.name} Mythic`,
+      visualNote: tierIndex === 0 ? asset.description : `Main Hero visual progression uses the supplied giant character artwork; combat attributes follow the existing ${asset.role} template.`,
+    })) as CharacterDef['evolutions'];
+    return {
+      ...template,
+      id: asset.id,
+      name: asset.name,
+      isMainHero: true,
+      baseQuantity: 1,
+      maxQuantity: 1,
+      baseDamage: Math.round((asset.damageRange[0] + asset.damageRange[1]) / 2),
+      rarity: RARITY_MAP[asset.rarity] ?? template.rarity,
+      abilityName: asset.attackName,
+      abilityDesc: asset.description,
+      unlockAbilityName: asset.attackName,
+      unlockAbilityDesc: asset.description,
+      palette: { ...template.palette, primary: asset.accentColor, secondary: asset.secondaryColor, accent: asset.accentColor, weapon: asset.secondaryColor, glow: asset.accentColor },
+      evolutions,
+      synergyTags: [],
+    };
+  });
+}
+
 export function getImportedAssetForGameCharacter(characterId: string): ImportedCharacterAsset | undefined {
-  return importedGameIds.get(characterId);
+  return importedGameIds.get(characterId) ?? importedMainHeroGameIds.get(characterId);
 }
 export function getImportedMainHeroAsset(heroId: string): ImportedCharacterAsset | undefined {
   return IMPORTED_MAIN_HERO_ASSETS.find((asset) => asset.id === heroId);
@@ -58,6 +101,11 @@ export function getImportedMainHeroAsset(heroId: string): ImportedCharacterAsset
 /** IDs of the 54 standard imported units using their live game/save identifiers. */
 export function getImportedGameCharacterIds(): string[] {
   return Array.from(importedGameIds.keys());
+}
+
+/** IDs of the separate ten-character Main Hero pool. */
+export function getImportedMainHeroGameCharacterIds(): string[] {
+  return Array.from(importedMainHeroGameIds.keys());
 }
 
 /** Static URL for a supplied hero sheet; hero combat integration remains a separate system. */
