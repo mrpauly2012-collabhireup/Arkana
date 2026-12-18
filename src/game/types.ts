@@ -227,6 +227,9 @@ export interface ArmyState {
   globalDmgBonusPct: number;
   globalAtkSpdPct: number;
   startShieldBonus: number;
+  /** Selected one-time Main Hero identity and match availability state. */
+  mainHeroId?: string;
+  mainHeroStatus?: 'deployed' | 'defeated';
 }
 
 export interface StartingFormationOption {
