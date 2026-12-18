@@ -205,7 +205,7 @@ export function renderBattleCanvas(
   projectiles: Projectile[],
   effects: VisualEffect[],
   floatingTexts: FloatingText[],
-  showDamageNumbers: boolean,
+  _showDamageNumbers: boolean,
   playerCosmeticId: CosmeticId = 'none',
   viewportInsets?: ArenaViewportInsets,
   renderOpts?: BattleCanvasRenderOptions
