@@ -2,14 +2,15 @@
 
 Audit branch: `implementation/main-hero-foundation`
 
-## Standard unit roster — 84 total (30 existing + 54 imported)
+## Standard unit roster — 54 total (the complete selectable standard roster)
 
-The existing **30 playable units remain unchanged**, with their original IDs, stats, roles, abilities, artwork and Story Mode references preserved. The supplied character pack adds a further **54 standard units**, for 84 standard units in the shared Draft / Collection roster.
+The supplied character pack's **54 standard units are now the complete standard roster** used by Draft, AI Draft and Collection. The earlier 30 character definitions are no longer additional selectable standard units. They remain available internally in `CHARACTER_MAP` under their original IDs so existing Story Mode, boss, summon and saved-character references can still resolve while those systems are reviewed separately.
 
 - `src/game/importedCharacterPack.ts` contains the 54 imported unit identities and animation metadata.
 - `public/assets/arkana-character-pack/sprites/` contains 216 WebP animation sheets: four states per imported unit (idle, run, attack and death).
 - `src/game/characterSprites.ts` resolves those sheets in the shared battlefield and portrait renderer.
-- `src/game/roster.ts` keeps the existing `BASE_CHARACTERS` and appends the 54 imported units to `CHARACTERS`.
+- `src/game/roster.ts` builds `CHARACTERS` from the 54 imported standard units only. This is the selectable standard-unit pool.
+- The internal `CHARACTER_MAP` contains both the 54 selectable units and the 30 legacy definitions for compatibility. Legacy definitions do not appear as extra entries in `CHARACTERS`.
 - Every imported unit uses a new namespaced ID, `pack_<asset-id>`. None of the original 30 IDs are reused or repointed.
 - Imported troop sprite height is normalized to the existing roster's 46.5-unit median, close to the existing roster's approximately 41–52 unit values. The earlier import attempt's 123-unit height is not used.
 
@@ -76,7 +77,7 @@ The existing **30 playable units remain unchanged**, with their original IDs, st
 
 The source pack provides identities, broad attack families (Melee, Magic, Ranged), rarity, palette, animation metadata, attack names/styles, damage ranges and descriptive text. It does **not** provide ARKANA's full faction assignments or complete game-combat definitions.
 
-To keep imported units playable without redirecting or changing existing characters:
+To keep imported units playable without redirecting legacy character IDs:
 - Each imported unit uses a role-matched existing character template as a compatibility baseline for HP, damage, armour, attack speed, movement, attack range, collision, lane/role and executable ability behaviour.
 - Faction and synergy tags are inherited from that same role-matched template because the source pack does not define factions.
 - Pack attack names, styles, damage ranges, descriptions and animation metadata are retained in the imported asset registry, but bespoke ability execution and per-unit balance are not claimed complete.
