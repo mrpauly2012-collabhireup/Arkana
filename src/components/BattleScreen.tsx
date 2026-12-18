@@ -858,7 +858,7 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
           <div className="flex items-center gap-0.5 sm:gap-1 bg-slate-950/45 backdrop-blur-[1px] px-2 py-0.5 rounded-full border border-sky-300/40 shrink-0">
             {Array.from({ length: maxPlayerLives }, (_, i) => (
               <TeamLifeIndicator key={i} active={i < projectedPlayerLives} team="player" />
-            ))}            ))}
+            ))}
           </div>
 
           {postPhase === 'fighting' && (
@@ -885,7 +885,7 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
           <div className="flex items-center gap-0.5 sm:gap-1 bg-slate-950/45 backdrop-blur-[1px] px-2 py-0.5 rounded-full border border-rose-300/40 shrink-0">
             {Array.from({ length: maxAiLives }, (_, i) => (
               <TeamLifeIndicator key={i} active={i < projectedAiLives} team="ai" />
-            ))}            ))}
+            ))}
           </div>
         </div>
 
