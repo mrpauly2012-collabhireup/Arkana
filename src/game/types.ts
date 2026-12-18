@@ -179,6 +179,8 @@ export interface CharacterDef {
   palette: CharacterPalette;
   evolutions: [EvolutionTier, EvolutionTier, EvolutionTier, EvolutionTier, EvolutionTier];
   synergyTags: string[];
+  /** True only for one of the separate selectable Main Hero characters. */
+  isMainHero?: boolean;
 }
 
 export interface SquadState {
@@ -197,6 +199,8 @@ export interface SquadState {
   masteryIds?: string[];
   /** Match-time EXP accumulated toward next unit level */
   unitExp?: number;
+  /** Marks the single additional Main Hero slot; never counted as an ordinary troop squad. */
+  isMainHero?: boolean;
 }
 
 export interface SynergyBonus {
@@ -318,6 +322,7 @@ export interface CombatUnit {
   isFlying: boolean;
   isStationary: boolean;
   isSummon?: boolean;
+  isMainHero?: boolean;
   attackCooldown: number;
   abilityCooldown: number;
   abilityMaxCooldown: number;
@@ -468,6 +473,9 @@ export interface BattleStats {
   playerHpRemainingRatio?: number;
   /** Per-character combat contributions for deployed player units (drives combat EXP awards) */
   unitCombatStats?: Record<string, UnitBattleContribution>;
+  /** True when a team's once-per-match Main Hero was defeated in this battle. */
+  playerMainHeroDefeated?: boolean;
+  aiMainHeroDefeated?: boolean;
 }
 
 export type BossModifierKind =
