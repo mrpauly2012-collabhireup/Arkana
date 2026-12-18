@@ -48,9 +48,10 @@ const importedGameIds = new Map<string, ImportedCharacterAsset>();
  * templates as the combat-stat baseline. The source pack supplies identity, artwork metadata,
  * rarity and palette, but does not supply faction or full game-combat stat definitions.
  *
- * The first 30 units retain the existing save-compatible character IDs. The remaining 24 receive
- * namespaced IDs. Role-specific HP, damage, movement, attack ranges, armour and ability behaviour
- * continue to come from matching existing combat templates until individually approved.
+ * All 54 imported units receive namespaced IDs. The existing 30-unit roster keeps its original
+ * save-compatible IDs and remains in the shared playable roster. Role-specific HP, damage,
+ * movement, attack ranges, armour and ability behaviour use matching existing combat templates
+ * until individually approved.
  */
 export function buildImportedStandardRoster(templates: CharacterDef[]): CharacterDef[] {
   const candidates: Record<ImportedPackRole, CharacterDef[]> = {
@@ -70,7 +71,7 @@ export function buildImportedStandardRoster(templates: CharacterDef[]): Characte
   const roleCursors: Record<ImportedPackRole, number> = { melee: 0, magic: 0, ranged: 0 };
   importedGameIds.clear();
 
-  return IMPORTED_STANDARD_UNIT_ASSETS.map((asset, index) => {
+  return IMPORTED_STANDARD_UNIT_ASSETS.map((asset) => {
     const pool = candidates[asset.role];
     const template = pool[roleCursors[asset.role]++ % pool.length];
     // Imported identities use namespaced IDs so no existing Story Mode, boss, summon,
