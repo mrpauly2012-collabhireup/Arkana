@@ -78,7 +78,6 @@ export function buildImportedMainHeroRoster(templates: CharacterDef[]): Characte
       isMainHero: true,
       baseQuantity: 1,
       maxQuantity: 1,
-      baseDamage: Math.round((asset.damageRange[0] + asset.damageRange[1]) / 2),
       rarity: RARITY_MAP[asset.rarity] ?? template.rarity,
       abilityName: asset.attackName,
       abilityDesc: asset.description,
