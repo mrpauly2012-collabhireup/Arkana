@@ -11,7 +11,7 @@ The existing **30 playable units remain unchanged**, with their original IDs, st
 - `src/game/characterSprites.ts` resolves those sheets in the shared battlefield and portrait renderer.
 - `src/game/roster.ts` keeps the existing `BASE_CHARACTERS` and appends the 54 imported units to `CHARACTERS`.
 - Every imported unit uses a new namespaced ID, `pack_<asset-id>`. None of the original 30 IDs are reused or repointed.
-- Imported troop sprite height is normalized to 50 renderer units, close to the existing roster's approximately 41–52 unit values. The earlier import attempt's 123-unit height is not used.
+- Imported troop sprite height is normalized to the existing roster's 46.5-unit median, close to the existing roster's approximately 41–52 unit values. The earlier import attempt's 123-unit height is not used.
 
 ### Imported standard-unit mapping
 
