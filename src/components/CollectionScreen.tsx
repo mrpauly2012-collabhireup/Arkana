@@ -44,7 +44,7 @@ import {
   StarLevelBadge,
 } from './CartoonUnitCard';
 import { UnitPortrait } from './UnitPortrait';
-import { MAIN_HEROES } from '../game/mainHeroRoster';
+import { MAIN_HEROES, MAIN_HERO_ARTWORK_FOLDERS } from '../game/mainHeroRoster';
 
 interface CollectionScreenProps {
   discoveredUnits: string[];
@@ -291,13 +291,20 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
                     <div className="flex items-start justify-between gap-2">
                       <div className="flex min-w-0 items-center gap-3">
                         <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-xl border-2 border-amber-300/70 bg-gradient-to-br from-[#59418e] to-[#17102f] p-1">
-                          {(() => {
-                            return hero.visualCharacterId ? (
-                              <UnitPortrait characterId={hero.visualCharacterId} size={44} animate={false} className="drop-shadow-[0_3px_3px_rgba(0,0,0,0.65)]" />
-                            ) : (
-                              <Crown className="h-8 w-8 text-amber-300" />
-                            );
-                          })()}
+                          {MAIN_HERO_ARTWORK_FOLDERS[hero.id] ? (
+                            <div
+                              role="img"
+                              aria-label={hero.name}
+                              className="h-11 w-11 shrink-0 bg-no-repeat drop-shadow-[0_3px_3px_rgba(0,0,0,0.65)]"
+                              style={{
+                                backgroundImage: `url(/assets/meadow-strike-source/characters/characters/${MAIN_HERO_ARTWORK_FOLDERS[hero.id]}/idle.png)`,
+                                backgroundSize: '600% 200%',
+                                backgroundPosition: '0% 0%',
+                              }}
+                            />
+                          ) : (
+                            <Crown className="h-8 w-8 text-amber-300" />
+                          )}
                         </div>
                         <div className="min-w-0">
                           <h3 className="font-display text-xs sm:text-sm font-black leading-tight text-white">{hero.name}</h3>
