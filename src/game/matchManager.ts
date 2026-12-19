@@ -951,7 +951,7 @@ export function pickNextAiRewardCard(
 
 /**
  * Computes exact, accurate round-over-round changes between the previous round's army
- * and the newly upgraded army so players can inspect every new unit, evolution, and shield gain.
+ * and the newly upgraded army so players can inspect every new unit and evolution.
  */
 export function computeRoundArmyChanges(
   prevArmy: ArmyState,

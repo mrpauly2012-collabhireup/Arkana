@@ -752,7 +752,7 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
         <canvas ref={canvasRef} className="block h-full w-full" />
       </motion.div>
 
-      {/* Ornate Fantasy Top Battle HUD (Blue Player vs Crimson Opponent + VS Shield Crest + life swords) */}
+      {/* Ornate Fantasy Top Battle HUD (Blue Player vs Crimson Opponent + VS crest + life swords) */}
       <div className="absolute top-1.5 left-1.5 right-1.5 z-50 max-w-3xl mx-auto pointer-events-none flex flex-col items-center">
         {/* Compact ARKANA Crest Ribbon (updates clearly for Round N+1 Preview!) */}
         <div
@@ -843,7 +843,7 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
             </div>
           </button>
 
-          {/* Center Metallic VS Shield Badge */}
+          {/* Center Metallic VS Badge */}
           <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-xl bg-gradient-to-b from-slate-700 via-slate-800 to-slate-950 border-2 border-amber-300 shadow-lg flex items-center justify-center">
             <span className="font-display font-bold text-amber-300 text-xs text-stroke-sm">
               VS

@@ -3849,7 +3849,6 @@ function computeArmyBuffMultipliers(army: ArmyState) {
     totalHpBonus: 1 + army.globalHpBonusPct / 100,
     totalDmgBonus: 1 + army.globalDmgBonusPct / 100,
     totalSpdBonus: 1 + army.globalAtkSpdPct / 100,
-    startShield: 0,
   };
 }
 
@@ -3886,7 +3885,7 @@ function makeStageUnit(
     facing: team === 'player' ? 1 : -1,
     hp: maxHp,
     maxHp,
-    shield: startShield,
+    shield: 0,
     armor: stats.armor,
     damage,
     attackSpeed: stats.attackSpeed * totalSpdBonus * (1 + sq.bonusAtkSpdPct / 100),
@@ -4363,7 +4362,7 @@ export function queueLiveRewardAnimation(
 
   // Rare Special: Ascension Catalyst (Evolves lowest-level fighter(s) across every non-maxed squad)
   if (card.type === 'rare_special' && card.bonusKind === 'ascend_all') {
-    const { totalHpBonus, totalDmgBonus, totalSpdBonus, startShield } = computeArmyBuffMultipliers(updatedArmy);
+    const { totalHpBonus, totalDmgBonus, totalSpdBonus } = computeArmyBuffMultipliers(updatedArmy);
     const upgradedEntries: Array<{ u: CombatUnit; sq: SquadState; nextEvo: number }> = [];
 
     for (const sq of updatedArmy.squads) {
@@ -4457,7 +4456,7 @@ export function queueLiveRewardAnimation(
     return;
   }
 
-  // Legacy rare-special fallback; shield/barrier grants are no longer part of ARKANA.
+  // Legacy rare-special fallback retained for old saves; no shield/barrier is applied.
   const allUnits = stage.units.filter((u) => u.team === 'player');
   const { totalHpBonus, totalDmgBonus, totalSpdBonus, startShield } = computeArmyBuffMultipliers(updatedArmy);
   const total = allUnits.length;

@@ -1853,7 +1853,7 @@ function drawVisualEffect(ctx: CanvasRenderingContext2D, fx: VisualEffect) {
     ctx.fillRect(fx.x2 - 1.5, fx.y2 - 6 - p * 8, 3, 12);
     ctx.fillRect(fx.x2 - 6, fx.y2 - 1.5 - p * 8, 12, 3);
   } else if (fx.kind === 'briar_ring') {
-    // Thorn Weaver verdant vine & blossom shield ring
+    // Thorn Weaver verdant vine-and-blossom ground ring
     const r = fx.radius * (0.45 + p * 0.65);
     ctx.strokeStyle = '#22c55e';
     ctx.lineWidth = 3.5;
