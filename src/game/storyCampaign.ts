@@ -436,7 +436,7 @@ export const BOSS_ENTITIES: Record<string, BossEntityConfig> = {
     phaseNames: ['Solar Decree', 'Sandstorm Phalanx', 'Blazing Zenith'],
     phaseDescriptions: [
       'Phase 1: Cleaves the frontline with golden Radiant Smites and telegraphed Solar Flares.',
-      'Phase 2 (≤65% HP): Summons desert Skybow marksmen and reinforces his army's Defence with solar energy.',
+      'Phase 2 (≤65% HP): Summons desert Skybow marksmen and reinforces his army’s Defence with solar energy.',
       'Phase 3 (≤30% HP): Enters Blazing Zenith, calling sweeping solar shockwaves; Enrages below 20% HP!',
     ],
     summonUnitId: 'skybow',
