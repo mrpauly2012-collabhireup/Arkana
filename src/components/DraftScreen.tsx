@@ -6,8 +6,9 @@ import {
   Check,
   Eye,
   EyeOff,
-  Heart,
+  Flame,
   Sparkles,
+  Sword,
   Swords,
 } from 'lucide-react';
 import {
@@ -80,6 +81,18 @@ type SetupPhase =
   | 'pre_reward'
   | 'pre_reward_animating'
   | 'ready_for_battle';
+
+const DraftLifeIndicator: React.FC<{ active: boolean; team: 'player' | 'ai' }> = ({ active, team }) => {
+  if (!active) {
+    return <X className="h-4 w-4 text-rose-300 drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]" strokeWidth={3.5} />;
+  }
+  return (
+    <span className="relative inline-flex h-4 w-4 items-center justify-center">
+      <Flame className="absolute h-4 w-4 fill-orange-500/70 text-amber-300 drop-shadow-[0_0_3px_rgba(251,146,60,0.9)]" />
+      <Sword className={`relative z-10 h-3.5 w-3.5 ${team === 'player' ? 'text-sky-100' : 'text-rose-100'} drop-shadow-[0_1px_1px_rgba(0,0,0,0.9)]`} strokeWidth={2.8} />
+    </span>
+  );
+};
 
 const BANNER_ACCENT: Record<GrowthProgressInfo['accent'], string> = {
   emerald: 'from-emerald-500 via-teal-500 to-emerald-600 border-emerald-950',
@@ -681,10 +694,10 @@ export const DraftScreen: React.FC<DraftScreenProps> = ({
       <div className="absolute top-1 left-1.5 right-1.5 z-50 max-w-3xl mx-auto pointer-events-none flex flex-col items-center">
         {/* Compact Phase Progress / Unobtrusive Draft Complete Indicator */}
         <div
-          className={`mb-[-6px] z-20 px-3 py-0.5 rounded-xl border-2 border-slate-900 shadow-[0_2px_0_#0f172a] flex items-center gap-1.5 ${
+          className={`mb-[-6px] z-20 px-3.5 py-1 rounded-full border-2 border-[#ffe6a0] shadow-[0_3px_0_#09091f,0_0_16px_rgba(171,117,255,0.38)] flex items-center gap-1.5 ${
             isDraftPreBattle
-              ? 'bg-gradient-to-b from-emerald-400 via-emerald-500 to-teal-600'
-              : 'bg-gradient-to-b from-amber-300 via-amber-500 to-orange-600'
+              ? 'bg-gradient-to-b from-[#7952c5] via-[#50318e] to-[#24164f]'
+              : 'bg-gradient-to-b from-[#59429e] via-[#39256f] to-[#191337]'
           }`}
         >
           {isDraftPreBattle && <Check className="w-3 h-3 text-white stroke-[3] shrink-0" />}
@@ -696,12 +709,12 @@ export const DraftScreen: React.FC<DraftScreenProps> = ({
               {Array.from({ length: totalPicks }, (_, idx) => (
                 <span
                   key={idx}
-                  className={`h-2.5 w-2.5 rounded-full border border-slate-950 transition-all ${
+                  className={`h-2.5 w-2.5 rounded-full border border-[#100b2d] transition-all ${
                     idx < pickStep
-                      ? 'bg-emerald-400'
+                      ? 'bg-[#f6d77e] shadow-[0_0_6px_rgba(255,222,140,0.8)]'
                       : idx === pickStep
-                        ? 'bg-yellow-200 scale-115'
-                        : 'bg-slate-900/55'
+                        ? 'bg-[#b98cff] scale-115 shadow-[0_0_7px_rgba(185,140,255,0.9)]'
+                        : 'bg-[#100b2d]/75'
                   }`}
                 />
               ))}
@@ -710,8 +723,8 @@ export const DraftScreen: React.FC<DraftScreenProps> = ({
         </div>
 
         {/* Blue Player vs Crimson Opponent Header Bar (Both Clickable to Inspect Armies!) */}
-        <div className="relative w-full grid grid-cols-2 items-stretch rounded-2xl border-[2.5px] border-amber-300 shadow-[0_4px_0_rgba(15,23,42,0.5),0_8px_18px_rgba(15,23,42,0.3)] overflow-hidden">
-          <div className="bg-gradient-to-r from-blue-700 via-blue-600 to-sky-600 px-1.5 sm:px-2 py-1 flex items-center gap-1.5 sm:gap-2 min-w-0 pr-5 pointer-events-auto">
+        <div className="relative w-full grid grid-cols-2 items-stretch rounded-[20px] border-[2.5px] border-[#f1cf7d] bg-[#100d32] shadow-[0_4px_0_rgba(8,7,28,0.72),0_9px_22px_rgba(8,7,28,0.38),inset_0_1px_0_rgba(255,244,194,0.35)] overflow-hidden">
+          <div className="bg-gradient-to-r from-[#4b328e] via-[#30205f] to-[#21183f] px-2 sm:px-3 py-1.5 flex items-center gap-1.5 sm:gap-2 min-w-0 pr-5 pointer-events-auto shadow-[inset_0_1px_0_rgba(255,255,255,0.16)]">
             <button
               type="button"
               onClick={() => {
@@ -719,7 +732,7 @@ export const DraftScreen: React.FC<DraftScreenProps> = ({
                 onCancelToHome();
               }}
               aria-label="Back"
-              className="h-8 w-8 rounded-lg bg-slate-950/45 hover:bg-slate-950/65 border border-white/30 text-white flex items-center justify-center shrink-0 active:scale-95 transition-transform cursor-pointer"
+              className="h-8 w-8 rounded-xl bg-[#130d35]/85 hover:bg-[#21134d] border border-[#e6c16f]/75 text-[#ffe7a1] flex items-center justify-center shrink-0 shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_2px_0_#08071d] active:scale-95 transition-transform cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" />
             </button>
@@ -728,7 +741,7 @@ export const DraftScreen: React.FC<DraftScreenProps> = ({
               onClick={() => openOverview('player', null)}
               className="flex items-center gap-1.5 min-w-0 text-left cursor-pointer hover:brightness-110"
             >
-              <div className="h-8 w-8 rounded-lg bg-slate-900/45 border-2 border-amber-300 flex items-center justify-center overflow-hidden shrink-0">
+              <div className="h-9 w-9 rounded-full bg-[#171039]/90 border-2 border-[#f4d27c] flex items-center justify-center overflow-hidden shrink-0 shadow-[0_0_0_2px_rgba(17,11,44,0.9),0_0_10px_rgba(190,146,255,0.28)]">
                 <UnitPortrait
                   characterId={playerLeadId}
                   evoLevel={liveTopEvo[playerLeadId] ?? 1}
@@ -736,12 +749,12 @@ export const DraftScreen: React.FC<DraftScreenProps> = ({
                 />
               </div>
               <div className="min-w-0">
-                <div className="font-display font-bold text-xs sm:text-sm truncate text-white text-stroke-sm leading-tight">
+                <div className="font-display font-extrabold text-[11px] sm:text-sm tracking-wide truncate text-white text-stroke-sm leading-tight">
                   {workingPlayerArmy.name}
                 </div>
-                <div className="font-num text-[10px] text-sky-100 font-extrabold leading-tight flex items-center gap-1">
+                <div className="font-num text-[9px] sm:text-[10px] text-[#f4dfaa] font-extrabold leading-tight flex items-center gap-1">
                   <span>{livePlayerCount} units</span>
-                  <span className="text-[9px] text-amber-200 underline">Inspect</span>
+                  <span className="text-[9px] text-[#d9b7ff] underline decoration-[#d9b7ff]/70">Inspect</span>
                 </div>
               </div>
             </button>
@@ -750,52 +763,38 @@ export const DraftScreen: React.FC<DraftScreenProps> = ({
           <button
             type="button"
             onClick={() => openOverview('ai', null)}
-            className="bg-gradient-to-l from-rose-700 via-red-600 to-rose-600 px-1.5 sm:px-2 py-1 flex items-center gap-1.5 sm:gap-2 min-w-0 flex-row-reverse text-right pl-5 pointer-events-auto cursor-pointer hover:brightness-110"
+            className="bg-gradient-to-l from-[#71336f] via-[#4d245f] to-[#24143f] px-2 sm:px-3 py-1.5 flex items-center gap-1.5 sm:gap-2 min-w-0 flex-row-reverse text-right pl-5 pointer-events-auto cursor-pointer hover:brightness-110 shadow-[inset_0_1px_0_rgba(255,255,255,0.16)]"
           >
-            <div className="h-8 w-8 rounded-lg bg-slate-900/45 border-2 border-amber-300 flex items-center justify-center overflow-hidden shrink-0">
+            <div className="h-9 w-9 rounded-full bg-[#171039]/90 border-2 border-[#f4d27c] flex items-center justify-center overflow-hidden shrink-0 shadow-[0_0_0_2px_rgba(17,11,44,0.9),0_0_10px_rgba(190,146,255,0.28)]">
               <UnitPortrait characterId={aiLeadId} evoLevel={aiLeadEvo} size={34} />
             </div>
             <div className="min-w-0">
-              <div className="font-display font-bold text-xs sm:text-sm truncate text-white text-stroke-sm leading-tight">
+              <div className="font-display font-extrabold text-[11px] sm:text-sm tracking-wide truncate text-white text-stroke-sm leading-tight">
                 {workingAiArmy.name}
               </div>
-              <div className="font-num text-[10px] text-rose-100 font-extrabold leading-tight flex items-center justify-end gap-1">
+              <div className="font-num text-[9px] sm:text-[10px] text-[#f1d5e9] font-extrabold leading-tight flex items-center justify-end gap-1">
                 <span>{liveAiCount} units</span>
-                <span className="text-[9px] text-amber-200 underline">Scout</span>
+                <span className="text-[9px] text-[#d9b7ff] underline decoration-[#d9b7ff]/70">Scout</span>
               </div>
             </div>
           </button>
 
           {/* Center VS Shield */}
-          <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-xl bg-gradient-to-b from-slate-700 via-slate-800 to-slate-950 border-2 border-amber-300 shadow-lg flex items-center justify-center">
-            <span className="font-display font-bold text-amber-300 text-xs text-stroke-sm">VS</span>
+          <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-gradient-to-b from-[#a77ae7] via-[#53358d] to-[#211542] border-[2.5px] border-[#ffe7a0] shadow-[0_2px_0_#100a2c,0_0_12px_rgba(195,145,255,0.5)] flex items-center justify-center">
+            <span className="font-display font-black text-[#fff0b2] text-xs text-stroke-sm">VS</span>
           </div>
         </div>
 
         {/* Life Hearts */}
-        <div className="w-full flex items-center justify-between px-2.5 mt-0.5">
-          <div className="flex items-center gap-0.5 sm:gap-1 bg-slate-950/45 px-2 py-0.5 rounded-full border border-sky-300/40">
+        <div className="w-full flex items-center justify-between px-2.5 mt-1">
+          <div className="flex items-center gap-1 bg-[#100d32]/85 backdrop-blur-sm px-2.5 py-1 rounded-full border border-[#c5a5ff]/55 shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_2px_5px_rgba(0,0,0,0.22)]">
             {Array.from({ length: maxPlayerHearts }, (_, i) => (
-              <Heart
-                key={i}
-                className={`w-3 h-3 sm:w-3.5 sm:h-3.5 ${
-                  i < playerLives
-                    ? 'fill-sky-400 text-blue-950'
-                    : 'fill-slate-800/80 text-slate-950'
-                }`}
-              />
+              <DraftLifeIndicator key={i} active={i < playerLives} team="player" />
             ))}
           </div>
-          <div className="flex items-center gap-0.5 sm:gap-1 bg-slate-950/45 px-2 py-0.5 rounded-full border border-rose-300/40">
+          <div className="flex items-center gap-1 bg-[#100d32]/85 backdrop-blur-sm px-2.5 py-1 rounded-full border border-[#d69acb]/55 shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_2px_5px_rgba(0,0,0,0.22)]">
             {Array.from({ length: maxAiHearts }, (_, i) => (
-              <Heart
-                key={i}
-                className={`w-3 h-3 sm:w-3.5 sm:h-3.5 ${
-                  i < aiLives
-                    ? 'fill-rose-500 text-red-950'
-                    : 'fill-slate-800/80 text-slate-950'
-                }`}
-              />
+              <DraftLifeIndicator key={i} active={i < aiLives} team="ai" />
             ))}
           </div>
         </div>
@@ -1371,10 +1370,10 @@ export const DraftScreen: React.FC<DraftScreenProps> = ({
             are revealed and Round 1 automatically initiates (no manual START ROUND 1 button!)
           - During active Drafting / Story Setup: Compact 4-slot squad bar safely framed below the battlefield */}
       {isDraftPreBattle ? (
-        <div className="absolute bottom-2 left-1.5 right-1.5 z-30 max-w-md mx-auto pointer-events-none flex justify-center">
-          <div className="rounded-2xl bg-slate-950/86 backdrop-blur-sm border-2 border-emerald-400/75 px-4 py-1.5 shadow-xl flex items-center gap-2 text-white">
+        <div className="absolute bottom-[max(0.5rem,env(safe-area-inset-bottom))] left-2 right-2 z-30 mx-auto flex justify-center pointer-events-none">
+          <div className="w-fit max-w-full rounded-full bg-gradient-to-r from-[#100d32]/95 via-[#30205f]/95 to-[#100d32]/95 backdrop-blur-xl border-2 border-[#e9bd5b] px-3 sm:px-4 py-2 shadow-[0_4px_0_#08071d,0_0_18px_rgba(164,111,255,0.28)] flex items-center gap-2 text-white">
             <Swords className="w-4 h-4 text-amber-300 animate-pulse shrink-0" />
-            <span className="font-display font-bold text-xs sm:text-sm tracking-wide text-amber-100">
+            <span className="font-display font-extrabold text-[9px] sm:text-xs tracking-[0.06em] text-[#fff0bc] text-center leading-tight">
               RAW LV.1 ARMIES READY · STARTING ROUND 1...
             </span>
           </div>
