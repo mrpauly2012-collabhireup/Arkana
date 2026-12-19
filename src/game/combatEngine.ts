@@ -3793,7 +3793,7 @@ export function computeArmyRowFormationPositions(
 
   if (orderedSquads.length === 0) return result;
 
-  // 2. Build strict single-unit-type rows with row capacity tuned to enlarged sprite widths
+  // 2. Build compact single-unit-type rows so squads deploy side-by-side in dense formations
   interface StrictUnitRow {
     characterId: string;
     line: CombatLine;
@@ -3809,7 +3809,7 @@ export function computeArmyRowFormationPositions(
       const topEvo = Math.max(1, ...sq.unitLevels);
       const visScale = getLevelVisualScale(topEvo);
       // Adapted per-row capacities so enlarged sprites have clear breathing room and zero overlap
-      const baseCap = visScale >= 1.48 ? 4 : visScale >= 1.16 ? 5 : 6;
+      const baseCap = visScale >= 1.48 ? 6 : visScale >= 1.16 ? 7 : 8;
       const cap = Math.min(8, baseCap + capBonus);
       const rowCounts = computeStrictUnitRowCounts(sq.unitLevels.length, cap);
       let cursor = 0;
@@ -3829,25 +3829,25 @@ export function computeArmyRowFormationPositions(
   };
 
   let allRows = buildRowsForCapOffset(0);
-  const minSafeRowGap = mode === 'combat' ? 72 : 78;
+  const minSafeRowGap = mode === 'combat' ? 56 : 60;
   for (let bonus = 1; bonus <= 2; bonus++) {
     if (allRows.length <= 1 || availableDepth / (allRows.length - 1) >= minSafeRowGap) break;
     allRows = buildRowsForCapOffset(bonus);
   }
 
-  // 3. Compute weighted vertical gaps: extra clear band separation whenever the CombatLine transitions!
+  // 3. Keep adjacent ranks close; tactical line changes get only a small visual separation.
   const gapWeights: number[] = [];
   for (let i = 1; i < allRows.length; i++) {
     const prev = allRows[i - 1];
     const curr = allRows[i];
-    const scaleBoost = 1 + (Math.max(prev.maxScale, curr.maxScale) - 1) * 0.35;
+    const scaleBoost = 1 + (Math.max(prev.maxScale, curr.maxScale) - 1) * 0.18;
     const isLineTransition = prev.line !== curr.line;
-    const baseWeight = isLineTransition ? 1.65 : 1.0;
+    const baseWeight = isLineTransition ? 1.2 : 1.0;
     gapWeights.push(baseWeight * scaleBoost);
   }
 
   const totalWeight = gapWeights.reduce((s, w) => s + w, 0);
-  const preferredUnitGap = mode === 'combat' ? 72 : 82;
+  const preferredUnitGap = mode === 'combat' ? 54 : 58;
   const rawTotalDepth = totalWeight * preferredUnitGap;
   const scaleFactorY = rawTotalDepth > availableDepth && rawTotalDepth > 0 ? availableDepth / rawTotalDepth : 1;
   const actualDepth = rawTotalDepth * scaleFactorY;
@@ -3868,11 +3868,11 @@ export function computeArmyRowFormationPositions(
     const arr = result.get(row.characterId);
     if (!arr) return;
 
-    // Horizontal spacing adapted to enlarged sprite widths so units stay crisply separated
-    const preferredStepX = (mode === 'combat' ? 112 : 104) * row.maxScale;
+    // Tight horizontal spacing keeps each deployed rank grouped without sprite overlap.
+    const preferredStepX = (mode === 'combat' ? 66 : 68) * (0.8 + row.maxScale * 0.2);
     const stepX = inRow > 1 ? Math.min(preferredStepX, usableW / (inRow - 1)) : preferredStepX;
-    // Brick-pattern stagger keeps rear ranks visible without breaking their horizontal rows.
-    const staggerAmount = Math.min(18, stepX * 0.22);
+    // A subtle brick-pattern stagger keeps faces visible without pulling units apart.
+    const staggerAmount = Math.min(8, stepX * 0.12);
     const staggerX = rIdx > 0 && inRow > 1 && inRow < 8
       ? (rIdx % 2 === 1 ? staggerAmount : -staggerAmount)
       : 0;
