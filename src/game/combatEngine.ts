@@ -2769,7 +2769,7 @@ export class CombatEngine {
 
             this.effects.push({
               id: this.nextId('fx'),
-              kind: 'shield_pop',
+              kind: 'level_glow',
               x: ally.x,
               y: ally.y - 6,
               radius: 26,
@@ -4501,7 +4501,7 @@ export function queueLiveRewardAnimation(
 
         stage.effects.push({
           id: `fx_gl_${stage.seq++}`,
-          kind: 'shield_pop',
+          kind: 'level_glow',
           x: u.x,
           y: u.y,
           radius: 32,

@@ -891,7 +891,6 @@ export interface SquadRoundDelta {
 
 export interface RoundArmyChangeSummary {
   totalUnitsDelta: number;
-  shieldDelta: number;
   pickedCards: RewardCard[];
   squadDeltas: Record<string, SquadRoundDelta>;
 }
