@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useState } from 'react';
 import {
   BookOpen,
   CheckCircle2,
@@ -8,19 +8,21 @@ import {
   Flame,
   Gem,
   HardDriveDownload,
-  RefreshCw,
+  Home,
+  Map,
   Settings,
   Smartphone,
+  Sparkles,
   Swords,
   Trophy,
+  Users,
   X,
 } from 'lucide-react';
 import { OfflineManagerState } from '../game/offlineManager';
-import { CHARACTER_MAP, RARITY_META } from '../game/roster';
 import { sound } from '../game/sound';
 import { STORY_BATTLES } from '../game/storyCampaign';
 import { PlayerProgress } from '../game/types';
-import { ArkanaEmblemLogo, GoldDiamondsBar, RoleCartoonIcon } from './CartoonUnitCard';
+import { ArkanaEmblemLogo } from './CartoonUnitCard';
 import { UnitPortrait } from './UnitPortrait';
 
 interface HomeScreenProps {
@@ -33,12 +35,16 @@ interface HomeScreenProps {
   onOpenSettings: () => void;
 }
 
-const SHOWCASE_HEROES = [
-  { id: 'dread_reaver', evo: 3 },
-  { id: 'frost_wolf', evo: 3 },
-  { id: 'moss_golem', evo: 3 },
-  { id: 'hex_caller', evo: 3 },
-  { id: 'stoneguard', evo: 3 },
+/**
+ * ARKANA royal fantasy home screen.
+ * Uses the live 54-unit roster for its character showcase and keeps the
+ * existing app navigation, settings and offline-install behaviour.
+ */
+const SHOWCASE_UNITS = [
+  { id: 'pack_fox-rogue', name: 'Fox Rogue' },
+  { id: 'pack_teapot-wizard', name: 'Teapot Wizard' },
+  { id: 'pack_crystal-golem', name: 'Crystal Golem' },
+  { id: 'pack_king-toad', name: 'King Toad' },
 ];
 
 export const HomeScreen: React.FC<HomeScreenProps> = ({
@@ -50,16 +56,14 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   onOpenCollection,
   onOpenSettings,
 }) => {
-  const bgRef = useRef<HTMLCanvasElement | null>(null);
-  const [heroIdx, setHeroIdx] = useState(0);
+  const [heroIdx, setHeroIdx] = useState(1);
   const [heroAction, setHeroAction] = useState<'idle' | 'attack'>('idle');
   const [downloadModalOpen, setDownloadModalOpen] = useState(false);
   const [installNotice, setInstallNotice] = useState<string | null>(null);
 
-  const featured = SHOWCASE_HEROES[heroIdx];
-  const featuredDef = CHARACTER_MAP[featured.id];
-  const xpNeeded = progress.level * 150;
+  const xpNeeded = Math.max(1, progress.level * 150);
   const xpPct = Math.min(100, Math.round((progress.xp / xpNeeded) * 100));
+  const initials = progress.playerName.trim().slice(0, 1).toUpperCase() || 'A';
 
   const handleDownloadClick = async () => {
     sound.playClick();
@@ -67,391 +71,286 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
     if (offline.isInstallable) {
       const accepted = await offline.installApp();
       if (accepted) {
-        setInstallNotice('Arkana installed! You can launch it directly from your home screen.');
+        setInstallNotice('Arkana installed. Launch it from your home screen.');
         return;
       }
-      // If dismissed, open the modal so the player can still cache offline assets or retry.
-      setDownloadModalOpen(true);
-      return;
     }
     setDownloadModalOpen(true);
   };
 
-  // Animated bright sky + floating fantasy island backdrop canvas
-  useEffect(() => {
-    const canvas = bgRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    let raf = 0;
-    let lastDraw = 0;
-    const start = performance.now();
-
-    const resize = () => {
-      const isMobile = window.innerWidth < 768;
-      const rawDpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.25 : 1.75);
-      const maxPixels = isMobile ? 850_000 : 1_800_000;
-      const dpr = Math.min(rawDpr, Math.sqrt(maxPixels / Math.max(1, window.innerWidth * window.innerHeight)));
-      canvas.width = Math.max(1, Math.round(window.innerWidth * dpr));
-      canvas.height = Math.max(1, Math.round(window.innerHeight * dpr));
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      lastDraw = 0;
-    };
-    resize();
-    window.addEventListener('resize', resize);
-
-    const draw = (now: number) => {
-      if (document.hidden || (lastDraw !== 0 && now - lastDraw < 40)) {
-        raf = requestAnimationFrame(draw);
-        return;
-      }
-      lastDraw = now;
-      const t = (now - start) / 1000;
-      const w = window.innerWidth;
-      const h = window.innerHeight;
-
-      // Sky gradient
-      const sky = ctx.createLinearGradient(0, 0, 0, h);
-      sky.addColorStop(0, '#0ea5e9');
-      sky.addColorStop(0.45, '#38bdf8');
-      sky.addColorStop(0.8, '#bae6fd');
-      sky.addColorStop(1, '#e0f2fe');
-      ctx.fillStyle = sky;
-      ctx.fillRect(0, 0, w, h);
-
-      // Sunburst glow
-      const sun = ctx.createRadialGradient(w * 0.5, h * 0.34, 15, w * 0.5, h * 0.34, Math.max(w, h) * 0.52);
-      sun.addColorStop(0, 'rgba(254, 249, 195, 0.9)');
-      sun.addColorStop(0.45, 'rgba(254, 240, 138, 0.28)');
-      sun.addColorStop(1, 'rgba(255,255,255,0)');
-      ctx.fillStyle = sun;
-      ctx.fillRect(0, 0, w, h);
-
-      // Drifting clouds
-      const clouds = [
-        { x: 0.14, y: 0.18, r: 44, spd: 9 },
-        { x: 0.82, y: 0.22, r: 52, spd: 7 },
-        { x: 0.3, y: 0.72, r: 56, spd: 6 },
-        { x: 0.76, y: 0.66, r: 48, spd: 8 },
-        { x: 0.5, y: 0.88, r: 64, spd: 5 },
-      ];
-      ctx.fillStyle = 'rgba(255,255,255,0.88)';
-      for (const c of clouds) {
-        const cx = ((c.x * w + t * c.spd) % (w + 220)) - 110;
-        const cy = c.y * h;
-        ctx.beginPath();
-        ctx.arc(cx, cy, c.r * 0.65, 0, Math.PI * 2);
-        ctx.arc(cx - c.r * 0.58, cy + 8, c.r * 0.45, 0, Math.PI * 2);
-        ctx.arc(cx + c.r * 0.58, cy + 8, c.r * 0.48, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      // Distant floating castle island silhouette behind hero
-      const icx = w / 2;
-      const icy = h * 0.64 + Math.sin(t * 1.4) * 5;
-      const iw = Math.min(w * 0.88, 520);
-
-      // Rocky floating cone
-      ctx.fillStyle = '#a88958';
-      ctx.strokeStyle = '#5c4326';
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.moveTo(icx - iw * 0.46, icy);
-      ctx.lineTo(icx - iw * 0.24, icy + 110);
-      ctx.lineTo(icx + 8, icy + 148);
-      ctx.lineTo(icx + iw * 0.26, icy + 106);
-      ctx.lineTo(icx + iw * 0.46, icy);
-      ctx.closePath();
-      ctx.fill();
-      ctx.stroke();
-
-      // Cascading twin waterfalls
-      for (const wx of [icx - iw * 0.2, icx + iw * 0.22]) {
-        const wfGrad = ctx.createLinearGradient(wx, icy + 10, wx, icy + 140);
-        wfGrad.addColorStop(0, '#38bdf8');
-        wfGrad.addColorStop(0.7, '#bae6fd');
-        wfGrad.addColorStop(1, 'rgba(255,255,255,0)');
-        ctx.fillStyle = wfGrad;
-        ctx.beginPath();
-        ctx.roundRect(wx - 11, icy + 8, 22, 130, 6);
-        ctx.fill();
-      }
-
-      // Lush grassy meadow cap
-      const meadow = ctx.createLinearGradient(0, icy - 42, 0, icy + 35);
-      meadow.addColorStop(0, '#84cc16');
-      meadow.addColorStop(1, '#4d7c0f');
-      ctx.fillStyle = meadow;
-      ctx.strokeStyle = '#365314';
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.ellipse(icx, icy, iw * 0.5, 44, 0, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
-
-      // Sunlit center arena stone ring
-      ctx.fillStyle = '#fde68a';
-      ctx.strokeStyle = '#b45309';
-      ctx.lineWidth = 2.5;
-      ctx.beginPath();
-      ctx.ellipse(icx, icy - 4, iw * 0.3, 22, 0, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
-
-      raf = requestAnimationFrame(draw);
-    };
-
-    raf = requestAnimationFrame(draw);
-    return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener('resize', resize);
-      canvas.width = 0;
-      canvas.height = 0;
-    };
-  }, []);
-
-  const handleTapHero = () => {
+  const handleShowcaseTap = (index: number) => {
     sound.playClick();
+    setHeroIdx(index);
     setHeroAction('attack');
-    setTimeout(() => {
-      setHeroAction('idle');
-      setHeroIdx((i) => (i + 1) % SHOWCASE_HEROES.length);
-    }, 340);
+    window.setTimeout(() => setHeroAction('idle'), 340);
+  };
+
+  const handleOpen = (action: () => void) => {
+    sound.playClick();
+    action();
   };
 
   return (
-    <div className="relative h-full w-full overflow-hidden flex flex-col justify-between">
-      <canvas ref={bgRef} className="absolute inset-0 h-full w-full pointer-events-none" />
+    <div className="arkana-home-screen relative flex h-dvh w-full justify-center overflow-hidden bg-[#08091f] text-white">
+      {/* Scenic full-screen artwork with a softened desktop surround. */}
+      <div aria-hidden="true" className="pointer-events-none fixed inset-0 overflow-hidden">
+        <img
+          src="/assets/arkana-ui/royal-castle.webp"
+          alt=""
+          className="h-full w-full scale-110 object-cover object-center opacity-80 blur-2xl"
+        />
+        <div className="absolute inset-0 bg-[#08091f]/70" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_18%,rgba(121,66,231,0.40),transparent_58%),linear-gradient(180deg,rgba(8,9,31,0.24),rgba(8,9,31,0.88))]" />
+      </div>
 
-      {/* Top HUD Bar */}
-      <header className="relative z-10 w-full max-w-4xl mx-auto px-3 sm:px-6 pt-3 sm:pt-5 flex items-center justify-between gap-2">
-        {/* Player Profile Card */}
-        <button
-          onClick={() => {
-            sound.playClick();
-            onOpenSettings();
-          }}
-          className="flex items-center gap-2.5 bg-[#251754]/90 hover:bg-[#312266]/95 backdrop-blur-sm text-white rounded-2xl border-[2.5px] border-[#181026] pr-3.5 pl-1.5 py-1.5 shadow-[0_4px_0_#181026] transition-transform active:translate-y-0.5 cursor-pointer"
-        >
-          <div className="h-10 w-10 rounded-xl bg-gradient-to-b from-[#8be0ff] via-[#3da6ff] to-[#1769ed] border-[2.5px] border-[#181026] flex items-center justify-center overflow-hidden shrink-0 shadow-inner">
-            <UnitPortrait characterId="stoneguard" evoLevel={3} size={42} />
-          </div>
-          <div className="text-left leading-tight">
-            <div className="font-display font-black text-sm sm:text-base tracking-wide text-white text-stroke-cartoon truncate max-w-[115px] sm:max-w-[160px]">
-              {progress.playerName}
-            </div>
-            <div className="flex items-center gap-2 text-[11px] text-[#e9d5ff] font-extrabold">
-              <span className="font-num">Lv.{progress.level}</span>
-              <span aria-hidden="true">·</span>
-              <span className="inline-flex items-center gap-0.5 text-[#fde047] font-num">
-                <Trophy className="w-3 h-3" /> {progress.wins}W
+      <div className="relative z-10 flex h-full w-full max-w-[480px] flex-col overflow-hidden border-x border-[#e9bd5b]/20 shadow-[0_0_70px_rgba(3,4,20,0.85)]">
+        {/* Full-bleed castle scene. The characters are real roster sprites, not baked-in placeholders. */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden bg-[#10133d]">
+          <img
+            src="/assets/arkana-ui/royal-castle.webp"
+            alt=""
+            fetchPriority="high"
+            className="h-full w-full object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#090c2d]/55 via-[#17134a]/15 to-[#08091f]/95" />
+          <div className="absolute inset-x-0 top-0 h-[30%] bg-[radial-gradient(ellipse_at_50%_0%,rgba(154,91,255,0.45),transparent_68%)]" />
+          <div className="absolute inset-x-0 bottom-[16%] h-[38%] bg-gradient-to-t from-[#090b29]/80 via-[#0c1036]/25 to-transparent" />
+          <span className="arkana-home-mote left-[13%] top-[25%]" />
+          <span className="arkana-home-mote left-[77%] top-[20%] delay-700" />
+          <span className="arkana-home-mote left-[22%] top-[46%] delay-300" />
+          <span className="arkana-home-mote left-[87%] top-[42%] delay-1000" />
+        </div>
+
+        {/* Commander identity, resources and settings. */}
+        <header className="relative z-20 flex shrink-0 items-center justify-between gap-1.5 px-2.5 pb-1 pt-[max(0.65rem,env(safe-area-inset-top))]">
+          <button
+            type="button"
+            onClick={() => handleOpen(onOpenSettings)}
+            aria-label="Open commander profile and settings"
+            className="arkana-home-hud flex min-w-0 max-w-[42%] items-center gap-2 rounded-full py-1 pl-1 pr-3 text-left"
+          >
+            <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-[2.5px] border-[#fff0a0] bg-gradient-to-br from-[#a878ff] via-[#6336c9] to-[#241251] text-lg font-black text-white shadow-[0_2px_0_#1a0d39,0_0_12px_rgba(177,121,255,0.45)]">
+              {initials}
+              <span className="absolute -bottom-1 -left-1 flex h-4 w-4 items-center justify-center rounded-full border border-[#25103e] bg-gradient-to-b from-[#fff08c] to-[#d28a17] text-[#381b57]">
+                <Trophy className="h-2.5 w-2.5" />
               </span>
-            </div>
-            <div className="mt-0.5 h-1.5 w-24 bg-[#181026] rounded-full overflow-hidden border border-white/15">
-              <div className="h-full bg-gradient-to-r from-[#fde047] to-[#f59e0b] rounded-full" style={{ width: `${xpPct}%` }} />
-            </div>
-          </div>
-        </button>
-
-        {/* Resources & Settings */}
-        <div className="flex items-center gap-2 shrink-0">
-          <div className="flex items-center gap-3 bg-[#251754]/90 backdrop-blur-sm text-white rounded-2xl border-[2.5px] border-[#181026] px-3 py-2 shadow-[0_4px_0_#181026] text-xs sm:text-sm font-black font-num">
-            <span className="inline-flex items-center gap-1 text-[#fde047]">
-              <Coins className="w-4 h-4 text-[#fbbf24]" />
-              {progress.gold.toLocaleString()}
             </span>
-            <span className="text-[#6d59a8]" aria-hidden="true">
-              |
+            <span className="min-w-0 flex-1">
+              <span className="flex items-center gap-1">
+                <span className="rounded-full border border-[#e9c6ff]/50 bg-[#7f39c7] px-1.5 py-[1px] text-[9px] font-extrabold leading-tight text-white">
+                  LV. {progress.level}
+                </span>
+                <span className="truncate text-[9px] font-extrabold uppercase tracking-[0.12em] text-[#e7d8ff]">
+                  Commander
+                </span>
+              </span>
+              <span className="mt-0.5 block truncate text-[11px] font-black leading-tight text-white [text-shadow:0_1px_2px_#14092b]">
+                {progress.playerName}
+              </span>
+              <span className="mt-1 block h-[5px] w-full overflow-hidden rounded-full border border-[#7964bb] bg-[#080b26]">
+                <span
+                  className="block h-full rounded-full bg-gradient-to-r from-[#ffad23] via-[#ffe66a] to-[#fff4b0] shadow-[0_0_7px_#ffd447]"
+                  style={{ width: xpPct + '%' }}
+                />
+              </span>
             </span>
-            <span className="inline-flex items-center gap-1 text-[#67e8f9]">
-              <Gem className="w-4 h-4 text-[#22d3ee]" />
-              {progress.gems.toLocaleString()}
-            </span>
-          </div>
-          <button
-            onClick={() => {
-              sound.playClick();
-              onOpenSettings();
-            }}
-            aria-label="Settings"
-            className="h-11 w-11 rounded-2xl bg-[#251754]/90 hover:bg-[#312266] border-[2.5px] border-[#181026] text-white flex items-center justify-center shadow-[0_4px_0_#181026] transition-transform active:translate-y-0.5 cursor-pointer"
-          >
-            <Settings className="w-5 h-5" />
           </button>
-        </div>
-      </header>
 
-      {/* Center Logo & Animated Featured Squad */}
-      <main className="relative z-10 flex-1 flex flex-col items-center justify-center px-4 text-center">
-        <div className="mb-1 sm:mb-3">
-          <ArkanaEmblemLogo />
-        </div>
-
-        {/* Interactive Hero Trio Standing on the Floating Island */}
-        <button
-          type="button"
-          onClick={handleTapHero}
-          aria-label="Switch featured champion"
-          className="group relative flex items-end justify-center gap-0 sm:gap-2 my-1 focus:outline-none cursor-pointer"
-        >
-          <div className="opacity-95 -mr-5 sm:-mr-3 mb-2 transition-transform group-hover:-translate-x-1">
-            <UnitPortrait characterId="skybow" evoLevel={3} size={96} animate />
+          <div className="flex shrink-0 items-center gap-1">
+            <div className="arkana-home-resource">
+              <Coins className="h-4 w-4 shrink-0 text-[#ffd447] drop-shadow-[0_1px_2px_#4b2600]" />
+              <span>{progress.gold.toLocaleString()}</span>
+            </div>
+            <div className="arkana-home-resource">
+              <Gem className="h-4 w-4 shrink-0 text-[#73d8ff] drop-shadow-[0_1px_2px_#082c63]" />
+              <span>{progress.gems.toLocaleString()}</span>
+            </div>
+            <button
+              type="button"
+              onClick={() => void handleDownloadClick()}
+              aria-label={offline.isStandalone ? 'App installed' : 'Install or download Arkana'}
+              className="arkana-home-round-button"
+            >
+              {offline.isStandalone ? (
+                <CheckCircle2 className="h-4 w-4 text-[#8cff9a]" />
+              ) : (
+                <Download className="h-4 w-4 text-[#fff0a8]" />
+              )}
+            </button>
+            <button
+              type="button"
+              onClick={() => handleOpen(onOpenSettings)}
+              aria-label="Settings"
+              className="arkana-home-round-button"
+            >
+              <Settings className="h-4 w-4 text-white" />
+            </button>
           </div>
-          <div className="z-10 transition-transform group-hover:scale-105 active:scale-95">
-            <UnitPortrait
-              characterId={featured.id}
-              evoLevel={featured.evo}
-              size={156}
-              animate
-              animState={heroAction}
+        </header>
+
+        <main className="relative z-10 flex min-h-0 flex-1 flex-col items-center justify-center px-3 text-center">
+          <div className="mb-1 w-full shrink-0 drop-shadow-[0_8px_18px_rgba(11,5,34,0.72)]">
+            <ArkanaEmblemLogo />
+          </div>
+          <p className="mb-0.5 shrink-0 text-[9px] font-extrabold uppercase tracking-[0.32em] text-[#f7dcff] [text-shadow:0_2px_4px_#14092b]">
+            The realms await
+          </p>
+
+          {/* Four selectable live roster portraits with no badge frames or character cards. */}
+          <div className="relative flex h-[min(34vh,248px)] min-h-[150px] w-full max-w-[445px] shrink-0 items-end justify-center px-1">
+            <div
+              aria-hidden="true"
+              className="absolute bottom-2 left-[5%] right-[5%] h-7 rounded-[50%] bg-[#a974ff]/25 blur-xl"
             />
+            <div
+              aria-hidden="true"
+              className="absolute bottom-1 left-[9%] right-[9%] h-3 rounded-[50%] border border-[#ffda75]/55 bg-gradient-to-r from-transparent via-[#f3c65e]/30 to-transparent shadow-[0_0_22px_rgba(200,143,255,0.45)]"
+            />
+            <div className="relative z-10 flex h-full w-full items-end justify-center gap-0">
+              {SHOWCASE_UNITS.map((unit, index) => (
+                <button
+                  type="button"
+                  key={unit.id}
+                  onClick={() => handleShowcaseTap(index)}
+                  aria-label={'Feature ' + unit.name}
+                  className={
+                    'relative flex h-full min-w-0 flex-1 items-end justify-center transition-transform duration-200 focus-visible:outline-2 focus-visible:outline-[#ffe47b] ' +
+                    (index === heroIdx ? 'z-20 -translate-y-1 scale-[1.08]' : 'z-10 opacity-95')
+                  }
+                >
+                  <span
+                    aria-hidden="true"
+                    className={
+                      'pointer-events-none absolute bottom-5 h-14 w-14 rounded-full blur-2xl transition-opacity ' +
+                      (index === heroIdx ? 'bg-[#bb7cff]/50 opacity-100' : 'bg-[#4aa9ff]/20 opacity-55')
+                    }
+                  />
+                  <UnitPortrait
+                    characterId={unit.id}
+                    evoLevel={1}
+                    size={116}
+                    animate
+                    animState={index === heroIdx ? heroAction : 'idle'}
+                    responsiveClassName="relative z-10 h-full w-full origin-bottom scale-[1.45] object-contain drop-shadow-[0_7px_10px_rgba(4,4,20,0.78)]"
+                  />
+                </button>
+              ))}
+            </div>
           </div>
-          <div className="opacity-95 -ml-5 sm:-ml-3 mb-2 transition-transform group-hover:translate-x-1">
-            <UnitPortrait characterId="sylph_mender" evoLevel={3} size={96} animate />
+
+          <div className="mt-0.5 flex shrink-0 items-center gap-2 rounded-full border border-[#efc76a]/65 bg-[#100d36]/80 px-3 py-1 text-[9px] font-extrabold uppercase tracking-[0.12em] text-[#f9e7bd] shadow-[0_3px_9px_rgba(4,4,20,0.45)] backdrop-blur-md">
+            <Sparkles className="h-3 w-3 text-[#d8a4ff]" />
+            54 standard units · Ready to command
+            <Sparkles className="h-3 w-3 text-[#d8a4ff]" />
           </div>
-        </button>
 
-        <div className="mt-1 inline-flex items-center gap-2 bg-[#251754]/90 backdrop-blur-sm text-white px-3.5 py-1.5 rounded-2xl border-[2.5px] border-[#181026] text-xs sm:text-sm font-black shadow-[0_3px_0_#181026]">
-          <RoleCartoonIcon role={featuredDef.role} className="w-4 h-4 shrink-0" />
-          <span className="text-stroke-cartoon">
-            {featuredDef.name} · Lv.{featured.evo}{' '}
-            <span className="text-[#fde047]">{featuredDef.evolutions[featured.evo - 1].title}</span>
-          </span>
-          <span
-            className={`hidden sm:inline-block rounded-full border-[1.5px] border-[#181026] px-2 py-0.5 text-[9.5px] uppercase ${RARITY_META[featuredDef.rarity].ribbonBg} ${RARITY_META[featuredDef.rarity].ribbonText}`}
-          >
-            {RARITY_META[featuredDef.rarity].label}
-          </span>
-          <GoldDiamondsBar filled={3} size="sm" className="hidden sm:inline-flex" />
-        </div>
+          {installNotice && (
+            <div className="mt-2 max-w-[92%] rounded-xl border border-[#8ff0b4]/60 bg-[#123e3c]/90 px-3 py-1.5 text-[10px] font-bold text-[#e4ffed] shadow-lg">
+              {installNotice}
+            </div>
+          )}
 
-        {installNotice && (
-          <div className="mt-2 bg-emerald-600/95 text-white text-xs font-bold px-3.5 py-1.5 rounded-xl border border-emerald-300 shadow-lg">
-            {installNotice}
+          <div className="mt-auto w-full shrink-0 pb-2 pt-3">
+            {/* Four working shortcuts; each connects to an existing game screen. */}
+            <div className="grid grid-cols-4 gap-1.5">
+              <button
+                type="button"
+                onClick={() => handleOpen(onOpenStoryMode)}
+                className="arkana-home-action"
+              >
+                <BookOpen className="h-5 w-5 text-[#ffe08a]" />
+                <span>Story</span>
+                <small>{progress.story.completedBattleIds.length}/{STORY_BATTLES.length}</small>
+              </button>
+              <button
+                type="button"
+                onClick={() => handleOpen(onOpenArena)}
+                className="arkana-home-action"
+              >
+                <Flame className="h-5 w-5 text-[#ffae7a]" />
+                <span>Arena</span>
+                <small>
+                  {progress.arena.bestEndlessWave > 0
+                    ? 'Best ' + progress.arena.bestEndlessWave
+                    : 'Battle modes'}
+                </small>
+              </button>
+              <button
+                type="button"
+                onClick={() => handleOpen(onOpenCollection)}
+                className="arkana-home-action"
+              >
+                <Users className="h-5 w-5 text-[#a6dfff]" />
+                <span>Heroes</span>
+                <small>Collection</small>
+              </button>
+              <button
+                type="button"
+                onClick={() => handleOpen(onPlayBattle)}
+                className="arkana-home-action arkana-home-action-gold"
+              >
+                <Swords className="h-5 w-5 text-[#fff1a9]" />
+                <span>Battle</span>
+                <small>Play now</small>
+              </button>
+            </div>
           </div>
-        )}
-      </main>
+        </main>
 
-      {/* Bottom Action Dock */}
-      <footer className="relative z-10 w-full max-w-md mx-auto px-4 pb-5 sm:pb-7 flex flex-col gap-2.5">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <button
-            type="button"
-            onClick={() => {
-              sound.playDraftPick();
-              onPlayBattle();
-            }}
-            className="btn-game-gold w-full py-3.5 px-5 rounded-2xl flex items-center justify-center gap-2.5 text-slate-950 font-display font-bold text-xl sm:text-2xl tracking-wide cursor-pointer"
+        {/* Sculpted gold-trimmed navigation dock. Only routes that already exist are enabled. */}
+        <footer className="relative z-20 shrink-0 px-2.5 pb-safe pt-1.5">
+          <nav
+            aria-label="Main navigation"
+            className="arkana-home-dock grid grid-cols-5 items-end gap-0.5 rounded-t-[25px] rounded-b-[18px] px-1 pb-2 pt-2"
           >
-            <Swords className="w-6 h-6 sm:w-7 sm:h-7 stroke-[2.6]" />
-            <span>PLAY BATTLE</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => {
-              sound.playDraftPick();
-              onOpenStoryMode();
-            }}
-            className="w-full py-3.5 px-5 rounded-2xl flex items-center justify-center gap-2.5 text-white font-display font-bold text-xl sm:text-2xl tracking-wide cursor-pointer bg-gradient-to-b from-purple-500 via-indigo-600 to-indigo-700 border-[3px] border-slate-900 shadow-[0_5px_0_#1e1b4b,0_10px_20px_rgba(30,27,75,0.35)] hover:brightness-105 active:translate-y-1 active:shadow-[0_2px_0_#1e1b4b] transition-all"
-          >
-            <Compass className="w-6 h-6 sm:w-7 sm:h-7 stroke-[2.5] text-amber-300" />
-            <span className="text-stroke-sm">STORY MODE</span>
-            <span className="ml-0.5 bg-slate-950/60 border border-amber-300/60 text-amber-200 font-num text-[11px] px-1.5 py-0.5 rounded-lg leading-none">
-              {progress.story.completedBattleIds.length}/{STORY_BATTLES.length}
+            <button type="button" onClick={() => handleOpen(onOpenCollection)} className="arkana-home-nav-item">
+              <BookOpen className="h-5 w-5" />
+              <span>Heroes</span>
+            </button>
+            <button type="button" onClick={() => handleOpen(onOpenArena)} className="arkana-home-nav-item">
+              <Flame className="h-5 w-5" />
+              <span>Arena</span>
+            </button>
+            <span aria-current="page" className="arkana-home-nav-home">
+              <span className="arkana-home-nav-home-icon">
+                <Home className="h-7 w-7 fill-current" />
+              </span>
+              <span>Home</span>
             </span>
-          </button>
-        </div>
+            <button type="button" onClick={() => handleOpen(onOpenStoryMode)} className="arkana-home-nav-item">
+              <Map className="h-5 w-5" />
+              <span>Stages</span>
+            </button>
+            <button type="button" onClick={() => handleOpen(onPlayBattle)} className="arkana-home-nav-item">
+              <Swords className="h-5 w-5" />
+              <span>Battle</span>
+            </button>
+          </nav>
+        </footer>
+      </div>
 
-        <button
-          type="button"
-          onClick={() => {
-            sound.playDraftPick();
-            onOpenArena();
-          }}
-          className="w-full py-3 px-5 rounded-2xl flex items-center justify-center gap-2.5 text-white font-display font-bold text-lg sm:text-xl tracking-wide cursor-pointer bg-gradient-to-b from-orange-400 via-rose-500 to-red-700 border-[3px] border-slate-900 shadow-[0_5px_0_#450a0a,0_10px_20px_rgba(69,10,10,0.35)] hover:brightness-105 active:translate-y-1 active:shadow-[0_2px_0_#450a0a] transition-all"
-        >
-          <Flame className="w-5 h-5 sm:w-6 sm:h-6 stroke-[2.5] text-amber-200" />
-          <span className="text-stroke-sm">ARENA MODES</span>
-          <span className="ml-0.5 bg-slate-950/60 border border-amber-300/75 text-amber-200 font-num text-[11px] px-2 py-0.5 rounded-lg leading-none">
-            {progress.arena.bestEndlessWave > 0
-              ? `Best Wave ${progress.arena.bestEndlessWave}`
-              : 'Wave Survival · Boss Rush'}
-          </span>
-        </button>
-
-        <div className="grid grid-cols-3 gap-2">
-          <button
-            type="button"
-            onClick={() => {
-              sound.playClick();
-              onOpenCollection();
-            }}
-            className="btn-game-blue py-2.5 px-2.5 sm:px-3.5 rounded-2xl flex items-center justify-center gap-1.5 text-white font-display font-bold text-sm sm:text-base cursor-pointer"
-          >
-            <BookOpen className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
-            <span>Collection</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={handleDownloadClick}
-            aria-label="Download Arkana"
-            className={`py-2.5 px-2.5 sm:px-3.5 rounded-2xl flex items-center justify-center gap-1.5 text-white font-display font-bold text-sm sm:text-base cursor-pointer border-[3px] border-slate-900 transition-all active:translate-y-0.5 ${
-              offline.isStandalone
-                ? 'bg-gradient-to-b from-teal-500 to-emerald-700 shadow-[0_4px_0_#064e3b] hover:brightness-105'
-                : 'bg-gradient-to-b from-cyan-400 via-sky-500 to-blue-600 shadow-[0_4px_0_#1e3a8a] hover:brightness-105'
-            }`}
-          >
-            {offline.isStandalone ? (
-              <CheckCircle2 className="w-4 h-4 sm:w-5 sm:h-5 shrink-0 text-emerald-100" />
-            ) : (
-              <Download className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
-            )}
-            <span>{offline.isStandalone ? 'Installed' : 'Download'}</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => {
-              sound.playClick();
-              onOpenSettings();
-            }}
-            className="btn-game-emerald py-2.5 px-2.5 sm:px-3.5 rounded-2xl flex items-center justify-center gap-1.5 text-white font-display font-bold text-sm sm:text-base cursor-pointer"
-          >
-            <Settings className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
-            <span>Settings</span>
-          </button>
-        </div>
-
-        <p className="text-center text-xs font-semibold text-slate-800/80">
-          Draft 4 squads · Individual unit combat · 3 Evolution Tiers
-        </p>
-      </footer>
-
-      {/* Download & Install PWA / Offline Assets Modal */}
+      {/* Existing install and offline-cache controls, restyled to match the new interface. */}
       {downloadModalOpen && (
         <div
-          className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4"
+          className="fixed inset-0 z-[80] flex items-center justify-center bg-[#07091f]/85 p-4 backdrop-blur-md"
           onClick={() => setDownloadModalOpen(false)}
         >
           <div
-            className="w-full max-w-md rounded-3xl bg-white border-[3px] border-slate-900 shadow-2xl overflow-hidden"
-            onClick={(e) => e.stopPropagation()}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="arkana-install-title"
+            className="w-full max-w-md overflow-hidden rounded-[26px] border-[2.5px] border-[#e8bd62] bg-gradient-to-b from-[#29205f] via-[#171745] to-[#0b0d2b] text-white shadow-[0_8px_0_#09091e,0_24px_60px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,240,180,0.35)]"
+            onClick={(event) => event.stopPropagation()}
           >
-            {/* Header */}
-            <div className="bg-gradient-to-r from-sky-600 via-blue-600 to-indigo-700 px-5 py-4 flex items-center justify-between text-white border-b-2 border-slate-900">
+            <div className="flex items-center justify-between border-b border-[#e8bd62]/45 bg-gradient-to-r from-[#6c35cb] via-[#49248f] to-[#29175c] px-4 py-3">
               <div className="flex items-center gap-2.5">
-                <div className="h-9 w-9 rounded-xl bg-white/15 border border-white/30 flex items-center justify-center">
-                  <Smartphone className="w-5 h-5 text-amber-300" />
-                </div>
-                <div>
-                  <h2 className="font-display font-bold text-lg leading-tight">Download Arkana</h2>
-                  <p className="text-[11px] font-semibold text-sky-100">
-                    Install to device & play offline anytime
-                  </p>
-                </div>
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#f7dc88]/70 bg-[#150e3c]/60">
+                  <Smartphone className="h-5 w-5 text-[#ffe18a]" />
+                </span>
+                <span>
+                  <span id="arkana-install-title" className="block text-sm font-black">Install ARKANA</span>
+                  <span className="block text-[10px] font-semibold text-[#e2d6ff]">Play your realms on the go</span>
+                </span>
               </div>
               <button
                 type="button"
@@ -459,116 +358,74 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                   sound.playClick();
                   setDownloadModalOpen(false);
                 }}
-                aria-label="Close download dialog"
-                className="h-9 w-9 rounded-xl bg-slate-900/40 hover:bg-slate-900/60 border border-white/20 flex items-center justify-center cursor-pointer"
+                aria-label="Close install dialog"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-[#0c0d30]/65"
               >
-                <X className="w-4 h-4" />
+                <X className="h-4 w-4" />
               </button>
             </div>
 
-            {/* Body */}
-            <div className="p-4 sm:p-5 space-y-3.5 text-slate-800">
-              {/* Install App Section */}
-              <div className="rounded-2xl bg-sky-50 border-2 border-sky-200 p-3.5">
-                <div className="flex items-center justify-between gap-2 mb-1.5">
-                  <span className="font-display font-bold text-sm text-slate-900">
-                    Install as App
-                  </span>
-                  {offline.isStandalone && (
-                    <span className="inline-flex items-center gap-1 rounded-lg bg-emerald-100 border border-emerald-300 px-2 py-0.5 text-[11px] font-extrabold text-emerald-800">
-                      <CheckCircle2 className="w-3.5 h-3.5" />
-                      Installed
-                    </span>
-                  )}
+            <div className="space-y-3 p-4">
+              <section className="arkana-home-modal-panel">
+                <div className="mb-1 flex items-center justify-between gap-2">
+                  <span className="text-xs font-extrabold uppercase tracking-[0.12em] text-[#ffe18a]">Install as an app</span>
+                  {offline.isStandalone && <CheckCircle2 className="h-4 w-4 text-[#8dffa2]" />}
                 </div>
-
                 {offline.isStandalone ? (
-                  <p className="text-xs font-semibold text-slate-600 leading-relaxed">
-                    Arkana: Shattered Realms is already installed on this device and running in standalone app mode.
-                  </p>
+                  <p className="text-xs leading-relaxed text-[#e8e2ff]">ARKANA is installed and running in standalone app mode.</p>
                 ) : offline.isInstallable ? (
                   <>
-                    <p className="text-xs font-semibold text-slate-600 leading-relaxed mb-3">
-                      Install Arkana directly to your home screen for fullscreen play, instant launch, and offline battles.
-                    </p>
+                    <p className="mb-3 text-xs leading-relaxed text-[#e8e2ff]">Add ARKANA to your home screen for a fullscreen launch.</p>
                     <button
                       type="button"
                       onClick={async () => {
                         sound.playClick();
-                        const ok = await offline.installApp();
-                        if (ok) {
+                        const accepted = await offline.installApp();
+                        if (accepted) {
                           setDownloadModalOpen(false);
-                          setInstallNotice('Arkana installed to your device!');
+                          setInstallNotice('Arkana installed. Launch it from your home screen.');
                         }
                       }}
-                      className="btn-game-blue w-full py-2.5 px-4 rounded-xl flex items-center justify-center gap-2 text-white font-display font-bold text-sm cursor-pointer"
+                      className="arkana-home-modal-button"
                     >
-                      <Download className="w-4 h-4" />
-                      <span>Install App Now</span>
+                      <Download className="h-4 w-4" /> Install App
                     </button>
                   </>
                 ) : offline.isIOS ? (
-                  <div className="space-y-1.5 text-xs font-semibold text-slate-700 leading-relaxed">
-                    <p>To install Arkana on iPhone or iPad:</p>
-                    <ol className="list-decimal list-inside space-y-1 text-slate-600">
-                      <li>Tap the <strong>Share</strong> icon in Safari.</li>
-                      <li>Scroll down and tap <strong>Add to Home Screen</strong>.</li>
-                      <li>Tap <strong>Add</strong> to launch Arkana like a native app.</li>
-                    </ol>
-                  </div>
+                  <ol className="list-inside list-decimal space-y-1 text-xs leading-relaxed text-[#e8e2ff]">
+                    <li>Tap Share in Safari.</li>
+                    <li>Select Add to Home Screen.</li>
+                    <li>Tap Add to finish.</li>
+                  </ol>
                 ) : (
-                  <div className="space-y-1.5 text-xs font-semibold text-slate-700 leading-relaxed">
-                    <p>To install Arkana on your device:</p>
-                    <ol className="list-decimal list-inside space-y-1 text-slate-600">
-                      <li>Open your browser menu (<strong>⋮</strong> or the address bar install icon).</li>
-                      <li>Select <strong>Install App</strong> or <strong>Add to Home Screen</strong>.</li>
-                    </ol>
+                  <div className="text-xs leading-relaxed text-[#e8e2ff]">
+                    <p>Open your browser menu and choose Install App or Add to Home Screen.</p>
                     {offline.inIframe && offline.environmentNote && (
-                      <p className="mt-2 rounded-xl bg-amber-50 border border-amber-200 px-2.5 py-2 text-[11px] text-amber-900">
-                        {offline.environmentNote}
-                      </p>
+                      <p className="mt-2 rounded-lg border border-[#e8bd62]/35 bg-[#100e36] p-2 text-[10px] text-[#ffe6a9]">{offline.environmentNote}</p>
                     )}
                   </div>
                 )}
-              </div>
+              </section>
 
-              {/* Offline Cache Download Section */}
-              <div className="rounded-2xl bg-slate-50 border-2 border-slate-200 p-3.5">
-                <div className="flex items-center justify-between gap-2 mb-1.5">
-                  <span className="font-display font-bold text-sm text-slate-900 flex items-center gap-1.5">
-                    <HardDriveDownload className="w-4 h-4 text-emerald-600" />
-                    Offline Game Package
+              <section className="arkana-home-modal-panel">
+                <div className="mb-1 flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-[0.12em] text-[#ffe18a]">
+                    <HardDriveDownload className="h-4 w-4" /> Offline game package
                   </span>
-                  <span
-                    className={`text-[11px] font-extrabold px-2 py-0.5 rounded-lg border ${
-                      offline.status === 'ready'
-                        ? 'bg-emerald-100 border-emerald-300 text-emerald-800'
-                        : offline.status === 'downloading'
-                          ? 'bg-sky-100 border-sky-300 text-sky-800'
-                          : 'bg-slate-200 border-slate-300 text-slate-700'
-                    }`}
-                  >
+                  <span className="rounded-full border border-[#e8bd62]/40 bg-[#0c0d30] px-2 py-0.5 text-[9px] font-extrabold text-[#e9ddff]">
                     {offline.status === 'ready'
-                      ? 'Ready Offline'
+                      ? 'READY'
                       : offline.status === 'downloading'
-                        ? `${offline.progressPct}%`
-                        : 'Not Cached'}
+                        ? offline.progressPct + '%'
+                        : 'NOT CACHED'}
                   </span>
                 </div>
-
-                <p className="text-xs font-semibold text-slate-600 leading-relaxed mb-3">
-                  {offline.statusMessage}
-                </p>
-
+                <p className="mb-3 text-xs leading-relaxed text-[#e8e2ff]">{offline.statusMessage}</p>
                 {offline.status === 'downloading' && (
-                  <div className="h-2.5 w-full rounded-full bg-slate-200 overflow-hidden mb-3 border border-slate-300">
-                    <div
-                      className="h-full bg-gradient-to-r from-sky-500 to-emerald-500 transition-all duration-200"
-                      style={{ width: `${Math.max(8, offline.progressPct)}%` }}
-                    />
+                  <div className="mb-3 h-2 overflow-hidden rounded-full border border-[#8d7ac2] bg-[#080a25]">
+                    <div className="h-full rounded-full bg-gradient-to-r from-[#42c7ff] to-[#67e75c]" style={{ width: Math.max(8, offline.progressPct) + '%' }} />
                   </div>
                 )}
-
                 <button
                   type="button"
                   disabled={offline.status === 'downloading' || !offline.isOnline}
@@ -576,22 +433,16 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                     sound.playClick();
                     void offline.downloadForOffline();
                   }}
-                  className="btn-game-emerald w-full py-2.5 px-4 rounded-xl flex items-center justify-center gap-2 text-white font-display font-bold text-sm cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed"
+                  className="arkana-home-modal-button arkana-home-modal-button-green disabled:cursor-not-allowed disabled:opacity-50"
                 >
-                  {offline.status === 'downloading' ? (
-                    <RefreshCw className="w-4 h-4 animate-spin" />
-                  ) : (
-                    <HardDriveDownload className="w-4 h-4" />
-                  )}
-                  <span>
-                    {offline.status === 'ready'
+                  <HardDriveDownload className="h-4 w-4" />
+                  {offline.status === 'downloading'
+                    ? 'Downloading ' + offline.progressPct + '%'
+                    : offline.status === 'ready'
                       ? 'Refresh Offline Package'
-                      : offline.status === 'downloading'
-                        ? `Downloading (${offline.progressPct}%)...`
-                        : 'Download for Offline Play'}
-                  </span>
+                      : 'Download for Offline Play'}
                 </button>
-              </div>
+              </section>
             </div>
           </div>
         </div>
@@ -599,4 +450,3 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
     </div>
   );
 };
-
