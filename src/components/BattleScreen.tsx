@@ -6,12 +6,12 @@ import {
   ChevronUp,
   Eye,
   FastForward,
-  Heart,
+  Flame,
   Home,
   Hourglass,
-  Pause,
-  Play,
   Shield,
+  Sword,
+  X,
   Skull,
   Sparkles,
   Swords,
@@ -68,9 +68,7 @@ interface BattleScreenProps {
   playerCosmeticId?: CosmeticId;
   unlockedRareCards?: RareCampaignCardId[];
   eligibleOwnedUnitIds?: string[];
-  initialSpeed: 1 | 2 | 3;
   soundEnabled: boolean;
-  showDamageNumbers: boolean;
   onToggleSound: () => void;
   onCompleteRewardsAfterBattle: (
     stats: BattleStats,
@@ -91,6 +89,20 @@ const BANNER_ACCENT: Record<GrowthProgressInfo['accent'], string> = {
   rose: 'from-rose-500 via-pink-500 to-red-600 border-rose-950',
 };
 
+
+const TeamLifeIndicator: React.FC<{ active: boolean; team: 'player' | 'ai' }> = ({ active, team }) => {
+  if (!active) {
+    return <X className="h-4 w-4 text-rose-300 drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]" strokeWidth={3.5} />;
+  }
+  const swordTone = team === 'player' ? 'text-sky-100' : 'text-rose-100';
+  return (
+    <span className="relative inline-flex h-4 w-4 items-center justify-center">
+      <Flame className="absolute h-4 w-4 fill-orange-500/70 text-amber-300 drop-shadow-[0_0_3px_rgba(251,146,60,0.9)]" />
+      <Sword className={`relative z-10 h-3.5 w-3.5 ${swordTone} drop-shadow-[0_1px_1px_rgba(0,0,0,0.9)]`} strokeWidth={2.8} />
+    </span>
+  );
+};
+
 export const BattleScreen: React.FC<BattleScreenProps> = ({
   round,
   playerArmy,
@@ -101,9 +113,7 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
   playerCosmeticId = 'none',
   unlockedRareCards = [],
   eligibleOwnedUnitIds = [],
-  initialSpeed,
   soundEnabled,
-  showDamageNumbers,
   onToggleSound,
   onCompleteRewardsAfterBattle,
   onMatchEnded,
@@ -123,8 +133,7 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
   const shakeControls = useAnimationControls();
   const shakeControlsRef = useRef(shakeControls);
   shakeControlsRef.current = shakeControls;
-  const [paused, setPaused] = useState(false);
-  const [speed, setSpeed] = useState<1 | 2 | 3>(initialSpeed);
+  const [speed, setSpeed] = useState<1 | 2>(1);
   const [aliveCounts, setAliveCounts] = useState({ player: 0, ai: 0 });
   const [momentum, setMomentum] = useState<BattleMomentumSnapshot>({
     elapsedSec: 0,
@@ -154,10 +163,8 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
   const [changesDrawerOpen, setChangesDrawerOpen] = useState(false);
   const [previewCountdownMs, setPreviewCountdownMs] = useState<number>(3800);
 
-  const pausedRef = useRef(paused);
   const speedRef = useRef(speed);
   const fightingRef = useRef(false);
-  const damageNumRef = useRef(showDamageNumbers);
   const playerArmyRef = useRef(playerArmy);
   const aiArmyRef = useRef(aiArmy);
   const workingArmyRef = useRef(workingArmy);
@@ -172,9 +179,7 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
   const unlockedRareCardsRef = useRef(unlockedRareCards);
   const eligibleOwnedUnitIdsRef = useRef(eligibleOwnedUnitIds);
 
-  pausedRef.current = paused;
   speedRef.current = speed;
-  damageNumRef.current = showDamageNumbers;
   playerArmyRef.current = playerArmy;
   aiArmyRef.current = aiArmy;
   workingArmyRef.current = workingArmy;
@@ -412,7 +417,7 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
           [],
           stage.effects,
           stage.floatingTexts,
-          true,
+          false,
           cosmeticRef.current,
           stageInsetsRef.current,
           { biomeTheme, isLiveCombat: false }
@@ -423,7 +428,7 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
 
       const engine = engineRef.current;
       if (engine) {
-        if (!pausedRef.current && !resultEmitted) {
+        if (!resultEmitted) {
           visualTime += rawDt;
           if (fightingRef.current && !engine.finished) {
             const simSteps = speedRef.current;
@@ -531,7 +536,7 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
           engine.projectiles,
           engine.effects,
           engine.floatingTexts,
-          damageNumRef.current,
+          false,
           cosmeticRef.current,
           liveCombatInsetsRef.current,
           { biomeTheme, isLiveCombat: true }
@@ -551,21 +556,12 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
     };
   }, [round, playerArmy, aiArmy]);
 
-  // Desktop keyboard shortcuts during live combat (Space = Pause, 1/2/3 = Speed, M = Mute)
+  // Keyboard shortcut retained only for sound. Battles cannot be paused or assigned alternate speeds.
   useEffect(() => {
     if (postPhase !== 'fighting') return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
-      if (e.code === 'Space') {
-        e.preventDefault();
-        sound.playClick();
-        setPaused((p) => !p);
-      } else if (e.key === '1' || e.key === '2' || e.key === '3') {
-        sound.playClick();
-        setSpeed(Number(e.key) as 1 | 2 | 3);
-      } else if (e.key === 'm' || e.key === 'M') {
-        onToggleSound();
-      }
+      if (e.key === 'm' || e.key === 'M') onToggleSound();
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
@@ -727,8 +723,8 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
   const aiLeadEvo =
     storyBattle?.commanderPortraitEvo ??
     Math.max(1, ...(workingAiArmy.squads[0]?.unitLevels ?? [1]));
-  const maxPlayerHearts = storyBattle?.playerLives ?? 5;
-  const maxAiHearts = storyBattle?.enemyLives ?? 5;
+  const maxPlayerLives = storyBattle?.playerLives ?? 5;
+  const maxAiLives = storyBattle?.enemyLives ?? 5;
 
   const projectedPlayerLives =
     battleResult && battleResult.winner === 'ai' ? Math.max(0, playerLives - 1) : playerLives;
@@ -758,7 +754,7 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
         <canvas ref={canvasRef} className="block h-full w-full" />
       </motion.div>
 
-      {/* Ornate Fantasy Top Battle HUD (Blue Player vs Crimson Opponent + VS Shield Crest + Hearts) */}
+      {/* Ornate Fantasy Top Battle HUD (Blue Player vs Crimson Opponent + VS Shield Crest + life swords) */}
       <div className="absolute top-1.5 left-1.5 right-1.5 z-50 max-w-3xl mx-auto pointer-events-none flex flex-col items-center">
         {/* Compact ARKANA Crest Ribbon (updates clearly for Round N+1 Preview!) */}
         <div
@@ -857,47 +853,25 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
           </div>
         </div>
 
-        {/* Glossy Blue Player 5-Hearts (left), Live Battle Momentum + Timer (center), Red Opponent 5-Hearts (right) */}
+        {/* Player and opponent life swords with the live battle timer between them */}
         <div className="w-full flex items-center justify-between gap-2 px-2.5 mt-1">
           <div className="flex items-center gap-0.5 sm:gap-1 bg-slate-950/45 backdrop-blur-[1px] px-2 py-0.5 rounded-full border border-sky-300/40 shrink-0">
-            {Array.from({ length: maxPlayerHearts }, (_, i) => (
-              <Heart
-                key={i}
-                className={`w-3.5 h-3.5 sm:w-4 sm:h-4 drop-shadow-[0_1.5px_1px_rgba(0,0,0,0.6)] ${
-                  i < projectedPlayerLives
-                    ? 'fill-sky-400 text-blue-950'
-                    : 'fill-slate-800/80 text-slate-950'
-                }`}
-              />
+            {Array.from({ length: maxPlayerLives }, (_, i) => (
+              <TeamLifeIndicator key={i} active={i < projectedPlayerLives} team="player" />
             ))}
           </div>
 
           {postPhase === 'fighting' && (
-            <div className="flex-1 max-w-[230px] flex flex-col items-center gap-0.5">
-              <div className="w-full h-2 rounded-full bg-slate-950/75 border border-slate-700/90 overflow-hidden flex shadow-inner">
-                <div
-                  className="h-full bg-gradient-to-r from-sky-400 to-blue-500 transition-[width] duration-150"
-                  style={{
-                    width: `${
-                      momentum.playerHpPct + momentum.aiHpPct > 0
-                        ? (momentum.playerHpPct / (momentum.playerHpPct + momentum.aiHpPct)) * 100
-                        : 50
-                    }%`,
-                  }}
-                />
-                <div className="h-full flex-1 bg-gradient-to-r from-rose-500 to-red-600" />
-              </div>
-              <div className="flex items-center gap-1.5 text-[9.5px] font-num font-bold text-white text-stroke-sm leading-none">
-                <span>
-                  {Math.floor(momentum.elapsedSec / 60)}:
-                  {String(momentum.elapsedSec % 60).padStart(2, '0')}
+            <div className="flex-1 flex items-center justify-center gap-1.5 text-[10px] sm:text-[11px] font-num font-bold text-white text-stroke-sm leading-none">
+              <span>
+                {Math.floor(momentum.elapsedSec / 60)}:
+                {String(momentum.elapsedSec % 60).padStart(2, '0')}
+              </span>
+              {momentum.overtime && (
+                <span className="px-1.5 py-0.5 rounded bg-orange-600 border border-amber-300 text-[8.5px] font-display uppercase tracking-wide text-amber-100 animate-pulse">
+                  OVERTIME
                 </span>
-                {momentum.overtime && (
-                  <span className="px-1.5 py-0.5 rounded bg-orange-600 border border-amber-300 text-[8.5px] font-display uppercase tracking-wide text-amber-100 animate-pulse">
-                    OVERTIME
-                  </span>
-                )}
-              </div>
+              )}
             </div>
           )}
 
@@ -909,26 +883,17 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
           )}
 
           <div className="flex items-center gap-0.5 sm:gap-1 bg-slate-950/45 backdrop-blur-[1px] px-2 py-0.5 rounded-full border border-rose-300/40 shrink-0">
-            {Array.from({ length: maxAiHearts }, (_, i) => (
-              <Heart
-                key={i}
-                className={`w-3.5 h-3.5 sm:w-4 sm:h-4 drop-shadow-[0_1.5px_1px_rgba(0,0,0,0.6)] ${
-                  i < projectedAiLives
-                    ? 'fill-rose-500 text-red-950'
-                    : 'fill-slate-800/80 text-slate-950'
-                }`}
-              />
+            {Array.from({ length: maxAiLives }, (_, i) => (
+              <TeamLifeIndicator key={i} active={i < projectedAiLives} team="ai" />
             ))}
           </div>
         </div>
 
-        {/* LIVE GIANT BOSS HEALTH, MULTI-PHASE, ENRAGE & TELEGRAPH WARNING BAR */}
+        {/* Boss identity, phase and telegraph only — no health bar or HP numbers. */}
         {postPhase === 'fighting' && bossHud && bossHud.alive && (
           <div
             className={`mt-1.5 w-full max-w-md bg-slate-950/92 border-2 rounded-2xl px-2.5 py-1.5 shadow-[0_4px_14px_rgba(15,23,42,0.65)] ${
-              bossHud.enraged
-                ? 'border-rose-500 ring-2 ring-rose-500/45'
-                : 'border-amber-400/90'
+              bossHud.enraged ? 'border-rose-500 ring-2 ring-rose-500/45' : 'border-amber-400/90'
             }`}
           >
             <div className="flex items-center justify-between gap-2 text-[10px] sm:text-xs font-extrabold">
@@ -945,41 +910,13 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
                 Phase {bossHud.phase}/{bossHud.maxPhases} · {bossHud.phaseName}
               </span>
             </div>
-            <div className="relative mt-1 h-3 w-full rounded-full bg-slate-900 border border-slate-700 overflow-hidden">
-              <div
-                className={`h-full transition-all duration-150 ${
-                  bossHud.enraged
-                    ? 'bg-gradient-to-r from-red-700 via-rose-500 to-amber-400'
-                    : bossHud.phase === 3
-                    ? 'bg-gradient-to-r from-fuchsia-500 via-pink-500 to-rose-500'
-                    : bossHud.phase === 2
-                    ? 'bg-gradient-to-r from-orange-500 via-amber-500 to-rose-500'
-                    : 'bg-gradient-to-r from-rose-600 via-red-500 to-amber-500'
-                }`}
-                style={{ width: `${Math.max(2, Math.min(100, (bossHud.hp / Math.max(1, bossHud.maxHp)) * 100))}%` }}
-              />
-              {/* Phase 2 (65%), Phase 3 (30%) & Enrage (20%) threshold markers */}
-              <div className="absolute top-0 bottom-0 left-[65%] w-[2px] bg-amber-200/90" />
-              {bossHud.maxPhases >= 3 && (
-                <div className="absolute top-0 bottom-0 left-[30%] w-[2px] bg-amber-200/90" />
-              )}
-              <div className="absolute top-0 bottom-0 left-[20%] w-[2px] bg-rose-400/90" />
-            </div>
-            <div className="mt-0.5 flex items-center justify-between gap-2 text-[9.5px] font-num font-bold text-slate-300">
-              <span>
-                HP {bossHud.hp.toLocaleString()} / {bossHud.maxHp.toLocaleString()}
-              </span>
-              <div className="flex items-center gap-2 shrink-0">
-                {bossHud.incomingTelegraphLabel && (
-                  <span className="px-1.5 py-0.5 rounded bg-amber-500/25 border border-amber-300/80 text-amber-200 font-display uppercase tracking-wide text-[9px] animate-pulse">
-                    ! {bossHud.incomingTelegraphLabel}
-                  </span>
-                )}
-                {bossHud.shield > 0 && (
-                  <span className="text-sky-300">Shield +{bossHud.shield}</span>
-                )}
+            {bossHud.incomingTelegraphLabel && (
+              <div className="mt-1 flex justify-end">
+                <span className="px-1.5 py-0.5 rounded bg-amber-500/25 border border-amber-300/80 text-amber-200 font-display uppercase tracking-wide text-[9px] animate-pulse">
+                  ! {bossHud.incomingTelegraphLabel}
+                </span>
               </div>
-            </div>
+            )}
           </div>
         )}
 
@@ -1258,92 +1195,30 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
             </button>
           </div>
 
-          {/* Carved Wood-and-Gold Center Round Progress Bar */}
-          <div className="flex-1 max-w-[210px] sm:max-w-[260px] bg-gradient-to-b from-amber-800 via-amber-900 to-amber-950 border-2 border-amber-300 rounded-2xl px-2.5 py-1 shadow-[0_4px_0_#451a03] flex flex-col items-center">
-            <div className="font-display font-bold text-[11px] sm:text-xs text-amber-100 leading-none mb-1">
-              Round {round}
-            </div>
-            <div className="w-full flex items-center gap-1.5">
-              <Hourglass className="w-3.5 h-3.5 text-sky-300 shrink-0" />
-              <div className="flex-1 h-2.5 rounded-full bg-slate-950/80 border border-amber-400/50 overflow-hidden p-[1px]">
-                <div
-                  className="h-full rounded-full bg-gradient-to-r from-amber-300 via-yellow-400 to-orange-400 transition-all duration-300"
-                  style={{
-                    width: `${Math.max(
-                      12,
-                      Math.min(
-                        100,
-                        aliveCounts.player + aliveCounts.ai > 0
-                          ? (aliveCounts.player / (aliveCounts.player + aliveCounts.ai)) * 100
-                          : 50
-                      )
-                    )}%`,
-                  }}
-                />
-              </div>
-            </div>
+          <div className="flex-1 max-w-[210px] sm:max-w-[260px] bg-gradient-to-b from-amber-800 via-amber-900 to-amber-950 border-2 border-amber-300 rounded-2xl px-2.5 py-2 shadow-[0_4px_0_#451a03] flex items-center justify-center">
+            <span className="font-display font-bold text-[11px] sm:text-xs text-amber-100 leading-none">
+              ROUND {round}
+            </span>
           </div>
 
-          {/* Glossy 1x / 2x / 3x Speed + Golden Pause Buttons */}
+          {/* The only battle-speed control: x2 toggle. */}
           <div className="flex items-center gap-1.5 pointer-events-auto">
             <button
               type="button"
               onClick={() => {
                 sound.playClick();
-                setSpeed((s) => (s === 1 ? 2 : s === 2 ? 3 : 1));
+                setSpeed((current) => current === 1 ? 2 : 1);
               }}
-              aria-label={`Battle speed ${speed}x`}
-              className={`h-11 px-3 sm:px-3.5 rounded-2xl border-2 border-slate-900 font-display font-bold text-sm sm:text-base flex items-center gap-1 shadow-[0_3px_0_#0f172a] cursor-pointer active:translate-y-0.5 ${
-                speed === 3
-                  ? 'bg-gradient-to-b from-fuchsia-400 via-purple-600 to-indigo-700 text-white ring-2 ring-amber-300'
-                  : speed === 2
+              aria-label={speed === 2 ? 'Turn x2 speed off' : 'Turn x2 speed on'}
+              aria-pressed={speed === 2}
+              className={`h-11 px-4 sm:px-5 rounded-2xl border-2 border-slate-900 font-display font-bold text-sm sm:text-base flex items-center gap-1.5 shadow-[0_3px_0_#0f172a] cursor-pointer active:translate-y-0.5 ${
+                speed === 2
                   ? 'bg-gradient-to-b from-sky-300 via-blue-500 to-blue-600 text-white ring-2 ring-amber-300'
                   : 'bg-gradient-to-b from-sky-400 to-blue-600 text-white'
               }`}
             >
-              <span className="font-num">{speed}×</span>
+              <span className="font-num">x2 SPEED</span>
               <FastForward className="w-3.5 h-3.5" />
-            </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                sound.playClick();
-                setPaused((p) => !p);
-              }}
-              aria-label={paused ? 'Resume battle' : 'Pause battle'}
-              className="h-11 w-11 rounded-2xl bg-gradient-to-b from-amber-300 via-amber-400 to-orange-500 border-2 border-slate-900 text-slate-950 flex items-center justify-center shadow-[0_3px_0_#0f172a] cursor-pointer active:translate-y-0.5"
-            >
-              {paused ? <Play className="w-5 h-5 fill-slate-950" /> : <Pause className="w-5 h-5" />}
-            </button>
-          </div>
-        </div>
-      )}
-
-      {/* Paused Overlay */}
-      {paused && postPhase === 'fighting' && !battleResult && (
-        <div className="absolute inset-0 z-30 bg-slate-950/55 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl game-card-frame p-6 max-w-xs w-full text-center space-y-4">
-            <h2 className="font-display font-bold text-2xl text-slate-900">Battle Paused</h2>
-            <button
-              type="button"
-              onClick={() => {
-                sound.playClick();
-                setPaused(false);
-              }}
-              className="btn-game-gold w-full py-3 rounded-2xl font-display font-bold text-lg text-slate-950 cursor-pointer"
-            >
-              Resume Battle
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                sound.playClick();
-                onExitToHome();
-              }}
-              className="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 font-bold text-sm text-slate-700 cursor-pointer"
-            >
-              Return to Home
             </button>
           </div>
         </div>
@@ -1391,17 +1266,11 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
                 <div className="font-num text-sm font-bold text-slate-900 mt-0.5">
                   {battleResult.playerSurvivors}/{battleResult.playerStartUnits} Survived
                 </div>
-                <div className="font-num text-xs text-slate-500">
-                  {battleResult.damageDealtByPlayer.toLocaleString()} DMG
-                </div>
               </div>
               <div className="text-right">
                 <div className="text-[11px] font-bold text-rose-700">{aiArmy.name}</div>
                 <div className="font-num text-sm font-bold text-slate-900 mt-0.5">
                   {battleResult.aiSurvivors}/{battleResult.aiStartUnits} Survived
-                </div>
-                <div className="font-num text-xs text-slate-500">
-                  {battleResult.damageDealtByAi.toLocaleString()} DMG
                 </div>
               </div>
             </div>
@@ -1410,11 +1279,11 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
               <div className="flex items-center gap-1">
                 <Shield className="w-4 h-4 text-blue-600" />
                 <span>You:</span>
-                <span className="font-num text-slate-900">{projectedPlayerLives} ❤️</span>
+                <span className="font-num text-slate-900">{projectedPlayerLives} lives</span>
               </div>
               <div className="flex items-center gap-1">
                 <span>AI:</span>
-                <span className="font-num text-slate-900">{projectedAiLives} ❤️</span>
+                <span className="font-num text-slate-900">{projectedAiLives} lives</span>
               </div>
             </div>
 

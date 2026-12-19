@@ -3749,16 +3749,16 @@ export function computeArmyRowFormationPositions(
   const zoneFrontY =
     mode === 'combat'
       ? team === 'player'
-        ? 556
-        : 364
+        ? 730
+        : 230
       : team === 'player'
       ? 634
       : 282;
   const zoneRearY =
     mode === 'combat'
       ? team === 'player'
-        ? 886
-        : 84
+        ? 870
+        : 110
       : team === 'player'
       ? 884
       : 80;
@@ -3844,7 +3844,7 @@ export function computeArmyRowFormationPositions(
   }
 
   const totalWeight = gapWeights.reduce((s, w) => s + w, 0);
-  const preferredUnitGap = mode === 'combat' ? 88 : team === 'player' ? 78 : 68;
+  const preferredUnitGap = mode === 'combat' ? 66 : team === 'player' ? 78 : 68;
   const rawTotalDepth = totalWeight * preferredUnitGap;
   const scaleFactorY = rawTotalDepth > availableDepth && rawTotalDepth > 0 ? availableDepth / rawTotalDepth : 1;
   const actualDepth = rawTotalDepth * scaleFactorY;
