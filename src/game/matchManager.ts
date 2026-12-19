@@ -97,7 +97,6 @@ export function createEmptyArmy(
     globalHpBonusPct: 0,
     globalDmgBonusPct: 0,
     globalAtkSpdPct: 0,
-    startShieldBonus: 0,
   };
 }
 

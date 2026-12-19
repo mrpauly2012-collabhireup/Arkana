@@ -228,7 +228,6 @@ export interface SynergyBonus {
   hpBonusPct: number;
   dmgBonusPct: number;
   spdBonusPct: number;
-  shieldStart: number;
 }
 
 export interface ArmyState {
@@ -241,7 +240,6 @@ export interface ArmyState {
   globalHpBonusPct: number;
   globalDmgBonusPct: number;
   globalAtkSpdPct: number;
-  startShieldBonus: number;
 }
 
 export interface StartingFormationOption {
@@ -261,7 +259,6 @@ export type RewardType =
   | 'rare_special';
 
 export type RareSpecialKind =
-  | 'shield'
   | 'vanguard_reinforce'
   | 'ascend_all'
   | 'elite_recruit';
@@ -328,8 +325,6 @@ export interface CombatUnit {
   hp: number;
   maxHp: number;
   armor: number;
-  /** Legacy save-compatibility field. Always zero; ARKANA has no shield HP system. */
-  shield: number;
   damage: number;
   attackSpeed: number;
   moveSpeed: number;
@@ -663,7 +658,6 @@ export interface StoryBattleNode {
   enemyStartEvo: number;
   enemyBonusHpPct: number;
   enemyBonusDmgPct: number;
-  enemyStartShield: number;
   enemyAiSmartness: number; // 0.4..1.0
   bossModifier?: BossBattleModifier;
   bossEntity?: BossEntityConfig;

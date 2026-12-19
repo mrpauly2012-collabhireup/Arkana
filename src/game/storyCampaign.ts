@@ -117,11 +117,11 @@ export const RARE_CAMPAIGN_CARDS: RareCampaignCardDef[] = [
   },
   {
     id: 'bastion_ward',
-    title: 'Glacial Bastion',
-    subtitle: 'Campaign Rare · Battle Barrier',
-    description: 'Every unit begins each battle wrapped in a +110 Glacial Energy Shield.',
-    bonusKind: 'shield',
-    amount: 110,
+    title: 'Glacial Vanguard',
+    subtitle: 'Campaign Rare · Muster Reinforcement',
+    description: 'Recruits +1 Level 1 reinforcement into every drafted squad below capacity.',
+    bonusKind: 'vanguard_reinforce',
+    amount: 1,
   },
   {
     id: 'astral_tempo',
@@ -308,7 +308,7 @@ export const BOSS_MODIFIERS: Partial<Record<StoryRegionId, BossBattleModifier>> 
   kingdoms_realm: {
     id: 'mod_royal_aegis',
     name: 'Golden Bastion Decree',
-    description: 'Lord Aurelius fortifies his royal vanguard with golden shields and damage resistance.',
+    description: 'Lord Aurelius fortifies his royal vanguard with increased Defence.',
     intervalSec: 10,
     kind: 'royal_aegis',
     accentColor: '#2563eb',
@@ -340,7 +340,7 @@ export const BOSS_MODIFIERS: Partial<Record<StoryRegionId, BossBattleModifier>> 
   arcane_realm: {
     id: 'mod_orbital_overclock',
     name: 'Overclock Protocol',
-    description: 'Arch-Core VEX-9 overcharges all constructs with plasma barriers and attack speed.',
+    description: 'Arch-Core VEX-9 reinforces all constructs with increased Defence and attack speed.',
     intervalSec: 9,
     kind: 'orbital_overclock',
     accentColor: '#7c3aed',
@@ -371,7 +371,7 @@ export const BOSS_ENTITIES: Record<string, BossEntityConfig> = {
     accentColor: '#2563eb',
     phaseNames: ['Sovereign Bastion', 'Royal Vanguard Charge'],
     phaseDescriptions: [
-      'Phase 1: Shields his frontline and slams the earth with telegraphed Golden Bastion shockwaves.',
+      'Phase 1: Fortifies his frontline, then slams the earth with telegraphed Golden Bastion shockwaves.',
       'Phase 2 (≤65% HP): Summons Royal Stoneguard reinforcements and triggers Aegis fury; Enrages below 20% HP!',
     ],
     summonUnitId: 'stoneguard',
@@ -436,7 +436,7 @@ export const BOSS_ENTITIES: Record<string, BossEntityConfig> = {
     phaseNames: ['Solar Decree', 'Sandstorm Phalanx', 'Blazing Zenith'],
     phaseDescriptions: [
       'Phase 1: Cleaves the frontline with golden Radiant Smites and telegraphed Solar Flares.',
-      'Phase 2 (≤65% HP): Summons desert Skybow marksmen and wraps his army in solar shields.',
+      'Phase 2 (≤65% HP): Summons desert Skybow marksmen and reinforces his army's Defence with solar energy.',
       'Phase 3 (≤30% HP): Enters Blazing Zenith, calling sweeping solar shockwaves; Enrages below 20% HP!',
     ],
     summonUnitId: 'skybow',
@@ -502,7 +502,7 @@ export const BOSS_ENTITIES: Record<string, BossEntityConfig> = {
     phaseNames: ['Targeting Matrix', 'Drone Deployment', 'Hyperion Overdrive'],
     phaseDescriptions: [
       'Phase 1: Locks onto clustered squads with telegraphed orbital beams and lightning arcs.',
-      'Phase 2 (≤65% HP): Deploys airborne Pulse Drones and recharges Quantum Barriers.',
+      'Phase 2 (≤65% HP): Deploys airborne Pulse Drones and strengthens the Quantum Defence Protocol.',
       'Phase 3 (≤30% HP): Hyperion Overdrive unleashes rapid rail-lightning strikes; Enrages below 20% HP!',
     ],
     summonUnitId: 'pulse_drone',
@@ -672,7 +672,7 @@ export const BOSS_ENTITIES: Record<string, BossEntityConfig> = {
     accentColor: '#f59e0b',
     phaseNames: ['Spire Judgement', 'Fractured Light'],
     phaseDescriptions: [
-      'Phase 1: Radiant strikes heal Sol while shattering shields.',
+      'Phase 1: Radiant strikes heal Sol while breaking through enemy defences.',
       'Phase 2 (≤65% HP): Blinks across the arena and summons elite vanguard.',
     ],
     summonUnitId: 'stoneguard',
@@ -693,7 +693,7 @@ export const BOSS_ENTITIES: Record<string, BossEntityConfig> = {
     accentColor: '#eab308',
     phaseNames: ['Gilded Watch', 'Sovereign Trial'],
     phaseDescriptions: [
-      'Phase 1: Impenetrable golden shield wall tests your sustained DPS.',
+      'Phase 1: A formidable golden guard tests your sustained DPS.',
       'Phase 2 (≤65% HP): Calls ancient royal guards and unleashes Bastion shockwaves.',
     ],
     summonUnitId: 'sunblade',
@@ -736,7 +736,7 @@ export const BOSS_ENTITIES: Record<string, BossEntityConfig> = {
     accentColor: '#22d3ee',
     phaseNames: ['Defense Protocol', 'Tesla Override'],
     phaseDescriptions: [
-      'Phase 1: Heavy energy shielding protects allied turrets.',
+      'Phase 1: Reinforced Defence protects allied turrets.',
       'Phase 2 (≤65% HP): Overcharges arc lightning and spawns Pulse Drones.',
     ],
     summonUnitId: 'pulse_drone',
@@ -798,7 +798,6 @@ export const STORY_BATTLES: StoryBattleNode[] = [
     enemyStartEvo: 1,
     enemyBonusHpPct: -8,
     enemyBonusDmgPct: -8,
-    enemyStartShield: 0,
     enemyAiSmartness: 0.45,
     rewards: { gold: 180, gems: 14, xp: 110, unlockUnitId: 'sylph_mender' },
   },
@@ -831,7 +830,6 @@ export const STORY_BATTLES: StoryBattleNode[] = [
     enemyStartEvo: 2,
     enemyBonusHpPct: 6,
     enemyBonusDmgPct: 0,
-    enemyStartShield: 35,
     enemyAiSmartness: 0.62,
     challenge: {
       mode: 'treasure',
@@ -872,7 +870,6 @@ export const STORY_BATTLES: StoryBattleNode[] = [
     enemyStartEvo: 1,
     enemyBonusHpPct: -4,
     enemyBonusDmgPct: -4,
-    enemyStartShield: 0,
     enemyAiSmartness: 0.55,
     rewards: {
       gold: 230,
@@ -909,7 +906,6 @@ export const STORY_BATTLES: StoryBattleNode[] = [
     enemyStartEvo: 1,
     enemyBonusHpPct: 2,
     enemyBonusDmgPct: 0,
-    enemyStartShield: 15,
     enemyAiSmartness: 0.66,
     bossEntity: BOSS_ENTITIES.mini_seraphina,
     rewards: {
@@ -938,7 +934,7 @@ export const STORY_BATTLES: StoryBattleNode[] = [
     commanderTitle: 'Royal Warlord (Region Boss)',
     commanderPortraitId: 'stoneguard',
     commanderPortraitEvo: 3,
-    commanderQuote: 'A shattered sky demands an unbreakable shield. Face my Royal Guard!',
+    commanderQuote: 'A shattered sky demands unbreakable resolve. Face my Royal Guard!',
     storyIntro: 'REGION BOSS: Giant Lord Aurelius commands the battlefield directly! Break his Golden Bastion and survive his Phase 2 Vanguard Charge.',
     storyOutro: 'Lord Aurelius kneels and pledges the Kingdoms banner to you—revealing both the Whispering Wilds road and a hidden cliffside Vault!',
     difficulty: 2,
@@ -948,7 +944,6 @@ export const STORY_BATTLES: StoryBattleNode[] = [
     enemyStartEvo: 2,
     enemyBonusHpPct: 6,
     enemyBonusDmgPct: 4,
-    enemyStartShield: 25,
     enemyAiSmartness: 0.72,
     bossModifier: BOSS_MODIFIERS.kingdoms_realm,
     bossEntity: BOSS_ENTITIES.aurelius,
@@ -991,7 +986,6 @@ export const STORY_BATTLES: StoryBattleNode[] = [
     enemyStartEvo: 2,
     enemyBonusHpPct: 12,
     enemyBonusDmgPct: 8,
-    enemyStartShield: 40,
     enemyAiSmartness: 0.76,
     bossEntity: BOSS_ENTITIES.guardian_first_king,
     challenge: {
@@ -1040,7 +1034,6 @@ export const STORY_BATTLES: StoryBattleNode[] = [
     enemyStartEvo: 1,
     enemyBonusHpPct: 4,
     enemyBonusDmgPct: 4,
-    enemyStartShield: 10,
     enemyAiSmartness: 0.65,
     rewards: { gold: 310, gems: 18, xp: 190, unlockUnitId: 'thorn_weaver' },
   },
@@ -1073,7 +1066,6 @@ export const STORY_BATTLES: StoryBattleNode[] = [
     enemyStartEvo: 1,
     enemyBonusHpPct: 2,
     enemyBonusDmgPct: 4,
-    enemyStartShield: 0,
     enemyAiSmartness: 0.7,
     challenge: {
       mode: 'survival',
@@ -1120,7 +1112,6 @@ export const STORY_BATTLES: StoryBattleNode[] = [
     enemyStartEvo: 2,
     enemyBonusHpPct: 8,
     enemyBonusDmgPct: 6,
-    enemyStartShield: 20,
     enemyAiSmartness: 0.72,
     bossEntity: BOSS_ENTITIES.mini_craghorn,
     rewards: {
@@ -1159,7 +1150,6 @@ export const STORY_BATTLES: StoryBattleNode[] = [
     enemyStartEvo: 2,
     enemyBonusHpPct: 10,
     enemyBonusDmgPct: 8,
-    enemyStartShield: 25,
     enemyAiSmartness: 0.76,
     bossModifier: BOSS_MODIFIERS.forest_realm,
     bossEntity: BOSS_ENTITIES.brambleheart,
@@ -1202,7 +1192,6 @@ export const STORY_BATTLES: StoryBattleNode[] = [
     enemyStartEvo: 2,
     enemyBonusHpPct: 8,
     enemyBonusDmgPct: 8,
-    enemyStartShield: 20,
     enemyAiSmartness: 0.78,
     challenge: {
       mode: 'reinforcement',
@@ -1255,7 +1244,6 @@ export const STORY_BATTLES: StoryBattleNode[] = [
     enemyStartEvo: 2,
     enemyBonusHpPct: 8,
     enemyBonusDmgPct: 8,
-    enemyStartShield: 15,
     enemyAiSmartness: 0.72,
     rewards: { gold: 390, gems: 22, xp: 240, unlockUnitId: 'plague_thrower' },
   },
@@ -1288,7 +1276,6 @@ export const STORY_BATTLES: StoryBattleNode[] = [
     enemyStartEvo: 2,
     enemyBonusHpPct: 8,
     enemyBonusDmgPct: 8,
-    enemyStartShield: 15,
     enemyAiSmartness: 0.74,
     challenge: {
       mode: 'reinforcement',
@@ -1337,7 +1324,6 @@ export const STORY_BATTLES: StoryBattleNode[] = [
     enemyStartEvo: 2,
     enemyBonusHpPct: 12,
     enemyBonusDmgPct: 10,
-    enemyStartShield: 25,
     enemyAiSmartness: 0.76,
     bossEntity: BOSS_ENTITIES.mini_grul,
     rewards: {
@@ -1366,7 +1352,7 @@ export const STORY_BATTLES: StoryBattleNode[] = [
     commanderTitle: 'Swamp Sovereign (Region Boss)',
     commanderPortraitId: 'plague_thrower',
     commanderPortraitEvo: 3,
-    commanderQuote: 'Breathe deep, Commander—my venom dissolves shields and steel alike!',
+    commanderQuote: 'Breathe deep, Commander—my venom corrodes armour and steel alike!',
     storyIntro: 'REGION BOSS: Giant Matriarch Vexra blankets the battlefield in poison flasks and summons frenzied swarms in Phase 2!',
     storyOutro: 'The swamp mist clears into warm golden wind blowing across the Sunscorch Dunes!',
     difficulty: 4,
@@ -1376,7 +1362,6 @@ export const STORY_BATTLES: StoryBattleNode[] = [
     enemyStartEvo: 2,
     enemyBonusHpPct: 14,
     enemyBonusDmgPct: 12,
-    enemyStartShield: 30,
     enemyAiSmartness: 0.8,
     bossEntity: BOSS_ENTITIES.vexra,
     rewards: {
@@ -1420,7 +1405,6 @@ export const STORY_BATTLES: StoryBattleNode[] = [
     enemyStartEvo: 2,
     enemyBonusHpPct: 14,
     enemyBonusDmgPct: 12,
-    enemyStartShield: 25,
     enemyAiSmartness: 0.78,
     rewards: {
       gold: 500,
@@ -1458,7 +1442,6 @@ export const STORY_BATTLES: StoryBattleNode[] = [
     enemyStartEvo: 3,
     enemyBonusHpPct: 14,
     enemyBonusDmgPct: 12,
-    enemyStartShield: 45,
     enemyAiSmartness: 0.8,
     challenge: {
       mode: 'treasure',
@@ -1501,7 +1484,6 @@ export const STORY_BATTLES: StoryBattleNode[] = [
     enemyStartEvo: 2,
     enemyBonusHpPct: 4,
     enemyBonusDmgPct: 12,
-    enemyStartShield: 20,
     enemyAiSmartness: 0.8,
     challenge: {
       mode: 'time_challenge',
@@ -1543,7 +1525,6 @@ export const STORY_BATTLES: StoryBattleNode[] = [
     enemyStartEvo: 2,
     enemyBonusHpPct: 16,
     enemyBonusDmgPct: 14,
-    enemyStartShield: 35,
     enemyAiSmartness: 0.82,
     rewards: {
       gold: 620,
@@ -1580,7 +1561,6 @@ export const STORY_BATTLES: StoryBattleNode[] = [
     enemyStartEvo: 3,
     enemyBonusHpPct: 18,
     enemyBonusDmgPct: 15,
-    enemyStartShield: 45,
     enemyAiSmartness: 0.84,
     bossEntity: BOSS_ENTITIES.solarius,
     rewards: {
@@ -1624,7 +1604,6 @@ export const STORY_BATTLES: StoryBattleNode[] = [
     enemyStartEvo: 3,
     enemyBonusHpPct: 16,
     enemyBonusDmgPct: 16,
-    enemyStartShield: 35,
     enemyAiSmartness: 0.82,
     rewards: {
       gold: 640,
@@ -1662,7 +1641,6 @@ export const STORY_BATTLES: StoryBattleNode[] = [
     enemyStartEvo: 3,
     enemyBonusHpPct: 22,
     enemyBonusDmgPct: 20,
-    enemyStartShield: 55,
     enemyAiSmartness: 0.86,
     challenge: {
       mode: 'elite_army',
@@ -1704,7 +1682,6 @@ export const STORY_BATTLES: StoryBattleNode[] = [
     enemyStartEvo: 3,
     enemyBonusHpPct: 18,
     enemyBonusDmgPct: 18,
-    enemyStartShield: 45,
     enemyAiSmartness: 0.86,
     bossEntity: BOSS_ENTITIES.mini_cinderlord,
     rewards: {
@@ -1742,7 +1719,6 @@ export const STORY_BATTLES: StoryBattleNode[] = [
     enemyStartEvo: 3,
     enemyBonusHpPct: 22,
     enemyBonusDmgPct: 20,
-    enemyStartShield: 55,
     enemyAiSmartness: 0.88,
     bossModifier: BOSS_MODIFIERS.volcano_realm,
     bossEntity: BOSS_ENTITIES.malakor,
@@ -1784,7 +1760,6 @@ export const STORY_BATTLES: StoryBattleNode[] = [
     enemyStartEvo: 3,
     enemyBonusHpPct: 24,
     enemyBonusDmgPct: 22,
-    enemyStartShield: 65,
     enemyAiSmartness: 0.9,
     bossEntity: BOSS_ENTITIES.guardian_obsidian,
     challenge: {
@@ -1833,7 +1808,6 @@ export const STORY_BATTLES: StoryBattleNode[] = [
     enemyStartEvo: 3,
     enemyBonusHpPct: 22,
     enemyBonusDmgPct: 20,
-    enemyStartShield: 50,
     enemyAiSmartness: 0.86,
     rewards: {
       gold: 740,
@@ -1871,7 +1845,6 @@ export const STORY_BATTLES: StoryBattleNode[] = [
     enemyStartEvo: 3,
     enemyBonusHpPct: 14,
     enemyBonusDmgPct: 20,
-    enemyStartShield: 50,
     enemyAiSmartness: 0.88,
     challenge: {
       mode: 'time_challenge',
@@ -1915,7 +1888,6 @@ export const STORY_BATTLES: StoryBattleNode[] = [
     enemyStartEvo: 3,
     enemyBonusHpPct: 24,
     enemyBonusDmgPct: 22,
-    enemyStartShield: 60,
     enemyAiSmartness: 0.9,
     bossEntity: BOSS_ENTITIES.mini_astrid,
     rewards: {
@@ -1953,7 +1925,6 @@ export const STORY_BATTLES: StoryBattleNode[] = [
     enemyStartEvo: 3,
     enemyBonusHpPct: 26,
     enemyBonusDmgPct: 24,
-    enemyStartShield: 70,
     enemyAiSmartness: 0.92,
     bossModifier: BOSS_MODIFIERS.frozen_realm,
     bossEntity: BOSS_ENTITIES.cryovex,
@@ -1996,7 +1967,6 @@ export const STORY_BATTLES: StoryBattleNode[] = [
     enemyStartEvo: 3,
     enemyBonusHpPct: 20,
     enemyBonusDmgPct: 20,
-    enemyStartShield: 60,
     enemyAiSmartness: 0.92,
     challenge: {
       mode: 'survival',
@@ -2047,7 +2017,6 @@ export const STORY_BATTLES: StoryBattleNode[] = [
     enemyStartEvo: 3,
     enemyBonusHpPct: 26,
     enemyBonusDmgPct: 24,
-    enemyStartShield: 65,
     enemyAiSmartness: 0.9,
     rewards: { gold: 880, gems: 45, xp: 520, unlockUnitId: 'volt_turret' },
   },
@@ -2080,7 +2049,6 @@ export const STORY_BATTLES: StoryBattleNode[] = [
     enemyStartEvo: 3,
     enemyBonusHpPct: 26,
     enemyBonusDmgPct: 24,
-    enemyStartShield: 75,
     enemyAiSmartness: 0.92,
     bossEntity: BOSS_ENTITIES.guardian_foundry,
     challenge: {
@@ -2115,7 +2083,7 @@ export const STORY_BATTLES: StoryBattleNode[] = [
     commanderPortraitId: 'pulse_drone',
     commanderPortraitEvo: 3,
     commanderQuote: 'Missile locks confirmed. Show Arch-Core VEX-9 what your squads can do!',
-    storyIntro: 'MINI-BOSS ENCOUNTER: Giant Commander Kora-7 leads a plasma-shielded mech battalion.',
+    storyIntro: 'MINI-BOSS ENCOUNTER: Giant Commander Kora-7 leads a heavily defended mech battalion.',
     storyOutro: 'Kora-7 overrides the temple gates, opening the grand crystal arch to VEX-9.',
     difficulty: 7,
     playerLives: 5,
@@ -2124,7 +2092,6 @@ export const STORY_BATTLES: StoryBattleNode[] = [
     enemyStartEvo: 3,
     enemyBonusHpPct: 28,
     enemyBonusDmgPct: 26,
-    enemyStartShield: 80,
     enemyAiSmartness: 0.94,
     bossEntity: BOSS_ENTITIES.mini_kora,
     rewards: {
@@ -2163,7 +2130,6 @@ export const STORY_BATTLES: StoryBattleNode[] = [
     enemyStartEvo: 3,
     enemyBonusHpPct: 30,
     enemyBonusDmgPct: 28,
-    enemyStartShield: 85,
     enemyAiSmartness: 0.95,
     bossModifier: BOSS_MODIFIERS.arcane_realm,
     bossEntity: BOSS_ENTITIES.vex9,
@@ -2208,7 +2174,6 @@ export const STORY_BATTLES: StoryBattleNode[] = [
     enemyStartEvo: 3,
     enemyBonusHpPct: 30,
     enemyBonusDmgPct: 28,
-    enemyStartShield: 85,
     enemyAiSmartness: 0.95,
     rewards: {
       gold: 1120,
@@ -2246,7 +2211,6 @@ export const STORY_BATTLES: StoryBattleNode[] = [
     enemyStartEvo: 3,
     enemyBonusHpPct: 26,
     enemyBonusDmgPct: 26,
-    enemyStartShield: 85,
     enemyAiSmartness: 0.96,
     challenge: {
       mode: 'survival',
@@ -2293,7 +2257,6 @@ export const STORY_BATTLES: StoryBattleNode[] = [
     enemyStartEvo: 3,
     enemyBonusHpPct: 34,
     enemyBonusDmgPct: 30,
-    enemyStartShield: 95,
     enemyAiSmartness: 0.98,
     bossEntity: BOSS_ENTITIES.mini_sol,
     rewards: {
@@ -2331,7 +2294,6 @@ export const STORY_BATTLES: StoryBattleNode[] = [
     enemyStartEvo: 3,
     enemyBonusHpPct: 36,
     enemyBonusDmgPct: 32,
-    enemyStartShield: 105,
     enemyAiSmartness: 1.0,
     bossModifier: BOSS_MODIFIERS.citadel_realm,
     bossEntity: BOSS_ENTITIES.xylaroth,
@@ -2374,7 +2336,6 @@ export const STORY_BATTLES: StoryBattleNode[] = [
     enemyStartEvo: 3,
     enemyBonusHpPct: 38,
     enemyBonusDmgPct: 34,
-    enemyStartShield: 115,
     enemyAiSmartness: 1.0,
     bossEntity: BOSS_ENTITIES.guardian_astral,
     challenge: {

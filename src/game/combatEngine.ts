@@ -265,7 +265,6 @@ export class CombatEngine {
           facing: team === 'player' ? 1 : -1,
           hp: startHp,
           maxHp,
-          shield: 0,
           armor: stats.armor + mutatorArmorBonus,
           damage,
           attackSpeed: atkSpd,
@@ -339,7 +338,6 @@ export class CombatEngine {
       facing: -1,
       hp: maxHp,
       maxHp,
-      shield: 0,
       armor: stats.armor + 12 + (this.mutators.has('titan_bosses') ? 10 : 0),
       damage,
       attackSpeed: def.attackSpeed * (1 + aiArmy.globalAtkSpdPct / 100) * hasteMult,
@@ -411,7 +409,6 @@ export class CombatEngine {
         facing: -1,
         hp: maxHp,
         maxHp,
-        shield: 0,
         armor: stats.armor,
         damage,
         attackSpeed: def.attackSpeed,
@@ -484,7 +481,6 @@ export class CombatEngine {
         facing: -1,
         hp: maxHp,
         maxHp,
-        shield: 0,
         armor: stats.armor,
         damage,
         attackSpeed: def.attackSpeed * (1 + this.aiArmyRef.globalAtkSpdPct / 100),
@@ -570,7 +566,6 @@ export class CombatEngine {
         facing: -1,
         hp: maxHp,
         maxHp,
-        shield: 0,
         armor: stats.armor,
         damage,
         attackSpeed: def.attackSpeed,
@@ -3008,7 +3003,6 @@ export class CombatEngine {
             facing: u.facing,
             hp: summonHp,
             maxHp: summonHp,
-            shield: 0,
             armor: isSlime ? 4 : 0,
             damage: summonDmg,
             attackSpeed: isSlime ? 1.05 : 1.35,
@@ -3885,7 +3879,6 @@ function makeStageUnit(
     facing: team === 'player' ? 1 : -1,
     hp: maxHp,
     maxHp,
-    shield: 0,
     armor: stats.armor,
     damage,
     attackSpeed: stats.attackSpeed * totalSpdBonus * (1 + sq.bonusAtkSpdPct / 100),
@@ -4458,7 +4451,7 @@ export function queueLiveRewardAnimation(
 
   // Legacy rare-special fallback retained for old saves; no shield/barrier is applied.
   const allUnits = stage.units.filter((u) => u.team === 'player');
-  const { totalHpBonus, totalDmgBonus, totalSpdBonus, startShield } = computeArmyBuffMultipliers(updatedArmy);
+  const { totalHpBonus, totalDmgBonus, totalSpdBonus } = computeArmyBuffMultipliers(updatedArmy);
   const total = allUnits.length;
   const waveColor = '#38bdf8';
   const floatTag = 'UPGRADED!';
