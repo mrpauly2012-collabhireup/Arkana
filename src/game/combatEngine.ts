@@ -3709,14 +3709,15 @@ function isFlankSpecialist(def: {
 function computeStrictUnitRowCounts(count: number, rowCapacity: number): number[] {
   if (count <= 0) return [];
   const cap = Math.max(1, Math.floor(rowCapacity));
-  const rows: number[] = [];
-  let remaining = count;
-  while (remaining > 0) {
-    const take = Math.min(cap, remaining);
-    rows.push(take);
-    remaining -= take;
-  }
-  return rows;
+  const rowCount = Math.ceil(count / cap);
+  const unitsPerRow = Math.floor(count / rowCount);
+  const extraUnits = count % rowCount;
+
+  // Distribute units evenly across the fewest possible rows. For example,
+  // 7 units at capacity 6 become 4 + 3 instead of 6 + 1.
+  return Array.from({ length: rowCount }, (_, index) =>
+    unitsPerRow + (index < extraUnits ? 1 : 0)
+  );
 }
 
 /**
@@ -3746,22 +3747,24 @@ export function computeArmyRowFormationPositions(
 
   // Safe vertical zones accounting for foot-anchored enlarged sprites:
   // Preserves exact frontline engagement distance while giving front/mid/rear ranks generous visual breathing room.
+  // Combat starts with a wider central approach lane; staging keeps both armies visible
+  // while giving each side enough depth for several readable ranks.
   const zoneFrontY =
     mode === 'combat'
       ? team === 'player'
-        ? 730
-        : 230
+        ? 805
+        : 255
       : team === 'player'
-      ? 634
-      : 282;
+        ? 730
+        : 330;
   const zoneRearY =
     mode === 'combat'
       ? team === 'player'
-        ? 870
-        : 110
+        ? 955
+        : 105
       : team === 'player'
-      ? 884
-      : 80;
+        ? 960
+        : 100;
   const zoneMinY = Math.min(zoneFrontY, zoneRearY);
   const zoneMaxY = Math.max(zoneFrontY, zoneRearY);
   const availableDepth = zoneMaxY - zoneMinY;
@@ -3790,7 +3793,7 @@ export function computeArmyRowFormationPositions(
 
   if (orderedSquads.length === 0) return result;
 
-  // 2. Build strict single-unit-type rows with row capacity tuned to enlarged sprite widths
+  // 2. Build compact single-unit-type rows so squads deploy side-by-side in dense formations
   interface StrictUnitRow {
     characterId: string;
     line: CombatLine;
@@ -3806,7 +3809,7 @@ export function computeArmyRowFormationPositions(
       const topEvo = Math.max(1, ...sq.unitLevels);
       const visScale = getLevelVisualScale(topEvo);
       // Adapted per-row capacities so enlarged sprites have clear breathing room and zero overlap
-      const baseCap = visScale >= 1.48 ? 4 : visScale >= 1.16 ? 5 : 6;
+      const baseCap = visScale >= 1.48 ? 6 : visScale >= 1.16 ? 7 : 8;
       const cap = Math.min(8, baseCap + capBonus);
       const rowCounts = computeStrictUnitRowCounts(sq.unitLevels.length, cap);
       let cursor = 0;
@@ -3826,25 +3829,25 @@ export function computeArmyRowFormationPositions(
   };
 
   let allRows = buildRowsForCapOffset(0);
-  const minSafeRowGap = mode === 'combat' ? 66 : team === 'player' ? 58 : 50;
+  const minSafeRowGap = mode === 'combat' ? 56 : 60;
   for (let bonus = 1; bonus <= 2; bonus++) {
     if (allRows.length <= 1 || availableDepth / (allRows.length - 1) >= minSafeRowGap) break;
     allRows = buildRowsForCapOffset(bonus);
   }
 
-  // 3. Compute weighted vertical gaps: extra clear band separation whenever the CombatLine transitions!
+  // 3. Keep adjacent ranks close; tactical line changes get only a small visual separation.
   const gapWeights: number[] = [];
   for (let i = 1; i < allRows.length; i++) {
     const prev = allRows[i - 1];
     const curr = allRows[i];
-    const scaleBoost = 1 + (Math.max(prev.maxScale, curr.maxScale) - 1) * 0.35;
+    const scaleBoost = 1 + (Math.max(prev.maxScale, curr.maxScale) - 1) * 0.18;
     const isLineTransition = prev.line !== curr.line;
-    const baseWeight = isLineTransition ? 1.65 : 1.0;
+    const baseWeight = isLineTransition ? 1.2 : 1.0;
     gapWeights.push(baseWeight * scaleBoost);
   }
 
   const totalWeight = gapWeights.reduce((s, w) => s + w, 0);
-  const preferredUnitGap = mode === 'combat' ? 66 : team === 'player' ? 78 : 68;
+  const preferredUnitGap = mode === 'combat' ? 54 : 58;
   const rawTotalDepth = totalWeight * preferredUnitGap;
   const scaleFactorY = rawTotalDepth > availableDepth && rawTotalDepth > 0 ? availableDepth / rawTotalDepth : 1;
   const actualDepth = rawTotalDepth * scaleFactorY;
@@ -3865,11 +3868,14 @@ export function computeArmyRowFormationPositions(
     const arr = result.get(row.characterId);
     if (!arr) return;
 
-    // Horizontal spacing adapted to enlarged sprite widths so units stay crisply separated
-    const preferredStepX = (mode === 'combat' ? 104 : 96) * row.maxScale;
+    // Tight horizontal spacing keeps each deployed rank grouped without sprite overlap.
+    const preferredStepX = (mode === 'combat' ? 66 : 68) * (0.8 + row.maxScale * 0.2);
     const stepX = inRow > 1 ? Math.min(preferredStepX, usableW / (inRow - 1)) : preferredStepX;
-    // Slight alternating X stagger when consecutive rows share parity so rear units peek cleanly between shoulders
-    const staggerX = rIdx > 0 && inRow > 1 && inRow < 6 ? (rIdx % 2 === 1 ? 14 : -14) : 0;
+    // A subtle brick-pattern stagger keeps faces visible without pulling units apart.
+    const staggerAmount = Math.min(8, stepX * 0.12);
+    const staggerX = rIdx > 0 && inRow > 1 && inRow < 8
+      ? (rIdx % 2 === 1 ? staggerAmount : -staggerAmount)
+      : 0;
 
     row.unitIndices.forEach((unitIdx, cIdx) => {
       const x = clamp(ARENA_W * 0.5 + (cIdx - (inRow - 1) / 2) * stepX + staggerX, minX, maxX);

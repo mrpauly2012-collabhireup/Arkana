@@ -173,3 +173,208 @@ button:focus-visible {
   background: rgba(15, 23, 42, 0.28);
   border-radius: 999px;
 }
+
+
+/* Royal fantasy home screen visual language adapted from the supplied UI prototype. */
+.arkana-home-screen {
+  font-family: "Nunito", "Plus Jakarta Sans", system-ui, sans-serif;
+  isolation: isolate;
+}
+.arkana-home-screen button {
+  -webkit-tap-highlight-color: transparent;
+}
+.arkana-home-hud {
+  border: 1.5px solid rgba(231, 185, 94, 0.75);
+  background: linear-gradient(180deg, rgba(35, 27, 84, 0.94), rgba(12, 13, 45, 0.92));
+  box-shadow: inset 0 1px 0 rgba(255, 242, 190, 0.3), 0 3px 0 #090a24, 0 7px 16px rgba(0,0,0,0.32);
+  backdrop-filter: blur(12px) saturate(1.2);
+}
+.arkana-home-resource {
+  display: inline-flex;
+  height: 31px;
+  min-width: 54px;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 0 7px;
+  border: 1.5px solid rgba(236, 195, 104, 0.78);
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(41, 31, 91, 0.96), rgba(12, 12, 43, 0.98));
+  color: #fff;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.18), 0 2px 0 #09091f;
+}
+.arkana-home-round-button {
+  display: inline-flex;
+  width: 31px;
+  height: 31px;
+  flex: 0 0 31px;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid rgba(239, 202, 125, 0.86);
+  border-radius: 50%;
+  background: linear-gradient(180deg, #5d4a9b, #24184f 76%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.26), 0 2px 0 #09091f, 0 0 12px rgba(151, 100, 255, 0.18);
+  transition: filter 120ms ease, transform 120ms ease;
+}
+.arkana-home-round-button:active {
+  transform: translateY(1.5px) scale(0.97);
+  filter: brightness(1.12);
+}
+.arkana-home-action {
+  display: flex;
+  min-width: 0;
+  min-height: 74px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border: 1.5px solid rgba(224, 178, 92, 0.72);
+  border-radius: 15px;
+  background: linear-gradient(180deg, rgba(45, 34, 103, 0.94), rgba(15, 15, 53, 0.96));
+  color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255, 242, 192, 0.26), 0 3px 0 #0a0924, 0 8px 15px rgba(0,0,0,0.26);
+  transition: filter 120ms ease, transform 120ms ease;
+}
+.arkana-home-action:active {
+  transform: translateY(2px);
+  filter: brightness(1.12);
+}
+.arkana-home-action > span {
+  max-width: 100%;
+  overflow: hidden;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 900;
+  line-height: 1.05;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-shadow: 0 1.5px 0 #14092b;
+}
+.arkana-home-action > small {
+  max-width: 100%;
+  overflow: hidden;
+  color: #d8c9ff;
+  font-size: 8px;
+  font-weight: 800;
+  line-height: 1.1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.arkana-home-action-gold {
+  border-color: #ffe59a;
+  background: linear-gradient(180deg, rgba(139, 85, 24, 0.98), rgba(62, 28, 75, 0.98));
+  box-shadow: inset 0 1px 0 rgba(255, 247, 201, 0.42), 0 3px 0 #1b0e2f, 0 0 16px rgba(255, 193, 63, 0.18);
+}
+.arkana-home-dock {
+  position: relative;
+  border: 2.5px solid #e6b85c;
+  background: linear-gradient(180deg, rgba(38, 28, 91, 0.98), rgba(12, 12, 43, 0.99));
+  box-shadow: inset 0 2px 0 rgba(255, 239, 175, 0.25), inset 0 -4px 0 rgba(4, 5, 25, 0.62), 0 4px 0 #110a2b, 0 10px 22px rgba(0,0,0,0.5);
+}
+.arkana-home-dock::before {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: 12px;
+  right: 12px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,231,153,0.72), transparent);
+  pointer-events: none;
+}
+.arkana-home-nav-item {
+  display: flex;
+  min-width: 0;
+  min-height: 54px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  border-radius: 12px;
+  color: #e5d9ff;
+  font-size: 9px;
+  font-weight: 900;
+  text-shadow: 0 1.5px 0 #120b33;
+  transition: color 120ms ease, filter 120ms ease;
+}
+.arkana-home-nav-item:active {
+  color: #ffe18a;
+  filter: brightness(1.2);
+}
+.arkana-home-nav-home {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px;
+  margin-top: -23px;
+  color: #fff0a7;
+  font-size: 10px;
+  font-weight: 1000;
+  text-shadow: 0 1.5px 0 #210a42;
+}
+.arkana-home-nav-home-icon {
+  display: flex;
+  width: 58px;
+  height: 58px;
+  align-items: center;
+  justify-content: center;
+  border: 2.5px solid #ffe18a;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 20%, #bd91ff, #6e35d2 54%, #30136f 100%);
+  color: #fff4bf;
+  box-shadow: inset 0 2px 0 rgba(255,255,255,0.38), 0 0 0 3px #1b0d42, 0 4px 0 #16072f, 0 0 20px rgba(195, 123, 255, 0.6);
+}
+.arkana-home-mote {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fff2ae;
+  box-shadow: 0 0 7px #ffe45d, 0 0 15px rgba(190, 124, 255, 0.7);
+  animation: arkana-home-float 3.8s ease-in-out infinite;
+}
+.arkana-home-mote.delay-300 { animation-delay: 0.3s; }
+.arkana-home-mote.delay-700 { animation-delay: 0.7s; }
+.arkana-home-mote.delay-1000 { animation-delay: 1s; }
+@keyframes arkana-home-float {
+  0%, 100% { opacity: 0.35; transform: translate3d(0, 0, 0) scale(0.8); }
+  50% { opacity: 1; transform: translate3d(2px, -9px, 0) scale(1.12); }
+}
+.arkana-home-modal-panel {
+  border: 1.5px solid rgba(224, 185, 100, 0.48);
+  border-radius: 17px;
+  background: linear-gradient(180deg, rgba(46, 38, 103, 0.82), rgba(14, 15, 52, 0.9));
+  padding: 13px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.1);
+}
+.arkana-home-modal-button {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 2px solid #ffe6a1;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #ffdf64, #da8c1a);
+  padding: 10px 14px;
+  color: #25143e;
+  font-size: 12px;
+  font-weight: 1000;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.5), 0 3px 0 #160b2c;
+}
+.arkana-home-modal-button-green {
+  border-color: #adffa5;
+  background: linear-gradient(180deg, #72e85b, #198d35);
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.6);
+}
+@media (prefers-reduced-motion: reduce) {
+  .arkana-home-mote { animation: none; }
+}
+
+.pb-safe { padding-bottom: max(0.5rem, env(safe-area-inset-bottom)); }
