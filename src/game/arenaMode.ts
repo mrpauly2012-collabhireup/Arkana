@@ -147,7 +147,7 @@ export const ARENA_MUTATORS: ArenaMutatorDef[] = [
     id: 'reduced_healing',
     name: 'Blighted Mists',
     shortTag: '-40% Healing',
-    description: 'All in-combat healing across the battlefield is reduced by 40%. Shields & armor shine!',
+    description: 'All in-combat healing across the battlefield is reduced by 40%. Defence and armour shine!',
     rewardBonusPct: 25,
     category: 'challenge',
     accentClass: 'from-teal-500 to-emerald-700',
@@ -235,7 +235,7 @@ const REALM_BOSS_CYCLE: Array<{
     bossKey: 'aurelius',
     regionId: 'kingdoms_realm',
     guards: ['stoneguard', 'skybow', 'sylph_mender'],
-    hint: 'Break Aurelius’s Golden Bastion shields and prepare for his Phase 2 Stoneguard call!',
+    hint: 'Break Aurelius’s Golden Bastion guard and prepare for his Phase 2 Stoneguard call!',
   },
   {
     bossKey: 'brambleheart',
@@ -247,7 +247,7 @@ const REALM_BOSS_CYCLE: Array<{
     bossKey: 'vexra',
     regionId: 'swamp_realm',
     guards: ['plague_thrower', 'hex_caller', 'scrap_imp'],
-    hint: 'Matriarch Vexra blankets clusters in poison—healers and shields keep your backline alive!',
+    hint: 'Matriarch Vexra blankets clusters in poison—healers and resilient frontliners keep your backline alive!',
   },
   {
     bossKey: 'solarius',
@@ -289,18 +289,16 @@ const ELITE_GAUNTLET_TRIALS: Array<{
   countMult: number;
   hpBonus: number;
   dmgBonus: number;
-  shield: number;
   hint: string;
 }> = [
   {
     title: 'Phalanx Bastion',
-    subtitle: 'Impenetrable Shield Wall & Cleric Core',
+    subtitle: 'Armoured Frontline & Cleric Core',
     roster: ['stoneguard', 'sunblade', 'skybow', 'sylph_mender'],
     evo: 2,
     countMult: 0.95,
     hpBonus: 12,
     dmgBonus: 5,
-    shield: 60,
     hint: 'Heavy armored vanguard backed by steady healing—sustained AoE and armor shred excel.',
   },
   {
@@ -311,7 +309,6 @@ const ELITE_GAUNTLET_TRIALS: Array<{
     countMult: 1.0,
     hpBonus: 10,
     dmgBonus: 14,
-    shield: 35,
     hint: 'Fast divers will pressure your backline—protect archers and healers with tough Tanks.',
   },
   {
@@ -322,8 +319,7 @@ const ELITE_GAUNTLET_TRIALS: Array<{
     countMult: 1.05,
     hpBonus: 16,
     dmgBonus: 16,
-    shield: 70,
-    hint: 'Long-range volleys punish slow marches—dive units or opening shields swing the duel.',
+    hint: 'Long-range volleys punish slow marches—dive units or defensive tactics swing the duel.',
   },
   {
     title: 'Primal Stampede',
@@ -333,7 +329,6 @@ const ELITE_GAUNTLET_TRIALS: Array<{
     countMult: 1.0,
     hpBonus: 20,
     dmgBonus: 16,
-    shield: 55,
     hint: 'Massive health pools plus aerial harassment—upgrade your primary damage carries.',
   },
   {
@@ -344,7 +339,6 @@ const ELITE_GAUNTLET_TRIALS: Array<{
     countMult: 1.05,
     hpBonus: 24,
     dmgBonus: 22,
-    shield: 85,
     hint: 'Explosive ability combos and airborne drones—spread threat and prioritize high-level units.',
   },
   {
@@ -355,7 +349,6 @@ const ELITE_GAUNTLET_TRIALS: Array<{
     countMult: 1.15,
     hpBonus: 32,
     dmgBonus: 26,
-    shield: 110,
     hint: 'The ultimate 4-squad Elite formation test—every unit enters at Level 3 with abilities unlocked!',
   },
 ];
@@ -364,7 +357,7 @@ const WAVE_ARCHETYPES: Array<{ name: string; roster: string[]; hint: string }> =
   {
     name: 'Kingdom Vanguard',
     roster: ['stoneguard', 'skybow', 'sylph_mender', 'blazeling'],
-    hint: 'Balanced frontline shields with archer & healer support.',
+    hint: 'Balanced frontline guard with archer & healer support.',
   },
   {
     name: 'Wildwood Pack',
@@ -384,7 +377,7 @@ const WAVE_ARCHETYPES: Array<{ name: string; roster: string[]; hint: string }> =
   {
     name: 'Arcane Foundry',
     roster: ['aegis_bot', 'volt_turret', 'rail_vanguard', 'nano_medic'],
-    hint: 'Shielded constructs backed by repair drones and sniper rails.',
+    hint: 'Reinforced constructs backed by repair drones and sniper rails.',
   },
   {
     name: 'Infernal Legion',
@@ -419,7 +412,6 @@ function buildArenaEnemyArmy(
     sizeScale: number;
     hpBonusPct: number;
     dmgBonusPct: number;
-    startShield: number;
     unlockAbilities: boolean;
   }
 ): ArmyState {
@@ -457,7 +449,6 @@ function buildArenaEnemyArmy(
     activeSynergyIds: [],
     globalHpBonusPct: opts.hpBonusPct,
     globalDmgBonusPct: opts.dmgBonusPct,
-    startShieldBonus: opts.startShield,
     squads,
   };
 }
@@ -520,7 +511,6 @@ export function generateArenaWave(
       sizeScale: 0.65 + idx * 0.05,
       hpBonusPct: Math.round(-6 + idx * 6),
       dmgBonusPct: Math.round(-4 + idx * 5),
-      startShield: 20 + idx * 12,
       unlockAbilities: waveNumber >= 2,
     });
 
@@ -553,7 +543,6 @@ export function generateArenaWave(
       sizeScale: trial.countMult,
       hpBonusPct: trial.hpBonus,
       dmgBonusPct: trial.dmgBonus,
-      startShield: trial.shield,
       unlockAbilities: true,
     });
 
@@ -592,7 +581,6 @@ export function generateArenaWave(
         sizeScale: 0.78,
         hpBonusPct: 10,
         dmgBonusPct: 10,
-        startShield: 45,
         unlockAbilities: true,
       });
 
@@ -623,7 +611,6 @@ export function generateArenaWave(
       sizeScale: 0.8 + waveNumber * 0.1,
       hpBonusPct: -4 + waveNumber * 7,
       dmgBonusPct: -4 + waveNumber * 6,
-      startShield: waveNumber * 18,
       unlockAbilities: waveNumber >= 2,
     });
 
@@ -661,7 +648,6 @@ export function generateArenaWave(
       sizeScale: Math.min(1.3, 0.65 + loopIndex * 0.1),
       hpBonusPct: Math.min(75, Math.round(loopIndex * 10)),
       dmgBonusPct: Math.min(60, Math.round(loopIndex * 8)),
-      startShield: Math.min(160, 25 + loopIndex * 22),
       unlockAbilities: true,
     });
 
@@ -704,7 +690,6 @@ export function generateArenaWave(
   const dmgBonusPct = Math.round(
     waveNumber === 1 ? -14 : waveNumber === 2 ? -6 : (waveNumber - 3) * 5 + (isElite ? 7 : 0)
   );
-  const startShield = waveNumber <= 2 ? 0 : Math.min(150, (waveNumber - 2) * 10 + (isElite ? 20 : 0));
 
   const aiArmy = buildArenaEnemyArmy(
     isElite ? `Elite ${arch.name}` : arch.name,
@@ -715,7 +700,6 @@ export function generateArenaWave(
       sizeScale,
       hpBonusPct,
       dmgBonusPct,
-      startShield,
       unlockAbilities: waveNumber >= 3,
     }
   );

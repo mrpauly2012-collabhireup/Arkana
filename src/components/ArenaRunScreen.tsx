@@ -10,7 +10,6 @@ import {
   Heart,
   Home,
   RotateCcw,
-  Shield,
   Skull,
   Sparkles,
   Swords,
@@ -82,7 +81,7 @@ interface ArenaRunScreenProps {
 }
 
 type ArenaPhase = 'fighting' | 'camp_reward' | 'camp_animating' | 'camp_decision' | 'run_summary';
-type CampActionId = 'mend' | 'fortify' | 'rally';
+type CampActionId = 'mend' | 'rally';
 
 function buildInitialArenaArmy(
   playerName: string,
@@ -133,7 +132,6 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
     )
   );
   const [armyVitality, setArmyVitality] = useState<number>(1.0); // 0.35 -> 1.0 carryover between waves
-  const [nextWaveShieldBonus, setNextWaveShieldBonus] = useState<number>(0);
   const [phase, setPhase] = useState<ArenaPhase>('fighting');
 
   const [wavesCleared, setWavesCleared] = useState(0);
@@ -351,15 +349,7 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
       }
     };
 
-    const battleArmy: ArmyState =
-      nextWaveShieldBonus > 0
-        ? {
-            ...playerArmyRef.current,
-            startShieldBonus: playerArmyRef.current.startShieldBonus + nextWaveShieldBonus,
-          }
-        : playerArmyRef.current;
-
-    const engine = new CombatEngine(battleArmy, currentWave.aiArmy, {
+    const engine = new CombatEngine(playerArmyRef.current, currentWave.aiArmy, {
       onHitSfx: (k) => sound.playCombat(k),
       onImpactEvent: handleImpactEvent,
       bossEntity: currentWave.bossEntity,
@@ -550,7 +540,6 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
               prev &&
               nextBoss &&
               prev.hp === nextBoss.hp &&
-              prev.shield === nextBoss.shield &&
               prev.phase === nextBoss.phase &&
               prev.alive === nextBoss.alive &&
               prev.enraged === nextBoss.enraged &&
@@ -589,8 +578,7 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
             setBankedGold(nextGold);
             setBankedGems(nextGems);
             setBankedXp(nextXp);
-            setNextWaveShieldBonus(0);
-
+      
             // Carry over army vitality cleanly (minimum 38% so battered armies can always recover at Camp)
             const survivorRatio = stats.playerHpRemainingRatio ?? 0.55;
             const carriedVitality = Math.max(0.38, Math.min(1, survivorRatio * 0.72 + 0.28));
@@ -714,8 +702,6 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
 
     if (action === 'mend') {
       setArmyVitality((v) => Math.min(1, v + 0.3));
-    } else if (action === 'fortify') {
-      setNextWaveShieldBonus((s) => s + 110);
     } else if (action === 'rally') {
       setPlayerArmy((prev) => {
         const next = { ...prev, globalDmgBonusPct: prev.globalDmgBonusPct + 8 };
@@ -889,9 +875,6 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
                     ! {bossHud.incomingTelegraphLabel}
                   </span>
                 )}
-                {bossHud.shield > 0 && (
-                  <span className="text-[9.5px] font-num font-bold text-sky-300">Shield +{bossHud.shield}</span>
-                )}
               </div>
             </div>
           )}
@@ -1034,11 +1017,6 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
                       style={{ width: `${vitalityPct}%` }}
                     />
                   </div>
-                  {nextWaveShieldBonus > 0 && (
-                    <div className="mt-1 text-[10.5px] font-bold text-sky-600">
-                      +{nextWaveShieldBonus} Opening Shield Ready!
-                    </div>
-                  )}
                 </div>
 
                 <div className="rounded-2xl bg-white border-2 border-slate-200 p-3">
@@ -1070,19 +1048,13 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
                   )}
                 </div>
 
-                <div className="grid grid-cols-3 gap-2">
+                <div className="grid grid-cols-2 gap-2">
                   {[
                     {
                       id: 'mend' as CampActionId,
                       title: 'Rest & Mend',
                       sub: '+30% Vitality',
                       icon: <Heart className="w-4 h-4 text-emerald-600" />,
-                    },
-                    {
-                      id: 'fortify' as CampActionId,
-                      title: 'Fortify Camp',
-                      sub: '+110 Shield',
-                      icon: <Shield className="w-4 h-4 text-sky-600" />,
                     },
                     {
                       id: 'rally' as CampActionId,

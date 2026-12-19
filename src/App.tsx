@@ -194,7 +194,6 @@ export default function App() {
       ...createEmptyArmy('ai', battle.commanderName, storyEnemyRoster),
       globalHpBonusPct: battle.enemyBonusHpPct,
       globalDmgBonusPct: battle.enemyBonusDmgPct,
-      startShieldBonus: battle.enemyStartShield,
     };
     setPlayerRosterIds([]);
     setAiRosterIds(storyEnemyRoster);

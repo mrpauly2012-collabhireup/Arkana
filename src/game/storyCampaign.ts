@@ -1878,7 +1878,7 @@ export const STORY_BATTLES: StoryBattleNode[] = [
     commanderTitle: 'Glacier Mini-Boss',
     commanderPortraitId: 'valkyr_lancer',
     commanderPortraitEvo: 3,
-    commanderQuote: 'Ice reflects every flaw in your ranks! Face the frozen shieldmaiden!',
+    commanderQuote: 'Ice reflects every flaw in your ranks! Face the frozen guardian!',
     storyIntro: 'MINI-BOSS ENCOUNTER: Giant Valkyr Astrid commands frosted royal wings guarding Dragonspire Summit.',
     storyOutro: 'Astrid lowers her glacial spear as the aurora parts above Cryovex’s peak.',
     difficulty: 6,
@@ -2451,7 +2451,6 @@ export function buildStoryEnemyArmy(battle: StoryBattleNode): ArmyState {
     activeSynergyIds: [],
     globalHpBonusPct: battle.enemyBonusHpPct,
     globalDmgBonusPct: battle.enemyBonusDmgPct,
-    startShieldBonus: battle.enemyStartShield,
     squads: army.squads.map((sq, idx) => {
       let count = sq.unitLevels.length;
       if (isEliteArmyChallenge) {
