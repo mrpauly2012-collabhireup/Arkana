@@ -64,7 +64,6 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   const xpNeeded = Math.max(1, progress.level * 150);
   const xpPct = Math.min(100, Math.round((progress.xp / xpNeeded) * 100));
   const initials = progress.playerName.trim().slice(0, 1).toUpperCase() || 'A';
-  const selectedUnit = SHOWCASE_UNITS[heroIdx];
 
   const handleDownloadClick = async () => {
     sound.playClick();
