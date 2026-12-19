@@ -9,7 +9,6 @@ import {
   Flame,
   Home,
   Hourglass,
-  Shield,
   Sword,
   X,
   Skull,
@@ -941,7 +940,7 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
               </>
             ) : challengeHud.currentWave !== undefined && challengeHud.totalWaves !== undefined ? (
               <>
-                <Shield className="w-3.5 h-3.5 text-emerald-400" />
+                <Swords className="w-3.5 h-3.5 text-emerald-400" />
                 <span className="text-emerald-200">
                   SURVIVAL · WAVE {challengeHud.currentWave}/{challengeHud.totalWaves}
                 </span>
@@ -1276,7 +1275,7 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
 
             <div className="flex items-center justify-center gap-6 text-xs font-bold text-slate-700">
               <div className="flex items-center gap-1">
-                <Shield className="w-4 h-4 text-blue-600" />
+                <Swords className="w-4 h-4 text-blue-600" />
                 <span>You:</span>
                 <span className="font-num text-slate-900">{projectedPlayerLives} lives</span>
               </div>

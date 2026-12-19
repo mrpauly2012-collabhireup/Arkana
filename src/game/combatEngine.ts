@@ -193,8 +193,6 @@ export class CombatEngine {
     const totalHpBonus = 1 + (army.globalHpBonusPct ?? 0) / 100;
     const totalDmgBonus = 1 + (army.globalDmgBonusPct ?? 0) / 100;
     const totalSpdBonus = 1 + (army.globalAtkSpdPct ?? 0) / 100;
-    const startShield = 0;
-
     const formationPositions = computeArmyRowFormationPositions(army, team, 'combat');
 
     for (const sq of army.squads) {
@@ -1203,7 +1201,7 @@ export class CombatEngine {
 
   /**
    * Triggers a fair, telegraphed Story Boss special battlefield ability using the exact
-   * same shield, buff, damage, and VFX systems as regular combat units.
+   * same Defence, buff, damage, and VFX systems as regular combat units.
    */
   private triggerBossModifier(mod: BossBattleModifier) {
     const aiUnits = this.units.filter((u) => !u.dead && u.team === 'ai');
@@ -1234,7 +1232,7 @@ export class CombatEngine {
         id: this.nextId('ft'),
         x: ARENA_W * 0.5,
         y: 120,
-        text: 'ROYAL AEGIS!',
+        text: 'ROYAL GUARD!',
         color: '#fde047',
         age: 0,
         duration: 1.15,

@@ -4,7 +4,7 @@ import {
   Eye,
   Heart,
   Lock,
-  Shield,
+  Anvil,
   Sparkles,
   Swords,
   Users,
@@ -315,7 +315,7 @@ const ArmyColumn: React.FC<{
                   <span>{eff.damage}</span>
                 </div>
                 <div className="inline-flex items-center justify-center gap-1 border-l border-slate-200">
-                  <Shield className="w-3 h-3 text-indigo-600 shrink-0" />
+                  <Anvil className="w-3 h-3 text-indigo-600 shrink-0" />
                   <span>{eff.armor}</span>
                 </div>
                 <div className="border-l border-slate-200 text-slate-600">
