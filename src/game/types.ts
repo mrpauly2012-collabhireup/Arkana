@@ -28,6 +28,7 @@ export type TargetPriority =
   | 'cluster';
 
 export type AbilityEffectType =
+  | 'none'
   | 'shield_wall'
   | 'volley'
   | 'fireball'
@@ -146,7 +147,9 @@ export type BodyArchetype =
   | 'medic'
   | 'mech';
 
-export type UnitRarity = 'common' | 'rare' | 'epic' | 'legendary';
+export type UnitRarity = 'common' | 'uncommon' | 'rare' | 'epic' | 'legendary';
+
+export type IncomingDamageType = 'physical' | 'magic' | 'fire' | 'lightning' | 'ice' | 'water' | 'nature' | 'poison' | 'none';
 
 export interface CharacterDef {
   id: string;
@@ -162,8 +165,20 @@ export interface CharacterDef {
   baseHp: number;
   baseDamage: number;
   /** Innate defensive armor rating (reduces incoming damage by armor / (armor + 100)) */
+  /** Legacy compatibility field only; the approved Standard Unit formula does not apply a third armour layer. */
   baseArmor: number;
-  attackSpeed: number; // attacks per second
+  /** Comparative Bible ratings used by the approved shared combat structure. */
+  defenceRating?: number;
+  resistanceType?: IncomingDamageType;
+  resistanceRating?: number;
+  normalAttackDamageType?: IncomingDamageType;
+  attackSpeedRating?: number;
+  sourceAttackDurationMs?: number;
+  sourceDamageRange?: [number, number];
+  standardUnitSpecialRule?: string;
+  isSupportOnly?: boolean;
+  provisionalCombatTemplate?: boolean;
+  attackSpeed: number; // legacy/template fallback only
   moveSpeed: number; // arena units per second
   attackRange: number; // arena units
   radius: number; // collision radius
@@ -275,7 +290,7 @@ export interface RewardCard {
   description: string;
   characterId?: string;
   synergyId?: string;
-  rarity: 'common' | 'rare' | 'epic' | 'legendary';
+  rarity: UnitRarity;
   beforeText: string;
   afterText: string;
   currentEvoLevel?: number;
@@ -308,7 +323,12 @@ export interface CombatUnit {
   facing: number; // +1 right/up-right, -1 left/down-left
   hp: number;
   maxHp: number;
+  /** Retained for legacy ability/UI compatibility; not used as a third Standard Unit mitigation layer. */
   armor: number;
+  defenceRating?: number;
+  resistanceType?: IncomingDamageType;
+  resistanceRating?: number;
+  normalAttackDamageType?: IncomingDamageType;
   shield: number;
   damage: number;
   attackSpeed: number;
@@ -319,6 +339,9 @@ export interface CombatUnit {
   isStationary: boolean;
   isSummon?: boolean;
   attackCooldown: number;
+  /** Source visual animation duration and approved post-animation recovery are separate. */
+  sourceAttackDurationSeconds?: number;
+  postAttackRecoverySeconds?: number;
   abilityCooldown: number;
   abilityMaxCooldown: number;
   abilityUnlocked: boolean;
