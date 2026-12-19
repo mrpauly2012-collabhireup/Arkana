@@ -810,9 +810,7 @@ export function applyRewardToArmy(
   } else if (card.type === 'rare_special') {
     const bonusKind = eff?.bonusKind ?? card.bonusKind;
     const amt = eff?.amount ?? card.amount ?? 1;
-    if (bonusKind === 'shield') {
-      next.startShieldBonus += amt || 160;
-    } else if (bonusKind === 'vanguard_reinforce') {
+    if (bonusKind === 'vanguard_reinforce') {
       const perSquad = Math.max(1, amt);
       for (const sq of next.squads) {
         const def = CHARACTER_MAP[sq.characterId];
@@ -867,7 +865,6 @@ export function previewRewardOutcome(
   targetUnitsAfter: number;
   targetTopLevelBefore: number;
   targetTopLevelAfter: number;
-  shieldDelta: number;
 } {
   const targetId = overrideTargetCharacterId ?? card.effect?.characterId ?? card.characterId;
   const beforeSq = targetId ? army.squads.find((s) => s.characterId === targetId) : undefined;
@@ -881,7 +878,6 @@ export function previewRewardOutcome(
     targetUnitsAfter: afterSq ? afterSq.unitLevels.length : 0,
     targetTopLevelBefore: beforeSq ? Math.max(1, ...beforeSq.unitLevels) : 0,
     targetTopLevelAfter: afterSq ? Math.max(1, ...afterSq.unitLevels) : 0,
-    shieldDelta: nextArmy.startShieldBonus - army.startShieldBonus,
   };
 }
 
@@ -965,7 +961,6 @@ export function computeRoundArmyChanges(
 ): RoundArmyChangeSummary {
   const prevTotal = getTotalUnitCount(prevArmy);
   const nextTotal = getTotalUnitCount(nextArmy);
-  const shieldDelta = Math.max(0, nextArmy.startShieldBonus - prevArmy.startShieldBonus);
   const squadDeltas: Record<string, SquadRoundDelta> = {};
 
   for (const sq of nextArmy.squads) {
@@ -1005,7 +1000,6 @@ export function computeRoundArmyChanges(
 
   return {
     totalUnitsDelta: nextTotal - prevTotal,
-    shieldDelta,
     pickedCards: [...pickedCards],
     squadDeltas,
   };

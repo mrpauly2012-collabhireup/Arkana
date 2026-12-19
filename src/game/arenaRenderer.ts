@@ -1869,23 +1869,6 @@ function drawVisualEffect(ctx: CanvasRenderingContext2D, fx: VisualEffect) {
       ctx.arc(fx.x + Math.cos(a) * r, fx.y + Math.sin(a) * r * 0.58, 3.2, 0, Math.PI * 2);
       ctx.fill();
     }
-  } else if (fx.kind === 'hex_barrier') {
-    // Aegis Bot sci-fi hexagonal cyan holographic dome
-    const r = fx.radius * (0.55 + p * 0.52);
-    ctx.fillStyle = 'rgba(34, 211, 238, 0.2)';
-    ctx.strokeStyle = '#22d3ee';
-    ctx.lineWidth = 2.8;
-    ctx.beginPath();
-    for (let i = 0; i < 6; i++) {
-      const a = (i * Math.PI) / 3 + p * 0.5;
-      const hx = fx.x + Math.cos(a) * r;
-      const hy = fx.y + Math.sin(a) * r * 0.72;
-      if (i === 0) ctx.moveTo(hx, hy);
-      else ctx.lineTo(hx, hy);
-    }
-    ctx.closePath();
-    ctx.fill();
-    ctx.stroke();
   } else if (fx.kind === 'stone_armor') {
     // Moss Golem orbiting rune-carved stone plates
     const r = fx.radius * (0.7 + p * 0.35);
@@ -2010,7 +1993,7 @@ function drawVisualEffect(ctx: CanvasRenderingContext2D, fx: VisualEffect) {
       ctx.arc(rx, ry, 5 + p * 8, 0, Math.PI * 2);
       ctx.stroke();
     }
-  } else if (fx.kind === 'heal_ring' || fx.kind === 'buff_aura' || fx.kind === 'shield_pop' || fx.kind === 'level_glow') {
+  } else if (fx.kind === 'heal_ring' || fx.kind === 'buff_aura' || fx.kind === 'level_glow') {
     const r = fx.radius * (0.5 + p * 0.65);
     ctx.strokeStyle = fx.color;
     ctx.lineWidth = 3.2;

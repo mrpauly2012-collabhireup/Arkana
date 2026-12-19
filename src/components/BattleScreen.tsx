@@ -461,7 +461,6 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
               prev &&
               nextBoss &&
               prev.hp === nextBoss.hp &&
-              prev.shield === nextBoss.shield &&
               prev.phase === nextBoss.phase &&
               prev.alive === nextBoss.alive &&
               prev.enraged === nextBoss.enraged &&

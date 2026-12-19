@@ -40,7 +40,7 @@ export type TargetPriority =
   | 'cluster';
 
 export type AbilityEffectType =
-  | 'shield_wall'
+  | 'defence_buff'
   | 'volley'
   | 'fireball'
   | 'radiant_smite'
@@ -58,7 +58,6 @@ export type AbilityEffectType =
   | 'flame_breath'
   | 'briar_buff'
   | 'stinger_burst'
-  | 'energy_barrier'
   | 'rail_pierce'
   | 'arc_lightning'
   | 'plasma_twin'
@@ -329,6 +328,7 @@ export interface CombatUnit {
   hp: number;
   maxHp: number;
   armor: number;
+  /** Legacy save-compatibility field. Always zero; ARKANA has no shield HP system. */
   shield: number;
   damage: number;
   attackSpeed: number;
@@ -363,8 +363,6 @@ export interface CombatUnit {
   knockbackVy: number;
   damageReduction: number;
   damageReductionTimer: number;
-  /** Brief timer set only when an active shield ability is cast (prevents permanent passive shield bubbles) */
-  shieldVisualTimer?: number;
   seed: number;
   /** Optional live army-growth staging animation properties */
   spawnDropHeight?: number;
@@ -430,9 +428,7 @@ export interface VisualEffect {
     | 'blossom_wave'
     | 'nanite_beam'
     | 'briar_ring'
-    | 'shield_pop'
-    | 'hex_barrier'
-    | 'stone_armor'
+        | 'stone_armor'
     | 'lightning_arc'
     | 'rail_beam'
     | 'smite_pillar'

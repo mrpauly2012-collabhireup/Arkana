@@ -102,16 +102,9 @@ const ArmyColumn: React.FC<{
         </div>
       </div>
 
-      {/* Match-Wide Applied Enhancements Strip */}
-      {(army.startShieldBonus > 0 ||
-        (!isPlayer && (storyBattle?.bossModifier || storyBattle?.bossEntity))) && (
+      {/* Story Boss information only; this game has no shield-status panel. */}
+      {!isPlayer && (storyBattle?.bossModifier || storyBattle?.bossEntity) && (
         <div className="px-3 py-1.5 bg-slate-900 text-white text-[11px] font-bold flex flex-wrap items-center gap-2 border-b border-slate-700">
-          {army.startShieldBonus > 0 && (
-            <span className="inline-flex items-center gap-1 text-sky-300">
-              <Shield className="w-3.5 h-3.5" />
-              Opening Battle Shield: +{army.startShieldBonus} SHD
-            </span>
-          )}
           {!isPlayer && storyBattle?.bossEntity && (
             <span className="inline-flex items-center gap-1 text-amber-300">
               <Sparkles className="w-3.5 h-3.5" />
@@ -143,7 +136,7 @@ const ArmyColumn: React.FC<{
             </span>
             <span className="font-num text-[10px] font-extrabold text-emerald-300">
               {changes.totalUnitsDelta > 0 ? `+${changes.totalUnitsDelta} Troops` : 'Upgraded'}
-              {changes.shieldDelta > 0 ? ` · +${changes.shieldDelta} SHD` : ''}
+              
             </span>
           </div>
           <div className="flex flex-wrap gap-1">
