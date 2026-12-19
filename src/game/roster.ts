@@ -224,10 +224,10 @@ const BASE_CHARACTERS: CharacterDef[] = [
     isFlying: false,
     isStationary: false,
     abilityName: 'Iron Bastion',
-    abilityDesc: 'Raises a fortified battle guard absorbing 40% damage for 5s and protecting nearby allies.',
-    unlockAbilityName: 'Warlord Aegis',
-    unlockAbilityDesc: 'Iron Bastion activation also knocks back adjacent attackers.',
-    abilityType: 'shield_wall',
+    abilityDesc: 'Adopts a defensive stance, reducing incoming damage and fortifying nearby allies.',
+    unlockAbilityName: 'Warlord Counter',
+    unlockAbilityDesc: 'The defensive stance also knocks back adjacent attackers.',
+    abilityType: 'defence_buff',
     abilityCooldown: 6.2,
     archetype: 'knight',
     palette: {
@@ -361,7 +361,7 @@ const BASE_CHARACTERS: CharacterDef[] = [
     abilityName: 'Eclipse Smite',
     abilityDesc: 'Strikes with violet-crimson energy, restoring health and blasting nearby foes.',
     unlockAbilityName: 'Oath Ward',
-    unlockAbilityDesc: 'Eclipse Smite also grants a protective shield to the nearest ally.',
+    unlockAbilityDesc: 'Eclipse Smite also strengthens the nearest ally.',
     abilityType: 'radiant_smite',
     abilityCooldown: 5.2,
     archetype: 'paladin',
@@ -905,7 +905,7 @@ const BASE_CHARACTERS: CharacterDef[] = [
     abilityName: 'Glacial Sweep',
     abilityDesc: 'Unleashes a wide frost shockwave that batters a cone of enemies.',
     unlockAbilityName: 'Permafrost Hide',
-    unlockAbilityDesc: 'Gains an ice barrier whenever Glacial Sweep triggers.',
+    unlockAbilityDesc: 'Gains a brief defensive boost whenever Glacial Sweep triggers.',
     abilityType: 'flame_breath',
     abilityCooldown: 4.9,
     archetype: 'brute',
@@ -1040,10 +1040,10 @@ const BASE_CHARACTERS: CharacterDef[] = [
     isFlying: false,
     isStationary: false,
     abilityName: 'Earth Rise',
-    abilityDesc: 'Rumbles the ground to raise a protective earthen barrier absorbing incoming hits.',
+    abilityDesc: 'Rumbles the ground and braces itself, reducing incoming damage.',
     unlockAbilityName: 'Stone Spire',
-    unlockAbilityDesc: 'Barrier activation blasts nearby attackers with erupting stone shards.',
-    abilityType: 'energy_barrier',
+    unlockAbilityDesc: 'The ground impact blasts nearby attackers with erupting stone shards.',
+    abilityType: 'defence_buff',
     abilityCooldown: 5.8,
     archetype: 'golem',
     palette: {
@@ -1222,7 +1222,7 @@ const BASE_CHARACTERS: CharacterDef[] = [
     abilityName: 'Grove Vitality',
     abilityDesc: 'Channels healing nature energy and boosts ally attack speed by 35%.',
     unlockAbilityName: 'Verdant Ward',
-    unlockAbilityDesc: 'Also wraps the healed ally in a protective leaf-light barrier.',
+    unlockAbilityDesc: 'Also increases the healed ally’s attack speed.',
     abilityType: 'nanite_overdrive',
     abilityCooldown: 5.0,
     archetype: 'medic',
@@ -1357,9 +1357,9 @@ const BASE_CHARACTERS: CharacterDef[] = [
     isFlying: false,
     isStationary: false,
     abilityName: 'Tidal Toss',
-    abilityDesc: 'Channels flowing water magic to shield and heal nearby allies while disrupting foes.',
+    abilityDesc: 'Channels flowing water magic to heal nearby allies while disrupting foes.',
     unlockAbilityName: 'Surging Current',
-    unlockAbilityDesc: 'Shielded allies also gain bonus attack damage.',
+    unlockAbilityDesc: 'Healed allies also gain bonus attack damage.',
     abilityType: 'briar_buff',
     abilityCooldown: 5.4,
     archetype: 'treant',
@@ -1566,27 +1566,38 @@ const BASE_CHARACTERS: CharacterDef[] = [
 ];
 
 /**
- * The 54 imported units are the complete selectable standard-unit roster.
+ * The 52 approved imported units are the complete selectable standard-unit roster.
  * The original 30 definitions remain available only through CHARACTER_MAP so
  * existing Story Mode, boss, summon, and saved-character references still resolve.
  */
 export const CHARACTERS: CharacterDef[] = buildImportedStandardRoster(BASE_CHARACTERS);
 
-export const CHARACTER_MAP: Record<string, CharacterDef> = Object.fromEntries(
-  [...BASE_CHARACTERS, ...CHARACTERS].map((c) => [c.id, c])
-);
+const characterMapEntries: Array<[string, CharacterDef]> = [
+  ...[...BASE_CHARACTERS, ...CHARACTERS].map((c) => [c.id, c] as [string, CharacterDef]),
+];
+
+// Backward compatibility for saved armies created before imported IDs were namespaced.
+for (const character of CHARACTERS) {
+  if (!character.id.startsWith('pack_')) continue;
+  const legacyId = character.id.slice(5);
+  if (!characterMapEntries.some(([id]) => id === legacyId)) {
+    characterMapEntries.push([legacyId, character]);
+  }
+}
+
+export const CHARACTER_MAP: Record<string, CharacterDef> = Object.fromEntries(characterMapEntries);
 
 export const SYNERGIES: SynergyBonus[] = [
   {
     id: 'kingdoms_banner',
     name: 'Royal Accord',
-    description: '2+ Fantasy Kingdoms units grant +14% Max HP and starting shields.',
+    description: '2+ Fantasy Kingdoms units grant +14% Max HP and +4% Damage.',
     requiredFaction: 'kingdoms',
     requiredCount: 2,
     hpBonusPct: 14,
     dmgBonusPct: 4,
     spdBonusPct: 0,
-    shieldStart: 30,
+    shieldStart: 0,
   },
   {
     id: 'chaos_fury',
@@ -1613,13 +1624,13 @@ export const SYNERGIES: SynergyBonus[] = [
   {
     id: 'tech_grid',
     name: 'Arcane Frost Accord',
-    description: '2+ Frost & Arcane units generate a 45-point Barrier and +10% Damage.',
+    description: '2+ Frost & Arcane units gain +4% Max HP and +10% Damage.',
     requiredFaction: 'scifi',
     requiredCount: 2,
     hpBonusPct: 4,
     dmgBonusPct: 10,
     spdBonusPct: 6,
-    shieldStart: 45,
+    shieldStart: 0,
   },
   {
     id: 'sky_dominion',
@@ -1641,7 +1652,7 @@ export const SYNERGIES: SynergyBonus[] = [
     hpBonusPct: 20,
     dmgBonusPct: 0,
     spdBonusPct: 0,
-    shieldStart: 25,
+    shieldStart: 0,
   },
   {
     id: 'ember_pact',
@@ -1668,13 +1679,13 @@ export const SYNERGIES: SynergyBonus[] = [
   {
     id: 'arcane_nexus',
     name: 'Arcane Nexus',
-    description: '2+ Arcane or Healer squads grant +12% Damage, +10% HP, and shields.',
+    description: '2+ Arcane or Healer squads grant +12% Damage and +10% HP.',
     requiredTag: 'arcane',
     requiredCount: 2,
     hpBonusPct: 10,
     dmgBonusPct: 12,
     spdBonusPct: 5,
-    shieldStart: 25,
+    shieldStart: 0,
   },
 ];
 

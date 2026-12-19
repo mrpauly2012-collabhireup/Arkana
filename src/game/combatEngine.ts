@@ -3808,9 +3808,12 @@ export function computeArmyRowFormationPositions(
       const line = getUnitCombatLine(def);
       const topEvo = Math.max(1, ...sq.unitLevels);
       const visScale = getLevelVisualScale(topEvo);
-      // Adapted per-row capacities so enlarged sprites have clear breathing room and zero overlap
-      const baseCap = visScale >= 1.48 ? 6 : visScale >= 1.16 ? 7 : 8;
-      const cap = Math.min(8, baseCap + capBonus);
+      // Capacity follows the actual usable arena width rather than a fixed 6-8 limit.
+      // Ten-unit slime/swarm squads can remain together in a single horizontal row.
+      const minimumStep = 50 + Math.max(0, visScale - 1) * 10;
+      const widthCapacity = Math.floor(usableW / minimumStep) + 1;
+      const baseCap = Math.max(1, Math.min(11, widthCapacity));
+      const cap = Math.min(11, baseCap + capBonus);
       const rowCounts = computeStrictUnitRowCounts(sq.unitLevels.length, cap);
       let cursor = 0;
       for (const countInRow of rowCounts) {
@@ -3868,17 +3871,12 @@ export function computeArmyRowFormationPositions(
     const arr = result.get(row.characterId);
     if (!arr) return;
 
-    // Tight horizontal spacing keeps each deployed rank grouped without sprite overlap.
-    const preferredStepX = (mode === 'combat' ? 66 : 68) * (0.8 + row.maxScale * 0.2);
+    // Straight, evenly spaced rows use the full width without staggered drift.
+    const preferredStepX = (mode === 'combat' ? 50.5 : 51.5) * (0.8 + row.maxScale * 0.2);
     const stepX = inRow > 1 ? Math.min(preferredStepX, usableW / (inRow - 1)) : preferredStepX;
-    // A subtle brick-pattern stagger keeps faces visible without pulling units apart.
-    const staggerAmount = Math.min(8, stepX * 0.12);
-    const staggerX = rIdx > 0 && inRow > 1 && inRow < 8
-      ? (rIdx % 2 === 1 ? staggerAmount : -staggerAmount)
-      : 0;
 
     row.unitIndices.forEach((unitIdx, cIdx) => {
-      const x = clamp(ARENA_W * 0.5 + (cIdx - (inRow - 1) / 2) * stepX + staggerX, minX, maxX);
+      const x = clamp(ARENA_W * 0.5 + (cIdx - (inRow - 1) / 2) * stepX, minX, maxX);
       arr[unitIdx] = { x, y };
     });
   });

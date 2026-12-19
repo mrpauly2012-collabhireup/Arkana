@@ -437,6 +437,11 @@ function drawFloatingIslandEnvironment(ctx: CanvasRenderingContext2D, time: numb
 
   // --- CHEERING SPECTATOR GRANDSTANDS ---
   drawSpectatorStand(ctx, -74, ARENA_H * 0.18, 60, 210, '#dc2626', '#fef2f2', time);
+  ctx.save();
+  ctx.translate(ARENA_W, 0);
+  ctx.scale(-1, 1);
+  drawSpectatorStand(ctx, -74, ARENA_H * 0.18, 60, 210, '#1d4ed8', '#dbeafe', time + 1.2);
+  ctx.restore();
   drawTopGrandstand(ctx, cx - 126, -74, 236, 54, time);
 
   // --- WAVING ROYAL BANNERS ---
@@ -772,14 +777,9 @@ function drawEmbossedSandCrest(ctx: CanvasRenderingContext2D, cx: number, cy: nu
   ctx.strokeStyle = 'rgba(180, 118, 42, 0.22)';
   ctx.lineWidth = 3;
 
-  // Outer carved shield silhouette
+  // Neutral circular arena medallion, not a shield emblem.
   ctx.beginPath();
-  ctx.moveTo(-64, -52);
-  ctx.quadraticCurveTo(0, -72, 64, -52);
-  ctx.lineTo(56, 8);
-  ctx.quadraticCurveTo(38, 56, 0, 76);
-  ctx.quadraticCurveTo(-38, 56, -56, 8);
-  ctx.closePath();
+  ctx.ellipse(0, 0, 56, 62, 0, 0, Math.PI * 2);
   ctx.fill();
   ctx.stroke();
 
@@ -1381,27 +1381,6 @@ function drawCombatUnitWithHud(
   const effectiveRenderScale = BATTLEFIELD_UNIT_BASE_SCALE * levelScale * bossScale;
   const evoFlash = u.evoFlash ?? 0;
 
-  // Subtle team-colored base indicator scaled cleanly to unit footprint
-  if (isLiveCombat && !u.dead && !u.isBossUnit && dropH <= 0.5) {
-    const ringScale = Math.min(2.6, effectiveRenderScale * 0.76);
-    ctx.save();
-    ctx.strokeStyle =
-      u.team === 'player' ? 'rgba(56, 189, 248, 0.58)' : 'rgba(244, 63, 94, 0.58)';
-    ctx.lineWidth = Math.min(3.4, 2.0 + (levelScale - 1) * 1.1);
-    ctx.beginPath();
-    ctx.ellipse(
-      u.x,
-      u.y + 4.5,
-      15.5 * ringScale,
-      6.4 * ringScale,
-      0,
-      0,
-      Math.PI * 2
-    );
-    ctx.stroke();
-    ctx.restore();
-  }
-
   // If dropping in from above, draw a shrinking/growing landing shadow right on the ground
   if (dropH > 0.5) {
     const shadowRatio = Math.max(0.35, 1 - dropH / 110);
@@ -1453,8 +1432,6 @@ function drawCombatUnitWithHud(
         : time + u.seed,
     hitFlash: u.hitFlash,
     deathProgress: u.dead ? Math.min(1, u.deathTimer / 0.45) : undefined,
-    shield: (u.shieldVisualTimer ?? 0) > 0 ? u.shield : 0,
-    bastionActive: u.damageReductionTimer > 0,
     poisoned: u.poisonTimer > 0,
     chilled: (u.chillTimer ?? 0) > 0,
     stunned: u.stunTimer > 0,

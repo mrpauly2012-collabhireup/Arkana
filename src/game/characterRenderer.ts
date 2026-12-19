@@ -3,6 +3,7 @@ import { evaluateRigPose, LimbPose } from './characterRig';
 import {
   getApprovedAnimatedFrame,
   getHitFlashFrameCanvas,
+  hasCharacterSpriteAsset,
   SpriteOutlineVariant,
 } from './characterSprites';
 import {
@@ -37,8 +38,6 @@ export interface RenderUnitOptions {
   animTime?: number;
   hitFlash?: number;
   deathProgress?: number; // 0..1 (undefined auto-loops in Collection preview)
-  shield?: number;
-  bastionActive?: boolean;
   poisoned?: boolean;
   chilled?: boolean;
   stunned?: boolean;
@@ -1598,15 +1597,15 @@ export function drawCartoonUnit(
           // Anticipation pull-back (0..0.28) -> explosive strike lunge (0.28..0.58) -> crisp recovery
           if (p < 0.28) {
             const k = p / 0.28;
-            motionX = -(isHeavy ? 2.8 : 2.2) * k * amp;
-            motionRot = -(isHeavy ? 0.08 : 0.06) * k * amp;
+            motionX = -(isHeavy ? 4.4 : 3.4) * k * amp;
+            motionRot = -(isHeavy ? 0.11 : 0.085) * k * amp;
             sx = 1 + 0.04 * k;
             sy = 1 - 0.05 * k;
           } else if (p < 0.58) {
             const k = Math.sin(((p - 0.28) / 0.3) * Math.PI);
-            motionX = (isHeavy ? 5.6 : 4.8) * k * amp;
-            motionY = isHeavy ? -2.4 * k * amp : -1.2 * k * amp;
-            motionRot = (isHeavy ? 0.13 : 0.1) * k * amp;
+            motionX = (isHeavy ? 9.0 : 7.6) * k * amp;
+            motionY = isHeavy ? -3.6 * k * amp : -2.0 * k * amp;
+            motionRot = (isHeavy ? 0.18 : 0.14) * k * amp;
             sx = 1 + (isHeavy ? 0.08 : 0.06) * k;
             sy = 1 - (isHeavy ? 0.06 : 0.04) * k;
           } else {
@@ -1622,8 +1621,8 @@ export function drawCartoonUnit(
         } else if (isCaster) {
           // Rising arcane channel -> crisp release pulse
           const lift = Math.sin(Math.min(1, p * 1.15) * Math.PI);
-          motionY = -3.4 * lift * amp;
-          motionX = p > 0.35 && p < 0.72 ? 2.0 * Math.sin(((p - 0.35) / 0.37) * Math.PI) * amp : 0;
+          motionY = -6.0 * lift * amp;
+          motionX = p > 0.35 && p < 0.72 ? 3.5 * Math.sin(((p - 0.35) / 0.37) * Math.PI) * amp : 0;
           sx = 1 - 0.04 * lift;
           sy = 1 + 0.06 * lift;
         } else if (isRanged) {
@@ -1635,8 +1634,8 @@ export function drawCartoonUnit(
           } else {
             const k = Math.max(0, 1 - (p - 0.32) / 0.52);
             const recoil = Math.sin(k * Math.PI * 0.65);
-            motionX = -(isHeavy ? 3.8 : 2.8) * recoil * amp;
-            motionRot = -(isHeavy ? 0.08 : 0.055) * recoil * amp;
+            motionX = -(isHeavy ? 5.8 : 4.8) * recoil * amp;
+            motionRot = -(isHeavy ? 0.11 : 0.08) * recoil * amp;
             sx = 1 - 0.04 * recoil;
             sy = 1 + 0.04 * recoil;
           }
@@ -1704,6 +1703,8 @@ export function drawCartoonUnit(
       }
     }
     ctx.restore();
+  } else if (hasCharacterSpriteAsset(def.id)) {
+    // Exact approved sprite is still decoding; never substitute an unrelated role template.
   } else if (pose.defeatStage === 2) {
     // Stage 2 Defeat: flattened defeated pose on ground
     drawUnitDefeatSprite(ctx, def, evo);
@@ -1756,20 +1757,8 @@ export function drawCartoonUnit(
     }
   }
 
-  // Crisp flat status effects (shield ring, poison bubbles, chill crystal, stun stars, buff sparkles)
+  // Small status effects only; the shield/bubble overlay is not part of ARKANA.
   if (state !== 'death') {
-    if ((opts.shield ?? 0) > 0 || opts.bastionActive) {
-      ctx.save();
-      ctx.strokeStyle = '#38bdf8';
-      ctx.lineWidth = 2.4;
-      ctx.setLineDash([5, 4]);
-      ctx.beginPath();
-      ctx.ellipse(0, -15, 16.5, 19.5, 0, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.setLineDash([]);
-      ctx.restore();
-    }
-
     if (opts.buffed) {
       drawStar4(ctx, -13, -30 + Math.sin(t * 7) * 2, 3.0, '#facc15', 1.4);
       drawStar4(ctx, 13, -28 + Math.cos(t * 7) * 2, 2.8, '#fde047', 1.4);
