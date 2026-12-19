@@ -1,21 +1,37 @@
-import type { UnitRarity } from './types';
+import type { UnitRarity, IncomingDamageType } from './types';
 
 /**
- * Authority: ARKANA Standard Unit Character Bible v1.4 (19 Dec 2026).
- * Ratings are comparative specification data, not engine units.
- * proposedLevel1Hp is explicitly provisional and MUST NOT be used as an approved HP value.
+ * Authority: ARKANA Standard Unit Character Bible v2.2 (19 Dec 2026),
+ * consisting of the complete v2.1 master plus the v2.2 approved balance addendum.
+ *
+ * Identity, positions, rarity and assigned mechanics below follow the approved register.
+ * HP, normal attack sequence baselines, movement, attack range, Defence/Resistance ratings,
+ * squad spawn counts, and timing estimates are the v1.6 provisional testing values unless
+ * a named v2.2 rule explicitly approves the value. They are not represented as final balance.
  */
 export type StandardUnitPosition = 'melee' | 'assassin' | 'ranged' | 'magic' | 'support' | 'tank';
-export type StandardUnitDamageType = 'physical' | 'magic' | 'fire' | 'lightning' | 'ice' | 'water' | 'nature' | 'poison' | 'none';
 export type StandardUnitSpecialRule =
   | 'assassin'
-  | 'skeleton-bard-support'
-  | 'cactus-bard-support'
+  | 'skeleton-bard-defence-buff'
+  | 'cactus-bard-defence-debuff-reflection'
   | 'fire-trail'
-  | 'jellyfish-sting'
+  | 'instant-heal'
+  | 'paralysis-sting'
   | 'stationary-artillery'
-  | 'multi-target-sweep'
-  | 'canonical-moss-golem';
+  | 'retreat-fire'
+  | 'keep-distance-retreat'
+  | 'healing-over-time'
+  | 'cloud-whale-support'
+  | 'knockback'
+  | 'burn'
+  | 'poison'
+  | 'slow'
+  | 'stun'
+  | 'fear-stun'
+  | 'canonical-moss-golem'
+  | 'none';
+
+export type StandardUnitEffect = 'none' | 'burn' | 'poison' | 'slow' | 'stun' | 'paralysis' | 'fear-stun' | 'knockback';
 
 export interface StandardUnitSpec {
   entry: number;
@@ -24,105 +40,127 @@ export interface StandardUnitSpec {
   name: string;
   rarity: UnitRarity;
   position: StandardUnitPosition;
-  hpRating: number | null;
-  proposedLevel1Hp: number | null;
-  movementRating: number | null;
-  strengthRating: number | null;
-  defenceRating: number | null;
-  attackDamageRating: number | null;
-  attackRangeRating: number | null;
-  attackSpeedRating: number | null;
-  attackDamageType: StandardUnitDamageType;
-  resistanceType: StandardUnitDamageType | null;
+
+  /** v1.6 provisional starting values; not approved final balance. */
+  spawnCount: number;
+  hpEach: number;
+  normalAttackSequenceDamage: number;
+  movementUnitsPerSecond: number;
+  attackRangeEdgeUnits: number;
+  defenceRating: number;
+  resistanceType: IncomingDamageType | null;
   resistanceRating: number | null;
+  attackDamageType: 'physical' | 'magic' | 'none';
+  attackAnimationMs: number | null;
+  postAnimationRecoverySeconds: number | null;
+  hitCount: number;
+
+  /** These sequence totals are approved only for the five v2.2 Knockback units and the Bards' zero direct damage. */
+  attackSequenceDamageApproved: boolean;
+  /** v1.6 proposed hit-count/split values; the shared sequence rule remains authoritative. */
+  hitDamageSplitProvisional: boolean;
+
+  movementBehaviour: 'standard' | 'assassin' | 'retreat-fire' | 'keep-distance-retreat' | 'stationary';
+  specialRule: StandardUnitSpecialRule;
+  statusEffect: StandardUnitEffect;
+
+  /** Approved v2.2 Poison / Burn values are damage per tick, interval and duration. */
+  statusDamagePerTick?: number;
+  statusTickIntervalSeconds?: number;
+  statusDurationSeconds?: number;
+  /** Approved v2.2 Slow values. Slime Knight is deliberately unresolved. */
+  slowPercent?: number;
+  /** Approved v2.2 Stun / Fear Stun durations. */
+  disableDurationSeconds?: number;
+  /** Approved v2.2 Knockback values. */
+  knockbackDistanceUnits?: number;
+  knockbackInterruptSeconds?: number;
+  /** The existing Jellyfish Cleric override: post-animation wait, not animation length. */
   postAttackRecoveryOverrideSeconds?: number;
-  specialRule?: StandardUnitSpecialRule;
-  isStationary?: boolean;
+  supportAuraRadiusUnits?: number;
+  supportOnly: boolean;
+  stationary: boolean;
+  provisionalBaseCombatValues: true;
 }
 
-type SpecRow = [
-  packId: string | null, entry: number, name: string, rarity: UnitRarity, position: StandardUnitPosition,
-  hpRating: number | null, proposedLevel1Hp: number | null, movementRating: number | null,
-  strengthRating: number | null, defenceRating: number | null, attackDamageRating: number | null,
-  attackRangeRating: number | null, attackSpeedRating: number | null,
-  attackDamageType: StandardUnitDamageType, resistanceType: StandardUnitDamageType | null,
-  resistanceRating: number | null, specialRule?: StandardUnitSpecialRule,
-  postAttackRecoveryOverrideSeconds?: number, isStationary?: boolean
-];
+type SpecRow = Omit<StandardUnitSpec, 'gameId' | 'provisionalBaseCombatValues'>;
 
 const rows: SpecRow[] = [
-  ['mimic-chest',1,'Mimic Chest','common','melee',5,1340,4,5,6,6,2,7,'physical','physical',4],
-  ['samurai-snail',2,'Samurai Snail','common','melee',4,1100,1,8,7,8,2,2,'physical','physical',7],
-  ['skeleton-bard',3,'Skeleton Bard','uncommon','support',3,860,6,1,3,null,6,null,'none','magic',8,'skeleton-bard-support'],
-  ['cactus-bard',4,'Cactus Bard','common','support',3,860,6,1,null,null,null,null,'none',null,null,'cactus-bard-support'],
-  ['flame-sprite',5,'Flame Sprite','uncommon','melee',5,1340,10,9,1,10,1,9,'magic','fire',7,'fire-trail'],
-  ['owl-alchemist',6,'Owl Alchemist','common','ranged',2,610,5,1,1,8,7,5,'magic','magic',8],
-  ['lantern-ghost',7,'Lantern Ghost','common','ranged',2,610,6,4,2,9,9,4,'magic','magic',7],
-  ['crystal-golem',8,'Crystal Golem','rare','melee',10,2560,1,10,10,10,1,2,'physical','physical',7],
-  ['bee-lancer',9,'Bee Lancer','uncommon','melee',6,1590,10,9,1,7,2,10,'physical','physical',9],
-  ['pirate-octopus',10,'Pirate Octopus','uncommon','ranged',6,1590,5,9,6,10,9,4,'physical','physical',5],
-  ['teapot-wizard',11,'Teapot Wizard','common','ranged',1,370,6,8,1,7,8,4,'magic','magic',9],
-  ['cactus-sheriff',12,'Cactus Sheriff','common','ranged',5,1340,8,4,4,8,8,7,'physical','physical',6],
-  ['fox-rogue',13,'Fox Rogue','uncommon','assassin',4,1100,10,9,1,10,3,10,'physical','physical',6,'assassin'],
-  ['wisp-lantern-ghost',14,'Wisp Lantern Ghost','common','ranged',2,610,5,5,3,9,8,6,'magic','magic',8],
-  ['moss-troll',15,'Moss Troll','rare','melee',10,2560,1,10,8,10,1,3,'physical','physical',8],
-  ['badger-paladin',16,'Badger Paladin','uncommon','melee',7,1830,5,10,9,10,3,2,'magic','magic',7],
-  ['jellyfish-cleric',17,'Jellyfish Cleric','uncommon','melee',3,860,5,6,1,7,1,null,'magic','magic',7,'jellyfish-sting',7],
-  ['luminescent-jellyfish',18,'Luminescent Jellyfish','uncommon','ranged',5,1340,7,8,3,7,9,7,'magic','lightning',7],
-  ['rat-ninja',19,'Rat Ninja','epic','assassin',5,1340,10,7,2,10,3,10,'physical','physical',4,'assassin'],
-  ['carrot-archer',20,'Carrot Archer','common','ranged',4,1100,6,4,2,9,9,9,'physical','physical',6],
-  ['beetle-knight',21,'Beetle Knight','common','melee',9,2320,5,9,10,9,1,6,'physical','physical',7],
-  ['yeti-baker',22,'Yeti Baker','common','melee',10,2560,2,7,8,8,2,1,'ice','ice',7],
-  ['ember-imp',23,'Ember Imp','common','magic',1,370,9,9,2,10,7,5,'fire','fire',7],
-  ['hedgehog-cannoneer',24,'Hedgehog Cannoneer','rare','ranged',4,1100,1,10,2,10,10,2,'physical','physical',6,'stationary-artillery',undefined,true],
-  ['cloud-whale',25,'Cloud Whale','uncommon','magic',7,1830,6,7,6,9,8,4,'magic','water',7],
-  ['raccoon-thief',26,'Raccoon Thief','uncommon','assassin',5,1340,10,6,3,9,7,9,'physical','physical',5,'assassin'],
-  ['sunflower-druid',27,'Sunflower Druid','common','magic',6,1590,6,7,6,9,9,4,'magic','nature',8],
-  ['stone-gargoyle',28,'Stone Gargoyle','rare','melee',7,1830,9,10,9,10,2,4,'physical','physical',8],
-  ['goblin-archer',29,'Goblin Archer','common','ranged',4,1100,7,4,1,7,9,10,'physical','physical',5],
-  ['dwarf-barbarian',30,'Dwarf Barbarian','rare','melee',8,2070,6,10,9,10,3,3,'physical','physical',7,'multi-target-sweep'],
-  ['shadow-cat',31,'Shadow Cat','rare','assassin',4,1100,10,9,3,10,2,10,'physical','physical',5,'assassin'],
-  ['ruby-whelp',32,'Ruby Whelp','common','magic',6,1590,8,8,2,10,9,3,'magic','fire',7],
-  [null,33,'Moss Golem','common','tank',null,null,null,null,null,null,null,null,'none',null,null,'canonical-moss-golem'],
-  ['devil-imp',34,'Devil Imp','common','melee',6,1590,10,7,4,9,2,9,'fire','fire',8],
-  ['slime-knight',35,'Slime Knight','common','melee',9,2320,4,8,7,7,2,5,'physical','physical',8],
-  ['iron-knight',36,'Iron Knight','common','melee',9,2320,5,8,10,9,1,5,'physical','physical',8],
-  ['arcane-wizard',37,'Arcane Wizard','epic','ranged',2,610,4,10,1,10,10,5,'magic','magic',8],
-  ['spore-mage',38,'Spore Mage','common','magic',5,1340,8,4,3,9,8,6,'nature','nature',9],
-  ['skeleton-warrior',39,'Skeleton Warrior','common','melee',5,1340,7,7,4,8,3,7,'physical','physical',9],
-  ['queen-bee',40,'Queen Bee','rare','magic',6,1590,8,10,4,10,7,4,'magic','magic',9],
-  ['goblin-chef',41,'Goblin Chef','common','melee',8,2070,9,10,5,10,1,5,'physical','physical',9],
-  ['clockwork-chicken',42,'Clockwork Chicken','uncommon','melee',4,1100,10,7,5,10,3,10,'physical','physical',8],
-  ['ember-drake',43,'Ember Drake','epic','magic',8,2070,8,10,5,10,9,2,'magic','fire',10],
-  ['reaper-ghost',44,'Reaper Ghost','epic','melee',8,2070,10,10,5,10,2,7,'physical','magic',8],
-  ['three-headed-hydra',46,'Three-Headed Hydra','legendary','ranged',10,2560,1,10,8,10,7,1,'magic','poison',9],
-  ['chaos-jester',47,'Chaos Jester','rare','magic',6,1590,10,9,3,10,7,7,'magic','magic',7],
-  ['mushroom-knight',48,'Mushroom Knight','common','melee',9,2320,4,7,10,8,1,5,'physical','physical',7],
-  ['mystic-moth',49,'Mystic Moth','rare','ranged',4,1100,7,8,1,10,9,4,'magic','magic',7],
-  ['pumpkin-executioner',50,'Pumpkin Executioner','legendary','melee',10,2560,3,10,9,10,2,1,'fire','fire',8],
-  ['boxer-slime',51,'Boxer Slime','uncommon','melee',7,1830,10,9,5,10,2,10,'physical','physical',5],
-  ['ronin-snail',52,'Ronin Snail','epic','melee',7,1830,3,10,8,10,2,7,'physical','physical',9],
-  ['king-toad',54,'King Toad','epic','magic',9,2320,6,10,4,10,7,4,'magic','lightning',9],
+  {entry:1,packId:'mimic-chest',name:'Mimic Chest',rarity:'common',position:'melee',spawnCount:3,hpEach:1340,normalAttackSequenceDamage:32,movementUnitsPerSecond:86,attackRangeEdgeUnits:36,defenceRating:6,resistanceType:'physical',resistanceRating:4,attackDamageType:'physical',attackAnimationMs:930,postAnimationRecoverySeconds:1.00,hitCount:2,attackSequenceDamageApproved:false,hitDamageSplitProvisional:true,movementBehaviour:'standard',specialRule:'none',statusEffect:'none',supportOnly:false,stationary:false},
+  {entry:2,packId:'samurai-snail',name:'Samurai Snail',rarity:'common',position:'melee',spawnCount:3,hpEach:1100,normalAttackSequenceDamage:36,movementUnitsPerSecond:58,attackRangeEdgeUnits:36,defenceRating:7,resistanceType:'physical',resistanceRating:7,attackDamageType:'physical',attackAnimationMs:810,postAnimationRecoverySeconds:2.15,hitCount:1,attackSequenceDamageApproved:false,hitDamageSplitProvisional:false,movementBehaviour:'standard',specialRule:'none',statusEffect:'none',supportOnly:false,stationary:false},
+  {entry:3,packId:'skeleton-bard',name:'Skeleton Bard',rarity:'uncommon',position:'support',spawnCount:4,hpEach:860,normalAttackSequenceDamage:0,movementUnitsPerSecond:105,attackRangeEdgeUnits:120,defenceRating:3,resistanceType:'magic',resistanceRating:8,attackDamageType:'none',attackAnimationMs:null,postAnimationRecoverySeconds:null,hitCount:0,attackSequenceDamageApproved:true,hitDamageSplitProvisional:false,movementBehaviour:'standard',specialRule:'skeleton-bard-defence-buff',statusEffect:'none',supportAuraRadiusUnits:120,supportOnly:true,stationary:false},
+  {entry:4,packId:'cactus-bard',name:'Cactus Bard',rarity:'common',position:'support',spawnCount:4,hpEach:860,normalAttackSequenceDamage:0,movementUnitsPerSecond:105,attackRangeEdgeUnits:120,defenceRating:3,resistanceType:null,resistanceRating:null,attackDamageType:'none',attackAnimationMs:null,postAnimationRecoverySeconds:null,hitCount:0,attackSequenceDamageApproved:true,hitDamageSplitProvisional:false,movementBehaviour:'standard',specialRule:'cactus-bard-defence-debuff-reflection',statusEffect:'none',supportAuraRadiusUnits:120,supportOnly:true,stationary:false},
+  {entry:5,packId:'flame-sprite',name:'Flame Sprite',rarity:'uncommon',position:'melee',spawnCount:4,hpEach:1340,normalAttackSequenceDamage:32,movementUnitsPerSecond:142,attackRangeEdgeUnits:24,defenceRating:1,resistanceType:'fire',resistanceRating:7,attackDamageType:'magic',attackAnimationMs:740,postAnimationRecoverySeconds:0.70,hitCount:1,attackSequenceDamageApproved:false,hitDamageSplitProvisional:false,movementBehaviour:'standard',specialRule:'fire-trail',statusEffect:'burn',statusDamagePerTick:4,statusTickIntervalSeconds:0.5,statusDurationSeconds:3,supportOnly:false,stationary:false},
+  {entry:6,packId:'owl-alchemist',name:'Owl Alchemist',rarity:'common',position:'ranged',spawnCount:4,hpEach:610,normalAttackSequenceDamage:30,movementUnitsPerSecond:95,attackRangeEdgeUnits:128,defenceRating:1,resistanceType:'magic',resistanceRating:8,attackDamageType:'magic',attackAnimationMs:1040,postAnimationRecoverySeconds:1.40,hitCount:1,attackSequenceDamageApproved:false,hitDamageSplitProvisional:false,movementBehaviour:'standard',specialRule:'none',statusEffect:'none',supportOnly:false,stationary:false},
+  {entry:7,packId:'lantern-ghost',name:'Lantern Ghost',rarity:'common',position:'ranged',spawnCount:4,hpEach:610,normalAttackSequenceDamage:29,movementUnitsPerSecond:105,attackRangeEdgeUnits:180,defenceRating:2,resistanceType:'magic',resistanceRating:7,attackDamageType:'magic',attackAnimationMs:985,postAnimationRecoverySeconds:1.65,hitCount:1,attackSequenceDamageApproved:false,hitDamageSplitProvisional:false,movementBehaviour:'standard',specialRule:'none',statusEffect:'none',supportOnly:false,stationary:false},
+  {entry:8,packId:'crystal-golem',name:'Crystal Golem',rarity:'rare',position:'melee',spawnCount:1,hpEach:2560,normalAttackSequenceDamage:44,movementUnitsPerSecond:58,attackRangeEdgeUnits:24,defenceRating:10,resistanceType:'physical',resistanceRating:7,attackDamageType:'physical',attackAnimationMs:1180,postAnimationRecoverySeconds:2.15,hitCount:1,attackSequenceDamageApproved:true,hitDamageSplitProvisional:false,movementBehaviour:'standard',specialRule:'knockback',statusEffect:'knockback',knockbackDistanceUnits:45,knockbackInterruptSeconds:1.5,supportOnly:false,stationary:false},
+  {entry:9,packId:'bee-lancer',name:'Bee Lancer',rarity:'uncommon',position:'melee',spawnCount:4,hpEach:1590,normalAttackSequenceDamage:30,movementUnitsPerSecond:142,attackRangeEdgeUnits:36,defenceRating:1,resistanceType:'physical',resistanceRating:9,attackDamageType:'physical',attackAnimationMs:790,postAnimationRecoverySeconds:0.55,hitCount:3,attackSequenceDamageApproved:false,hitDamageSplitProvisional:true,movementBehaviour:'standard',specialRule:'none',statusEffect:'none',supportOnly:false,stationary:false},
+  {entry:10,packId:'pirate-octopus',name:'Pirate Octopus',rarity:'uncommon',position:'ranged',spawnCount:2,hpEach:1590,normalAttackSequenceDamage:37,movementUnitsPerSecond:95,attackRangeEdgeUnits:180,defenceRating:6,resistanceType:'physical',resistanceRating:5,attackDamageType:'physical',attackAnimationMs:910,postAnimationRecoverySeconds:1.65,hitCount:2,attackSequenceDamageApproved:false,hitDamageSplitProvisional:true,movementBehaviour:'standard',specialRule:'none',statusEffect:'none',supportOnly:false,stationary:false},
+  {entry:11,packId:'teapot-wizard',name:'Teapot Wizard',rarity:'common',position:'ranged',spawnCount:4,hpEach:370,normalAttackSequenceDamage:29,movementUnitsPerSecond:105,attackRangeEdgeUnits:152,defenceRating:1,resistanceType:'magic',resistanceRating:9,attackDamageType:'magic',attackAnimationMs:990,postAnimationRecoverySeconds:1.65,hitCount:2,attackSequenceDamageApproved:false,hitDamageSplitProvisional:true,movementBehaviour:'standard',specialRule:'slow',statusEffect:'slow',slowPercent:20,statusDurationSeconds:2,supportOnly:false,stationary:false},
+  {entry:12,packId:'cactus-sheriff',name:'Cactus Sheriff',rarity:'common',position:'ranged',spawnCount:3,hpEach:1340,normalAttackSequenceDamage:31,movementUnitsPerSecond:123,attackRangeEdgeUnits:152,defenceRating:4,resistanceType:'physical',resistanceRating:6,attackDamageType:'physical',attackAnimationMs:855,postAnimationRecoverySeconds:1.00,hitCount:1,attackSequenceDamageApproved:false,hitDamageSplitProvisional:false,movementBehaviour:'standard',specialRule:'none',statusEffect:'none',supportOnly:false,stationary:false},
+  {entry:13,packId:'fox-rogue',name:'Fox Rogue',rarity:'uncommon',position:'assassin',spawnCount:4,hpEach:1100,normalAttackSequenceDamage:37,movementUnitsPerSecond:142,attackRangeEdgeUnits:52,defenceRating:1,resistanceType:'physical',resistanceRating:6,attackDamageType:'physical',attackAnimationMs:690,postAnimationRecoverySeconds:0.55,hitCount:1,attackSequenceDamageApproved:false,hitDamageSplitProvisional:false,movementBehaviour:'assassin',specialRule:'assassin',statusEffect:'none',supportOnly:false,stationary:false},
+  {entry:14,packId:'wisp-lantern-ghost',name:'Wisp Lantern Ghost',rarity:'common',position:'ranged',spawnCount:4,hpEach:610,normalAttackSequenceDamage:31,movementUnitsPerSecond:95,attackRangeEdgeUnits:152,defenceRating:3,resistanceType:'magic',resistanceRating:8,attackDamageType:'magic',attackAnimationMs:935,postAnimationRecoverySeconds:1.20,hitCount:3,attackSequenceDamageApproved:false,hitDamageSplitProvisional:true,movementBehaviour:'standard',specialRule:'none',statusEffect:'none',supportOnly:false,stationary:false},
+  {entry:15,packId:'moss-troll',name:'Moss Troll',rarity:'rare',position:'melee',spawnCount:1,hpEach:2560,normalAttackSequenceDamage:42,movementUnitsPerSecond:58,attackRangeEdgeUnits:24,defenceRating:8,resistanceType:'physical',resistanceRating:8,attackDamageType:'physical',attackAnimationMs:1120,postAnimationRecoverySeconds:1.90,hitCount:1,attackSequenceDamageApproved:true,hitDamageSplitProvisional:false,movementBehaviour:'standard',specialRule:'knockback',statusEffect:'knockback',knockbackDistanceUnits:40,knockbackInterruptSeconds:1.5,supportOnly:false,stationary:false},
+  {entry:16,packId:'badger-paladin',name:'Badger Paladin',rarity:'uncommon',position:'melee',spawnCount:1,hpEach:1830,normalAttackSequenceDamage:41,movementUnitsPerSecond:95,attackRangeEdgeUnits:52,defenceRating:9,resistanceType:'magic',resistanceRating:7,attackDamageType:'magic',attackAnimationMs:1050,postAnimationRecoverySeconds:2.15,hitCount:1,attackSequenceDamageApproved:false,hitDamageSplitProvisional:false,movementBehaviour:'standard',specialRule:'instant-heal',statusEffect:'none',supportOnly:false,stationary:false},
+  {entry:17,packId:'jellyfish-cleric',name:'Jellyfish Cleric',rarity:'uncommon',position:'melee',spawnCount:4,hpEach:860,normalAttackSequenceDamage:31,movementUnitsPerSecond:95,attackRangeEdgeUnits:24,defenceRating:1,resistanceType:'magic',resistanceRating:7,attackDamageType:'magic',attackAnimationMs:975,postAttackRecoverySeconds:7.00,postAttackRecoveryOverrideSeconds:7.00,hitCount:1,attackSequenceDamageApproved:false,hitDamageSplitProvisional:false,movementBehaviour:'standard',specialRule:'paralysis-sting',statusEffect:'paralysis',disableDurationSeconds:3,supportOnly:false,stationary:false},
+  {entry:18,packId:'luminescent-jellyfish',name:'Luminescent Jellyfish',rarity:'uncommon',position:'ranged',spawnCount:3,hpEach:1340,normalAttackSequenceDamage:33,movementUnitsPerSecond:114,attackRangeEdgeUnits:180,defenceRating:3,resistanceType:'lightning',resistanceRating:7,attackDamageType:'magic',attackAnimationMs:890,postAnimationRecoverySeconds:1.00,hitCount:1,attackSequenceDamageApproved:false,hitDamageSplitProvisional:false,movementBehaviour:'standard',specialRule:'stun',statusEffect:'stun',disableDurationSeconds:1,supportOnly:false,stationary:false},
+  {entry:19,packId:'rat-ninja',name:'Rat Ninja',rarity:'epic',position:'assassin',spawnCount:4,hpEach:1340,normalAttackSequenceDamage:33,movementUnitsPerSecond:142,attackRangeEdgeUnits:52,defenceRating:2,resistanceType:'physical',resistanceRating:4,attackDamageType:'physical',attackAnimationMs:760,postAnimationRecoverySeconds:0.55,hitCount:1,attackSequenceDamageApproved:false,hitDamageSplitProvisional:false,movementBehaviour:'assassin',specialRule:'assassin',statusEffect:'none',supportOnly:false,stationary:false},
+  {entry:20,packId:'carrot-archer',name:'Carrot Archer',rarity:'common',position:'ranged',spawnCount:4,hpEach:1100,normalAttackSequenceDamage:31,movementUnitsPerSecond:105,attackRangeEdgeUnits:180,defenceRating:2,resistanceType:'physical',resistanceRating:6,attackDamageType:'physical',attackAnimationMs:870,postAnimationRecoverySeconds:0.70,hitCount:1,attackSequenceDamageApproved:false,hitDamageSplitProvisional:false,movementBehaviour:'retreat-fire',specialRule:'retreat-fire',statusEffect:'none',supportOnly:false,stationary:false},
+  {entry:21,packId:'beetle-knight',name:'Beetle Knight',rarity:'common',position:'melee',spawnCount:1,hpEach:2320,normalAttackSequenceDamage:34,movementUnitsPerSecond:95,attackRangeEdgeUnits:24,defenceRating:10,resistanceType:'physical',resistanceRating:7,attackDamageType:'physical',attackAnimationMs:915,postAnimationRecoverySeconds:1.20,hitCount:1,attackSequenceDamageApproved:false,hitDamageSplitProvisional:false,movementBehaviour:'standard',specialRule:'stun',statusEffect:'stun',disableDurationSeconds:1.5,supportOnly:false,stationary:false},
+  {entry:22,packId:'yeti-baker',name:'Yeti Baker',rarity:'common',position:'melee',spawnCount:1,hpEach:2560,normalAttackSequenceDamage:40,movementUnitsPerSecond:67,attackRangeEdgeUnits:36,defenceRating:8,resistanceType:'ice',resistanceRating:7,attackDamageType:'physical',attackAnimationMs:1085,postAnimationRecoverySeconds:2.40,hitCount:1,attackSequenceDamageApproved:false,hitDamageSplitProvisional:false,movementBehaviour:'standard',specialRule:'slow',statusEffect:'slow',slowPercent:25,statusDurationSeconds:3,supportOnly:false,stationary:false},
+  {entry:23,packId:'ember-imp',name:'Ember Imp',rarity:'common',position:'magic',spawnCount:4,hpEach:370,normalAttackSequenceDamage:35,movementUnitsPerSecond:133,attackRangeEdgeUnits:128,defenceRating:2,resistanceType:'fire',resistanceRating:7,attackDamageType:'magic',attackAnimationMs:880,postAnimationRecoverySeconds:1.40,hitCount:1,attackSequenceDamageApproved:false,hitDamageSplitProvisional:false,movementBehaviour:'standard',specialRule:'burn',statusEffect:'burn',statusDamagePerTick:5,statusTickIntervalSeconds:0.5,statusDurationSeconds:3,supportOnly:false,stationary:false},
+  {entry:24,packId:'hedgehog-cannoneer',name:'Hedgehog Cannoneer',rarity:'rare',position:'ranged',spawnCount:4,hpEach:1100,normalAttackSequenceDamage:42,movementUnitsPerSecond:0,attackRangeEdgeUnits:210,defenceRating:2,resistanceType:'physical',resistanceRating:6,attackDamageType:'physical',attackAnimationMs:1030,postAnimationRecoverySeconds:2.15,hitCount:1,attackSequenceDamageApproved:true,hitDamageSplitProvisional:false,movementBehaviour:'stationary',specialRule:'knockback',statusEffect:'knockback',knockbackDistanceUnits:55,knockbackInterruptSeconds:1.75,supportOnly:false,stationary:true},
+  {entry:25,packId:'cloud-whale',name:'Cloud Whale',rarity:'legendary',position:'support',spawnCount:2,hpEach:1830,normalAttackSequenceDamage:33,movementUnitsPerSecond:105,attackRangeEdgeUnits:152,defenceRating:6,resistanceType:'water',resistanceRating:7,attackDamageType:'magic',attackAnimationMs:1015,postAnimationRecoverySeconds:1.65,hitCount:1,attackSequenceDamageApproved:false,hitDamageSplitProvisional:false,movementBehaviour:'standard',specialRule:'cloud-whale-support',statusEffect:'none',supportOnly:false,stationary:false},
+  {entry:26,packId:'raccoon-thief',name:'Raccoon Thief',rarity:'uncommon',position:'assassin',spawnCount:3,hpEach:1340,normalAttackSequenceDamage:29,movementUnitsPerSecond:142,attackRangeEdgeUnits:128,defenceRating:3,resistanceType:'physical',resistanceRating:5,attackDamageType:'physical',attackAnimationMs:895,postAnimationRecoverySeconds:0.70,hitCount:1,attackSequenceDamageApproved:false,hitDamageSplitProvisional:false,movementBehaviour:'assassin',specialRule:'assassin',statusEffect:'none',supportOnly:false,stationary:false},
+  {entry:27,packId:'sunflower-druid',name:'Sunflower Druid',rarity:'common',position:'magic',spawnCount:2,hpEach:1590,normalAttackSequenceDamage:33,movementUnitsPerSecond:105,attackRangeEdgeUnits:180,defenceRating:6,resistanceType:'nature',resistanceRating:8,attackDamageType:'magic',attackAnimationMs:995,postAnimationRecoverySeconds:1.65,hitCount:1,attackSequenceDamageApproved:false,hitDamageSplitProvisional:false,movementBehaviour:'standard',specialRule:'healing-over-time',statusEffect:'none',supportOnly:false,stationary:false},
+  {entry:28,packId:'stone-gargoyle',name:'Stone Gargoyle',rarity:'rare',position:'melee',spawnCount:1,hpEach:1830,normalAttackSequenceDamage:38,movementUnitsPerSecond:133,attackRangeEdgeUnits:36,defenceRating:9,resistanceType:'physical',resistanceRating:8,attackDamageType:'physical',attackAnimationMs:925,postAnimationRecoverySeconds:1.65,hitCount:1,attackSequenceDamageApproved:false,hitDamageSplitProvisional:false,movementBehaviour:'standard',specialRule:'none',statusEffect:'none',supportOnly:false,stationary:false},
+  {entry:29,packId:'goblin-archer',name:'Goblin Archer',rarity:'common',position:'ranged',spawnCount:4,hpEach:1100,normalAttackSequenceDamage:31,movementUnitsPerSecond:114,attackRangeEdgeUnits:180,defenceRating:1,resistanceType:'physical',resistanceRating:5,attackDamageType:'physical',attackAnimationMs:825,postAnimationRecoverySeconds:0.55,hitCount:2,attackSequenceDamageApproved:false,hitDamageSplitProvisional:true,movementBehaviour:'retreat-fire',specialRule:'retreat-fire',statusEffect:'none',supportOnly:false,stationary:false},
+  {entry:30,packId:'dwarf-barbarian',name:'Dwarf Barbarian',rarity:'rare',position:'melee',spawnCount:1,hpEach:2070,normalAttackSequenceDamage:45,movementUnitsPerSecond:105,attackRangeEdgeUnits:52,defenceRating:9,resistanceType:'physical',resistanceRating:7,attackDamageType:'physical',attackAnimationMs:1010,postAnimationRecoverySeconds:1.90,hitCount:1,attackSequenceDamageApproved:true,hitDamageSplitProvisional:false,movementBehaviour:'standard',specialRule:'knockback',statusEffect:'knockback',knockbackDistanceUnits:30,knockbackInterruptSeconds:1.25,supportOnly:false,stationary:false},
+  {entry:31,packId:'shadow-cat',name:'Shadow Cat',rarity:'rare',position:'assassin',spawnCount:4,hpEach:1100,normalAttackSequenceDamage:37,movementUnitsPerSecond:142,attackRangeEdgeUnits:36,defenceRating:3,resistanceType:'physical',resistanceRating:5,attackDamageType:'physical',attackAnimationMs:655,postAnimationRecoverySeconds:0.55,hitCount:1,attackSequenceDamageApproved:false,hitDamageSplitProvisional:false,movementBehaviour:'assassin',specialRule:'assassin',statusEffect:'none',supportOnly:false,stationary:false},
+  {entry:32,packId:'ruby-whelp',name:'Ruby Whelp',rarity:'common',position:'magic',spawnCount:3,hpEach:1590,normalAttackSequenceDamage:39,movementUnitsPerSecond:123,attackRangeEdgeUnits:180,defenceRating:2,resistanceType:'fire',resistanceRating:7,attackDamageType:'magic',attackAnimationMs:1025,postAnimationRecoverySeconds:1.90,hitCount:1,attackSequenceDamageApproved:false,hitDamageSplitProvisional:false,movementBehaviour:'standard',specialRule:'burn',statusEffect:'burn',statusDamagePerTick:5,statusTickIntervalSeconds:0.5,statusDurationSeconds:3,supportOnly:false,stationary:false},
+  {entry:33,packId:null,name:'Moss Golem',rarity:'common',position:'tank',spawnCount:1,hpEach:2320,normalAttackSequenceDamage:48,movementUnitsPerSecond:67,attackRangeEdgeUnits:36,defenceRating:8,resistanceType:null,resistanceRating:null,attackDamageType:'physical',attackAnimationMs:1050,postAnimationRecoverySeconds:2.15,hitCount:1,attackSequenceDamageApproved:false,hitDamageSplitProvisional:false,movementBehaviour:'standard',specialRule:'canonical-moss-golem',statusEffect:'none',supportOnly:false,stationary:false},
+  {entry:34,packId:'devil-imp',name:'Devil Imp',rarity:'common',position:'melee',spawnCount:3,hpEach:1590,normalAttackSequenceDamage:32,movementUnitsPerSecond:142,attackRangeEdgeUnits:36,defenceRating:4,resistanceType:'fire',resistanceRating:8,attackDamageType:'physical',attackAnimationMs:775,postAnimationRecoverySeconds:0.70,hitCount:3,attackSequenceDamageApproved:false,hitDamageSplitProvisional:true,movementBehaviour:'standard',specialRule:'burn',statusEffect:'burn',statusDamagePerTick:4,statusTickIntervalSeconds:0.5,statusDurationSeconds:2,supportOnly:false,stationary:false},
+  {entry:35,packId:'slime-knight',name:'Slime Knight',rarity:'common',position:'melee',spawnCount:1,hpEach:2320,normalAttackSequenceDamage:31,movementUnitsPerSecond:86,attackRangeEdgeUnits:36,defenceRating:7,resistanceType:'physical',resistanceRating:8,attackDamageType:'physical',attackAnimationMs:920,postAttackRecoverySeconds:1.40,hitCount:1,attackSequenceDamageApproved:false,hitDamageSplitProvisional:false,movementBehaviour:'standard',specialRule:'slow',statusEffect:'slow',supportOnly:false,stationary:false},
+  {entry:36,packId:'iron-knight',name:'Iron Knight',rarity:'common',position:'melee',spawnCount:1,hpEach:2320,normalAttackSequenceDamage:35,movementUnitsPerSecond:95,attackRangeEdgeUnits:24,defenceRating:10,resistanceType:'physical',resistanceRating:8,attackDamageType:'physical',attackAnimationMs:890,postAttackRecoverySeconds:1.40,hitCount:1,attackSequenceDamageApproved:false,hitDamageSplitProvisional:false,movementBehaviour:'standard',specialRule:'none',statusEffect:'none',supportOnly:false,stationary:false},
+  {entry:37,packId:'arcane-wizard',name:'Arcane Wizard',rarity:'epic',position:'ranged',spawnCount:4,hpEach:610,normalAttackSequenceDamage:37,movementUnitsPerSecond:86,attackRangeEdgeUnits:210,defenceRating:1,resistanceType:'magic',resistanceRating:8,attackDamageType:'magic',attackAnimationMs:960,postAnimationRecoverySeconds:1.40,hitCount:1,attackSequenceDamageApproved:false,hitDamageSplitProvisional:false,movementBehaviour:'keep-distance-retreat',specialRule:'stun',statusEffect:'stun',disableDurationSeconds:1.5,supportOnly:false,stationary:false},
+  {entry:38,packId:'spore-mage',name:'Spore Mage',rarity:'common',position:'magic',spawnCount:3,hpEach:1340,normalAttackSequenceDamage:31,movementUnitsPerSecond:123,attackRangeEdgeUnits:152,defenceRating:3,resistanceType:'nature',resistanceRating:9,attackDamageType:'magic',attackAnimationMs:950,postAttackRecoverySeconds:1.20,hitCount:1,attackSequenceDamageApproved:false,hitDamageSplitProvisional:false,movementBehaviour:'keep-distance-retreat',specialRule:'poison',statusEffect:'poison',statusDamagePerTick:5,statusTickIntervalSeconds:0.5,statusDurationSeconds:4,supportOnly:false,stationary:false},
+  {entry:39,packId:'skeleton-warrior',name:'Skeleton Warrior',rarity:'common',position:'melee',spawnCount:3,hpEach:1340,normalAttackSequenceDamage:33,movementUnitsPerSecond:114,attackRangeEdgeUnits:52,defenceRating:4,resistanceType:'physical',resistanceRating:9,attackDamageType:'physical',attackAnimationMs:805,postAttackRecoverySeconds:1.00,hitCount:1,attackSequenceDamageApproved:false,hitDamageSplitProvisional:false,movementBehaviour:'standard',specialRule:'none',statusEffect:'none',supportOnly:false,stationary:false},
+  {entry:40,packId:'queen-bee',name:'Queen Bee',rarity:'rare',position:'magic',spawnCount:3,hpEach:1590,normalAttackSequenceDamage:42,movementUnitsPerSecond:123,attackRangeEdgeUnits:128,defenceRating:4,resistanceType:'magic',resistanceRating:9,attackDamageType:'magic',attackAnimationMs:965,postAttackRecoverySeconds:1.65,hitCount:1,attackSequenceDamageApproved:false,hitDamageSplitProvisional:false,movementBehaviour:'keep-distance-retreat',specialRule:'poison',statusEffect:'poison',statusDamagePerTick:7,statusTickIntervalSeconds:0.5,statusDurationSeconds:3,supportOnly:false,stationary:false},
+  {entry:41,packId:'goblin-chef',name:'Goblin Chef',rarity:'common',position:'melee',spawnCount:2,hpEach:2070,normalAttackSequenceDamage:40,movementUnitsPerSecond:133,attackRangeEdgeUnits:24,defenceRating:5,resistanceType:'physical',resistanceRating:9,attackDamageType:'physical',attackAnimationMs:895,postAttackRecoverySeconds:1.40,hitCount:1,attackSequenceDamageApproved:false,hitDamageSplitProvisional:false,movementBehaviour:'standard',specialRule:'burn',statusEffect:'burn',statusDamagePerTick:4,statusTickIntervalSeconds:0.5,statusDurationSeconds:2,supportOnly:false,stationary:false},
+  {entry:42,packId:'clockwork-chicken',name:'Clockwork Chicken',rarity:'uncommon',position:'melee',spawnCount:3,hpEach:1100,normalAttackSequenceDamage:39,movementUnitsPerSecond:142,attackRangeEdgeUnits:52,defenceRating:5,resistanceType:'physical',resistanceRating:8,attackDamageType:'physical',attackAnimationMs:845,postAttackRecoverySeconds:0.55,hitCount:3,attackSequenceDamageApproved:false,hitDamageSplitProvisional:true,movementBehaviour:'standard',specialRule:'none',statusEffect:'none',supportOnly:false,stationary:false},
+  {entry:43,packId:'ember-drake',name:'Ember Drake',rarity:'epic',position:'magic',spawnCount:2,hpEach:2070,normalAttackSequenceDamage:47,movementUnitsPerSecond:123,attackRangeEdgeUnits:180,defenceRating:5,resistanceType:'fire',resistanceRating:10,attackDamageType:'magic',attackAnimationMs:965,postAttackRecoverySeconds:2.15,hitCount:1,attackSequenceDamageApproved:false,hitDamageSplitProvisional:false,movementBehaviour:'keep-distance-retreat',specialRule:'burn',statusEffect:'burn',statusDamagePerTick:7,statusTickIntervalSeconds:0.5,statusDurationSeconds:4,supportOnly:false,stationary:false},
+  {entry:44,packId:'reaper-ghost',name:'Reaper Ghost',rarity:'epic',position:'melee',spawnCount:2,hpEach:2070,normalAttackSequenceDamage:49,movementUnitsPerSecond:142,attackRangeEdgeUnits:36,defenceRating:5,resistanceType:'magic',resistanceRating:8,attackDamageType:'physical',attackAnimationMs:765,postAttackRecoverySeconds:1.00,hitCount:2,attackSequenceDamageApproved:false,hitDamageSplitProvisional:true,movementBehaviour:'standard',specialRule:'fear-stun',statusEffect:'fear-stun',disableDurationSeconds:2.5,supportOnly:false,stationary:false},
+  {entry:46,packId:'three-headed-hydra',name:'Three-Headed Hydra',rarity:'legendary',position:'ranged',spawnCount:1,hpEach:2560,normalAttackSequenceDamage:49,movementUnitsPerSecond:58,attackRangeEdgeUnits:128,defenceRating:8,resistanceType:'poison',resistanceRating:9,attackDamageType:'magic',attackAnimationMs:1005,postAttackRecoverySeconds:2.40,hitCount:3,attackSequenceDamageApproved:false,hitDamageSplitProvisional:true,movementBehaviour:'keep-distance-retreat',specialRule:'burn',statusEffect:'burn',statusDamagePerTick:6,statusTickIntervalSeconds:0.5,statusDurationSeconds:4,supportOnly:false,stationary:false},
+  {entry:47,packId:'chaos-jester',name:'Chaos Jester',rarity:'rare',position:'magic',spawnCount:3,hpEach:1590,normalAttackSequenceDamage:42,movementUnitsPerSecond:142,attackRangeEdgeUnits:128,defenceRating:3,resistanceType:'magic',resistanceRating:7,attackDamageType:'magic',attackAnimationMs:875,postAttackRecoverySeconds:1.00,hitCount:3,attackSequenceDamageApproved:false,hitDamageSplitProvisional:true,movementBehaviour:'keep-distance-retreat',specialRule:'slow',statusEffect:'slow',slowPercent:15,statusDurationSeconds:2,supportOnly:false,stationary:false},
+  {entry:48,packId:'mushroom-knight',name:'Mushroom Knight',rarity:'common',position:'melee',spawnCount:1,hpEach:2320,normalAttackSequenceDamage:42,movementUnitsPerSecond:86,attackRangeEdgeUnits:24,defenceRating:10,resistanceType:'physical',resistanceRating:7,attackDamageType:'physical',attackAnimationMs:865,postAttackRecoverySeconds:1.40,hitCount:1,attackSequenceDamageApproved:false,hitDamageSplitProvisional:false,movementBehaviour:'standard',specialRule:'poison',statusEffect:'poison',statusDamagePerTick:4,statusTickIntervalSeconds:0.5,statusDurationSeconds:3,supportOnly:false,stationary:false},
+  {entry:49,packId:'mystic-moth',name:'Mystic Moth',rarity:'rare',position:'ranged',spawnCount:4,hpEach:1100,normalAttackSequenceDamage:44,movementUnitsPerSecond:114,attackRangeEdgeUnits:180,defenceRating:1,resistanceType:'magic',resistanceRating:7,attackDamageType:'magic',attackAnimationMs:1000,postAttackRecoverySeconds:1.65,hitCount:3,attackSequenceDamageApproved:false,hitDamageSplitProvisional:true,movementBehaviour:'keep-distance-retreat',specialRule:'slow',statusEffect:'slow',slowPercent:25,statusDurationSeconds:4,supportOnly:false,stationary:false},
+  {entry:50,packId:'pumpkin-executioner',name:'Pumpkin Executioner',rarity:'legendary',position:'melee',spawnCount:1,hpEach:2560,normalAttackSequenceDamage:53,movementUnitsPerSecond:77,attackRangeEdgeUnits:36,defenceRating:9,resistanceType:'fire',resistanceRating:8,attackDamageType:'physical',attackAnimationMs:1090,postAnimationRecoverySeconds:2.40,hitCount:1,attackSequenceDamageApproved:false,hitDamageSplitProvisional:false,movementBehaviour:'standard',specialRule:'none',statusEffect:'none',supportOnly:false,stationary:false},
+  {entry:51,packId:'boxer-slime',name:'Boxer Slime',rarity:'uncommon',position:'melee',spawnCount:2,hpEach:1830,normalAttackSequenceDamage:40,movementUnitsPerSecond:142,attackRangeEdgeUnits:36,defenceRating:5,resistanceType:'physical',resistanceRating:5,attackDamageType:'physical',attackAnimationMs:860,postAnimationRecoverySeconds:0.55,hitCount:3,attackSequenceDamageApproved:true,hitDamageSplitProvisional:true,movementBehaviour:'standard',specialRule:'knockback',statusEffect:'knockback',knockbackDistanceUnits:25,knockbackInterruptSeconds:1.0,supportOnly:false,stationary:false},
+  {entry:52,packId:'ronin-snail',name:'Ronin Snail',rarity:'epic',position:'melee',spawnCount:2,hpEach:1830,normalAttackSequenceDamage:48,movementUnitsPerSecond:77,attackRangeEdgeUnits:36,defenceRating:8,resistanceType:'physical',resistanceRating:9,attackDamageType:'physical',attackAnimationMs:735,postAnimationRecoverySeconds:1.00,hitCount:1,attackSequenceDamageApproved:false,hitDamageSplitProvisional:false,movementBehaviour:'standard',specialRule:'none',statusEffect:'none',supportOnly:false,stationary:false},
+  {entry:54,packId:'king-toad',name:'King Toad',rarity:'epic',position:'magic',spawnCount:2,hpEach:2320,normalAttackSequenceDamage:52,movementUnitsPerSecond:105,attackRangeEdgeUnits:128,defenceRating:4,resistanceType:'lightning',resistanceRating:9,attackDamageType:'magic',attackAnimationMs:1095,postAnimationRecoverySeconds:1.65,hitCount:1,attackSequenceDamageApproved:false,hitDamageSplitProvisional:false,movementBehaviour:'keep-distance-retreat',specialRule:'stun',statusEffect:'stun',disableDurationSeconds:2,supportOnly:false,stationary:false}
 ];
 
-const specs: StandardUnitSpec[] = rows.map((r) => ({
-  packId: r[0], entry: r[1], name: r[2], rarity: r[3], position: r[4],
-  hpRating: r[5], proposedLevel1Hp: r[6], movementRating: r[7], strengthRating: r[8],
-  defenceRating: r[9], attackDamageRating: r[10], attackRangeRating: r[11],
-  attackSpeedRating: r[12], attackDamageType: r[13], resistanceType: r[14],
-  resistanceRating: r[15], specialRule: r[16],
-  postAttackRecoveryOverrideSeconds: r[17], isStationary: r[18],
-  gameId: r[0] ? `pack_${r[0]}` : 'moss_golem',
+const specs: StandardUnitSpec[] = rows.map(row => ({
+  ...row,
+  gameId: row.packId ? `pack_${row.packId}` : 'moss_golem',
+  provisionalBaseCombatValues: true
 }));
 
 export const STANDARD_UNIT_SPECS: readonly StandardUnitSpec[] = specs;
-const byGameId = new Map(specs.map((spec) => [spec.gameId, spec]));
-const byPackId = new Map(specs.filter((spec) => spec.packId).map((spec) => [spec.packId!, spec]));
+const byGameId = new Map(specs.map(spec => [spec.gameId, spec]));
+const byPackId = new Map(specs.filter(spec => spec.packId).map(spec => [spec.packId!, spec]));
 
 export function getStandardUnitSpec(characterId: string): StandardUnitSpec | undefined {
-  return byGameId.get(characterId) ?? (characterId.startsWith('pack_') ? byPackId.get(characterId.slice(5)) : byPackId.get(characterId));
+  return byGameId.get(characterId) ??
+    (characterId.startsWith('pack_')
+      ? byPackId.get(characterId.slice(5))
+      : byPackId.get(characterId));
 }
 
 export function isApprovedStandardUnitId(characterId: string): boolean {
   return byGameId.has(characterId);
+}
+
+export function getStandardUnitIds(): string[] {
+  return specs.map(spec => spec.gameId);
 }
