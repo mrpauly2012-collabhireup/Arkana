@@ -231,7 +231,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                     size={116}
                     animate
                     animState={index === heroIdx ? heroAction : 'idle'}
-                    responsiveClassName="relative z-10 h-full w-full object-contain drop-shadow-[0_7px_10px_rgba(4,4,20,0.78)]"
+                    responsiveClassName="relative z-10 h-full w-full origin-bottom scale-[1.45] object-contain drop-shadow-[0_7px_10px_rgba(4,4,20,0.78)]"
                   />
                 </button>
               ))}
