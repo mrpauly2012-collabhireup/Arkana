@@ -722,7 +722,7 @@ export const DraftScreen: React.FC<DraftScreenProps> = ({
           )}
         </div>
 
-        {/* Blue Player vs Crimson Opponent Header Bar (Both Clickable to Inspect Armies!) */}
+        {/* Royal ARKANA player vs opponent header (both sides remain clickable to inspect armies) */}
         <div className="relative w-full grid grid-cols-2 items-stretch rounded-[20px] border-[2.5px] border-[#f1cf7d] bg-[#100d32] shadow-[0_4px_0_rgba(8,7,28,0.72),0_9px_22px_rgba(8,7,28,0.38),inset_0_1px_0_rgba(255,244,194,0.35)] overflow-hidden">
           <div className="bg-gradient-to-r from-[#4b328e] via-[#30205f] to-[#21183f] px-2 sm:px-3 py-1.5 flex items-center gap-1.5 sm:gap-2 min-w-0 pr-5 pointer-events-auto shadow-[inset_0_1px_0_rgba(255,255,255,0.16)]">
             <button
@@ -785,7 +785,7 @@ export const DraftScreen: React.FC<DraftScreenProps> = ({
           </div>
         </div>
 
-        {/* Life Hearts */}
+        {/* Player and opponent life swords, matching the battle HUD */}
         <div className="w-full flex items-center justify-between px-2.5 mt-1">
           <div className="flex items-center gap-1 bg-[#100d32]/85 backdrop-blur-sm px-2.5 py-1 rounded-full border border-[#c5a5ff]/55 shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_2px_5px_rgba(0,0,0,0.22)]">
             {Array.from({ length: maxPlayerHearts }, (_, i) => (
@@ -801,15 +801,15 @@ export const DraftScreen: React.FC<DraftScreenProps> = ({
 
         {/* DRAFT MODE: VISIBLE LIVE ENEMY DRAFT STRIP (Shown during active drafting; collapses in pre-battle so full Enemy Army is unobstructed!) */}
         {isDraftMode && !isDraftPreBattle && (
-          <div className="mt-1 w-full max-w-xl pointer-events-auto bg-slate-950/86 backdrop-blur-sm border-2 border-rose-400/75 rounded-2xl px-2 py-1 shadow-lg flex items-center gap-2">
-            <div className="shrink-0 flex flex-col items-start leading-tight pr-1 border-r border-slate-700">
+          <div className="mt-1 w-full max-w-xl pointer-events-auto bg-[#100d32]/92 backdrop-blur-md border-2 border-[#d9b66f]/75 rounded-2xl px-2 py-1.5 shadow-[0_4px_14px_rgba(6,5,24,0.55)] flex items-center gap-2">
+            <div className="shrink-0 flex flex-col items-start leading-tight pr-1.5 border-r border-[#d9b66f]/35">
               <span
                 className={`text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wide px-1.5 py-0.5 rounded-md ${
                   aiDraftDone
-                    ? 'bg-emerald-500/25 text-emerald-300 border border-emerald-400/50'
+                    ? 'bg-[#51318e]/75 text-[#ffe8b0] border border-[#e9bd5b]/60'
                     : aiIsActivelyPicking
-                      ? 'bg-amber-400 text-slate-950 animate-pulse'
-                      : 'bg-rose-500/30 text-rose-200 border border-rose-400/50'
+                      ? 'bg-[#a96a28] text-[#fff2c4] border border-[#f1cd7d]/80 animate-pulse'
+                      : 'bg-[#2b1a50]/85 text-[#e7d5ff] border border-[#a889ca]/50'
                 }`}
               >
                 {aiDraftDone
@@ -829,8 +829,8 @@ export const DraftScreen: React.FC<DraftScreenProps> = ({
                       key={slotIdx}
                       className={`h-7 rounded-lg border border-dashed flex items-center justify-center text-[9px] font-display font-bold ${
                         slotIdx === aiDraftedCount && aiIsActivelyPicking
-                          ? 'border-amber-300 text-amber-200 bg-amber-400/15 animate-pulse'
-                          : 'border-rose-400/40 text-rose-200/60 bg-slate-900/50'
+                          ? 'border-[#f0cf7a] text-[#ffe8a7] bg-[#d3a44b]/15 animate-pulse'
+                          : 'border-[#b99bd6]/40 text-[#ddc8f3]/65 bg-[#18133d]/65'
                       }`}
                     >
                       {slotIdx === aiDraftedCount && aiIsActivelyPicking ? 'Picking' : `AI #${slotIdx + 1}`}
@@ -844,7 +844,7 @@ export const DraftScreen: React.FC<DraftScreenProps> = ({
                     key={sq.characterId}
                     type="button"
                     onClick={() => openOverview('ai', sq.characterId)}
-                    className="h-7 pl-0.5 pr-1 rounded-lg bg-rose-950/90 border border-rose-400/80 flex items-center gap-1 min-w-0 text-left cursor-pointer hover:brightness-115"
+                    className="h-7 pl-0.5 pr-1 rounded-lg bg-[#3a205e]/95 border border-[#bd97e2]/65 flex items-center gap-1 min-w-0 text-left cursor-pointer hover:brightness-115"
                   >
                     <UnitPortrait characterId={sq.characterId} evoLevel={1} size={22} />
                     <div className="min-w-0 leading-none">
