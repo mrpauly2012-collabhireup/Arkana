@@ -5,6 +5,7 @@ import {
   ApprovedVfxMeta,
 } from './approvedSpritesManifest';
 import { AnimationState } from './types';
+import { getImportedAssetForGameCharacter, getImportedGameCharacterIds } from './importedCharacterPack';
 
 /**
  * Approved 2D Sprite-Sheet Asset Registry, Frame Animator, Outline Refiner & Preloader.
@@ -843,6 +844,21 @@ function warmUnitFormCombatStrips(
 ): void {
   const key = `${characterId}:${evo}:${variant}`;
   if (warmedForms.has(key)) return;
+  const importedAsset = getImportedAssetForGameCharacter(characterId);
+  if (importedAsset) {
+    warmedForms.add(key);
+    for (const state of ['idle', 'run', 'attack', 'death'] as const) {
+      requestImage(
+        `/assets/arkana-character-pack/sprites/${importedAsset.id}/${state}.webp`,
+        characterId,
+        false,
+        false,
+        variant,
+        256
+      );
+    }
+    return;
+  }
   const entry = APPROVED_MAPPED_SPRITES[characterId];
   if (!entry) return;
   const form = entry.forms[evo];
@@ -855,18 +871,106 @@ function warmUnitFormCombatStrips(
   if (form.vfxSpecial) requestImage(form.vfxSpecial.src, characterId, false, false);
 }
 
+const IMPORTED_ANIMATION_STATE: Record<AnimationState, 'idle' | 'run' | 'attack' | 'death'> = {
+  idle: 'idle',
+  walk: 'run',
+  attack: 'attack',
+  ability: 'attack',
+  hit: 'idle',
+  death: 'death',
+};
+
+function getImportedFrameIndex(
+  animation: { frameCount: number; fps: number; durationMs: number },
+  state: 'idle' | 'run' | 'attack' | 'death',
+  animTime: number,
+  actionAnimDuration: number,
+  deathProgress?: number
+): number {
+  const count = Math.max(1, animation.frameCount);
+  if (state === 'death') {
+    const duration = Math.max(0.1, animation.durationMs / 1000);
+    const progress = Math.max(0, Math.min(1, deathProgress ?? animTime / duration));
+    return Math.min(count - 1, Math.floor(progress * count));
+  }
+  if (state === 'attack') {
+    const duration = Math.max(0.24, animation.durationMs / 1000, actionAnimDuration);
+    const progress = Math.max(0, Math.min(0.999, animTime / duration));
+    return Math.min(count - 1, Math.floor(progress * count));
+  }
+  return Math.floor(Math.max(0, animTime) * Math.max(1, animation.fps)) % count;
+}
+
+function getImportedAnimatedFrame(
+  characterId: string,
+  state: AnimationState,
+  animTime: number,
+  actionAnimDuration: number,
+  deathProgress: number | undefined,
+  outlineVariant: SpriteOutlineVariant
+): ApprovedFrameDrawSpec | null {
+  const asset = getImportedAssetForGameCharacter(characterId);
+  if (!asset) return null;
+
+  const animationState = IMPORTED_ANIMATION_STATE[state];
+  const animation = asset.animations[animationState];
+  const url = `/assets/arkana-character-pack/sprites/${asset.id}/${animationState}.webp`;
+  const loaded = requestImage(url, characterId, true, false, outlineVariant, 256);
+
+  if (!loaded && animationState !== 'idle') {
+    const idle = asset.animations.idle;
+    const idleUrl = `/assets/arkana-character-pack/sprites/${asset.id}/idle.webp`;
+    const idleLoaded = requestImage(idleUrl, characterId, true, false, outlineVariant, 256);
+    if (idleLoaded) {
+      const index = getImportedFrameIndex(idle, 'idle', animTime, actionAnimDuration);
+      return {
+        image: idleLoaded.image,
+        sx: (index % 6) * 256,
+        sy: Math.floor(index / 6) * 256,
+        sw: 256,
+        sh: 256,
+        anchorX: 128,
+        anchorY: 199.68,
+        localHeight: 46.5,
+        refFrameH: 256,
+      };
+    }
+  }
+
+  if (!loaded) return null;
+  const index = getImportedFrameIndex(
+    animation,
+    animationState,
+    animTime,
+    actionAnimDuration,
+    deathProgress
+  );
+  return {
+    image: loaded.image,
+    sx: (index % 6) * 256,
+    sy: Math.floor(index / 6) * 256,
+    sw: 256,
+    sh: 256,
+    anchorX: 128,
+    anchorY: 199.68,
+    // Keep imported standard troops at the same battlefield height as the existing roster.
+    localHeight: 46.5,
+    refFrameH: 256,
+  };
+}
+
 /**
  * Returns true if this roster character has verified approved artwork sprite strips integrated.
  */
 export function hasCharacterSpriteAsset(characterId: string): boolean {
-  return Boolean(APPROVED_MAPPED_SPRITES[characterId]);
+  return Boolean(getImportedAssetForGameCharacter(characterId) || APPROVED_MAPPED_SPRITES[characterId]);
 }
 
 /**
  * Returns all roster character IDs backed by verified approved sprite sheets.
  */
 export function getRegisteredSpriteCharacterIds(): string[] {
-  return Object.keys(APPROVED_MAPPED_SPRITES);
+  return Array.from(new Set([...Object.keys(APPROVED_MAPPED_SPRITES), ...getImportedGameCharacterIds()]));
 }
 
 /**
@@ -884,6 +988,18 @@ export function getApprovedAnimatedFrame(
   deathProgress?: number,
   outlineVariant: SpriteOutlineVariant = 'neutral'
 ): ApprovedFrameDrawSpec | null {
+  const importedAsset = getImportedAssetForGameCharacter(characterId);
+  if (importedAsset) {
+    return getImportedAnimatedFrame(
+      characterId,
+      state,
+      animTime,
+      actionAnimDuration,
+      deathProgress,
+      outlineVariant
+    );
+  }
+
   const entry = APPROVED_MAPPED_SPRITES[characterId];
   if (!entry) return null;
 
@@ -986,6 +1102,18 @@ const HOME_SHOWCASE_PRELOAD_IDS = [
 export function preloadCharacterSprites(): void {
   if (typeof Image === 'undefined') return;
   for (const charId of HOME_SHOWCASE_PRELOAD_IDS) {
+    const importedAsset = getImportedAssetForGameCharacter(charId);
+    if (importedAsset) {
+      requestImage(
+        `/assets/arkana-character-pack/sprites/${importedAsset.id}/idle.webp`,
+        charId,
+        true,
+        false,
+        'neutral',
+        256
+      );
+      continue;
+    }
     const entry = APPROVED_MAPPED_SPRITES[charId];
     const form = entry?.forms[3] ?? entry?.forms[1];
     if (form?.animations.idle) {
