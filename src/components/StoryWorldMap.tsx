@@ -8,7 +8,6 @@ import {
   Hourglass,
   Lock,
   Maximize2,
-  Shield,
   Skull,
   Sparkles,
   Swords,
@@ -688,7 +687,7 @@ function renderChallengeIcon(mode?: string) {
     case 'time_challenge':
       return <Hourglass className="w-5 h-5 text-white drop-shadow" />;
     case 'survival':
-      return <Shield className="w-5 h-5 text-white drop-shadow" />;
+      return <Swords className="w-5 h-5 text-white drop-shadow" />;
     case 'treasure':
       return <Crown className="w-5 h-5 text-amber-200 drop-shadow" />;
     case 'guardian_trial':

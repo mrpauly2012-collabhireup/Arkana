@@ -780,7 +780,7 @@ export const DraftScreen: React.FC<DraftScreenProps> = ({
             </div>
           </button>
 
-          {/* Center VS Shield */}
+          {/* Center VS badge */}
           <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-gradient-to-b from-[#a77ae7] via-[#53358d] to-[#211542] border-[2.5px] border-[#ffe7a0] shadow-[0_2px_0_#100a2c,0_0_12px_rgba(195,145,255,0.5)] flex items-center justify-center">
             <span className="font-display font-black text-[#fff0b2] text-xs text-stroke-sm">VS</span>
           </div>

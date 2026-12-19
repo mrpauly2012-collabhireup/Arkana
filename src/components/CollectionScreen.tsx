@@ -6,7 +6,7 @@ import {
   Crown,
   Heart,
   Lock,
-  Shield,
+  Anvil,
   Sparkles,
   Swords,
   X,
@@ -131,7 +131,7 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
               <span>Home</span>
             </button>
 
-            {/* Reference-style Crown Shield + Purple Ribbon Title */}
+            {/* Reference-style Crown Crest + Purple Ribbon Title */}
             <div className="flex items-center min-w-0">
               <div className="relative z-10 w-10 h-10 sm:w-11 sm:h-11 rounded-2xl border-[2.5px] border-[#181026] bg-gradient-to-b from-[#fde047] via-[#f59e0b] to-[#b45309] shadow-[0_3px_0_#181026] flex items-center justify-center shrink-0 -mr-2">
                 <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl border-[2px] border-[#181026] bg-gradient-to-b from-[#7c3aed] to-[#4c1d95] flex items-center justify-center">
@@ -455,7 +455,7 @@ export const CollectionScreen: React.FC<CollectionScreenProps> = ({
                     </div>
                     <div>
                       <div className="text-[10px] font-extrabold text-slate-500 inline-flex items-center gap-1">
-                        <Shield className="w-3 h-3 text-indigo-600" /> ARMOR
+                        <Anvil className="w-3 h-3 text-indigo-600" /> ARMOR
                       </div>
                       <div className="font-num font-black text-sm text-[#181026]">{st.armor}</div>
                     </div>

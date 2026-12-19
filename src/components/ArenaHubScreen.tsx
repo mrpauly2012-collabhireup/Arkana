@@ -7,7 +7,6 @@ import {
   Crown,
   Flame,
   Gem,
-  Shield,
   Skull,
   Sparkles,
   Swords,
@@ -311,7 +310,7 @@ export const ArenaHubScreen: React.FC<ArenaHubScreenProps> = ({
                 }}
                 className="w-full py-2.5 px-4 rounded-2xl bg-gradient-to-b from-sky-400 via-indigo-500 to-violet-700 hover:brightness-110 border-[2.5px] border-[#181026] shadow-[0_4px_0_#181026] font-display font-black text-base text-white text-stroke-cartoon flex items-center justify-center gap-2 cursor-pointer active:translate-y-0.5"
               >
-                <Shield className="w-5 h-5" />
+                <Swords className="w-5 h-5" />
                 <span>ENTER ELITE GAUNTLET</span>
               </button>
             </div>

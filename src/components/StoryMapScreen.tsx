@@ -13,7 +13,6 @@ import {
   Hourglass,
   Lock,
   Palette,
-  Shield,
   Skull,
   Sparkles,
   Swords,
@@ -791,7 +790,7 @@ export const StoryMapScreen: React.FC<StoryMapScreenProps> = ({
                         : 'First-Clear Campaign Rewards'}
                     </span>
                     <span className="inline-flex items-center gap-1 text-blue-600">
-                      <Shield className="w-3 h-3" /> {previewBattle.playerLives} Player Lives
+                      <Swords className="w-3 h-3" /> {previewBattle.playerLives} Player Lives
                     </span>
                   </div>
                   <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
