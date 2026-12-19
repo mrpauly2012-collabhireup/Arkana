@@ -20,6 +20,18 @@ export type CombatLine = 'frontline' | 'midline' | 'rearline';
 
 export type AttackType = 'melee' | 'ranged' | 'magic' | 'heal' | 'laser' | 'aoe';
 
+export type DamageType = 'physical' | 'magic';
+
+export type ResistanceType =
+  | 'physical'
+  | 'magic'
+  | 'fire'
+  | 'ice'
+  | 'lightning'
+  | 'water'
+  | 'nature'
+  | 'poison';
+
 export type TargetPriority =
   | 'nearest'
   | 'backline'
@@ -156,6 +168,14 @@ export interface CharacterDef {
   role: UnitRole;
   lane: PositionLane;
   attackType: AttackType;
+  /** Approved v1.4 damage class. null means explicitly no direct attack; undefined means unrecorded. */
+  damageType?: DamageType | null;
+  /** Approved v1.4 resistance category, independent of damageType. */
+  resistanceType?: ResistanceType;
+  /** Comparative v1.4 ratings (1-10), not raw runtime damage or armour values. */
+  attackDamageRating?: number;
+  defenceRating?: number;
+  resistanceRating?: number;
   targetPriority: TargetPriority;
   baseQuantity: number;
   maxQuantity: number;
