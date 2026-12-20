@@ -18,7 +18,6 @@ import {
   VolumeX,
 } from 'lucide-react';
 import { ArenaBiomeTheme, ArenaViewportInsets, renderBattleCanvas } from '../game/arenaRenderer';
-import { preloadSquadBattleSprites } from '../game/characterSprites';
 import {
   animateStageEnemyReward,
   BattleMomentumSnapshot,
@@ -55,7 +54,6 @@ import { ArmyOverviewModal } from './ArmyOverviewModal';
 import { ArmyRosterBar } from './ArmyRosterBar';
 import { BattleCountdownOverlay, BattleCountdownPhase } from './BattleCountdownOverlay';
 import { RewardScreen } from './RewardScreen';
-import { UnitPortrait } from './UnitPortrait';
 
 interface BattleScreenProps {
   round: number;
@@ -209,20 +207,6 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
 
   // Initialize fresh CombatEngine for each new round & run 3 -> 2 -> 1 -> FIGHT! countdown
   useEffect(() => {
-    // Preload all active squad + boss combat strips with exact team outline variants before the first clash
-    preloadSquadBattleSprites(
-      playerArmy.squads.map((s) => s.characterId),
-      'player'
-    );
-    preloadSquadBattleSprites(
-      [
-        ...aiArmy.squads.map((s) => s.characterId),
-        ...(storyBattle?.bossEntity ? [storyBattle.bossEntity.characterId] : []),
-        ...(storyBattle?.bossEntity?.summonUnitId ? [storyBattle.bossEntity.summonUnitId] : []),
-      ],
-      'ai'
-    );
-
     const prefersReducedMotion =
       typeof window !== 'undefined' &&
       window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -715,12 +699,6 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
     [aiArmy, workingAiArmy, aiRoundPicks]
   );
 
-  const playerLeadId = workingArmy.squads[0]?.characterId ?? 'stoneguard';
-  const aiLeadId =
-    storyBattle?.commanderPortraitId ?? workingAiArmy.squads[0]?.characterId ?? 'dread_reaver';
-  const aiLeadEvo =
-    storyBattle?.commanderPortraitEvo ??
-    Math.max(1, ...(workingAiArmy.squads[0]?.unitLevels ?? [1]));
   const maxPlayerLives = storyBattle?.playerLives ?? 5;
   const maxAiLives = storyBattle?.enemyLives ?? 5;
 
