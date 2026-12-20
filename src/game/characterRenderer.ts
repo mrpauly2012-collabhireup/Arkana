@@ -37,8 +37,6 @@ export interface RenderUnitOptions {
   animTime?: number;
   hitFlash?: number;
   deathProgress?: number; // 0..1 (undefined auto-loops in Collection preview)
-  shield?: number;
-  bastionActive?: boolean;
   poisoned?: boolean;
   chilled?: boolean;
   stunned?: boolean;
