@@ -213,13 +213,12 @@ export const SYNERGIES: SynergyBonus[] = [
   {
     id: 'kingdoms_banner',
     name: 'Royal Accord',
-    description: '2+ Fantasy Kingdoms units grant +14% Max HP and starting shields.',
+    description: '2+ Fantasy Kingdoms units grant +14% Max HP and additional HP.',
     requiredFaction: 'kingdoms',
     requiredCount: 2,
     hpBonusPct: 14,
     dmgBonusPct: 4,
     spdBonusPct: 0,
-    shieldStart: 30,
   },
   {
     id: 'chaos_fury',
@@ -230,7 +229,6 @@ export const SYNERGIES: SynergyBonus[] = [
     hpBonusPct: 0,
     dmgBonusPct: 16,
     spdBonusPct: 8,
-    shieldStart: 0,
   },
   {
     id: 'wild_pack',
@@ -241,7 +239,6 @@ export const SYNERGIES: SynergyBonus[] = [
     hpBonusPct: 12,
     dmgBonusPct: 6,
     spdBonusPct: 12,
-    shieldStart: 0,
   },
   {
     id: 'tech_grid',
@@ -252,7 +249,6 @@ export const SYNERGIES: SynergyBonus[] = [
     hpBonusPct: 4,
     dmgBonusPct: 10,
     spdBonusPct: 6,
-    shieldStart: 45,
   },
   {
     id: 'sky_dominion',
@@ -263,7 +259,6 @@ export const SYNERGIES: SynergyBonus[] = [
     hpBonusPct: 0,
     dmgBonusPct: 10,
     spdBonusPct: 16,
-    shieldStart: 0,
   },
   {
     id: 'iron_wall',
@@ -274,7 +269,6 @@ export const SYNERGIES: SynergyBonus[] = [
     hpBonusPct: 20,
     dmgBonusPct: 0,
     spdBonusPct: 0,
-    shieldStart: 25,
   },
   {
     id: 'ember_pact',
@@ -285,7 +279,6 @@ export const SYNERGIES: SynergyBonus[] = [
     hpBonusPct: 5,
     dmgBonusPct: 18,
     spdBonusPct: 0,
-    shieldStart: 0,
   },
   {
     id: 'swarm_tide',
@@ -296,18 +289,16 @@ export const SYNERGIES: SynergyBonus[] = [
     hpBonusPct: 6,
     dmgBonusPct: 8,
     spdBonusPct: 18,
-    shieldStart: 0,
   },
   {
     id: 'arcane_nexus',
     name: 'Arcane Nexus',
-    description: '2+ Arcane or Healer squads grant +12% Damage, +10% HP, and shields.',
+    description: '2+ Arcane or Healer squads grant +12% Damage, +10% HP, and stronger support.',
     requiredTag: 'arcane',
     requiredCount: 2,
     hpBonusPct: 10,
     dmgBonusPct: 12,
     spdBonusPct: 5,
-    shieldStart: 25,
   },
 ];
 
