@@ -578,11 +578,7 @@ export default function App() {
               storyBattle={activeStoryBattle}
               playerCosmeticId={progress.story.equippedCosmeticId}
               unlockedRareCards={progress.story.unlockedRareCards}
-              eligibleOwnedUnitIds={progress.discoveredUnits}
-              initialSpeed={progress.settings.battleSpeed}
-              soundEnabled={progress.settings.soundEnabled}
-              showDamageNumbers={progress.settings.showDamageNumbers}
-              onToggleSound={toggleSound}
+              eligibleOwnedUnitIds={progress.discoveredUnits}soundEnabled={progress.settings.soundEnabled}onToggleSound={toggleSound}
               onCompleteRewardsAfterBattle={handleCompleteRewardsAfterBattle}
               onMatchEnded={handleMatchEnded}
               onExitToHome={() => setScreen(activeStoryBattle ? 'story_map' : 'home')}
