@@ -210,9 +210,9 @@ export function computeArenaTransform(
   const islandH = isShortLandscape ? ARENA_H : isCompactViewport ? ARENA_H + 18 : ARENA_H + 28;
   const scale = Math.min(availW / islandW, availH / islandH);
   const offsetX = (canvasW - ARENA_W * scale) / 2;
-  // Preserve the existing top edge, but extend the arena vertically on compact
-  // portrait screens to use the otherwise empty space beneath the battlefield.
-  const offsetY = Math.max(safeTop, canvasH - safeBottom - ARENA_H * scale);
+  // Keep the battlefield's top edge fixed beneath the HUD. Extra portrait
+  // height extends downwards instead of bottom-aligning and pushing the arena down.
+  const offsetY = safeTop;
   const scaleY = isCompactViewport && !isShortLandscape ? scale * 1.12 : scale;
   return { scale, scaleY, offsetX, offsetY };
 }
