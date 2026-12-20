@@ -636,8 +636,6 @@ function generateSingleRewardSet(
   const allCandidates = buildValidRewardCandidates(army, setIdx, options);
   if (allCandidates.length === 0) return [];
 
-  const recentSet = new Set<RewardType>(options?.recentRewardTypes ?? []);
-
   const shuffle = <T,>(arr: T[]): T[] => {
     const copy = [...arr];
     for (let i = copy.length - 1; i > 0; i--) {
@@ -647,82 +645,51 @@ function generateSingleRewardSet(
     return copy;
   };
 
-  const pickFreshFirst = (pool: RewardCard[]): RewardCard[] => {
-    if (!excludeSignatures || excludeSignatures.size === 0) return shuffle(pool);
-    const fresh = pool.filter((c) => !excludeSignatures.has(getRewardCardSignature(c)));
-    const stale = pool.filter((c) => excludeSignatures.has(getRewardCardSignature(c)));
-    return [...shuffle(fresh), ...shuffle(stale)];
+  const freshFirst = (pool: RewardCard[]): RewardCard[] => {
+    const fresh = pool.filter((card) => !excludeSignatures?.has(getRewardCardSignature(card)));
+    const previouslyUsed = pool.filter((card) => excludeSignatures?.has(getRewardCardSignature(card)));
+    return [...shuffle(fresh), ...shuffle(previouslyUsed)];
   };
 
-  const reinforcePool = pickFreshFirst(allCandidates.filter((c) => c.type === 'reinforce'));
-  const evolvePool = pickFreshFirst(allCandidates.filter((c) => c.type === 'evolve'));
-  const x2Pool = pickFreshFirst(allCandidates.filter((c) => c.type === 'double_squad'));
+  const pools: Record<'reinforce' | 'double_squad' | 'evolve', RewardCard[]> = {
+    reinforce: freshFirst(allCandidates.filter((card) => card.type === 'reinforce')),
+    double_squad: freshFirst(allCandidates.filter((card) => card.type === 'double_squad')),
+    evolve: freshFirst(allCandidates.filter((card) => card.type === 'evolve')),
+  };
 
   const chosen: RewardCard[] = [];
-  const chosenSigs = new Set<string>();
-  const countOfType = (type: RewardType) => chosen.filter((c) => c.type === type).length;
-
-  const tryAdd = (cand: RewardCard | undefined, allowSameChar = false): boolean => {
-    if (!cand || chosen.length >= 3) return false;
-    if (!isRewardCardValidForArmy(army, cand, maxActiveSquads)) return false;
-    const sig = getRewardCardSignature(cand);
-    if (chosenSigs.has(sig)) return false;
-    if (cand.type === 'evolve' && countOfType('evolve') >= MAX_UPGRADE_CARDS_PER_LINEUP) return false;
-    if (cand.type === 'double_squad' && countOfType('double_squad') >= X2_REWARD_CONFIG.maxPerLineup) return false;
-    if (
-      !allowSameChar &&
-      cand.characterId &&
-      chosen.some((x) => x.characterId === cand.characterId)
-    ) {
-      return false;
-    }
-    chosen.push(cand);
-    chosenSigs.add(sig);
+  const signatures = new Set<string>();
+  const add = (card: RewardCard | undefined, allowSameSquad = false) => {
+    if (!card || chosen.length >= 3 || !isRewardCardValidForArmy(army, card, maxActiveSquads)) return false;
+    const signature = getRewardCardSignature(card);
+    if (signatures.has(signature)) return false;
+    if (!allowSameSquad && card.characterId && chosen.some((item) => item.characterId === card.characterId)) return false;
+    if (card.type === 'evolve' && chosen.some((item) => item.type === 'evolve')) return false;
+    if (card.type === 'double_squad' && chosen.some((item) => item.type === 'double_squad')) return false;
+    chosen.push(card);
+    signatures.add(signature);
     return true;
   };
 
-  const pickDistinctFrom = (pool: RewardCard[]): RewardCard | undefined =>
-    pool.find((c) => !chosen.some((x) => x.characterId && x.characterId === c.characterId)) ??
-    pool[0];
-
-  // 1. Evolution (~42% roll, max 1 per lineup)
-  if (evolvePool.length > 0 && Math.random() < UPGRADE_CARD_APPEARANCE_CHANCE) {
-    tryAdd(pickDistinctFrom(evolvePool));
+  // Every eligible reward category is represented in the offer. This removes the
+  // random chance gates that could repeatedly hide Reinforce or Squad ×2.
+  for (const type of shuffle(['reinforce', 'double_squad', 'evolve'] as const)) {
+    const pool = pools[type];
+    const distinctSquadCard = pool.find((card) => !chosen.some((item) => item.characterId === card.characterId));
+    add(distinctSquadCard ?? pool[0], true);
   }
 
-  // 2. Squad ×2 (~22% chance, blocked on Round 1 step 0 & consecutive screens, strictly exact 2×)
-  const allowX2Now =
-    x2Pool.length > 0 && !(round <= 1 && setIdx === 0) && !recentSet.has('double_squad');
-  if (allowX2Now && chosen.length < 3 && Math.random() < X2_REWARD_APPEARANCE_CHANCE) {
-    tryAdd(pickDistinctFrom(x2Pool));
+  // If a category has no eligible target, fill remaining slots from the other
+  // valid categories, preferring different squads before allowing a second reward
+  // for the same squad.
+  const remaining = shuffle(allCandidates.filter((card) => !signatures.has(getRewardCardSignature(card))));
+  for (const card of remaining) {
+    if (chosen.length >= 3) break;
+    add(card, false);
   }
-
-  // 3. Fill remaining core slots cleanly with approved Reinforce -> Evolve -> Squad ×2 (distinct squads first)
-  for (const pool of [reinforcePool, evolvePool, x2Pool]) {
-    for (const cand of pool) {
-      if (chosen.length >= 3) break;
-      tryAdd(cand, false);
-    }
-  }
-
-  // Secondary pass allowing same character with a distinct approved reward type if needed
-  for (const pool of [reinforcePool, evolvePool, x2Pool]) {
-    for (const cand of pool) {
-      if (chosen.length >= 3) break;
-      tryAdd(cand, true);
-    }
-  }
-
-  // Final pass over remaining valid approved candidates (no invented/placeholder fallbacks)
-  if (chosen.length < 3) {
-    for (const cand of pickFreshFirst(allCandidates)) {
-      if (chosen.length >= 3) break;
-      const sig = getRewardCardSignature(cand);
-      if (!chosenSigs.has(sig) && isRewardCardValidForArmy(army, cand, maxActiveSquads)) {
-        chosen.push(cand);
-        chosenSigs.add(sig);
-      }
-    }
+  for (const card of remaining) {
+    if (chosen.length >= 3) break;
+    add(card, true);
   }
 
   return sortRewardCards(chosen, army);
