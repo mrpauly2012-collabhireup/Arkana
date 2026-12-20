@@ -83,7 +83,7 @@ interface ArenaRunScreenProps {
 }
 
 type ArenaPhase = 'fighting' | 'camp_reward' | 'camp_animating' | 'camp_decision' | 'run_summary';
-type CampActionId = 'mend' | 'fortify' | 'rally';
+type CampActionId = 'mend' | 'rally';
 
 function buildInitialArenaArmy(
   playerName: string,
@@ -934,9 +934,6 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
                     <span className="px-1.5 py-0.5 rounded bg-amber-500/25 border border-amber-300/80 text-amber-200 font-display uppercase tracking-wide text-[9px] animate-pulse">
                       ! {bossHud.incomingTelegraphLabel}
                     </span>
-                  )}
-                  {bossHud.shield > 0 && (
-                    <span className="text-sky-300">Shield +{bossHud.shield}</span>
                   )}
                 </div>
               </div>
