@@ -344,9 +344,6 @@ export interface CombatUnit {
   isStationary: boolean;
   isSummon?: boolean;
   attackCooldown: number;
-  /** Source visual animation duration and approved post-animation recovery are separate. */
-  sourceAttackDurationSeconds?: number;
-  postAttackRecoverySeconds?: number;
   abilityCooldown: number;
   abilityMaxCooldown: number;
   abilityUnlocked: boolean;
