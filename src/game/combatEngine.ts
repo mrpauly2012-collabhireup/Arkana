@@ -2449,12 +2449,23 @@ export class CombatEngine {
 
   private performBasicAttack(u: CombatUnit, target: CombatUnit, overtimeMult: number) {
     const def = CHARACTER_MAP[u.characterId];
-    const isCrit = Math.random() < (u.critChance ?? 0.1);
+    const standardSpec = getStandardUnitSpec(u.characterId);
+    // Standard Unit normal attacks use the Bible's complete sequence total.
+    // Critical hits are disabled by the approved shared combat rules.
+    const isCrit = standardSpec ? false : Math.random() < (u.critChance ?? 0.1);
     const critMult = isCrit ? 1.55 : 1;
-    const dmg = Math.round(u.damage * u.buffDmgMult * overtimeMult * critMult);
+    const sequenceDamage = Math.round(u.damage * u.buffDmgMult * overtimeMult * critMult);
+    const hitCount = standardSpec ? Math.max(1, standardSpec.hitCount ?? 1) : 1;
+    const baseHitDamage = Math.floor(sequenceDamage / hitCount);
+    const remainder = sequenceDamage - baseHitDamage * hitCount;
+    const hitDamages = Array.from({ length: hitCount }, (_, index) => baseHitDamage + (index < remainder ? 1 : 0));
 
     if (def.attackType === 'melee') {
-      this.applyDamage(u, target, dmg, isCrit);
+      for (const hitDamage of hitDamages) {
+        if (target.dead) break;
+        this.applyDamage(u, target, hitDamage, isCrit, 0, standardSpec?.attackDamageType);
+      }
+      const dmg = sequenceDamage;
       const isHeavySlam = def.archetype === 'brute' || def.archetype === 'golem';
       const isBruiser = def.archetype === 'reaver' || def.archetype === 'paladin' || def.archetype === 'knight';
       const isIceClaw = def.archetype === 'wolf';
@@ -2482,7 +2493,7 @@ export class CombatEngine {
       this.emitSfx('melee');
     } else if (def.id === 'thorn_weaver') {
       // Forest Druid: summons rising green vines directly from the ground beneath the target (no flying leaf projectile)
-      this.applyDamage(u, target, dmg, isCrit);
+      for (const hitDamage of hitDamages) this.applyDamage(u, target, hitDamage, isCrit, 0, standardSpec?.attackDamageType);
       this.effects.push({
         id: this.nextId('fx'),
         kind: 'vine_eruption',
@@ -2521,40 +2532,43 @@ export class CombatEngine {
           ? (Math.floor(this.elapsed * 3) % 2 === 0 ? -20 : 20)
           : 0;
 
-      this.projectiles.push({
-        id: this.nextId('pr'),
-        team: u.team,
-        sourceUid: u.uid,
-        targetUid: target.uid,
-        x: sx,
-        y: sy,
-        startX: curveOffset ? sx : undefined,
-        startY: curveOffset ? sy : undefined,
-        progress: curveOffset ? 0 : undefined,
-        curveOffset: curveOffset || undefined,
-        targetX: target.x,
-        targetY: target.y - 10,
-        speed:
-          kind === 'rail'
-            ? 580
-            : kind === 'laser'
-            ? 440
-            : kind === 'stinger'
-            ? 410
-            : kind === 'arrow'
-            ? 370
-            : 290,
-        damage: dmg,
-        kind,
-        color: def.id === 'ember_drake' ? '#38bdf8' : def.palette.glow,
-        aoeRadius: def.attackType === 'aoe' ? (kind === 'missile' ? 44 : 48) : 0,
-        knockback: def.attackType === 'aoe' ? (kind === 'missile' ? 42 : 52) : 0,
-        poisonDps: kind === 'poison' ? Math.round(dmg * 0.34) : 0,
-        chillDuration: def.id === 'ember_drake' || def.id === 'skybow' ? 1.4 : 0,
-        alive: true,
-        isCrit,
-        trail: [],
+      for (const hitDamage of hitDamages) {
+          this.projectiles.push({
+          id: this.nextId('pr'),
+          team: u.team,
+          sourceUid: u.uid,
+          targetUid: target.uid,
+          x: sx,
+          y: sy,
+          startX: curveOffset ? sx : undefined,
+          startY: curveOffset ? sy : undefined,
+          progress: curveOffset ? 0 : undefined,
+          curveOffset: curveOffset || undefined,
+          targetX: target.x,
+          targetY: target.y - 10,
+          speed:
+            kind === 'rail'
+              ? 580
+              : kind === 'laser'
+              ? 440
+              : kind === 'stinger'
+              ? 410
+              : kind === 'arrow'
+              ? 370
+              : 290,
+          damage: hitDamage,
+          kind,
+          color: def.id === 'ember_drake' ? '#38bdf8' : def.palette.glow,
+          aoeRadius: def.attackType === 'aoe' ? (kind === 'missile' ? 44 : 48) : 0,
+          knockback: def.attackType === 'aoe' ? (kind === 'missile' ? 42 : 52) : 0,
+          poisonDps: kind === 'poison' ? Math.round(dmg * 0.34) : 0,
+          chillDuration: def.id === 'ember_drake' || def.id === 'skybow' ? 1.4 : 0,
+          alive: true,
+          isCrit,
+          trail: [],
       });
+
+      }
       this.emitSfx(def.attackType === 'magic' || def.attackType === 'aoe' ? 'magic' : 'ranged');
     }
   }
@@ -3420,31 +3434,41 @@ export class CombatEngine {
     target: CombatUnit,
     rawDmg: number,
     isCrit = false,
-    armorPiercePct = 0
+    armorPiercePct = 0,
+    incomingDamageType?: IncomingDamageType
   ) {
     if (target.dead || target.vanished) return;
-    const effectiveArmor = Math.max(0, (target.armor ?? 0) * (1 - armorPiercePct));
-    const armorFactor = 100 / (100 + effectiveArmor);
-    // Standard battles are designed to resolve in roughly 20–40 seconds.
-    // Raise outgoing damage symmetrically for both teams without changing unit HP or abilities.
-    const BATTLE_PACE_DAMAGE_MULTIPLIER = 1.9;
-    let dmg = Math.max(
-      1,
-      Math.round(rawDmg * BATTLE_PACE_DAMAGE_MULTIPLIER * armorFactor * (1 - target.damageReduction))
-    );
-
-    // Acidic Brew / Poison armor-shred bonus
-    if (target.poisonTimer > 0) {
-      dmg = Math.round(dmg * 1.14);
+    const targetSpec = getStandardUnitSpec(target.characterId);
+    let dmg: number;
+    if (targetSpec) {
+      // Approved Standard Unit mitigation: Defence applies universally; Resistance
+      // applies only to a matching damage type. The combined reduction is capped at 50%.
+      const defencePct = Math.max(0, Math.min(10, targetSpec.defenceRating ?? 0)) * 2;
+      const resistanceMatches =
+        targetSpec.resistanceType != null &&
+        targetSpec.resistanceType !== 'none' &&
+        incomingDamageType === targetSpec.resistanceType;
+      const resistancePct = resistanceMatches
+        ? Math.max(0, Math.min(10, targetSpec.resistanceRating ?? 0)) * 3
+        : 0;
+      const combinedReduction = Math.min(0.5, (defencePct + resistancePct) / 100);
+      dmg = Math.max(1, Math.round(rawDmg * (1 - combinedReduction)));
+    } else {
+      const effectiveArmor = Math.max(0, (target.armor ?? 0) * (1 - armorPiercePct));
+      const armorFactor = 100 / (100 + effectiveArmor);
+      const BATTLE_PACE_DAMAGE_MULTIPLIER = 1.9;
+      dmg = Math.max(
+        1,
+        Math.round(rawDmg * BATTLE_PACE_DAMAGE_MULTIPLIER * armorFactor * (1 - target.damageReduction))
+      );
+      if (target.poisonTimer > 0) dmg = Math.round(dmg * 1.14);
     }
 
-    // Anti-one-shot boss burst protection: cap any single hit against a Boss to 6% (4.5% Enraged) of max HP
+    // Legacy boss protection remains limited to non-Standard-Unit boss entities.
     if (target.isBossUnit) {
       const capPct = target.bossEnraged ? 0.045 : 0.06;
       const maxSingleHit = Math.max(14, Math.round(target.maxHp * capPct));
-      if (dmg > maxSingleHit) {
-        dmg = maxSingleHit;
-      }
+      if (dmg > maxSingleHit) dmg = maxSingleHit;
     }
 
     if (target.shield > 0) {
@@ -3460,9 +3484,7 @@ export class CombatEngine {
         if (source.team === 'player') {
           this.damageDealtByPlayer += dmg;
           const pStat = this.playerUnitStats.get(source.characterId);
-          if (pStat && !source.isSummon) {
-            pStat.damageDealt += dmg;
-          }
+          if (pStat && !source.isSummon) pStat.damageDealt += dmg;
         } else {
           this.damageDealtByAi += dmg;
         }
