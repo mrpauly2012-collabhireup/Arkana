@@ -1811,6 +1811,7 @@ export class CombatEngine {
           continue;
         }
         const canBackstep =
+          !isBackline &&
           !isHealingAlly &&
           !u.isStationary &&
           (def.attackType === 'ranged' || def.attackType === 'laser' || def.attackType === 'magic' || def.attackType === 'heal') &&
@@ -1934,34 +1935,17 @@ export class CombatEngine {
           }
         }
 
-        // Compute the minimal valid attack/heal position preserving assigned column (homeX)
+        // Backline units hold their authored formation slots while their protective
+        // screen is alive. They attack from range instead of chasing targets into mid-arena.
         const homeX = u.homeX ?? u.x;
-        const desiredDist = Math.max(40, effectiveRange * 0.94);
-        const maxLateral = desiredDist * 0.86;
-        const dxFromHome = target.x - homeX;
-
-        let goalX = homeX;
-        if (Math.abs(dxFromHome) > maxLateral) {
-          goalX = target.x - Math.sign(dxFromHome) * maxLateral;
-        }
-        goalX = clamp(goalX, SANDY_MIN_X, SANDY_MAX_X);
-
-        const horizOffset = target.x - goalX;
-        const vertReach = Math.sqrt(Math.max(16, desiredDist * desiredDist - horizOffset * horizOffset));
-        let goalY = clamp(target.y + flipY * vertReach, SANDY_MIN_Y, SANDY_MAX_Y);
-
-        // Never advance past our own melee frontline screen while friendly melee remain alive
+        const homeY = u.homeY ?? u.y;
+        const goalX = clamp(homeX, SANDY_MIN_X, SANDY_MAX_X);
+        let goalY = clamp(homeY, SANDY_MIN_Y, SANDY_MAX_Y);
         if (safeFrontCapY !== null) {
           goalY =
             u.team === 'player'
-              ? Math.max(safeFrontCapY, goalY)
-              : Math.min(safeFrontCapY, goalY);
-        }
-
-        // Never needlessly retreat backward past current position if target is already forward
-        const targetIsAhead = (target.y - u.y) * flipY < 0;
-        if (targetIsAhead) {
-          goalY = u.team === 'player' ? Math.min(u.y, goalY) : Math.max(u.y, goalY);
+              ? Math.max(goalY, safeFrontCapY)
+              : Math.min(goalY, safeFrontCapY);
         }
 
         const toGoalX = goalX - u.x;
@@ -1977,10 +1961,9 @@ export class CombatEngine {
           }
         } else {
           const effSpeed = u.moveSpeed * chillMoveMult;
-          const steer = this.computeBacklineSteering(u, goalX, goalY, livingUnits);
           const stepLen = Math.min(effSpeed * clampedDt, distToGoal);
-          const nextX = clamp(u.x + steer.x * stepLen, SANDY_MIN_X, SANDY_MAX_X);
-          let nextY = clamp(u.y + steer.y * stepLen, SANDY_MIN_Y, SANDY_MAX_Y);
+          const nextX = clamp(u.x + (toGoalX / distToGoal) * stepLen, SANDY_MIN_X, SANDY_MAX_X);
+          let nextY = clamp(u.y + (toGoalY / distToGoal) * stepLen, SANDY_MIN_Y, SANDY_MAX_Y);
           if (safeFrontCapY !== null) {
             // Only cap forward movement; never teleport a unit backward if melee moved behind it
             const forwardCapY =
