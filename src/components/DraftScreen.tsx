@@ -551,7 +551,7 @@ export const DraftScreen: React.FC<DraftScreenProps> = ({
             } else {
               sound.playCountdown(false);
               actionLockRef.current = false;
-              setSetupPhase('teams_confirmed');
+              setSetupPhase('ready_for_battle');
             }
           },
         }
@@ -1257,7 +1257,7 @@ export const DraftScreen: React.FC<DraftScreenProps> = ({
         )}
       </AnimatePresence>
 
-      {/* STORY MODE ONLY: FORMATION & REWARDS CONFIRMED -> START ROUND 1 */}
+      {/* STORY MODE ONLY: STARTING FORMATION CONFIRMED -> START ROUND 1 */}
       <AnimatePresence>
         {!isDraftMode && setupPhase === 'ready_for_battle' && (
           <motion.div
@@ -1270,7 +1270,7 @@ export const DraftScreen: React.FC<DraftScreenProps> = ({
             <div className="pointer-events-auto w-full max-w-md rounded-3xl bg-slate-950/92 backdrop-blur-sm border-[3px] border-amber-400 p-4 shadow-[0_12px_34px_rgba(15,23,42,0.7)] text-center text-white">
               <div className="inline-flex items-center gap-1.5 rounded-xl bg-amber-400/20 border border-amber-300/70 px-3 py-0.5 text-[11px] font-extrabold text-amber-200 uppercase tracking-wider">
                 <Sparkles className="w-3.5 h-3.5" />
-                <span>Formation & Rewards Confirmed</span>
+                <span>Starting Formation Confirmed</span>
               </div>
               <h2 className="mt-1.5 font-display font-bold text-2xl sm:text-3xl text-amber-300 text-stroke-sm">
                 Ready for Round 1!
