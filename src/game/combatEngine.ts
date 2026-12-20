@@ -1453,6 +1453,39 @@ export class CombatEngine {
       });
     }
 
+    // Standard non-boss rounds have a firm 39.5-second target so they cannot
+    // drift into multi-minute overtime. Resolve by each side's remaining HP ratio.
+    if (!this.bossEntityConfig && !this.challengeConfig && this.elapsed >= 39.5) {
+      let playerHp = 0;
+      let aiHp = 0;
+      for (const unit of this.units) {
+        if (unit.dead) continue;
+        if (unit.team === 'player') playerHp += Math.max(0, unit.hp);
+        else aiHp += Math.max(0, unit.hp);
+      }
+      const playerRatio = playerHp / Math.max(1, this.playerStartingMaxHpSum);
+      const aiRatio = aiHp / Math.max(1, this.aiStartingMaxHpSum);
+      this.finished = true;
+      this.timedOut = true;
+      this.winner =
+        Math.abs(playerRatio - aiRatio) < 0.015
+          ? 'draw'
+          : playerRatio > aiRatio
+            ? 'player'
+            : 'ai';
+      this.floatingTexts.push({
+        id: this.nextId('ft'),
+        x: ARENA_W * 0.5,
+        y: ARENA_H * 0.42,
+        text: 'ROUND DECIDED!',
+        color: '#fde047',
+        age: 0,
+        duration: 1.5,
+        isCrit: true,
+      });
+      return;
+    }
+
     // Story Mode Time Challenge real-time limit check
     if (this.challengeConfig?.timeLimitSec && this.elapsed >= this.challengeConfig.timeLimitSec) {
       const aiStillAlive = this.units.some((u) => u.team === 'ai' && !u.dead);
