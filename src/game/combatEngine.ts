@@ -3832,19 +3832,18 @@ export function computeArmyRowFormationPositions(
     allRows = buildRowsForCapOffset(bonus);
   }
 
-  // 3. Compute weighted vertical gaps: extra clear band separation whenever the CombatLine transitions!
+  // 3. Keep every squad on its own evenly spaced horizontal formation line.
+  // Combat-line changes affect targeting/roles, not the visual distance between formation rows.
   const gapWeights: number[] = [];
   for (let i = 1; i < allRows.length; i++) {
     const prev = allRows[i - 1];
     const curr = allRows[i];
-    const scaleBoost = 1 + (Math.max(prev.maxScale, curr.maxScale) - 1) * 0.35;
-    const isLineTransition = prev.line !== curr.line;
-    const baseWeight = isLineTransition ? 1.65 : 1.0;
-    gapWeights.push(baseWeight * scaleBoost);
+    const scaleBoost = 1 + (Math.max(prev.maxScale, curr.maxScale) - 1) * 0.2;
+    gapWeights.push(scaleBoost);
   }
 
   const totalWeight = gapWeights.reduce((s, w) => s + w, 0);
-  const preferredUnitGap = mode === 'combat' ? 88 : team === 'player' ? 78 : 68;
+  const preferredUnitGap = mode === 'combat' ? 72 : team === 'player' ? 72 : 72;
   const rawTotalDepth = totalWeight * preferredUnitGap;
   const scaleFactorY = rawTotalDepth > availableDepth && rawTotalDepth > 0 ? availableDepth / rawTotalDepth : 1;
   const actualDepth = rawTotalDepth * scaleFactorY;
