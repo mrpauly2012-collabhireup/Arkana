@@ -194,12 +194,21 @@ export function computeArenaTransform(
     insets && (insets.top !== undefined || insets.bottom !== undefined)
   );
   // Always keep playable arena cleanly framed between the top VS HUD and bottom controls
+  const isWideViewport = canvasW >= 640 && canvasW >= canvasH * 0.82;
   const defaultTop = isShortLandscape
     ? Math.round(canvasH * 0.14)
     : isCompactViewport
       ? 96
-      : 104;
-  const defaultBottom = isShortLandscape ? Math.round(canvasH * 0.12) : 64;
+      : isWideViewport
+        ? 76
+        : 104;
+  const defaultBottom = isShortLandscape
+    ? Math.round(canvasH * 0.12)
+    : isCompactViewport
+      ? 64
+      : isWideViewport
+        ? 44
+        : 64;
   const safeTop = Math.max(0, hasExplicitInsets ? (insets?.top ?? 0) : defaultTop);
   const safeBottom = Math.max(0, hasExplicitInsets ? (insets?.bottom ?? 0) : defaultBottom);
   const availH = Math.max(240, canvasH - safeTop - safeBottom);
@@ -212,6 +221,68 @@ export function computeArenaTransform(
   const offsetX = (canvasW - ARENA_W * scale) / 2;
   const offsetY = safeTop + (availH - ARENA_H * scale) / 2;
   return { scale, offsetX, offsetY };
+}
+
+function drawApprovedBattlefieldEdgeFill(
+  ctx: CanvasRenderingContext2D,
+  image: HTMLImageElement,
+  canvasW: number,
+  canvasH: number,
+  transform: ArenaTransform
+) {
+  const x = transform.offsetX;
+  const y = transform.offsetY;
+  const w = ARENA_W * transform.scale;
+  const h = ARENA_H * transform.scale;
+  const sourceW = Math.max(1, Math.round(image.naturalWidth * 0.18));
+  const sourceH = Math.max(1, Math.round(image.naturalHeight * 0.08));
+
+  ctx.save();
+  ctx.imageSmoothingEnabled = true;
+
+  // Extend only the original outer edge artwork into empty side gutters.
+  // No new artwork is introduced and the central battlefield is not stretched.
+  if (x > 0) {
+    ctx.drawImage(image, 0, 0, sourceW, image.naturalHeight, 0, y, x, h);
+  }
+  const rightX = x + w;
+  const rightW = Math.max(0, canvasW - rightX);
+  if (rightW > 0) {
+    ctx.drawImage(
+      image,
+      image.naturalWidth - sourceW,
+      0,
+      sourceW,
+      image.naturalHeight,
+      rightX,
+      y,
+      rightW,
+      h
+    );
+  }
+
+  // Continue the same image's top landscape and bottom garden into any
+  // remaining safe-area gaps behind the HUD and bottom draft tray.
+  if (y > 0) {
+    ctx.drawImage(image, 0, 0, image.naturalWidth, sourceH, 0, 0, canvasW, y);
+  }
+  const bottomY = y + h;
+  const bottomH = Math.max(0, canvasH - bottomY);
+  if (bottomH > 0) {
+    ctx.drawImage(
+      image,
+      0,
+      image.naturalHeight - sourceH,
+      image.naturalWidth,
+      sourceH,
+      0,
+      bottomY,
+      canvasW,
+      bottomH
+    );
+  }
+
+  ctx.restore();
 }
 
 export function renderBattleCanvas(
@@ -245,6 +316,10 @@ export function renderBattleCanvas(
   }
 
   const tr = computeArenaTransform(width, height, viewportInsets);
+  if (approvedBackground) {
+    drawApprovedBattlefieldEdgeFill(ctx, approvedBackground, width, height, tr);
+  }
+
   ctx.save();
   ctx.translate(tr.offsetX, tr.offsetY);
   ctx.scale(tr.scale, tr.scale);

@@ -206,14 +206,15 @@ export const DraftScreen: React.FC<DraftScreenProps> = ({
   // Keep top & bottom safe camera insets tightly matched to active HUD chrome so neither
   // top enemy bar nor bottom controls ever overlap battlefield units on mobile or desktop.
   const viewportInsets = useMemo<ArenaViewportInsets>(() => {
+    const isWideViewport = viewport.w >= 640 && viewport.w >= viewport.h * 0.82;
     if (isDraftPreBattle) {
-      return { top: 88, bottom: 52 };
+      return isWideViewport ? { top: 68, bottom: 40 } : { top: 88, bottom: 52 };
     }
     if (isDraftMode) {
-      return { top: 134, bottom: 88 };
+      return isWideViewport ? { top: 72, bottom: 44 } : { top: 134, bottom: 88 };
     }
-    return { top: 92, bottom: 88 };
-  }, [isDraftMode, isDraftPreBattle]);
+    return isWideViewport ? { top: 72, bottom: 44 } : { top: 92, bottom: 88 };
+  }, [isDraftMode, isDraftPreBattle, viewport.w, viewport.h]);
 
   const viewportInsetsRef = useRef<ArenaViewportInsets>(viewportInsets);
   viewportInsetsRef.current = viewportInsets;
