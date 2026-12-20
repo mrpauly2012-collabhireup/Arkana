@@ -8,6 +8,22 @@ export const ARENA_H = 920;
 
 export type ArenaBiomeTheme = StoryRegionId | 'colosseum';
 
+const APPROVED_BATTLEFIELD_BACKGROUND_URL = '/assets/arkana/approved-battlefield-background.webp';
+let approvedBattlefieldImage: HTMLImageElement | null = null;
+
+function getApprovedBattlefieldBackground(): HTMLImageElement | null {
+  if (typeof Image === 'undefined') return null;
+  if (!approvedBattlefieldImage) {
+    const image = new Image();
+    image.decoding = 'async';
+    image.src = APPROVED_BATTLEFIELD_BACKGROUND_URL;
+    approvedBattlefieldImage = image;
+  }
+  return approvedBattlefieldImage.complete && approvedBattlefieldImage.naturalWidth > 0
+    ? approvedBattlefieldImage
+    : null;
+}
+
 export interface ArenaTransform {
   scale: number;
   offsetX: number;
@@ -223,8 +239,13 @@ export function renderBattleCanvas(
   ctx.translate(tr.offsetX, tr.offsetY);
   ctx.scale(tr.scale, tr.scale);
 
-  // 2. Floating Island Cliff, Waterfalls, Lush Grass, Scenery, Sandy Arena (cached static layer + live animated elements)
-  drawFloatingIslandEnvironment(ctx, time);
+  // 2. Approved Kingdoms battlefield artwork; other biomes retain their existing renderer.
+  const approvedBattlefield = biomeTheme === 'kingdoms_realm' ? getApprovedBattlefieldBackground() : null;
+  if (approvedBattlefield) {
+    ctx.drawImage(approvedBattlefield, 0, 0, ARENA_W, ARENA_H);
+  } else {
+    drawFloatingIslandEnvironment(ctx, time);
+  }
 
   // 3. Ground-level effects (telegraphs, poison pools, quake rings, summon portals, frost novas)
   for (let i = 0; i < effects.length; i++) {
