@@ -412,10 +412,10 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
           w,
           h,
           visualTime,
-          stage.units,
           [],
-          stage.effects,
-          stage.floatingTexts,
+          [],
+          [],
+          [],
           false,
           cosmeticRef.current,
           stageInsetsRef.current,
@@ -530,10 +530,10 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
           w,
           h,
           visualTime,
-          engine.units,
-          engine.projectiles,
-          engine.effects,
-          engine.floatingTexts,
+          [],
+          [],
+          [],
+          [],
           false,
           cosmeticRef.current,
           liveCombatInsetsRef.current,
@@ -787,11 +787,7 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
             }`}
           >
             <div className="h-8 w-8 rounded-xl bg-slate-900/50 border-2 border-amber-300 flex items-center justify-center overflow-hidden shrink-0 shadow-inner">
-              <UnitPortrait
-                characterId={playerLeadId}
-                evoLevel={liveTopEvo[playerLeadId] ?? 1}
-                size={34}
-              />
+              <Swords className="h-5 w-5 text-sky-100" strokeWidth={2.5} />
             </div>
             <div className="min-w-0">
               <div className="font-display font-bold text-xs sm:text-sm truncate text-white text-stroke-sm leading-tight">
@@ -818,11 +814,7 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
             }`}
           >
             <div className="h-8 w-8 rounded-xl bg-slate-900/50 border-2 border-amber-300 flex items-center justify-center overflow-hidden shrink-0 shadow-inner">
-              <UnitPortrait
-                characterId={aiLeadId}
-                evoLevel={aiLeadEvo}
-                size={34}
-              />
+              <Sword className="h-5 w-5 text-rose-100" strokeWidth={2.5} />
             </div>
             <div className="min-w-0">
               <div className="font-display font-bold text-xs sm:text-sm truncate text-white text-stroke-sm leading-tight">
