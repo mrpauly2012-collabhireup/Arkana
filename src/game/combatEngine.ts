@@ -1877,7 +1877,7 @@ export class CombatEngine {
 
         const horizOffset = target.x - goalX;
         const vertReach = Math.sqrt(Math.max(16, desiredDist * desiredDist - horizOffset * horizOffset));
-        let goalY = clamp(target.y + flipY * vertReach, 44, ARENA_H - 44);
+        let goalY = clamp(target.y + flipY * vertReach, 150, 770);
 
         // Never advance past our own melee frontline screen while friendly melee remain alive
         if (safeFrontCapY !== null) {
@@ -1909,7 +1909,7 @@ export class CombatEngine {
           const steer = this.computeBacklineSteering(u, goalX, goalY, livingUnits);
           const stepLen = Math.min(effSpeed * clampedDt, distToGoal);
           const nextX = clamp(u.x + steer.x * stepLen, 36, ARENA_W - 36);
-          let nextY = clamp(u.y + steer.y * stepLen, 38, ARENA_H - 38);
+          let nextY = clamp(u.y + steer.y * stepLen, 150, 770);
           if (safeFrontCapY !== null) {
             // Only cap forward movement; never teleport a unit backward if melee moved behind it
             const forwardCapY =
@@ -1938,8 +1938,8 @@ export class CombatEngine {
         const actualStep = Math.min(desiredStep, Math.max(desiredStep * 0.45, gapToRange));
         u.vx = steer.x * (actualStep / Math.max(0.001, clampedDt));
         u.vy = steer.y * (actualStep / Math.max(0.001, clampedDt));
-        const minMoveY = u.assassinPhase === 'reappeared' ? 64 : 96;
-        const maxMoveY = u.assassinPhase === 'reappeared' ? ARENA_H - 26 : ARENA_H - 40;
+        const minMoveY = 150;
+        const maxMoveY = 770;
         u.x = clamp(u.x + steer.x * actualStep, 50, ARENA_W - 50);
         u.y = clamp(u.y + steer.y * actualStep, minMoveY, maxMoveY);
         if (u.animState !== 'ability' || u.animTimer > (u.actionAnimDuration ?? 0.42)) {
@@ -1978,14 +1978,14 @@ export class CombatEngine {
             const pushA = aSwinging && sameTeam ? basePush * 0.45 : basePush;
             const pushB = bSwinging && sameTeam ? basePush * 0.45 : basePush;
             if (!a.isStationary) {
-              const aMinY = a.assassinPhase === 'reappeared' ? 64 : 88;
-              const aMaxY = a.assassinPhase === 'reappeared' ? ARENA_H - 26 : ARENA_H - 40;
+              const aMinY = 150;
+              const aMaxY = 770;
               a.x = clamp(a.x - nx * pushA, 48, ARENA_W - 48);
               a.y = clamp(a.y - ny * pushA, aMinY, aMaxY);
             }
             if (!b.isStationary) {
-              const bMinY = b.assassinPhase === 'reappeared' ? 64 : 88;
-              const bMaxY = b.assassinPhase === 'reappeared' ? ARENA_H - 26 : ARENA_H - 40;
+              const bMinY = 150;
+              const bMaxY = 770;
               b.x = clamp(b.x + nx * pushB, 48, ARENA_W - 48);
               b.y = clamp(b.y + ny * pushB, bMinY, bMaxY);
             }
