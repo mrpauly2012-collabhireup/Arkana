@@ -295,11 +295,7 @@ export class CombatEngine {
           radius: computeCombatCollisionRadius(def.radius, evoLevel),
           isFlying: def.isFlying,
           isStationary: def.isStationary,
-          // Spread the opening attack phase across this unit's own cycle so different
-          // attack speeds do not all appear to fire together at battle start.
-          attackCooldown: atkSpd > 0
-            ? Math.random() * (1 / Math.max(0.28, atkSpd))
-            : 0.15 + Math.random() * 0.25,
+          attackCooldown: 0.15 + Math.random() * 0.25,
           abilityCooldown: abilityMaxCd * (0.48 + Math.random() * 0.28),
           abilityMaxCooldown: abilityMaxCd,
           abilityUnlocked: Boolean(sq.abilityUnlocked),
@@ -1457,39 +1453,6 @@ export class CombatEngine {
       });
     }
 
-    // Standard non-boss rounds have a firm 39.5-second target so they cannot
-    // drift into multi-minute overtime. Resolve by each side's remaining HP ratio.
-    if (!this.bossEntityConfig && !this.challengeConfig && this.elapsed >= 39.5) {
-      let playerHp = 0;
-      let aiHp = 0;
-      for (const unit of this.units) {
-        if (unit.dead) continue;
-        if (unit.team === 'player') playerHp += Math.max(0, unit.hp);
-        else aiHp += Math.max(0, unit.hp);
-      }
-      const playerRatio = playerHp / Math.max(1, this.playerStartingMaxHpSum);
-      const aiRatio = aiHp / Math.max(1, this.aiStartingMaxHpSum);
-      this.finished = true;
-      this.timedOut = true;
-      this.winner =
-        Math.abs(playerRatio - aiRatio) < 0.015
-          ? 'draw'
-          : playerRatio > aiRatio
-            ? 'player'
-            : 'ai';
-      this.floatingTexts.push({
-        id: this.nextId('ft'),
-        x: ARENA_W * 0.5,
-        y: ARENA_H * 0.42,
-        text: 'ROUND DECIDED!',
-        color: '#fde047',
-        age: 0,
-        duration: 1.5,
-        isCrit: true,
-      });
-      return;
-    }
-
     // Story Mode Time Challenge real-time limit check
     if (this.challengeConfig?.timeLimitSec && this.elapsed >= this.challengeConfig.timeLimitSec) {
       const aiStillAlive = this.units.some((u) => u.team === 'ai' && !u.dead);
@@ -1751,10 +1714,7 @@ export class CombatEngine {
         continue;
       }
 
-      const isFullFieldArcher = def.role === 'Archer';
-      const effectiveRange = isFullFieldArcher
-        ? Math.hypot(ARENA_W, ARENA_H) + target.radius + u.radius
-        : u.attackRange + target.radius + u.radius * 0.7;
+      const effectiveRange = u.attackRange + target.radius + u.radius * 0.7;
       const isHealingAlly = target.team === u.team;
       const unitLine = this.getUnitLine(u);
       const isBackline = unitLine !== 'frontline';
@@ -1806,32 +1766,6 @@ export class CombatEngine {
         continue;
       }
 
-      // Archers remain completely stationary in their authored rear slots and can
-      // attack any valid enemy anywhere on the battlefield.
-      if (isFullFieldArcher) {
-        u.x = u.homeX ?? u.x;
-        u.y = u.homeY ?? u.y;
-        u.vx = 0;
-        u.vy = 0;
-        if (u.abilityCooldown <= 0 && !waitingForFrontlineClash) {
-          this.castAbility(u, target, livingUnits, overtimeMult);
-          u.abilityCooldown = u.abilityMaxCooldown / Math.max(0.85, 1 + (u.abilityRank - 1) * 0.08);
-          u.actionAnimDuration = 0.52;
-          u.animState = 'ability';
-          u.animTimer = 0.01;
-        } else if (u.attackCooldown <= 0 && !waitingForFrontlineClash) {
-          this.performBasicAttack(u, target, overtimeMult);
-          const finalAtkSpd = u.attackSpeed * u.buffAtkSpdMult * chillAtkMult;
-          u.attackCooldown = 1 / Math.max(0.28, finalAtkSpd);
-          u.actionAnimDuration = u.sourceAttackDurationSeconds ?? clamp(0.56 / Math.max(0.45, finalAtkSpd), 0.24, 0.64);
-          u.animState = 'attack';
-          u.animTimer = 0.01;
-        } else if (!actionStillPlaying) {
-          u.animState = 'idle';
-        }
-        continue;
-      }
-
       // Reappeared assassins hold their teleport landing point and attack from behind.
       // They never chase targets or drift from this position.
       if (isAssassinUnit(u.characterId) && u.assassinPhase === 'reappeared') {
@@ -1862,7 +1796,6 @@ export class CombatEngine {
           continue;
         }
         const canBackstep =
-          !isBackline &&
           !isHealingAlly &&
           !u.isStationary &&
           (def.attackType === 'ranged' || def.attackType === 'laser' || def.attackType === 'magic' || def.attackType === 'heal') &&
@@ -2063,14 +1996,6 @@ export class CombatEngine {
         for (let j = i + 1; j < activeAlive.length; j++) {
           const b = activeAlive[j];
           if (a.isFlying !== b.isFlying) continue;
-          // Archers and assassins retain their authored/teleport positions; collision
-          // relaxation must never make either class drift from its tactical location.
-          const aDef = CHARACTER_MAP[a.characterId];
-          const bDef = CHARACTER_MAP[b.characterId];
-          if (
-            isAssassinUnit(a.characterId) || isAssassinUnit(b.characterId) ||
-            aDef?.role === 'Archer' || bDef?.role === 'Archer'
-          ) continue;
           const dx = b.x - a.x;
           const dy = b.y - a.y;
           const dist = Math.hypot(dx, dy);
@@ -2313,19 +2238,9 @@ export class CombatEngine {
     // 1. SPECIALIST ASSASSINS (reappeared behind enemy back row):
     // Attack enemy backline -> midline -> nearest remaining enemy from their specialist position
     if (isReappearedAssassin) {
-      const assassinPool =
-        enemyRearline.length > 0
-          ? enemyRearline
-          : enemyMidline.length > 0
-          ? enemyMidline
-          : enemies;
-      if (u.targetUid) {
-        const existing = assassinPool.find((e) => e.uid === u.targetUid);
-        if (existing && distTo(existing) <= u.attackRange + existing.radius + u.radius + 65) {
-          return existing;
-        }
-      }
-      return pickClosestWithSpread(assassinPool, 26, 0.08);
+      return enemies.reduce((best, candidate) =>
+        distTo(candidate) < distTo(best) ? candidate : best
+      );
     }
 
     // Reappeared assassins are immediate flank threats; defenders prioritise them.
