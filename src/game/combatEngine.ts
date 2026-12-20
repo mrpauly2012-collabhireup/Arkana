@@ -291,7 +291,9 @@ export class CombatEngine {
           radius: computeCombatCollisionRadius(def.radius, evoLevel),
           isFlying: def.isFlying,
           isStationary: def.isStationary,
-          attackCooldown: 0.15 + Math.random() * 0.25,
+          // Spread the opening attack phase across this unit's own cycle so different
+          // attack speeds do not all appear to fire together at battle start.
+          attackCooldown: Math.random() * (1 / Math.max(0.28, atkSpd)),
           abilityCooldown: abilityMaxCd * (0.48 + Math.random() * 0.28),
           abilityMaxCooldown: abilityMaxCd,
           abilityUnlocked: Boolean(sq.abilityUnlocked),
@@ -1674,20 +1676,40 @@ export class CombatEngine {
       u.attackCooldown = Math.max(0, u.attackCooldown - clampedDt);
       u.abilityCooldown = Math.max(0, u.abilityCooldown - clampedDt);
 
-      // Acquire / Validate target with crowd-aware distribution so units don't dogpile one foe
-      const target = this.selectTarget(u, livingUnits);
-      u.targetUid = target ? target.uid : null;
+      // Keep the current target and facing stable until an attack/ability animation
+      // has completed. Re-targeting or turning mid-swing causes visible snapping.
+      const actionStillPlaying =
+        (u.animState === 'attack' || u.animState === 'ability') &&
+        u.animTimer <= (u.actionAnimDuration ?? 0.42);
+      const lockedTarget = actionStillPlaying && u.targetUid
+        ? livingUnits.find((candidate) => candidate.uid === u.targetUid && !candidate.dead && !candidate.vanished)
+        : undefined;
+      const target = actionStillPlaying
+        ? (lockedTarget ?? null)
+        : this.selectTarget(u, livingUnits);
+      if (!actionStillPlaying) {
+        u.targetUid = target ? target.uid : null;
+      }
 
       if (!target) {
-        u.animState = 'idle';
+        if (!actionStillPlaying) u.animState = 'idle';
+        // Finish the current action in place even if its target has just fallen.
         continue;
       }
 
       const dx = target.x - u.x;
       const dy = target.y - u.y;
       const dist = Math.hypot(dx, dy);
-      if (Math.abs(dx) > 2) {
-        u.facing = dx >= 0 ? 1 : -1;
+      // Facing has a small dead zone while walking; never turn during an active action.
+      if (!actionStillPlaying && Math.abs(dx) > 12) {
+        const desiredFacing = dx >= 0 ? 1 : -1;
+        if (desiredFacing !== u.facing) u.facing = desiredFacing;
+      }
+
+      if (actionStillPlaying) {
+        u.vx = 0;
+        u.vy = 0;
+        continue;
       }
 
       const effectiveRange = u.attackRange + target.radius + u.radius * 0.7;
