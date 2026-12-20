@@ -197,7 +197,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           </p>
 
           {/* Four selectable live roster portraits with no badge frames or character cards. */}
-          <div className="relative flex h-[min(34vh,248px)] min-h-[150px] w-full max-w-[445px] shrink-0 items-end justify-center px-1">
+          <div className="relative flex h-[min(40vh,300px)] min-h-[180px] w-full max-w-[445px] shrink-0 items-end justify-center px-1">
             <div
               aria-hidden="true"
               className="absolute bottom-2 left-[5%] right-[5%] h-7 rounded-[50%] bg-[#a974ff]/25 blur-xl"
@@ -228,10 +228,10 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                   <UnitPortrait
                     characterId={unit.id}
                     evoLevel={1}
-                    size={116}
+                    size={144}
                     animate
                     animState={index === heroIdx ? heroAction : 'idle'}
-                    responsiveClassName="relative z-10 h-full w-full origin-bottom scale-[1.45] object-contain drop-shadow-[0_7px_10px_rgba(4,4,20,0.78)]"
+                    responsiveClassName="relative z-10 h-full w-full origin-bottom scale-[1.55] object-contain drop-shadow-[0_7px_10px_rgba(4,4,20,0.78)]"
                   />
                 </button>
               ))}
