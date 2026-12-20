@@ -3,6 +3,24 @@ import { drawCartoonUnit } from './characterRenderer';
 import { getApprovedVfxSprite } from './characterSprites';
 import { CombatUnit, CosmeticId, FloatingText, Projectile, StoryRegionId, VisualEffect } from './types';
 
+const APPROVED_BATTLEFIELD_BACKGROUND_URL = '/assets/arkana/approved-battlefield-background.webp';
+let approvedBattlefieldImage: HTMLImageElement | null = null;
+
+function getApprovedBattlefieldBackground(): HTMLImageElement | null {
+  if (typeof Image === 'undefined') return null;
+
+  if (!approvedBattlefieldImage) {
+    const image = new Image();
+    image.decoding = 'async';
+    image.src = APPROVED_BATTLEFIELD_BACKGROUND_URL;
+    approvedBattlefieldImage = image;
+  }
+
+  return approvedBattlefieldImage.complete && approvedBattlefieldImage.naturalWidth > 0
+    ? approvedBattlefieldImage
+    : null;
+}
+
 export const ARENA_W = 640;
 export const ARENA_H = 1060;
 
@@ -215,16 +233,29 @@ export function renderBattleCanvas(
 
   ctx.clearRect(0, 0, width, height);
 
-  // 1. Biome-tinted cerulean/fantasy sky, sun glow & drifting clouds
-  drawSkyAndClouds(ctx, width, height, time, biomeTheme);
+  // The approved Kingdoms battlefield is a complete painted environment.
+  // Other biomes retain their existing procedural sky and arena scenery.
+  const useApprovedBattlefield = biomeTheme === 'kingdoms_realm';
+  const approvedBackground = useApprovedBattlefield
+    ? getApprovedBattlefieldBackground()
+    : null;
+
+  if (!approvedBackground) {
+    drawSkyAndClouds(ctx, width, height, time, biomeTheme);
+  }
 
   const tr = computeArenaTransform(width, height, viewportInsets);
   ctx.save();
   ctx.translate(tr.offsetX, tr.offsetY);
   ctx.scale(tr.scale, tr.scale);
 
-  // 2. Floating Island Cliff, Waterfalls, Lush Grass, Scenery, Sandy Arena (cached static layer + live animated elements)
-  drawFloatingIslandEnvironment(ctx, time);
+  // 2. Approved logo-free battlefield background. Units and battle effects
+  // remain live canvas layers above it; procedural backdrops remain for other biomes.
+  if (approvedBackground) {
+    ctx.drawImage(approvedBackground, 0, 0, ARENA_W, ARENA_H);
+  } else {
+    drawFloatingIslandEnvironment(ctx, time);
+  }
 
   // 3. Ground-level effects (telegraphs, poison pools, quake rings, summon portals, frost novas)
   for (let i = 0; i < effects.length; i++) {
@@ -288,8 +319,10 @@ export function renderBattleCanvas(
     }
   }
 
-  // 8. Lightweight ambient biome particles (snowflakes, embers, firefly spores, astral motes)
-  drawBiomeAmbientParticles(ctx, time, biomeTheme);
+  // The approved Kingdoms background already contains its painted atmosphere.
+  if (!approvedBackground) {
+    drawBiomeAmbientParticles(ctx, time, biomeTheme);
+  }
 
   ctx.restore();
 }
