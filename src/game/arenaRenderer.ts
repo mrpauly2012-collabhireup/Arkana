@@ -1711,29 +1711,96 @@ function drawVisualEffect(ctx: CanvasRenderingContext2D, fx: VisualEffect) {
   ctx.globalAlpha = alpha;
 
   if (fx.kind === 'slash') {
-    // Crisp physical melee impact arc + micro spark cross (readable without obscuring silhouettes)
+    // Premium layered melee strike: tapered blade ribbon, ink edge, twin energy edges and impact sparks.
     ctx.translate(fx.x, fx.y);
-    ctx.strokeStyle = '#0f172a';
-    ctx.lineWidth = 3.4 * (1 - p * 0.45);
+    const sweep = 0.38 + p * 0.34;
+    const r = fx.radius * (0.82 + p * 0.22);
+    const startA = -0.92 + p * 0.22;
+    const endA = 0.92 + p * 0.22;
+    const innerR = r * (0.78 - p * 0.08);
+
+    // Soft coloured bloom behind the blade (kept compact for battlefield readability).
+    const bloom = ctx.createRadialGradient(0, 0, r * 0.18, 0, 0, r * 1.12);
+    bloom.addColorStop(0, 'rgba(255,255,255,0.02)');
+    bloom.addColorStop(0.68, fx.color);
+    bloom.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.globalAlpha = alpha * 0.22;
+    ctx.fillStyle = bloom;
+    ctx.beginPath();
+    ctx.arc(0, 0, r * 1.12, startA, endA);
+    ctx.arc(0, 0, r * 0.48, endA, startA, true);
+    ctx.closePath();
+    ctx.fill();
+
+    // Thick, tapered crescent body with a dark illustrated outline.
+    ctx.globalAlpha = alpha * (0.94 - p * 0.24);
+    ctx.fillStyle = '#172033';
+    ctx.beginPath();
+    ctx.arc(0, 0, r, startA, endA);
+    ctx.arc(0, 0, innerR * 0.72, endA, startA, true);
+    ctx.closePath();
+    ctx.fill();
+
+    const bladeGrad = ctx.createLinearGradient(-r * 0.2, -r, r * 0.55, r);
+    bladeGrad.addColorStop(0, '#ffffff');
+    bladeGrad.addColorStop(0.22, fx.color);
+    bladeGrad.addColorStop(0.72, fx.color);
+    bladeGrad.addColorStop(1, '#263449');
+    ctx.fillStyle = bladeGrad;
+    ctx.beginPath();
+    ctx.arc(0, 0, r * 0.96, startA + 0.035, endA - 0.035);
+    ctx.arc(0, 0, innerR * 0.79, endA - 0.035, startA + 0.035, true);
+    ctx.closePath();
+    ctx.fill();
+
+    // Bright razor edge and a fine inner highlight.
+    ctx.globalAlpha = alpha * 0.95;
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = Math.max(1.2, 2.8 * (1 - p * 0.45));
     ctx.lineCap = 'round';
     ctx.beginPath();
-    ctx.arc(0, 0, fx.radius, -0.82 + p * 0.38, 0.82 + p * 0.38);
+    ctx.arc(0, 0, r * 0.96, startA + 0.04, endA - 0.04);
     ctx.stroke();
-    ctx.strokeStyle = fx.color;
-    ctx.lineWidth = 2.0 * (1 - p * 0.45);
+    ctx.strokeStyle = '#dbeafe';
+    ctx.lineWidth = 1.1;
     ctx.beginPath();
-    ctx.arc(0, 0, fx.radius, -0.78 + p * 0.38, 0.78 + p * 0.38);
+    ctx.arc(0, 0, innerR * 0.82, startA + 0.12, endA - 0.12);
     ctx.stroke();
-    if (p < 0.45) {
-      const sp = (1 - p / 0.45) * 4.5;
-      ctx.strokeStyle = '#ffffff';
-      ctx.lineWidth = 1.5;
+
+    // Two offset motion filaments add speed and depth without a flat single arc.
+    ctx.globalAlpha = alpha * 0.72;
+    ctx.strokeStyle = fx.color;
+    ctx.lineWidth = 2.4 * (1 - p * 0.55);
+    ctx.beginPath();
+    ctx.arc(0, 0, r * 1.13, startA + 0.12, endA - 0.08);
+    ctx.stroke();
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = 1.1;
+    ctx.beginPath();
+    ctx.arc(0, 0, r * 0.62, startA + 0.2, endA - 0.2);
+    ctx.stroke();
+
+    // Directional impact shards and glint sparks.
+    for (let i = 0; i < 7; i++) {
+      const a = startA + (endA - startA) * (i / 6);
+      const d = r * (0.86 + ((i % 3) * 0.1) + p * 0.12);
+      const len = (5 + (i % 3) * 2) * (1 - p * 0.5);
+      const sx = Math.cos(a) * d;
+      const sy = Math.sin(a) * d;
+      ctx.globalAlpha = alpha * (0.9 - p * 0.5);
+      ctx.strokeStyle = i % 2 === 0 ? '#fff7cc' : '#ffffff';
+      ctx.lineWidth = i % 3 === 0 ? 2 : 1.25;
       ctx.beginPath();
-      ctx.moveTo(fx.radius - sp, 0);
-      ctx.lineTo(fx.radius + sp, 0);
-      ctx.moveTo(fx.radius, -sp);
-      ctx.lineTo(fx.radius, sp);
+      ctx.moveTo(sx - Math.cos(a) * len * 0.35, sy - Math.sin(a) * len * 0.35);
+      ctx.lineTo(sx + Math.cos(a) * len, sy + Math.sin(a) * len);
       ctx.stroke();
+    }
+    if (p < 0.42) {
+      ctx.globalAlpha = alpha * (1 - p / 0.42);
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.arc(Math.cos(sweep) * r * 0.88, Math.sin(sweep) * r * 0.88, 3.2 * (1 - p), 0, Math.PI * 2);
+      ctx.fill();
     }
   } else if (fx.kind === 'cleave_arc') {
     // Crisp Bone Reaver / heavy melee wide sweep arc
@@ -1790,31 +1857,82 @@ function drawVisualEffect(ctx: CanvasRenderingContext2D, fx: VisualEffect) {
     }
     ctx.restore();
   } else if (fx.kind === 'explosion') {
-    // Layered fiery / elemental burst with flying sparks
-    const r = fx.radius * (0.32 + p * 0.78);
-    ctx.fillStyle = fx.color;
-    ctx.globalAlpha = alpha * 0.52;
+    // Multi-stage illustrated impact: expanding shock ring, hot core, flame petals and debris.
+    const easeOut = 1 - Math.pow(1 - p, 3);
+    const r = fx.radius * (0.2 + easeOut * 0.9);
+    const pulse = 0.82 + Math.sin(p * Math.PI * 5) * 0.12;
+
+    // Coloured atmospheric bloom.
+    const bloom = ctx.createRadialGradient(fx.x, fx.y, 0, fx.x, fx.y, r * 1.22);
+    bloom.addColorStop(0, 'rgba(255,255,255,0.92)');
+    bloom.addColorStop(0.18, fx.color);
+    bloom.addColorStop(0.62, fx.color);
+    bloom.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.globalAlpha = alpha * 0.42;
+    ctx.fillStyle = bloom;
     ctx.beginPath();
-    ctx.arc(fx.x, fx.y, r, 0, Math.PI * 2);
+    ctx.arc(fx.x, fx.y, r * 1.22, 0, Math.PI * 2);
     ctx.fill();
-    ctx.globalAlpha = alpha * 0.85;
-    ctx.fillStyle = '#fef08a';
+
+    // Layered shock rings with contrasting ink and hot inner rim.
+    ctx.globalAlpha = alpha * 0.9;
+    ctx.strokeStyle = '#422006';
+    ctx.lineWidth = 4.2 * (1 - p * 0.55);
     ctx.beginPath();
-    ctx.arc(fx.x, fx.y, r * 0.48 * (1 - p * 0.4), 0, Math.PI * 2);
-    ctx.fill();
-    ctx.globalAlpha = alpha;
-    ctx.strokeStyle = '#fef08a';
-    ctx.lineWidth = 3 * (1 - p * 0.5);
-    ctx.beginPath();
-    ctx.arc(fx.x, fx.y, r * 0.88, 0, Math.PI * 2);
+    ctx.ellipse(fx.x, fx.y, r * pulse, r * 0.64 * pulse, 0, 0, Math.PI * 2);
     ctx.stroke();
-    // Radiating flame embers
-    for (let i = 0; i < 6; i++) {
-      const a = (i * Math.PI) / 3 + p * 0.7;
-      const d = r * (0.65 + p * 0.45);
-      ctx.fillStyle = i % 2 === 0 ? '#fef08a' : fx.color;
+    ctx.strokeStyle = '#fff7ae';
+    ctx.lineWidth = 2.1 * (1 - p * 0.5);
+    ctx.beginPath();
+    ctx.ellipse(fx.x, fx.y, r * 0.91, r * 0.57, 0, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // Bright centre flash contracts as the debris expands.
+    ctx.globalAlpha = alpha * (0.82 * (1 - p * 0.72));
+    const core = ctx.createRadialGradient(fx.x, fx.y, 1, fx.x, fx.y, r * 0.55);
+    core.addColorStop(0, '#ffffff');
+    core.addColorStop(0.32, '#fff7cc');
+    core.addColorStop(1, fx.color);
+    ctx.fillStyle = core;
+    ctx.beginPath();
+    ctx.arc(fx.x, fx.y, r * 0.55 * (1 - p * 0.28), 0, Math.PI * 2);
+    ctx.fill();
+
+    // Uneven flame tongues / energy petals create a more organic illustrated silhouette.
+    for (let i = 0; i < 10; i++) {
+      const a = (i * Math.PI * 2) / 10 + 0.12;
+      const reach = r * (0.72 + (i % 3) * 0.12);
+      const bx = fx.x + Math.cos(a) * reach * (0.62 + p * 0.38);
+      const by = fx.y + Math.sin(a) * reach * 0.62 * (0.62 + p * 0.38);
+      const tip = 4.5 * (1 - p * 0.58);
+      ctx.globalAlpha = alpha * (0.88 - p * 0.35);
+      ctx.fillStyle = i % 2 === 0 ? '#fff0a6' : fx.color;
+      ctx.strokeStyle = '#7c2d12';
+      ctx.lineWidth = 1;
       ctx.beginPath();
-      ctx.arc(fx.x + Math.cos(a) * d, fx.y + Math.sin(a) * d, 3.2 * (1 - p * 0.5), 0, Math.PI * 2);
+      ctx.moveTo(fx.x + Math.cos(a - 0.18) * r * 0.28, fx.y + Math.sin(a - 0.18) * r * 0.18);
+      ctx.quadraticCurveTo(bx - Math.sin(a) * tip, by + Math.cos(a) * tip, bx + Math.cos(a) * tip, by + Math.sin(a) * tip);
+      ctx.quadraticCurveTo(bx + Math.sin(a) * tip, by - Math.cos(a) * tip, fx.x + Math.cos(a + 0.18) * r * 0.28, fx.y + Math.sin(a + 0.18) * r * 0.18);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+    }
+
+    // Outward-flying hot fragments with a sharp highlight.
+    for (let i = 0; i < 9; i++) {
+      const a = (i * 2.399) + 0.4;
+      const travel = r * (0.38 + p * 0.72) * (0.72 + (i % 4) * 0.1);
+      const sx = fx.x + Math.cos(a) * travel;
+      const sy = fx.y + Math.sin(a) * travel * 0.62 - Math.sin(p * Math.PI) * (5 + i % 4);
+      const size = (2.1 + (i % 3) * 1.2) * (1 - p * 0.45);
+      ctx.globalAlpha = alpha * (0.95 - p * 0.45);
+      ctx.fillStyle = i % 2 === 0 ? '#fff7cc' : fx.color;
+      ctx.beginPath();
+      ctx.moveTo(sx, sy - size * 1.8);
+      ctx.lineTo(sx + size, sy);
+      ctx.lineTo(sx, sy + size * 1.3);
+      ctx.lineTo(sx - size * 0.7, sy);
+      ctx.closePath();
       ctx.fill();
     }
   } else if (fx.kind === 'smite_pillar') {
