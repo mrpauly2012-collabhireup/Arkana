@@ -1472,6 +1472,19 @@ export class CombatEngine {
     // 1. Update Units & Pending Telegraphs (alternate traversal order each tick for 100% Player vs AI fairness)
     const livingUnits = this.units.filter((u) => !u.dead);
     this.resolvePendingTelegraphs(clampedDt, livingUnits);
+
+    // Capture one immutable position/target snapshot for this frame. Target choice and
+    // steering must not depend on which unit happened to update first this tick.
+    const frameUnits = this.units.filter((u) => !u.dead).map((u) => ({ ...u }));
+    const frameUnitByUid = new Map(frameUnits.map((u) => [u.uid, u]));
+    const liveUnitByUid = new Map(this.units.map((u) => [u.uid, u]));
+    const targetByUnitUid = new Map<string, string>();
+    for (const frameUnit of frameUnits) {
+      if (frameUnit.vanished) continue;
+      const selectedTarget = this.selectTarget(frameUnit, frameUnits);
+      if (selectedTarget) targetByUnitUid.set(frameUnit.uid, selectedTarget.uid);
+    }
+
     const unitCount = this.units.length;
     for (let idx = 0; idx < unitCount; idx++) {
       const u = this.units[this.stepParity === 0 ? idx : unitCount - 1 - idx];
@@ -1566,7 +1579,7 @@ export class CombatEngine {
           u.vx = 0;
           u.vy = 0;
           if (u.assassinTimer <= 0) {
-            const visibleEnemies = livingUnits.filter(
+            const visibleEnemies = frameUnits.filter(
               (o) => o.team !== u.team && !o.dead && !o.vanished
             );
             if (visibleEnemies.length === 0 && this.elapsed < 1.1) {
@@ -1649,18 +1662,24 @@ export class CombatEngine {
       u.attackCooldown = Math.max(0, u.attackCooldown - clampedDt);
       u.abilityCooldown = Math.max(0, u.abilityCooldown - clampedDt);
 
-      // Acquire / Validate target with crowd-aware distribution so units don't dogpile one foe
-      const target = this.selectTarget(u, livingUnits);
-      u.targetUid = target ? target.uid : null;
+      // Use the target assigned from the shared frame snapshot. This prevents target
+      // switching and movement jitter caused by earlier units moving before later units.
+      const selectedTargetUid = targetByUnitUid.get(u.uid) ?? null;
+      let target = selectedTargetUid ? liveUnitByUid.get(selectedTargetUid) ?? null : null;
+      if (target?.dead || target?.vanished) target = null;
+      u.targetUid = target?.uid ?? null;
 
       if (!target) {
         u.animState = 'idle';
         continue;
       }
 
-      const dx = target.x - u.x;
-      const dy = target.y - u.y;
-      const dist = Math.hypot(dx, dy);
+      const targetFrame = frameUnitByUid.get(target.uid) ?? target;
+      const dx = targetFrame.x - u.x;
+      const dy = targetFrame.y - u.y;
+      const frameDist = Math.hypot(dx, dy);
+      const liveDist = Math.hypot(target.x - u.x, target.y - u.y);
+      const dist = Math.max(frameDist, liveDist);
       if (Math.abs(dx) > 2) {
         u.facing = dx >= 0 ? 1 : -1;
       }
@@ -1775,7 +1794,7 @@ export class CombatEngine {
         // - Rearline units hold behind surviving friendly Midline (or Frontline), advancing smoothly if protective lines fall.
         const flipY = u.team === 'player' ? 1 : -1;
         const myLine: CombatLine = u.combatLine ?? getUnitCombatLine(def);
-        const friendlyFront = livingUnits.filter(
+        const friendlyFront = frameUnits.filter(
           (o) =>
             o.team === u.team &&
             !o.dead &&
@@ -1784,7 +1803,7 @@ export class CombatEngine {
             o.uid !== u.uid &&
             (o.combatLine ?? (CHARACTER_MAP[o.characterId] ? getUnitCombatLine(CHARACTER_MAP[o.characterId]!) : 'frontline')) === 'frontline'
         );
-        const friendlyMid = livingUnits.filter(
+        const friendlyMid = frameUnits.filter(
           (o) =>
             o.team === u.team &&
             !o.dead &&
@@ -1848,14 +1867,13 @@ export class CombatEngine {
         // Compute the minimal valid attack/heal position preserving assigned column (homeX)
         const homeX = u.homeX ?? u.x;
         const desiredDist = Math.max(40, effectiveRange * 0.94);
-        const maxLateral = desiredDist * 0.86;
-        const dxFromHome = target.x - homeX;
-
-        let goalX = homeX;
-        if (Math.abs(dxFromHome) > maxLateral) {
-          goalX = target.x - Math.sign(dxFromHome) * maxLateral;
-        }
-        goalX = clamp(goalX, 42, ARENA_W - 42);
+        const maxLaneShift = Math.min(68, Math.max(38, desiredDist * 0.36));
+        const dxFromHome = targetFrame.x - homeX;
+        const goalX = clamp(
+          homeX + clamp(dxFromHome, -maxLaneShift, maxLaneShift),
+          42,
+          ARENA_W - 42
+        );
 
         const horizOffset = target.x - goalX;
         const vertReach = Math.sqrt(Math.max(16, desiredDist * desiredDist - horizOffset * horizOffset));
@@ -1888,7 +1906,7 @@ export class CombatEngine {
           }
         } else {
           const effSpeed = u.moveSpeed * chillMoveMult;
-          const steer = this.computeBacklineSteering(u, goalX, goalY, livingUnits);
+          const steer = this.computeBacklineSteering(u, goalX, goalY, frameUnits);
           const stepLen = Math.min(effSpeed * clampedDt, distToGoal);
           const nextX = clamp(u.x + steer.x * stepLen, 36, ARENA_W - 36);
           let nextY = clamp(u.y + steer.y * stepLen, 38, ARENA_H - 38);
@@ -1914,7 +1932,7 @@ export class CombatEngine {
       } else {
         // FRONTLINE / MELEE: Advance naturally to engage enemies with crowd-aware slots
         const effSpeed = u.moveSpeed * chillMoveMult;
-        const steer = this.computeSteering(u, target, livingUnits, effectiveRange);
+        const steer = this.computeSteering(u, targetFrame, frameUnits, effectiveRange);
         const desiredStep = effSpeed * clampedDt;
         const gapToRange = Math.max(0, dist - effectiveRange + 2);
         const actualStep = Math.min(desiredStep, Math.max(desiredStep * 0.45, gapToRange));
@@ -1949,14 +1967,16 @@ export class CombatEngine {
             Math.max(a.attackRange, b.attackRange) + a.radius + b.radius * 0.65 - 2
           );
           const minGap = sameTeam
-            ? Math.max(52, (a.radius + b.radius) * 1.72 + 16)
+            ? Math.max(34, Math.min(58, (a.radius + b.radius) * 0.74 + 4))
             : Math.min(Math.max(38, (a.radius + b.radius) * 1.42 + 8), enemyReachCap);
           if (dist < minGap) {
             const nx = dist > 0.01 ? dx / dist : Math.cos(a.seed + j);
             const ny = dist > 0.01 ? dy / dist : Math.sin(a.seed + j);
             const aSwinging = a.animState === 'attack' || a.animState === 'ability';
             const bSwinging = b.animState === 'attack' || b.animState === 'ability';
-            const basePush = Math.min(11.5, (minGap - dist) * 0.52) * Math.min(1, clampedDt * 18);
+            const pushStrength = sameTeam ? 0.28 : 0.52;
+            const pushCap = sameTeam ? 6 : 11.5;
+            const basePush = Math.min(pushCap, (minGap - dist) * pushStrength) * Math.min(1, clampedDt * 18);
             const pushA = aSwinging && sameTeam ? basePush * 0.45 : basePush;
             const pushB = bSwinging && sameTeam ? basePush * 0.45 : basePush;
             if (!a.isStationary) {
@@ -2169,8 +2189,10 @@ export class CombatEngine {
       let bestScore = Infinity;
       for (const cand of pool) {
         const d = distTo(cand);
+        const laneX = isReappearedAssassin ? u.x : (u.homeX ?? u.x);
+        const laneDistance = Math.abs(cand.x - laneX);
         const crowd = crowdCounts.get(cand.uid) ?? 0;
-        const score = d + Math.abs(cand.x - u.x) * lateralWeight + crowd * crowdWeight;
+        const score = d + laneDistance * lateralWeight + crowd * crowdWeight;
         if (score < bestScore) {
           bestScore = score;
           best = cand;
@@ -2233,10 +2255,11 @@ export class CombatEngine {
         }
       }
 
-      // Light sticky retention ONLY if current valid target is still within 24px of closest valid enemy
+      // Keep a valid target while it remains reasonably close to the best candidate.
+      // This avoids ranged units repeatedly turning toward a different enemy during approach.
       if (u.targetUid) {
         const existing = validPool.find((e) => e.uid === u.targetUid);
-        if (existing && isInRangeOf(existing) && distTo(existing) <= closestDist + 24) {
+        if (existing && distTo(existing) <= closestDist + 64) {
           return existing;
         }
       }
@@ -2283,10 +2306,12 @@ export class CombatEngine {
       if (existing) {
         const dExisting = distTo(existing);
         const existingCrowd = crowdCounts.get(existing.uid) ?? 0;
-        if (dExisting <= u.attackRange + existing.radius + u.radius * 0.75) {
+        if (dExisting <= u.attackRange + existing.radius + u.radius * 0.75 + 24) {
           return existing;
         }
-        if (dExisting <= u.attackRange + 90 && existingCrowd < 3) {
+        // Do not abandon a living opponent merely because another target becomes a few
+        // pixels closer; that caused frontliners to weave between lanes.
+        if (dExisting <= u.attackRange + 128) {
           return existing;
         }
       }
@@ -2320,11 +2345,14 @@ export class CombatEngine {
       const ox = u.x - other.x;
       const oy = u.y - other.y;
       const d = Math.hypot(ox, oy);
-      const minSep = Math.max(36, (u.radius + other.radius) * 1.25 + 10);
+      const minSep = Math.max(
+        34,
+        Math.min(58, (u.radius + other.radius) * 0.74 + 4)
+      );
       if (d > 0.01 && d < minSep) {
-        const push = ((minSep - d) / minSep) * 1.1;
+        const push = ((minSep - d) / minSep) * 0.52;
         sepX += (ox / d) * push;
-        sepY += (oy / d) * push * 0.35;
+        sepY += (oy / d) * push * 0.22;
       }
     }
 
@@ -2340,34 +2368,26 @@ export class CombatEngine {
     living: CombatUnit[],
     effectiveRange: number
   ): { x: number; y: number } {
-    const def = CHARACTER_MAP[u.characterId];
     let goalX = target.x;
     let goalY = target.y;
 
-    // When multiple melee allies share the same target, fan into distinct angular engagement slots
-    // around the target instead of walking onto the exact same point (melee-only, symmetric left-to-right for both teams)
-    if (def?.attackType === 'melee' && target.team !== u.team) {
-      const coAttackers = living.filter(
-        (o) =>
-          o.team === u.team &&
-          !o.dead &&
-          o.targetUid === target.uid &&
-          CHARACTER_MAP[o.characterId]?.attackType === 'melee'
-      );
-      if (coAttackers.length > 1) {
-        coAttackers.sort((a, b) => a.x - b.x || (a.uid < b.uid ? -1 : 1));
-        const slotIdx = coAttackers.findIndex((o) => o.uid === u.uid);
-        if (slotIdx >= 0) {
-          const baseAng = u.team === 'player' ? Math.PI * 0.5 : -Math.PI * 0.5;
-          const spreadStep = Math.min(0.85, (Math.PI * 1.15) / Math.max(2, coAttackers.length));
-          const offset = (slotIdx - (coAttackers.length - 1) / 2) * spreadStep;
-          const angle = u.team === 'player' ? baseAng - offset : baseAng + offset;
-          const ringR = Math.max(28, effectiveRange * 0.84);
-          goalX = clamp(target.x + Math.cos(angle) * ringR, 40, ARENA_W - 40);
-          goalY = clamp(target.y + Math.sin(angle) * ringR, 42, ARENA_H - 42);
-        }
-      }
-    }
+    // Preserve each unit's assigned starting column while approaching the enemy.
+    // The small lateral correction lets units engage targets in their lane without weaving
+    // across the battlefield or repeatedly exchanging places with neighbouring units.
+    const homeX = u.homeX ?? u.x;
+    const maxLaneShift = Math.min(58, Math.max(34, effectiveRange * 0.45));
+    const laneShift = clamp(target.x - homeX, -maxLaneShift, maxLaneShift);
+    const ringR = Math.max(28, effectiveRange * 0.84);
+    goalX = clamp(homeX + laneShift, 40, ARENA_W - 40);
+    const horizontalOffset = target.x - goalX;
+    const verticalOffset = Math.sqrt(
+      Math.max(16, ringR * ringR - Math.min(ringR * ringR, horizontalOffset * horizontalOffset))
+    );
+    goalY = clamp(
+      target.y + (u.team === 'player' ? 1 : -1) * verticalOffset,
+      42,
+      ARENA_H - 42
+    );
 
     const dx = goalX - u.x;
     const dy = goalY - u.y;
@@ -2386,10 +2406,10 @@ export class CombatEngine {
       const d = Math.hypot(ox, oy);
       const sameTeam = other.team === u.team;
       const minSep = sameTeam
-        ? Math.max(38, (u.radius + other.radius) * 1.35 + 14)
+        ? Math.max(34, Math.min(58, (u.radius + other.radius) * 0.74 + 4))
         : Math.max(28, (u.radius + other.radius) * 1.1 + 10);
       if (d > 0.01 && d < minSep) {
-        const push = ((minSep - d) / minSep) * (sameTeam ? 2.25 : 1.75);
+        const push = ((minSep - d) / minSep) * (sameTeam ? 1.25 : 1.5);
         sepX += (ox / d) * push;
         sepY += (oy / d) * push;
 
@@ -2402,7 +2422,7 @@ export class CombatEngine {
             const bypassSide = u.x < other.x ? -1 : u.x > other.x ? 1 : u.seed % 2 > 1 ? 1 : -1;
             const tangentX = -dirY;
             const tangentY = dirX;
-            const bypassWeight = (forwardDot - 0.5) * 1.85;
+            const bypassWeight = (forwardDot - 0.5) * 0.72;
             sepX += tangentX * bypassSide * bypassWeight;
             sepY += tangentY * bypassSide * bypassWeight;
           }
