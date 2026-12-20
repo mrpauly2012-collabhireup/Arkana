@@ -3412,7 +3412,13 @@ export class CombatEngine {
     if (target.dead || target.vanished) return;
     const effectiveArmor = Math.max(0, (target.armor ?? 0) * (1 - armorPiercePct));
     const armorFactor = 100 / (100 + effectiveArmor);
-    let dmg = Math.max(1, Math.round(rawDmg * armorFactor * (1 - target.damageReduction)));
+    // Standard battles are designed to resolve in roughly 20–40 seconds.
+    // Raise outgoing damage symmetrically for both teams without changing unit HP or abilities.
+    const BATTLE_PACE_DAMAGE_MULTIPLIER = 1.9;
+    let dmg = Math.max(
+      1,
+      Math.round(rawDmg * BATTLE_PACE_DAMAGE_MULTIPLIER * armorFactor * (1 - target.damageReduction))
+    );
 
     // Acidic Brew / Poison armor-shred bonus
     if (target.poisonTimer > 0) {
