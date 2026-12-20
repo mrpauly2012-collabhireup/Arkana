@@ -1,4 +1,5 @@
 import { buildImportedStandardRoster } from './importedCharacterPack';
+import { getStandardUnitSpec } from './standardUnitSpecs';
 import {
   CharacterDef,
   CombatLine,
@@ -516,7 +517,6 @@ export function getUnitStatsForEvo(
   const clamped = Math.max(1, Math.min(MAX_EVOLUTION_LEVEL, Math.round(evoLevel)));
   const tier = def.evolutions[clamped - 1];
   const tuning = getRoleCombatTuning(def);
-  const evoArmorBonus = def.baseArmor >= 12 ? (clamped - 1) * 4 : (clamped - 1) * 2;
 
   const activeMasteries = getActiveMasteriesForUnit(def, clamped, selectedMasteries);
   let masteryHpPct = 0;
@@ -538,16 +538,41 @@ export function getUnitStatsForEvo(
   }
 
   const cdrMult = Math.max(0.55, 1 - masteryCdrPct / 100);
+  const standardSpec = def.provisionalCombatTemplate ? getStandardUnitSpec(def.id) : undefined;
+  const hasStandardBibleStats = Boolean(standardSpec);
+  const attackCycleSeconds =
+    standardSpec?.attackAnimationMs != null && standardSpec.postAnimationRecoverySeconds != null
+      ? standardSpec.attackAnimationMs / 1000 + standardSpec.postAnimationRecoverySeconds
+      : standardSpec?.attackAnimationMs != null && standardSpec.postAttackRecoveryOverrideSeconds != null
+        ? standardSpec.attackAnimationMs / 1000 + standardSpec.postAttackRecoveryOverrideSeconds
+        : 0;
+
   return {
-    hp: Math.round(def.baseHp * tuning.hpScale * tier.hpMult * (1 + masteryHpPct / 100)),
-    damage: Math.max(
-      6,
-      Math.round(def.baseDamage * tuning.dmgScale * tier.dmgMult * (1 + masteryDmgPct / 100))
+    // Standard Units use their individual Bible starting values directly. Legacy role scaling
+    // remains available only to non-standard characters; evolution and selected masteries still apply.
+    hp: Math.round(
+      def.baseHp *
+        (hasStandardBibleStats ? 1 : tuning.hpScale) *
+        tier.hpMult *
+        (1 + masteryHpPct / 100)
     ),
-    armor: def.baseArmor + tuning.armorBonus + evoArmorBonus + masteryArmor,
-    attackSpeed: Number((def.attackSpeed * (1 + masteryAtkSpdPct / 100)).toFixed(2)),
+    damage: Math.max(
+      hasStandardBibleStats && standardSpec?.supportOnly ? 0 : 1,
+      Math.round(
+        def.baseDamage *
+          (hasStandardBibleStats ? 1 : tuning.dmgScale) *
+          tier.dmgMult *
+          (1 + masteryDmgPct / 100)
+      )
+    ),
+    armor: def.baseArmor + (hasStandardBibleStats ? 0 : tuning.armorBonus) +
+      (hasStandardBibleStats ? 0 : (def.baseArmor >= 12 ? (clamped - 1) * 4 : (clamped - 1) * 2)) +
+      masteryArmor,
+    attackSpeed: hasStandardBibleStats
+      ? attackCycleSeconds > 0 ? Number((1 / attackCycleSeconds).toFixed(4)) : 0
+      : Number((def.attackSpeed * (1 + masteryAtkSpdPct / 100)).toFixed(2)),
     moveSpeed: Math.round(def.moveSpeed * (1 + masteryMoveSpdPct / 100)),
-    critChance: Math.min(0.65, tuning.critChance + (clamped - 1) * 0.025 + masteryCrit),
+    critChance: hasStandardBibleStats ? 0 : Math.min(0.65, tuning.critChance + (clamped - 1) * 0.025 + masteryCrit),
     abilityCooldown: Number((def.abilityCooldown * tuning.cooldownScale * cdrMult).toFixed(2)),
     scale: tier.scaleMult,
     title: tier.title,
