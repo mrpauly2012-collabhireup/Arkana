@@ -1,3 +1,4 @@
+import { buildImportedStandardRoster } from './importedCharacterPack';
 import {
   CharacterDef,
   CombatLine,
@@ -200,7 +201,7 @@ export const RARITY_META: Record<
   },
 };
 
-export const CHARACTERS: CharacterDef[] = [
+const LEGACY_COMBAT_TEMPLATES: CharacterDef[] = [
   // ======================== FANTASY KINGDOMS (6) ========================
   {
     id: 'stoneguard',
@@ -1564,8 +1565,12 @@ export const CHARACTERS: CharacterDef[] = [
   },
 ];
 
+// Only the 52 approved Standard Units are exposed to the live game systems.
+// Legacy definitions above remain private templates for provisional combat fields only.
+export const CHARACTERS: CharacterDef[] = buildImportedStandardRoster(LEGACY_COMBAT_TEMPLATES);
+
 export const CHARACTER_MAP: Record<string, CharacterDef> = Object.fromEntries(
-  CHARACTERS.map((c) => [c.id, c])
+  CHARACTERS.map((character) => [character.id, character])
 );
 
 export const SYNERGIES: SynergyBonus[] = [
