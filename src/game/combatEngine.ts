@@ -1,4 +1,5 @@
 import { ARENA_H, ARENA_W } from './arenaRenderer';
+import { getStandardUnitSpec } from './standardUnitSpecs';
 
 // Hard movement limits for the sandy playable floor. Decorative walls, castle,
  // gates and scenery are never valid combat terrain.
@@ -105,7 +106,7 @@ interface PendingBossTelegraph {
 }
 
 export function isAssassinUnit(characterId: string): boolean {
-  return characterId === 'scrap_imp' || characterId === 'pulse_drone';
+  return getStandardUnitSpec(characterId)?.specialRule === 'assassin';
 }
 
 export class CombatEngine {
@@ -310,7 +311,7 @@ export class CombatEngine {
           ...(isAssassinUnit(def.id)
             ? {
                 assassinPhase: 'ready' as const,
-                assassinTimer: 0.24 + (unitIdx % 5) * 0.055,
+                assassinTimer: 3.0,
                 assassinIndex: unitIdx,
                 vanished: false,
               }
