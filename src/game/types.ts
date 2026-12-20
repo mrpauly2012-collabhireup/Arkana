@@ -408,6 +408,7 @@ export interface Projectile {
   targetY: number;
   speed: number;
   damage: number;
+  damageType?: IncomingDamageType;
   kind: 'arrow' | 'fireball' | 'magic' | 'laser' | 'poison' | 'heal' | 'missile' | 'lightning' | 'stinger' | 'rail';
   color: string;
   aoeRadius: number;
