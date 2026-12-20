@@ -3867,7 +3867,7 @@ export function computeArmyRowFormationPositions(
     if (!arr) return;
 
     // Horizontal spacing adapted to enlarged sprite widths so units stay crisply separated
-    const preferredStepX = (mode === 'combat' ? 76 : 72) * row.maxScale;
+    const preferredStepX = (mode === 'combat' ? 60 : 58) * row.maxScale;
     const stepX = inRow > 1 ? Math.min(preferredStepX, usableW / (inRow - 1)) : preferredStepX;
     // Slight alternating X stagger when consecutive rows share parity so rear units peek cleanly between shoulders
     const staggerX = rIdx > 0 && inRow > 1 && inRow < 6 ? (rIdx % 2 === 1 ? 14 : -14) : 0;
