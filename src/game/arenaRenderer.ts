@@ -26,6 +26,7 @@ function getApprovedBattlefieldBackground(): HTMLImageElement | null {
 
 export interface ArenaTransform {
   scale: number;
+  scaleY: number;
   offsetX: number;
   offsetY: number;
 }
@@ -209,10 +210,11 @@ export function computeArenaTransform(
   const islandH = isShortLandscape ? ARENA_H : isCompactViewport ? ARENA_H + 18 : ARENA_H + 28;
   const scale = Math.min(availW / islandW, availH / islandH);
   const offsetX = (canvasW - ARENA_W * scale) / 2;
-  // Anchor the arena to the bottom of the available canvas so portrait phones
-  // do not show a large unused sky/blue strip beneath the battlefield.
+  // Preserve the existing top edge, but extend the arena vertically on compact
+  // portrait screens to use the otherwise empty space beneath the battlefield.
   const offsetY = Math.max(safeTop, canvasH - safeBottom - ARENA_H * scale);
-  return { scale, offsetX, offsetY };
+  const scaleY = isCompactViewport && !isShortLandscape ? scale * 1.12 : scale;
+  return { scale, scaleY, offsetX, offsetY };
 }
 
 export function renderBattleCanvas(
@@ -240,7 +242,7 @@ export function renderBattleCanvas(
   const tr = computeArenaTransform(width, height, viewportInsets);
   ctx.save();
   ctx.translate(tr.offsetX, tr.offsetY);
-  ctx.scale(tr.scale, tr.scale);
+  ctx.scale(tr.scale, tr.scaleY);
 
   // 2. Approved Kingdoms battlefield artwork; other biomes retain their existing renderer.
   const approvedBattlefield = biomeTheme === 'kingdoms_realm' ? getApprovedBattlefieldBackground() : null;
