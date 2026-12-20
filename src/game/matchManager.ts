@@ -454,12 +454,11 @@ export function isRewardCardValidForArmy(
   const count = sq.unitLevels.length;
   if (card.type === 'reinforce') {
     const requested = card.effect?.addCount ?? card.amount ?? 2;
-    const add = Math.min(requested, def.maxQuantity - count);
-    return count < def.maxQuantity && add === requested && add >= 1;
+    return requested >= 1;
   }
   if (card.type === 'double_squad') {
-    // Strictly require exact 2× doubling without cap truncation so "Name ×2" is NEVER misleading
-    return count >= 1 && count * 2 <= def.maxQuantity;
+    // There is no squad-size ceiling: doubling always adds the current squad count.
+    return count >= 1;
   }
   if (card.type === 'evolve') {
     const minEvo = Math.min(...sq.unitLevels);
@@ -523,9 +522,9 @@ function buildValidRewardCandidates(
     const maxEvo = Math.max(...sq.unitLevels);
     const minEvo = Math.min(...sq.unitLevels);
 
-    // 1. REINFORCE (adds 2 new Level 1 units of the selected squad, or 1 if 1 below cap)
-    if (count < def.maxQuantity) {
-      const add = Math.min(2, def.maxQuantity - count);
+    // 1. REINFORCE (always adds 2 new Level 1 units; there is no squad-size cap)
+    {
+      const add = 2;
       const effect: RewardEffect = {
         type: 'reinforce',
         characterId: def.id,
@@ -551,8 +550,8 @@ function buildValidRewardCandidates(
       });
     }
 
-    // 2. SQUAD MULTIPLIER (strictly exact 2× doubling; NEVER offered if cap would truncate it)
-    if (count >= 1 && count * 2 <= def.maxQuantity) {
+    // 2. SQUAD MULTIPLIER (always available for an existing squad; no squad-size cap)
+    if (count >= 1) {
       const gain = count;
       const effect: RewardEffect = {
         type: 'double_squad',
@@ -736,14 +735,14 @@ export function applyRewardToArmy(
     const def = CHARACTER_MAP[targetCharId];
     if (sq && def) {
       const requested = eff?.addCount ?? card.amount ?? 2;
-      const add = Math.max(0, Math.min(requested, def.maxQuantity - sq.unitLevels.length));
+      const add = Math.max(0, requested);
       for (let i = 0; i < add; i++) sq.unitLevels.push(1);
     }
   } else if (card.type === 'recruit_reserve' && targetCharId) {
     const def = CHARACTER_MAP[targetCharId];
     const existing = next.squads.find((s) => s.characterId === targetCharId);
     if (def && !existing) {
-      const qty = Math.max(1, Math.min(eff?.addCount ?? card.amount ?? def.baseQuantity, def.maxQuantity));
+      const qty = Math.max(1, eff?.addCount ?? card.amount ?? def.baseQuantity);
       next.squads.push({
         characterId: def.id,
         unitLevels: Array.from({ length: qty }, () => 1),
