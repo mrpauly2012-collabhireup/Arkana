@@ -3858,7 +3858,7 @@ export function computeArmyRowFormationPositions(
   }
 
   const totalWeight = gapWeights.reduce((s, w) => s + w, 0);
-  const preferredUnitGap = mode === 'combat' ? 54 : 54;
+  const preferredUnitGap = mode === 'combat' ? 44 : 44;
   const rawTotalDepth = totalWeight * preferredUnitGap;
   const scaleFactorY = rawTotalDepth > availableDepth && rawTotalDepth > 0 ? availableDepth / rawTotalDepth : 1;
   const actualDepth = rawTotalDepth * scaleFactorY;
@@ -3880,7 +3880,7 @@ export function computeArmyRowFormationPositions(
     if (!arr) return;
 
     // Horizontal spacing adapted to enlarged sprite widths so units stay crisply separated
-    const preferredStepX = (mode === 'combat' ? 48 : 46) * row.maxScale;
+    const preferredStepX = (mode === 'combat' ? 40 : 38) * row.maxScale;
     const stepX = inRow > 1 ? Math.min(preferredStepX, usableW / (inRow - 1)) : preferredStepX;
     // Slight alternating X stagger when consecutive rows share parity so rear units peek cleanly between shoulders
     const staggerX = rIdx > 0 && inRow > 1 && inRow < 6 ? (rIdx % 2 === 1 ? 14 : -14) : 0;
