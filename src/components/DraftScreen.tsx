@@ -334,10 +334,11 @@ export const DraftScreen: React.FC<DraftScreenProps> = ({
     const topBoundary = Math.max(hudSafeTop, enemyBottomPx);
     const availableForCards = Math.max(152, playerTopPx - 8 - topBoundary - headerReserve);
 
-    const idealHeight = viewport.w < 640 ? 192 : 234;
-    const cardHeight = Math.round(Math.max(152, Math.min(idealHeight, availableForCards)));
+    // Keep the three choices compact and lifted so more of both live formations remain visible.
+    const idealHeight = viewport.w < 640 ? 160 : 184;
+    const cardHeight = Math.round(Math.max(144, Math.min(idealHeight, availableForCards)));
     const extraSpace = Math.max(0, availableForCards - cardHeight);
-    const trayTop = Math.round(topBoundary + extraSpace * 0.28);
+    const trayTop = Math.round(topBoundary + extraSpace * 0.08);
 
     return {
       trayTop,
@@ -933,7 +934,7 @@ export const DraftScreen: React.FC<DraftScreenProps> = ({
           className="absolute left-1.5 right-1.5 z-30 flex justify-center pointer-events-none"
           style={{ top: `${cardLayout.trayTop}px` }}
         >
-          <div className="w-full max-w-[436px] sm:max-w-[576px] flex flex-col items-center gap-1.5">
+          <div className="w-full max-w-[400px] sm:max-w-[520px] flex flex-col items-center gap-1.5">
             <div className="w-full flex items-center justify-center gap-2 pointer-events-auto">
               <div className="px-3 py-1 rounded-2xl bg-slate-950/88 border-2 border-amber-400 shadow-lg text-center">
                 <div className="font-display font-bold text-[11px] sm:text-xs text-amber-300 leading-none">
@@ -1051,8 +1052,8 @@ export const DraftScreen: React.FC<DraftScreenProps> = ({
                               animState={isPicked ? 'attack' : 'idle'}
                               responsiveClassName={
                                 cardLayout.isCompact
-                                  ? 'w-[56px] h-[56px] sm:w-[76px] sm:h-[76px]'
-                                  : 'w-[68px] h-[68px] sm:w-[88px] sm:h-[88px]'
+                                  ? 'w-[48px] h-[48px] sm:w-[64px] sm:h-[64px]'
+                                  : 'w-[56px] h-[56px] sm:w-[72px] sm:h-[72px]'
                               }
                             />
                           </div>
