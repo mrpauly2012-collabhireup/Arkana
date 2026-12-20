@@ -520,7 +520,7 @@ export function generateArenaWave(
       sizeScale: 0.65 + idx * 0.05,
       hpBonusPct: Math.round(-6 + idx * 6),
       dmgBonusPct: Math.round(-4 + idx * 5),
-      startShield: 20 + idx * 12,
+      startShield: 0,
       unlockAbilities: waveNumber >= 2,
     });
 
@@ -553,7 +553,7 @@ export function generateArenaWave(
       sizeScale: trial.countMult,
       hpBonusPct: trial.hpBonus,
       dmgBonusPct: trial.dmgBonus,
-      startShield: trial.shield,
+      startShield: 0,
       unlockAbilities: true,
     });
 
@@ -592,7 +592,7 @@ export function generateArenaWave(
         sizeScale: 0.78,
         hpBonusPct: 10,
         dmgBonusPct: 10,
-        startShield: 45,
+        startShield: 0,
         unlockAbilities: true,
       });
 
@@ -623,7 +623,7 @@ export function generateArenaWave(
       sizeScale: 0.8 + waveNumber * 0.1,
       hpBonusPct: -4 + waveNumber * 7,
       dmgBonusPct: -4 + waveNumber * 6,
-      startShield: waveNumber * 18,
+      startShield: 0,
       unlockAbilities: waveNumber >= 2,
     });
 
@@ -661,7 +661,7 @@ export function generateArenaWave(
       sizeScale: Math.min(1.3, 0.65 + loopIndex * 0.1),
       hpBonusPct: Math.min(75, Math.round(loopIndex * 10)),
       dmgBonusPct: Math.min(60, Math.round(loopIndex * 8)),
-      startShield: Math.min(160, 25 + loopIndex * 22),
+      startShield: 0, 25 + loopIndex * 22),
       unlockAbilities: true,
     });
 
