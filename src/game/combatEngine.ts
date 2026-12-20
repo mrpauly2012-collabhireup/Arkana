@@ -7,6 +7,9 @@ const SANDY_MIN_X = 72;
 const SANDY_MAX_X = ARENA_W - 72;
 const SANDY_MIN_Y = 150;
 const SANDY_MAX_Y = 760;
+
+// Reduce all live combat walking movement by 50%; x2 battle speed remains unchanged.
+const COMBAT_WALK_SPEED_MULTIPLIER = 0.5;
 import {
   CHARACTER_MAP,
   getLevelVisualScale,
@@ -1810,7 +1813,7 @@ export class CombatEngine {
           const awayX = -dx / (dist || 1);
           const awayY = -dy / (dist || 1);
           // Smoothly reposition backward/diagonally away from melee diver while attack is recharging
-          const kiteSpeed = u.moveSpeed * 0.68 * chillMoveMult;
+          const kiteSpeed = u.moveSpeed * 0.68 * chillMoveMult * COMBAT_WALK_SPEED_MULTIPLIER;
           const stepX = awayX * kiteSpeed * clampedDt;
           const stepY =
             (awayY * flipY >= -0.2 ? awayY : flipY * 0.65) * kiteSpeed * clampedDt;
@@ -1964,7 +1967,7 @@ export class CombatEngine {
             u.animState = 'idle';
           }
         } else {
-          const effSpeed = u.moveSpeed * chillMoveMult;
+          const effSpeed = u.moveSpeed * chillMoveMult * COMBAT_WALK_SPEED_MULTIPLIER;
           const stepLen = Math.min(effSpeed * clampedDt, distToGoal);
           const steer = this.computeBacklineSteering(u, goalX, goalY, livingUnits);
           const nextX = clamp(u.x + steer.x * stepLen, SANDY_MIN_X, SANDY_MAX_X);
