@@ -100,6 +100,17 @@ export const FACTION_META: Record<
   },
 };
 
+export const UNCOMMON_VISUAL_THEME = {
+  label: 'Uncommon',
+  frameGradient: 'from-[#9cf774] via-[#4de052] to-[#1aa83a]',
+  cardBodyGradient: 'from-[#9af674] via-[#50df55] to-[#1da93d]',
+  innerRimColor: 'rgba(232, 255, 220, 0.88)',
+  borderColor: '#122b18',
+  ribbonBg: 'bg-[#147a2e]',
+  ribbonText: 'text-white',
+  sunburstColor: 'rgba(232, 255, 220, 0.65)',
+};
+
 export const RARITY_META: Record<
   UnitRarity,
   {
@@ -187,17 +198,6 @@ export const RARITY_META: Record<
     sunburstColor: 'rgba(255, 252, 210, 0.78)',
     glowShadow: '0 5px 0 #3a1b05, 0 0 18px rgba(251, 191, 36, 0.55), 0 10px 22px rgba(180, 83, 9, 0.42)',
   },
-};
-
-export const UNCOMMON_VISUAL_THEME = {
-  label: 'Uncommon',
-  frameGradient: 'from-[#9cf774] via-[#4de052] to-[#1aa83a]',
-  cardBodyGradient: 'from-[#9af674] via-[#50df55] to-[#1da93d]',
-  innerRimColor: 'rgba(232, 255, 220, 0.88)',
-  borderColor: '#122b18',
-  ribbonBg: 'bg-[#147a2e]',
-  ribbonText: 'text-white',
-  sunburstColor: 'rgba(232, 255, 220, 0.65)',
 };
 
 export const CHARACTERS: CharacterDef[] = [
