@@ -1105,7 +1105,7 @@ export function preloadCharacterSprites(): void {
     const importedAsset = getImportedAssetForGameCharacter(charId);
     if (importedAsset) {
       requestImage(
-        `/assets/arkana-character-pack/sprites/${importedAsset.id}/idle.webp`,
+        `/assets/arkana-character-pack/sprites/${importedAsset.id}/idle.png`,
         charId,
         true,
         false,
