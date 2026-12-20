@@ -2034,11 +2034,8 @@ export class CombatEngine {
         for (let j = i + 1; j < activeAlive.length; j++) {
           const b = activeAlive[j];
           if (a.isFlying !== b.isFlying) continue;
-          // Collision relaxation must not displace an assassin from its landing point.
-          if (
-            (isAssassinUnit(a.characterId) && a.assassinPhase === 'reappeared') ||
-            (isAssassinUnit(b.characterId) && b.assassinPhase === 'reappeared')
-          ) continue;
+          // Assassins are position-locked both before their teleport and after landing.
+          if (isAssassinUnit(a.characterId) || isAssassinUnit(b.characterId)) continue;
           const dx = b.x - a.x;
           const dy = b.y - a.y;
           const dist = Math.hypot(dx, dy);
