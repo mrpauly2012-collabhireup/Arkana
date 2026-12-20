@@ -1479,8 +1479,6 @@ function drawCombatUnitWithHud(
         : time + u.seed,
     hitFlash: u.hitFlash,
     deathProgress: u.dead ? Math.min(1, u.deathTimer / 0.45) : undefined,
-    shield: (u.shieldVisualTimer ?? 0) > 0 ? u.shield : 0,
-    bastionActive: u.damageReductionTimer > 0,
     poisoned: u.poisonTimer > 0,
     chilled: (u.chillTimer ?? 0) > 0,
     stunned: u.stunTimer > 0,
@@ -2177,7 +2175,7 @@ function drawVisualEffect(ctx: CanvasRenderingContext2D, fx: VisualEffect) {
       ctx.arc(rx, ry, 5 + p * 8, 0, Math.PI * 2);
       ctx.stroke();
     }
-  } else if (fx.kind === 'heal_ring' || fx.kind === 'buff_aura' || fx.kind === 'shield_pop' || fx.kind === 'level_glow') {
+  } else if (fx.kind === 'heal_ring' || fx.kind === 'buff_aura' || fx.kind === 'level_glow') {
     const r = fx.radius * (0.5 + p * 0.65);
     ctx.strokeStyle = fx.color;
     ctx.lineWidth = 3.2;
