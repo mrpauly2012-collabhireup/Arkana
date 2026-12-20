@@ -192,12 +192,13 @@ export function computeArenaTransform(
     insets && (insets.top !== undefined || insets.bottom !== undefined)
   );
   // Always keep playable arena cleanly framed between the top VS HUD and bottom controls
+  // Let the arena use nearly the full portrait height; HUD elements float over the sky/border.
   const defaultTop = isShortLandscape
-    ? Math.round(canvasH * 0.14)
+    ? Math.round(canvasH * 0.1)
     : isCompactViewport
-      ? 96
-      : 104;
-  const defaultBottom = isShortLandscape ? Math.round(canvasH * 0.12) : 64;
+      ? 36
+      : 44;
+  const defaultBottom = isShortLandscape ? Math.round(canvasH * 0.08) : 28;
   const safeTop = Math.max(0, hasExplicitInsets ? (insets?.top ?? 0) : defaultTop);
   const safeBottom = Math.max(0, hasExplicitInsets ? (insets?.bottom ?? 0) : defaultBottom);
   const availH = Math.max(240, canvasH - safeTop - safeBottom);
