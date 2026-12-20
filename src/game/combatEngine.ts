@@ -1,4 +1,11 @@
 import { ARENA_H, ARENA_W } from './arenaRenderer';
+
+// Hard movement limits for the sandy playable floor. Decorative walls, castle,
+ // gates and scenery are never valid combat terrain.
+const SANDY_MIN_X = 72;
+const SANDY_MAX_X = ARENA_W - 72;
+const SANDY_MIN_Y = 150;
+const SANDY_MAX_Y = 760;
 import {
   CHARACTER_MAP,
   getLevelVisualScale,
@@ -1533,8 +1540,8 @@ export class CombatEngine {
 
       // Knockback velocity decay
       if (Math.hypot(u.knockbackVx, u.knockbackVy) > 2) {
-        u.x = clamp(u.x + u.knockbackVx * clampedDt, 34, ARENA_W - 34);
-        u.y = clamp(u.y + u.knockbackVy * clampedDt, 36, ARENA_H - 36);
+        u.x = clamp(u.x + u.knockbackVx * clampedDt, SANDY_MIN_X, SANDY_MAX_X);
+        u.y = clamp(u.y + u.knockbackVy * clampedDt, SANDY_MIN_Y, SANDY_MAX_Y);
         u.knockbackVx *= Math.pow(0.04, clampedDt);
         u.knockbackVy *= Math.pow(0.04, clampedDt);
       }
@@ -1755,8 +1762,8 @@ export class CombatEngine {
           const stepX = awayX * kiteSpeed * clampedDt;
           const stepY =
             (awayY * flipY >= -0.2 ? awayY : flipY * 0.65) * kiteSpeed * clampedDt;
-          const nextX = clamp(u.x + stepX, 100, ARENA_W - 100);
-          const nextY = clamp(u.y + stepY, 82, ARENA_H - 42);
+          const nextX = clamp(u.x + stepX, SANDY_MIN_X, SANDY_MAX_X);
+          const nextY = clamp(u.y + stepY, SANDY_MIN_Y, SANDY_MAX_Y);
           u.vx = (nextX - u.x) / Math.max(0.001, clampedDt);
           u.vy = (nextY - u.y) / Math.max(0.001, clampedDt);
           u.x = nextX;
@@ -1873,11 +1880,11 @@ export class CombatEngine {
         if (Math.abs(dxFromHome) > maxLateral) {
           goalX = target.x - Math.sign(dxFromHome) * maxLateral;
         }
-        goalX = clamp(goalX, 100, ARENA_W - 100);
+        goalX = clamp(goalX, SANDY_MIN_X, SANDY_MAX_X);
 
         const horizOffset = target.x - goalX;
         const vertReach = Math.sqrt(Math.max(16, desiredDist * desiredDist - horizOffset * horizOffset));
-        let goalY = clamp(target.y + flipY * vertReach, 150, 770);
+        let goalY = clamp(target.y + flipY * vertReach, SANDY_MIN_Y, SANDY_MAX_Y);
 
         // Never advance past our own melee frontline screen while friendly melee remain alive
         if (safeFrontCapY !== null) {
@@ -1908,8 +1915,8 @@ export class CombatEngine {
           const effSpeed = u.moveSpeed * chillMoveMult;
           const steer = this.computeBacklineSteering(u, goalX, goalY, livingUnits);
           const stepLen = Math.min(effSpeed * clampedDt, distToGoal);
-          const nextX = clamp(u.x + steer.x * stepLen, 100, ARENA_W - 100);
-          let nextY = clamp(u.y + steer.y * stepLen, 150, 770);
+          const nextX = clamp(u.x + steer.x * stepLen, SANDY_MIN_X, SANDY_MAX_X);
+          let nextY = clamp(u.y + steer.y * stepLen, SANDY_MIN_Y, SANDY_MAX_Y);
           if (safeFrontCapY !== null) {
             // Only cap forward movement; never teleport a unit backward if melee moved behind it
             const forwardCapY =
@@ -1938,10 +1945,10 @@ export class CombatEngine {
         const actualStep = Math.min(desiredStep, Math.max(desiredStep * 0.45, gapToRange));
         u.vx = steer.x * (actualStep / Math.max(0.001, clampedDt));
         u.vy = steer.y * (actualStep / Math.max(0.001, clampedDt));
-        const minMoveY = 150;
-        const maxMoveY = 770;
-        u.x = clamp(u.x + steer.x * actualStep, 100, ARENA_W - 100);
-        u.y = clamp(u.y + steer.y * actualStep, minMoveY, maxMoveY);
+        const minMoveY = SANDY_MIN_Y;
+        const maxMoveY = SANDY_MAX_Y;
+        u.x = clamp(u.x + steer.x * actualStep, SANDY_MIN_X, SANDY_MAX_X);
+        u.y = clamp(u.y + steer.y * actualStep, SANDY_MIN_Y, SANDY_MAX_Y);
         if (u.animState !== 'ability' || u.animTimer > (u.actionAnimDuration ?? 0.42)) {
           u.animState = 'walk';
         }
@@ -1978,15 +1985,15 @@ export class CombatEngine {
             const pushA = aSwinging && sameTeam ? basePush * 0.45 : basePush;
             const pushB = bSwinging && sameTeam ? basePush * 0.45 : basePush;
             if (!a.isStationary) {
-              const aMinY = 150;
-              const aMaxY = 770;
-              a.x = clamp(a.x - nx * pushA, 100, ARENA_W - 100);
+              const aMinY = SANDY_MIN_Y;
+              const aMaxY = SANDY_MAX_Y;
+              a.x = clamp(a.x - nx * pushA, SANDY_MIN_X, SANDY_MAX_X);
               a.y = clamp(a.y - ny * pushA, aMinY, aMaxY);
             }
             if (!b.isStationary) {
-              const bMinY = 150;
-              const bMaxY = 770;
-              b.x = clamp(b.x + nx * pushB, 100, ARENA_W - 100);
+              const bMinY = SANDY_MIN_Y;
+              const bMaxY = SANDY_MAX_Y;
+              b.x = clamp(b.x + nx * pushB, SANDY_MIN_X, SANDY_MAX_X);
               b.y = clamp(b.y + ny * pushB, bMinY, bMaxY);
             }
           }
@@ -2381,8 +2388,8 @@ export class CombatEngine {
           const offset = (slotIdx - (coAttackers.length - 1) / 2) * spreadStep;
           const angle = u.team === 'player' ? baseAng - offset : baseAng + offset;
           const ringR = Math.max(28, effectiveRange * 0.84);
-          goalX = clamp(target.x + Math.cos(angle) * ringR, 40, ARENA_W - 40);
-          goalY = clamp(target.y + Math.sin(angle) * ringR, 42, ARENA_H - 42);
+          goalX = clamp(target.x + Math.cos(angle) * ringR, SANDY_MIN_X, SANDY_MAX_X);
+          goalY = clamp(target.y + Math.sin(angle) * ringR, SANDY_MIN_Y, SANDY_MAX_Y);
         }
       }
     }
@@ -2953,8 +2960,8 @@ export class CombatEngine {
         const origX = u.x;
         const origY = u.y;
         const ang = Math.atan2(target.y - u.y, target.x - u.x);
-        u.x = clamp(target.x - Math.cos(ang) * 24, 34, ARENA_W - 34);
-        u.y = clamp(target.y - Math.sin(ang) * 24, 36, ARENA_H - 36);
+        u.x = clamp(target.x - Math.cos(ang) * 24, SANDY_MIN_X, SANDY_MAX_X);
+        u.y = clamp(target.y - Math.sin(ang) * 24, SANDY_MIN_Y, SANDY_MAX_Y);
         this.applyDamage(u, target, Math.round(dmgBase * 1.55), true);
         this.effects.push(
           {
@@ -3069,8 +3076,8 @@ export class CombatEngine {
         const currentSummons = this.units.filter((o) => o.team === u.team && o.isSummon && !o.dead).length;
         const isSlime = def.abilityType === 'slime_split';
         if (currentSummons < 6) {
-          const sx = clamp(u.x + (Math.random() - 0.5) * 38, 42, ARENA_W - 42);
-          const sy = clamp(u.y + (u.team === 'player' ? -24 : 24), 42, ARENA_H - 42);
+          const sx = clamp(u.x + (Math.random() - 0.5) * 38, SANDY_MIN_X, SANDY_MAX_X);
+          const sy = clamp(u.y + (u.team === 'player' ? -24 : 24), SANDY_MIN_Y, SANDY_MAX_Y);
           const summonHp = Math.round(u.maxHp * 0.48 * rankMult);
           const summonDmg = Math.round(u.damage * 0.62 * rankMult);
           this.units.push({
