@@ -129,7 +129,7 @@ export function buildImportedStandardRoster(templates: CharacterDef[]): Characte
         spec.position === 'support' ? 'heal' :
         spec.position === 'magic' ? 'magic' : 'ranged',
       targetPriority: spec.position === 'support' ? 'lowest_hp_ally' : 'nearest',
-      isStationary: Boolean(spec.isStationary),
+      isStationary: Boolean(spec.stationary),
       // The approved shared formula uses Defence + matching Resistance, not legacy armour.
       baseArmor: 0,
       abilityName: asset.attackName,
@@ -138,7 +138,7 @@ export function buildImportedStandardRoster(templates: CharacterDef[]): Characte
       unlockAbilityDesc:
         spec.specialRule === 'assassin'
           ? 'Deploy at the rear, remain stationary for 3 seconds, then teleport behind enemy lines and attack the closest enemy.'
-          : spec.specialRule === 'jellyfish-sting'
+          : spec.specialRule === 'paralysis-sting'
             ? 'Each successful close-range sting paralyses for 3 seconds. Wait 7 seconds after the sting animation finishes.'
             : 'No additional ability parameters are approved beyond the character-specific profile.',
       abilityType: 'none',
@@ -147,7 +147,6 @@ export function buildImportedStandardRoster(templates: CharacterDef[]): Characte
       resistanceType: spec.resistanceType ?? undefined,
       resistanceRating: spec.resistanceRating ?? 0,
       normalAttackDamageType: spec.attackDamageType,
-      attackSpeedRating: spec.attackSpeedRating ?? undefined,
       sourceAttackDurationMs: asset.durationMs,
       sourceDamageRange: asset.damageRange,
       standardUnitSpecialRule: spec.specialRule,
