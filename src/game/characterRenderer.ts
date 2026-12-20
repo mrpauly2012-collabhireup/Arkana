@@ -1754,20 +1754,8 @@ export function drawCartoonUnit(
     }
   }
 
-  // Crisp flat status effects (shield ring, poison bubbles, chill crystal, stun stars, buff sparkles)
+  // Status effects (poison bubbles, chill crystal, stun stars, buff sparkles)
   if (state !== 'death') {
-    if ((opts.shield ?? 0) > 0 || opts.bastionActive) {
-      ctx.save();
-      ctx.strokeStyle = '#38bdf8';
-      ctx.lineWidth = 2.4;
-      ctx.setLineDash([5, 4]);
-      ctx.beginPath();
-      ctx.ellipse(0, -15, 16.5, 19.5, 0, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.setLineDash([]);
-      ctx.restore();
-    }
-
     if (opts.buffed) {
       drawStar4(ctx, -13, -30 + Math.sin(t * 7) * 2, 3.0, '#facc15', 1.4);
       drawStar4(ctx, 13, -28 + Math.cos(t * 7) * 2, 2.8, '#fde047', 1.4);
