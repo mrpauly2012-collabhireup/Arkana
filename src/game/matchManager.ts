@@ -763,7 +763,7 @@ export function applyRewardToArmy(
     const def = CHARACTER_MAP[targetCharId];
     if (sq && def) {
       const exactDoubleAdd = eff?.addCount ?? sq.unitLevels.length;
-      const add = Math.max(0, Math.min(exactDoubleAdd, def.maxQuantity - sq.unitLevels.length));
+      const add = Math.max(0, exactDoubleAdd);
       for (let i = 0; i < add; i++) sq.unitLevels.push(1);
     }
   } else if (card.type === 'evolve' && targetCharId) {
