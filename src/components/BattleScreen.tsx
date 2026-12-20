@@ -197,14 +197,14 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
   const stageInsetsRef = useRef<ArenaViewportInsets | undefined>(undefined);
   stageInsetsRef.current =
     postPhase === 'pre_round_preview'
-      ? { top: 88, bottom: 70 }
+      ? { top: 42, bottom: 30 }
       : postPhase === 'reward' || postPhase === 'animating'
-        ? { top: 90, bottom: 132 }
+        ? { top: 42, bottom: 30 }
         : undefined;
 
   const liveCombatInsetsRef = useRef<ArenaViewportInsets | undefined>(undefined);
   liveCombatInsetsRef.current =
-    bossHud && bossHud.alive ? { top: 104, bottom: 32 } : undefined;
+    bossHud && bossHud.alive ? { top: 42, bottom: 30 } : undefined;
 
   // Initialize fresh CombatEngine for each new round & run 3 -> 2 -> 1 -> FIGHT! countdown
   useEffect(() => {
