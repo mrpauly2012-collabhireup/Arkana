@@ -50,99 +50,59 @@ const importedGameIds = new Map<string, ImportedCharacterAsset>();
  * provisional compatibility templates for fields the Bible deliberately leaves unresolved.
  * They are never added to the selectable roster or returned from the live character map.
  */
-export function buildImportedStandardRoster(templates: CharacterDef[]): CharacterDef[] {
-  const candidates: Record<ImportedPackRole, CharacterDef[]> = {
-    melee: templates.filter((item) => item.attackType === 'melee' && !item.isStationary),
-    magic: templates.filter((item) => item.attackType === 'magic'),
-    ranged: templates.filter(
-      (item) => item.attackType === 'ranged' || item.attackType === 'laser' || item.attackType === 'aoe'
-    ),
-  };
-
-  if (templates.length < 30 || Object.values(candidates).some((list) => list.length === 0)) {
-    throw new Error(
-      'The imported standard roster requires the current 30-character baseline and melee, magic, and ranged templates.'
-    );
-  }
-
-  const roleCursors: Record<ImportedPackRole, number> = { melee: 0, magic: 0, ranged: 0 };
+export function buildImportedStandardRoster(): CharacterDef[] {
   importedGameIds.clear();
 
-  const activeAssets = IMPORTED_STANDARD_UNIT_ASSETS.filter(
-    (asset) => asset.id !== 'frost-golem' && asset.id !== 'shogun-snail'
-  );
-
-  return activeAssets.map((asset) => {
+  return IMPORTED_STANDARD_UNIT_ASSETS.map((asset) => {
     const gameId = asset.id === 'moss-golem' ? 'moss_golem' : `pack_${asset.id}`;
     const spec = getStandardUnitSpec(gameId);
     if (!spec) throw new Error(`Missing approved Standard Unit specification for ${gameId}`);
 
-    const pool =
-      spec.position === 'support'
-        ? (templates.filter((item) => item.role === 'Support' || item.attackType === 'heal').length
-            ? templates.filter((item) => item.role === 'Support' || item.attackType === 'heal')
-            : candidates.magic)
-        : spec.position === 'melee' || spec.position === 'assassin' || spec.position === 'tank'
-          ? candidates.melee
-          : spec.position === 'ranged'
-            ? candidates.ranged
-            : candidates.magic;
-    const template = pool[roleCursors[asset.role]++ % pool.length];
-    // Only active pack identities are namespaced. Excluded source slots never enter this registry.
     importedGameIds.set(gameId, asset);
 
-    const evolutions = template.evolutions.map((tier, tierIndex) => ({
-      ...tier,
-      title:
-        tierIndex === 0
-          ? asset.name
-          : tierIndex === 1
-            ? `${asset.name} Veteran`
-            : tierIndex === 2
-              ? `${asset.name} Ascendant`
-              : tierIndex === 3
-                ? `Ascended ${asset.name}`
-                : `Mythic ${asset.name}`,
-      visualNote:
-        tierIndex === 0
-          ? asset.description
-          : `Imported ${asset.name} artwork; level ${tier.level} combat multipliers remain from the existing role template.`,
-    })) as CharacterDef['evolutions'];
+    const role: CharacterDef['role'] =
+      spec.position === 'tank' ? 'Tank' :
+      spec.position === 'support' ? 'Support' :
+      spec.position === 'magic' ? 'Mage' :
+      spec.position === 'ranged' ? 'Archer' : 'Melee';
+    const lane: CharacterDef['lane'] =
+      spec.stationary ? 'stationary' :
+      spec.position === 'tank' || spec.position === 'melee' || spec.position === 'assassin' ? 'frontline' :
+      spec.position === 'support' ? 'midline' : 'backline';
+    const attackType: CharacterDef['attackType'] =
+      spec.position === 'support' ? 'heal' :
+      spec.position === 'melee' || spec.position === 'assassin' || spec.position === 'tank' ? 'melee' :
+      spec.position === 'magic' ? 'magic' : 'ranged';
+    const palette = {
+      primary: asset.accentColor,
+      secondary: asset.secondaryColor,
+      accent: asset.accentColor,
+      skin: '#F1D4B5',
+      weapon: asset.secondaryColor,
+      glow: asset.accentColor,
+    };
+    const evolutions: CharacterDef['evolutions'] = [
+      { level: 1, title: asset.name, visualNote: asset.description, hpMult: 1, dmgMult: 1, scaleMult: 1 },
+      { level: 2, title: `${asset.name} Veteran`, visualNote: 'Approved character artwork; evolution visual not yet supplied.', hpMult: 1.5, dmgMult: 1.45, scaleMult: 1.16 },
+      { level: 3, title: `${asset.name} Ascendant`, visualNote: 'Approved character artwork; evolution visual not yet supplied.', hpMult: 2.15, dmgMult: 2, scaleMult: 1.32 },
+      { level: 4, title: `Ascended ${asset.name}`, visualNote: 'Approved character artwork; evolution visual not yet supplied.', hpMult: 2.95, dmgMult: 2.68, scaleMult: 1.48 },
+      { level: 5, title: `Mythic ${asset.name}`, visualNote: 'Approved character artwork; evolution visual not yet supplied.', hpMult: 3.9, dmgMult: 3.5, scaleMult: 1.64 },
+    ];
 
     return {
-      ...template,
       id: gameId,
       name: asset.name,
-      faction: template.faction,
-      synergyTags: [...template.synergyTags],
+      faction: 'kingdoms',
       rarity: spec.rarity,
-      role:
-        spec.position === 'tank' ? 'Tank' :
-        spec.position === 'support' ? 'Support' :
-        spec.position === 'magic' ? 'Mage' :
-        spec.position === 'ranged' ? 'Archer' : 'Melee',
-      lane:
-        spec.position === 'tank' || spec.position === 'melee' ? 'frontline' :
-        spec.position === 'support' ? 'midline' : 'backline',
-      attackType:
-        spec.position === 'melee' || spec.position === 'assassin' || spec.position === 'tank' ? 'melee' :
-        spec.position === 'support' ? 'heal' :
-        spec.position === 'magic' ? 'magic' : 'ranged',
+      role,
+      lane,
+      attackType,
       targetPriority: spec.position === 'support' ? 'lowest_hp_ally' : 'nearest',
-      isStationary: Boolean(spec.stationary),
-      // The approved shared formula uses Defence + matching Resistance, not legacy armour.
+      baseQuantity: spec.spawnCount,
+      maxQuantity: spec.spawnCount,
+      baseHp: spec.hpEach,
+      baseDamage: spec.normalAttackSequenceDamage,
       baseArmor: 0,
-      abilityName: asset.attackName,
-      abilityDesc: asset.description,
-      unlockAbilityName: spec.specialRule ?? 'Signature Attack',
-      unlockAbilityDesc:
-        spec.specialRule === 'assassin'
-          ? 'Deploy at the rear, remain stationary for 3 seconds, then teleport behind enemy lines and attack the closest enemy.'
-          : spec.specialRule === 'paralysis-sting'
-            ? 'Each successful close-range sting paralyses for 3 seconds. Wait 7 seconds after the sting animation finishes.'
-            : 'No additional ability parameters are approved beyond the character-specific profile.',
-      abilityType: 'none',
-      abilityCooldown: 0,
       defenceRating: spec.defenceRating ?? 0,
       resistanceType: spec.resistanceType ?? undefined,
       resistanceRating: spec.resistanceRating ?? 0,
@@ -150,17 +110,27 @@ export function buildImportedStandardRoster(templates: CharacterDef[]): Characte
       sourceAttackDurationMs: asset.durationMs,
       sourceDamageRange: asset.damageRange,
       standardUnitSpecialRule: spec.specialRule,
-      isSupportOnly: spec.position === 'support',
+      isSupportOnly: spec.supportOnly,
       provisionalCombatTemplate: true,
-      palette: {
-        ...template.palette,
-        primary: asset.accentColor,
-        secondary: asset.secondaryColor,
-        accent: asset.accentColor,
-        weapon: asset.secondaryColor,
-        glow: asset.accentColor,
-      },
+      attackSpeed: 1,
+      moveSpeed: spec.movementUnitsPerSecond,
+      attackRange: spec.attackRangeEdgeUnits,
+      radius: 12,
+      isFlying: false,
+      isStationary: Boolean(spec.stationary),
+      abilityName: asset.attackName,
+      abilityDesc: asset.description,
+      unlockAbilityName: spec.specialRule ?? 'Signature Attack',
+      unlockAbilityDesc:
+        spec.specialRule === 'assassin'
+          ? 'Deploy at the rear, remain stationary for 3 seconds, then teleport behind enemy lines and attack the closest enemy.'
+          : 'No additional ability parameters are approved beyond the character-specific profile.',
+      abilityType: 'none',
+      abilityCooldown: 0,
+      archetype: 'knight',
+      palette,
       evolutions,
+      synergyTags: [],
     };
   });
 }
