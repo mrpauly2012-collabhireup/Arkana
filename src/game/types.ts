@@ -339,6 +339,8 @@ export interface CombatUnit {
   abilityUnlocked: boolean;
   abilityRank: number;
   targetUid: string | null;
+  /** Stable lateral slot around the current target, anchored when the target is first selected. */
+  engagementOffsetX?: number;
   animState: AnimationState;
   animTimer: number;
   /** Duration of current attack/ability swing synced to weapon weight & attack speed */

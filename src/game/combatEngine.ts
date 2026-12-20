@@ -1664,6 +1664,7 @@ export class CombatEngine {
 
       // Use the target assigned from the shared frame snapshot. This prevents target
       // switching and movement jitter caused by earlier units moving before later units.
+      const previousTargetUid = u.targetUid;
       const selectedTargetUid = targetByUnitUid.get(u.uid) ?? null;
       let target = selectedTargetUid ? liveUnitByUid.get(selectedTargetUid) ?? null : null;
       if (target?.dead || target?.vanished) target = null;
@@ -1688,6 +1689,22 @@ export class CombatEngine {
       const isHealingAlly = target.team === u.team;
       const unitLine = this.getUnitLine(u);
       const isBackline = unitLine !== 'frontline';
+
+      if (!isBackline && !isHealingAlly) {
+        if (previousTargetUid !== target.uid || u.engagementOffsetX === undefined) {
+          const ringR = Math.max(28, effectiveRange * 0.84);
+          const maxSideOffset = ringR * 0.82;
+          const slotAnchorX =
+            u.assassinPhase === 'reappeared' ? u.x : (u.homeX ?? u.x);
+          u.engagementOffsetX = clamp(
+            slotAnchorX - targetFrame.x,
+            -maxSideOffset,
+            maxSideOffset
+          );
+        }
+      } else {
+        u.engagementOffsetX = undefined;
+      }
 
       const hasFriendlyFrontline =
         isBackline &&
@@ -2373,14 +2390,16 @@ export class CombatEngine {
     // Preserve each unit's assigned starting column while approaching the enemy.
     // The small lateral correction lets units engage targets in their lane without weaving
     // across the battlefield or repeatedly exchanging places with neighbouring units.
-    const homeX = u.homeX ?? u.x;
-    const maxLaneShift = Math.min(58, Math.max(34, effectiveRange * 0.45));
-    const laneShift = clamp(target.x - homeX, -maxLaneShift, maxLaneShift);
     const ringR = Math.max(28, effectiveRange * 0.84);
-    goalX = clamp(homeX + laneShift, 40, ARENA_W - 40);
-    const horizontalOffset = target.x - goalX;
+    const maxSideOffset = ringR * 0.82;
+    const laneOffset = clamp(
+      u.engagementOffsetX ?? ((u.homeX ?? u.x) - target.x),
+      -maxSideOffset,
+      maxSideOffset
+    );
+    goalX = clamp(target.x + laneOffset, 40, ARENA_W - 40);
     const verticalOffset = Math.sqrt(
-      Math.max(16, ringR * ringR - Math.min(ringR * ringR, horizontalOffset * horizontalOffset))
+      Math.max(16, ringR * ringR - laneOffset * laneOffset)
     );
     goalY = clamp(
       target.y + (u.team === 'player' ? 1 : -1) * verticalOffset,
