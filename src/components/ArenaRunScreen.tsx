@@ -586,7 +586,6 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
             setBankedGold(nextGold);
             setBankedGems(nextGems);
             setBankedXp(nextXp);
-            setNextWaveShieldBonus(0);
 
             // Carry over army vitality cleanly (minimum 38% so battered armies can always recover at Camp)
             const survivorRatio = stats.playerHpRemainingRatio ?? 0.55;
