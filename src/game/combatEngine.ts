@@ -3772,10 +3772,10 @@ export function computeArmyRowFormationPositions(
   const zoneRearY =
     mode === 'combat'
       ? team === 'player'
-        ? 770
+        ? 870
         : 150
       : team === 'player'
-        ? 770
+        ? 870
         : 150;
   const zoneMinY = Math.min(zoneFrontY, zoneRearY);
   const zoneMaxY = Math.max(zoneFrontY, zoneRearY);
@@ -3863,7 +3863,7 @@ export function computeArmyRowFormationPositions(
   const scaleFactorY = rawTotalDepth > availableDepth && rawTotalDepth > 0 ? availableDepth / rawTotalDepth : 1;
   const actualDepth = rawTotalDepth * scaleFactorY;
   const slack = Math.max(0, availableDepth - actualDepth);
-  const startOffset = mode === 'combat' ? slack * 0.14 : slack * 0.3;
+  const startOffset = team === 'player' ? slack : slack * 0.14;
   let cursorY = zoneFrontY + startOffset * flipY;
 
   for (const sq of army.squads) {
