@@ -204,7 +204,7 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
 
   const liveCombatInsetsRef = useRef<ArenaViewportInsets | undefined>(undefined);
   liveCombatInsetsRef.current =
-    bossHud && bossHud.alive ? { top: 156, bottom: 64 } : undefined;
+    bossHud && bossHud.alive ? { top: 104, bottom: 32 } : undefined;
 
   // Initialize fresh CombatEngine for each new round & run 3 -> 2 -> 1 -> FIGHT! countdown
   useEffect(() => {
@@ -736,7 +736,7 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
       </motion.div>
 
       {/* Ornate Fantasy Top Battle HUD (Blue Player vs Crimson Opponent + VS crest + life swords) */}
-      <div className="absolute top-1.5 left-1.5 right-1.5 z-50 max-w-3xl mx-auto pointer-events-none flex flex-col items-center">
+      <div className="absolute top-3 left-2 right-2 z-50 max-w-2xl mx-auto pointer-events-none flex flex-col items-center">
         {/* Compact ARKANA Crest Ribbon (updates clearly for Round N+1 Preview!) */}
         <div
           className={`mb-[-6px] z-20 px-3.5 py-0.5 rounded-xl border-2 border-slate-900 shadow-[0_2px_0_#0f172a] flex items-center gap-1.5 ${
