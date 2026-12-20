@@ -293,7 +293,9 @@ export class CombatEngine {
           isStationary: def.isStationary,
           // Spread the opening attack phase across this unit's own cycle so different
           // attack speeds do not all appear to fire together at battle start.
-          attackCooldown: Math.random() * (1 / Math.max(0.28, atkSpd)),
+          attackCooldown: atkSpd > 0
+            ? Math.random() * (1 / Math.max(0.28, atkSpd))
+            : 0.15 + Math.random() * 0.25,
           abilityCooldown: abilityMaxCd * (0.48 + Math.random() * 0.28),
           abilityMaxCooldown: abilityMaxCd,
           abilityUnlocked: Boolean(sq.abilityUnlocked),
