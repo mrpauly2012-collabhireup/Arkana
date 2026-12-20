@@ -849,7 +849,7 @@ function warmUnitFormCombatStrips(
     warmedForms.add(key);
     for (const state of ['idle', 'run', 'attack', 'death'] as const) {
       requestImage(
-        `/assets/arkana-character-pack/sprites/${importedAsset.id}/${state}.webp`,
+        `/assets/arkana-character-pack/sprites/${importedAsset.id}/${state}.png`,
         characterId,
         false,
         false,
@@ -914,12 +914,12 @@ function getImportedAnimatedFrame(
 
   const animationState = IMPORTED_ANIMATION_STATE[state];
   const animation = asset.animations[animationState];
-  const url = `/assets/arkana-character-pack/sprites/${asset.id}/${animationState}.webp`;
+  const url = `/assets/arkana-character-pack/sprites/${asset.id}/${animationState}.png`;
   const loaded = requestImage(url, characterId, true, false, outlineVariant, 256);
 
   if (!loaded && animationState !== 'idle') {
     const idle = asset.animations.idle;
-    const idleUrl = `/assets/arkana-character-pack/sprites/${asset.id}/idle.webp`;
+    const idleUrl = `/assets/arkana-character-pack/sprites/${asset.id}/idle.png`;
     const idleLoaded = requestImage(idleUrl, characterId, true, false, outlineVariant, 256);
     if (idleLoaded) {
       const index = getImportedFrameIndex(idle, 'idle', animTime, actionAnimDuration);
