@@ -38,7 +38,7 @@ export interface RewardOfferOptions {
  */
 export const UPGRADE_CARD_APPEARANCE_CHANCE = 0.42;
 export const MAX_UPGRADE_CARDS_PER_LINEUP = 1;
-export const X2_REWARD_APPEARANCE_CHANCE = 0.22;
+export const X2_REWARD_APPEARANCE_CHANCE = 0.20;
 export const RARE_SPECIAL_APPEARANCE_CHANCE = 0;
 export const RESERVE_RECRUIT_APPEARANCE_CHANCE = 0;
 export const DEFAULT_MAX_ACTIVE_SQUADS = 6;
@@ -632,7 +632,12 @@ function generateSingleRewardSet(
   options?: RewardOfferOptions
 ): RewardCard[] {
   const maxActiveSquads = options?.maxActiveSquads ?? DEFAULT_MAX_ACTIVE_SQUADS;
-  const allCandidates = buildValidRewardCandidates(army, setIdx, options);
+  // Squad ×2 is a genuinely occasional reward: roll once per three-card lineup,
+  // then exclude it from every selection/fill pass when the roll fails.
+  const x2Allowed = Math.random() < X2_REWARD_APPEARANCE_CHANCE;
+  const allCandidates = buildValidRewardCandidates(army, setIdx, options).filter(
+    (card) => x2Allowed || card.type !== 'double_squad'
+  );
   if (allCandidates.length === 0) return [];
 
   const shuffle = <T,>(arr: T[]): T[] => {
@@ -670,8 +675,7 @@ function generateSingleRewardSet(
     return true;
   };
 
-  // Every eligible reward category is represented in the offer. This removes the
-  // random chance gates that could repeatedly hide Reinforce or Squad ×2.
+  // Include each available category, with Squad ×2 present only when its lineup roll succeeds.
   for (const type of shuffle(['reinforce', 'double_squad', 'evolve'] as const)) {
     const pool = pools[type];
     const distinctSquadCard = pool.find((card) => !chosen.some((item) => item.characterId === card.characterId));
