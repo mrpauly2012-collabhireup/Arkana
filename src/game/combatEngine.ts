@@ -1755,7 +1755,7 @@ export class CombatEngine {
           const stepX = awayX * kiteSpeed * clampedDt;
           const stepY =
             (awayY * flipY >= -0.2 ? awayY : flipY * 0.65) * kiteSpeed * clampedDt;
-          const nextX = clamp(u.x + stepX, 42, ARENA_W - 42);
+          const nextX = clamp(u.x + stepX, 100, ARENA_W - 100);
           const nextY = clamp(u.y + stepY, 82, ARENA_H - 42);
           u.vx = (nextX - u.x) / Math.max(0.001, clampedDt);
           u.vy = (nextY - u.y) / Math.max(0.001, clampedDt);
@@ -1873,7 +1873,7 @@ export class CombatEngine {
         if (Math.abs(dxFromHome) > maxLateral) {
           goalX = target.x - Math.sign(dxFromHome) * maxLateral;
         }
-        goalX = clamp(goalX, 42, ARENA_W - 42);
+        goalX = clamp(goalX, 100, ARENA_W - 100);
 
         const horizOffset = target.x - goalX;
         const vertReach = Math.sqrt(Math.max(16, desiredDist * desiredDist - horizOffset * horizOffset));
@@ -1908,7 +1908,7 @@ export class CombatEngine {
           const effSpeed = u.moveSpeed * chillMoveMult;
           const steer = this.computeBacklineSteering(u, goalX, goalY, livingUnits);
           const stepLen = Math.min(effSpeed * clampedDt, distToGoal);
-          const nextX = clamp(u.x + steer.x * stepLen, 36, ARENA_W - 36);
+          const nextX = clamp(u.x + steer.x * stepLen, 100, ARENA_W - 100);
           let nextY = clamp(u.y + steer.y * stepLen, 150, 770);
           if (safeFrontCapY !== null) {
             // Only cap forward movement; never teleport a unit backward if melee moved behind it
@@ -1940,7 +1940,7 @@ export class CombatEngine {
         u.vy = steer.y * (actualStep / Math.max(0.001, clampedDt));
         const minMoveY = 150;
         const maxMoveY = 770;
-        u.x = clamp(u.x + steer.x * actualStep, 50, ARENA_W - 50);
+        u.x = clamp(u.x + steer.x * actualStep, 100, ARENA_W - 100);
         u.y = clamp(u.y + steer.y * actualStep, minMoveY, maxMoveY);
         if (u.animState !== 'ability' || u.animTimer > (u.actionAnimDuration ?? 0.42)) {
           u.animState = 'walk';
@@ -1980,13 +1980,13 @@ export class CombatEngine {
             if (!a.isStationary) {
               const aMinY = 150;
               const aMaxY = 770;
-              a.x = clamp(a.x - nx * pushA, 48, ARENA_W - 48);
+              a.x = clamp(a.x - nx * pushA, 100, ARENA_W - 100);
               a.y = clamp(a.y - ny * pushA, aMinY, aMaxY);
             }
             if (!b.isStationary) {
               const bMinY = 150;
               const bMaxY = 770;
-              b.x = clamp(b.x + nx * pushB, 48, ARENA_W - 48);
+              b.x = clamp(b.x + nx * pushB, 100, ARENA_W - 100);
               b.y = clamp(b.y + ny * pushB, bMinY, bMaxY);
             }
           }
