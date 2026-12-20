@@ -3772,10 +3772,10 @@ export function computeArmyRowFormationPositions(
   const zoneRearY =
     mode === 'combat'
       ? team === 'player'
-        ? 870
+        ? 770
         : 150
       : team === 'player'
-        ? 870
+        ? 770
         : 150;
   const zoneMinY = Math.min(zoneFrontY, zoneRearY);
   const zoneMaxY = Math.max(zoneFrontY, zoneRearY);
