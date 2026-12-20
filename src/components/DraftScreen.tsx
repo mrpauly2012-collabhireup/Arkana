@@ -802,68 +802,7 @@ export const DraftScreen: React.FC<DraftScreenProps> = ({
           </div>
         </div>
 
-        {/* DRAFT MODE: VISIBLE LIVE ENEMY DRAFT STRIP (Shown during active drafting; collapses in pre-battle so full Enemy Army is unobstructed!) */}
-        {isDraftMode && !isDraftPreBattle && (
-          <div className="mt-1 w-full max-w-xl pointer-events-auto bg-[#100d32]/92 backdrop-blur-md border-2 border-[#d9b66f]/75 rounded-2xl px-2 py-1.5 shadow-[0_4px_14px_rgba(6,5,24,0.55)] flex items-center gap-2">
-            <div className="shrink-0 flex flex-col items-start leading-tight pr-1.5 border-r border-[#d9b66f]/35">
-              <span
-                className={`text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wide px-1.5 py-0.5 rounded-md ${
-                  aiDraftDone
-                    ? 'bg-[#51318e]/75 text-[#ffe8b0] border border-[#e9bd5b]/60'
-                    : aiIsActivelyPicking
-                      ? 'bg-[#a96a28] text-[#fff2c4] border border-[#f1cd7d]/80 animate-pulse'
-                      : 'bg-[#2b1a50]/85 text-[#e7d5ff] border border-[#a889ca]/50'
-                }`}
-              >
-                {aiDraftDone
-                  ? 'AI Complete ✓'
-                  : aiIsActivelyPicking
-                    ? 'AI Picking...'
-                    : `AI Drafting ${aiDraftedCount}/4`}
-              </span>
-            </div>
 
-            <div className="flex-1 grid grid-cols-4 gap-1 min-w-0">
-              {[0, 1, 2, 3].map((slotIdx) => {
-                const sq = workingAiArmy.squads[slotIdx];
-                if (!sq) {
-                  return (
-                    <div
-                      key={slotIdx}
-                      className={`h-7 rounded-lg border border-dashed flex items-center justify-center text-[9px] font-display font-bold ${
-                        slotIdx === aiDraftedCount && aiIsActivelyPicking
-                          ? 'border-[#f0cf7a] text-[#ffe8a7] bg-[#d3a44b]/15 animate-pulse'
-                          : 'border-[#b99bd6]/40 text-[#ddc8f3]/65 bg-[#18133d]/65'
-                      }`}
-                    >
-                      {slotIdx === aiDraftedCount && aiIsActivelyPicking ? 'Picking' : `AI #${slotIdx + 1}`}
-                    </div>
-                  );
-                }
-                const def = CHARACTER_MAP[sq.characterId];
-                if (!def) return null;
-                return (
-                  <button
-                    key={sq.characterId}
-                    type="button"
-                    onClick={() => openOverview('ai', sq.characterId)}
-                    className="h-7 pl-0.5 pr-1 rounded-lg bg-[#3a205e]/95 border border-[#bd97e2]/65 flex items-center gap-1 min-w-0 text-left cursor-pointer hover:brightness-115"
-                  >
-                    <UnitPortrait characterId={sq.characterId} evoLevel={1} size={22} />
-                    <div className="min-w-0 leading-none">
-                      <div className="text-[8.5px] sm:text-[9.5px] font-bold text-white truncate">
-                        {def.name}
-                      </div>
-                      <div className="text-[8px] font-num font-bold text-amber-300">
-                        ×{sq.unitLevels.length}
-                      </div>
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        )}
       </div>
 
       {/* LIVE ENEMY & PLAYER DEPLOYMENT REVEAL BANNERS */}
@@ -1381,7 +1320,7 @@ export const DraftScreen: React.FC<DraftScreenProps> = ({
             </span>
           </div>
         </div>
-      ) : (
+      ) : !isDraftMode ? (
         <div className="absolute bottom-1.5 left-1.5 right-1.5 z-30 max-w-3xl mx-auto pointer-events-auto">
           <ArmyRosterBar
             army={workingPlayerArmy}
@@ -1396,7 +1335,7 @@ export const DraftScreen: React.FC<DraftScreenProps> = ({
             onInspectUnit={(charId) => openOverview('player', charId)}
           />
         </div>
-      )}
+      ) : null}
 
       {/* Preserved Dual-Army Comparison Modal */}
       {overviewOpen && (
