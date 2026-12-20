@@ -1751,7 +1751,10 @@ export class CombatEngine {
         continue;
       }
 
-      const effectiveRange = u.attackRange + target.radius + u.radius * 0.7;
+      const isFullFieldArcher = def.role === 'Archer';
+      const effectiveRange = isFullFieldArcher
+        ? Math.hypot(ARENA_W, ARENA_H) + target.radius + u.radius
+        : u.attackRange + target.radius + u.radius * 0.7;
       const isHealingAlly = target.team === u.team;
       const unitLine = this.getUnitLine(u);
       const isBackline = unitLine !== 'frontline';
@@ -1800,6 +1803,32 @@ export class CombatEngine {
         u.actionAnimDuration = 0.52;
         u.animState = 'ability';
         u.animTimer = 0.01;
+        continue;
+      }
+
+      // Archers remain completely stationary in their authored rear slots and can
+      // attack any valid enemy anywhere on the battlefield.
+      if (isFullFieldArcher) {
+        u.x = u.homeX ?? u.x;
+        u.y = u.homeY ?? u.y;
+        u.vx = 0;
+        u.vy = 0;
+        if (u.abilityCooldown <= 0 && !waitingForFrontlineClash) {
+          this.castAbility(u, target, livingUnits, overtimeMult);
+          u.abilityCooldown = u.abilityMaxCooldown / Math.max(0.85, 1 + (u.abilityRank - 1) * 0.08);
+          u.actionAnimDuration = 0.52;
+          u.animState = 'ability';
+          u.animTimer = 0.01;
+        } else if (u.attackCooldown <= 0 && !waitingForFrontlineClash) {
+          this.performBasicAttack(u, target, overtimeMult);
+          const finalAtkSpd = u.attackSpeed * u.buffAtkSpdMult * chillAtkMult;
+          u.attackCooldown = 1 / Math.max(0.28, finalAtkSpd);
+          u.actionAnimDuration = u.sourceAttackDurationSeconds ?? clamp(0.56 / Math.max(0.45, finalAtkSpd), 0.24, 0.64);
+          u.animState = 'attack';
+          u.animTimer = 0.01;
+        } else if (!actionStillPlaying) {
+          u.animState = 'idle';
+        }
         continue;
       }
 
@@ -2034,8 +2063,14 @@ export class CombatEngine {
         for (let j = i + 1; j < activeAlive.length; j++) {
           const b = activeAlive[j];
           if (a.isFlying !== b.isFlying) continue;
-          // Assassins are position-locked both before their teleport and after landing.
-          if (isAssassinUnit(a.characterId) || isAssassinUnit(b.characterId)) continue;
+          // Archers and assassins retain their authored/teleport positions; collision
+          // relaxation must never make either class drift from its tactical location.
+          const aDef = CHARACTER_MAP[a.characterId];
+          const bDef = CHARACTER_MAP[b.characterId];
+          if (
+            isAssassinUnit(a.characterId) || isAssassinUnit(b.characterId) ||
+            aDef?.role === 'Archer' || bDef?.role === 'Archer'
+          ) continue;
           const dx = b.x - a.x;
           const dy = b.y - a.y;
           const dist = Math.hypot(dx, dy);
