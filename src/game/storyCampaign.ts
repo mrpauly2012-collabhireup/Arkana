@@ -790,7 +790,6 @@ export const STORY_BATTLES: StoryBattleNode[] = [
     enemyStartEvo: 1,
     enemyBonusHpPct: -8,
     enemyBonusDmgPct: -8,
-    enemyStartShield: 0,
     enemyAiSmartness: 0.45,
     rewards: { gold: 180, gems: 14, xp: 110, unlockUnitId: 'sylph_mender' },
   },
@@ -823,7 +822,6 @@ export const STORY_BATTLES: StoryBattleNode[] = [
     enemyStartEvo: 2,
     enemyBonusHpPct: 6,
     enemyBonusDmgPct: 0,
-    enemyStartShield: 0,
     enemyAiSmartness: 0.62,
     challenge: {
       mode: 'treasure',
@@ -864,7 +862,6 @@ export const STORY_BATTLES: StoryBattleNode[] = [
     enemyStartEvo: 1,
     enemyBonusHpPct: -4,
     enemyBonusDmgPct: -4,
-    enemyStartShield: 0,
     enemyAiSmartness: 0.55,
     rewards: {
       gold: 230,
@@ -901,7 +898,6 @@ export const STORY_BATTLES: StoryBattleNode[] = [
     enemyStartEvo: 1,
     enemyBonusHpPct: 2,
     enemyBonusDmgPct: 0,
-    enemyStartShield: 0,
     enemyAiSmartness: 0.66,
     bossEntity: BOSS_ENTITIES.mini_seraphina,
     rewards: {
@@ -940,7 +936,6 @@ export const STORY_BATTLES: StoryBattleNode[] = [
     enemyStartEvo: 2,
     enemyBonusHpPct: 6,
     enemyBonusDmgPct: 4,
-    enemyStartShield: 0,
     enemyAiSmartness: 0.72,
     bossModifier: BOSS_MODIFIERS.kingdoms_realm,
     bossEntity: BOSS_ENTITIES.aurelius,
@@ -983,7 +978,6 @@ export const STORY_BATTLES: StoryBattleNode[] = [
     enemyStartEvo: 2,
     enemyBonusHpPct: 12,
     enemyBonusDmgPct: 8,
-    enemyStartShield: 0,
     enemyAiSmartness: 0.76,
     bossEntity: BOSS_ENTITIES.guardian_first_king,
     challenge: {
@@ -1032,7 +1026,6 @@ export const STORY_BATTLES: StoryBattleNode[] = [
     enemyStartEvo: 1,
     enemyBonusHpPct: 4,
     enemyBonusDmgPct: 4,
-    enemyStartShield: 0,
     enemyAiSmartness: 0.65,
     rewards: { gold: 310, gems: 18, xp: 190, unlockUnitId: 'thorn_weaver' },
   },
@@ -1065,7 +1058,6 @@ export const STORY_BATTLES: StoryBattleNode[] = [
     enemyStartEvo: 1,
     enemyBonusHpPct: 2,
     enemyBonusDmgPct: 4,
-    enemyStartShield: 0,
     enemyAiSmartness: 0.7,
     challenge: {
       mode: 'survival',
@@ -1112,7 +1104,6 @@ export const STORY_BATTLES: StoryBattleNode[] = [
     enemyStartEvo: 2,
     enemyBonusHpPct: 8,
     enemyBonusDmgPct: 6,
-    enemyStartShield: 0,
     enemyAiSmartness: 0.72,
     bossEntity: BOSS_ENTITIES.mini_craghorn,
     rewards: {
@@ -1151,7 +1142,6 @@ export const STORY_BATTLES: StoryBattleNode[] = [
     enemyStartEvo: 2,
     enemyBonusHpPct: 10,
     enemyBonusDmgPct: 8,
-    enemyStartShield: 0,
     enemyAiSmartness: 0.76,
     bossModifier: BOSS_MODIFIERS.forest_realm,
     bossEntity: BOSS_ENTITIES.brambleheart,
@@ -1194,7 +1184,6 @@ export const STORY_BATTLES: StoryBattleNode[] = [
     enemyStartEvo: 2,
     enemyBonusHpPct: 8,
     enemyBonusDmgPct: 8,
-    enemyStartShield: 0,
     enemyAiSmartness: 0.78,
     challenge: {
       mode: 'reinforcement',
@@ -1247,7 +1236,6 @@ export const STORY_BATTLES: StoryBattleNode[] = [
     enemyStartEvo: 2,
     enemyBonusHpPct: 8,
     enemyBonusDmgPct: 8,
-    enemyStartShield: 0,
     enemyAiSmartness: 0.72,
     rewards: { gold: 390, gems: 22, xp: 240, unlockUnitId: 'plague_thrower' },
   },
@@ -1280,7 +1268,6 @@ export const STORY_BATTLES: StoryBattleNode[] = [
     enemyStartEvo: 2,
     enemyBonusHpPct: 8,
     enemyBonusDmgPct: 8,
-    enemyStartShield: 0,
     enemyAiSmartness: 0.74,
     challenge: {
       mode: 'reinforcement',
@@ -1329,7 +1316,6 @@ export const STORY_BATTLES: StoryBattleNode[] = [
     enemyStartEvo: 2,
     enemyBonusHpPct: 12,
     enemyBonusDmgPct: 10,
-    enemyStartShield: 0,
     enemyAiSmartness: 0.76,
     bossEntity: BOSS_ENTITIES.mini_grul,
     rewards: {
@@ -1368,7 +1354,6 @@ export const STORY_BATTLES: StoryBattleNode[] = [
     enemyStartEvo: 2,
     enemyBonusHpPct: 14,
     enemyBonusDmgPct: 12,
-    enemyStartShield: 0,
     enemyAiSmartness: 0.8,
     bossEntity: BOSS_ENTITIES.vexra,
     rewards: {
@@ -1412,7 +1397,6 @@ export const STORY_BATTLES: StoryBattleNode[] = [
     enemyStartEvo: 2,
     enemyBonusHpPct: 14,
     enemyBonusDmgPct: 12,
-    enemyStartShield: 0,
     enemyAiSmartness: 0.78,
     rewards: {
       gold: 500,
@@ -1450,7 +1434,6 @@ export const STORY_BATTLES: StoryBattleNode[] = [
     enemyStartEvo: 3,
     enemyBonusHpPct: 14,
     enemyBonusDmgPct: 12,
-    enemyStartShield: 0,
     enemyAiSmartness: 0.8,
     challenge: {
       mode: 'treasure',
@@ -1493,7 +1476,6 @@ export const STORY_BATTLES: StoryBattleNode[] = [
     enemyStartEvo: 2,
     enemyBonusHpPct: 4,
     enemyBonusDmgPct: 12,
-    enemyStartShield: 0,
     enemyAiSmartness: 0.8,
     challenge: {
       mode: 'time_challenge',
@@ -1535,7 +1517,6 @@ export const STORY_BATTLES: StoryBattleNode[] = [
     enemyStartEvo: 2,
     enemyBonusHpPct: 16,
     enemyBonusDmgPct: 14,
-    enemyStartShield: 0,
     enemyAiSmartness: 0.82,
     rewards: {
       gold: 620,
@@ -1572,7 +1553,6 @@ export const STORY_BATTLES: StoryBattleNode[] = [
     enemyStartEvo: 3,
     enemyBonusHpPct: 18,
     enemyBonusDmgPct: 15,
-    enemyStartShield: 0,
     enemyAiSmartness: 0.84,
     bossEntity: BOSS_ENTITIES.solarius,
     rewards: {
@@ -1616,7 +1596,6 @@ export const STORY_BATTLES: StoryBattleNode[] = [
     enemyStartEvo: 3,
     enemyBonusHpPct: 16,
     enemyBonusDmgPct: 16,
-    enemyStartShield: 0,
     enemyAiSmartness: 0.82,
     rewards: {
       gold: 640,
@@ -1654,7 +1633,6 @@ export const STORY_BATTLES: StoryBattleNode[] = [
     enemyStartEvo: 3,
     enemyBonusHpPct: 22,
     enemyBonusDmgPct: 20,
-    enemyStartShield: 0,
     enemyAiSmartness: 0.86,
     challenge: {
       mode: 'elite_army',
@@ -1696,7 +1674,6 @@ export const STORY_BATTLES: StoryBattleNode[] = [
     enemyStartEvo: 3,
     enemyBonusHpPct: 18,
     enemyBonusDmgPct: 18,
-    enemyStartShield: 0,
     enemyAiSmartness: 0.86,
     bossEntity: BOSS_ENTITIES.mini_cinderlord,
     rewards: {
@@ -1734,7 +1711,6 @@ export const STORY_BATTLES: StoryBattleNode[] = [
     enemyStartEvo: 3,
     enemyBonusHpPct: 22,
     enemyBonusDmgPct: 20,
-    enemyStartShield: 0,
     enemyAiSmartness: 0.88,
     bossModifier: BOSS_MODIFIERS.volcano_realm,
     bossEntity: BOSS_ENTITIES.malakor,
@@ -1776,7 +1752,6 @@ export const STORY_BATTLES: StoryBattleNode[] = [
     enemyStartEvo: 3,
     enemyBonusHpPct: 24,
     enemyBonusDmgPct: 22,
-    enemyStartShield: 0,
     enemyAiSmartness: 0.9,
     bossEntity: BOSS_ENTITIES.guardian_obsidian,
     challenge: {
@@ -1825,7 +1800,6 @@ export const STORY_BATTLES: StoryBattleNode[] = [
     enemyStartEvo: 3,
     enemyBonusHpPct: 22,
     enemyBonusDmgPct: 20,
-    enemyStartShield: 0,
     enemyAiSmartness: 0.86,
     rewards: {
       gold: 740,
@@ -1863,7 +1837,6 @@ export const STORY_BATTLES: StoryBattleNode[] = [
     enemyStartEvo: 3,
     enemyBonusHpPct: 14,
     enemyBonusDmgPct: 20,
-    enemyStartShield: 0,
     enemyAiSmartness: 0.88,
     challenge: {
       mode: 'time_challenge',
@@ -1906,7 +1879,6 @@ export const STORY_BATTLES: StoryBattleNode[] = [
     enemyStartEvo: 3,
     enemyBonusHpPct: 24,
     enemyBonusDmgPct: 22,
-    enemyStartShield: 0,
     enemyAiSmartness: 0.9,
     bossEntity: BOSS_ENTITIES.mini_astrid,
     rewards: {
@@ -1944,7 +1916,6 @@ export const STORY_BATTLES: StoryBattleNode[] = [
     enemyStartEvo: 3,
     enemyBonusHpPct: 26,
     enemyBonusDmgPct: 24,
-    enemyStartShield: 0,
     enemyAiSmartness: 0.92,
     bossModifier: BOSS_MODIFIERS.frozen_realm,
     bossEntity: BOSS_ENTITIES.cryovex,
@@ -1987,7 +1958,6 @@ export const STORY_BATTLES: StoryBattleNode[] = [
     enemyStartEvo: 3,
     enemyBonusHpPct: 20,
     enemyBonusDmgPct: 20,
-    enemyStartShield: 0,
     enemyAiSmartness: 0.92,
     challenge: {
       mode: 'survival',
@@ -2038,7 +2008,6 @@ export const STORY_BATTLES: StoryBattleNode[] = [
     enemyStartEvo: 3,
     enemyBonusHpPct: 26,
     enemyBonusDmgPct: 24,
-    enemyStartShield: 0,
     enemyAiSmartness: 0.9,
     rewards: { gold: 880, gems: 45, xp: 520, unlockUnitId: 'volt_turret' },
   },
@@ -2071,7 +2040,6 @@ export const STORY_BATTLES: StoryBattleNode[] = [
     enemyStartEvo: 3,
     enemyBonusHpPct: 26,
     enemyBonusDmgPct: 24,
-    enemyStartShield: 0,
     enemyAiSmartness: 0.92,
     bossEntity: BOSS_ENTITIES.guardian_foundry,
     challenge: {
@@ -2115,7 +2083,6 @@ export const STORY_BATTLES: StoryBattleNode[] = [
     enemyStartEvo: 3,
     enemyBonusHpPct: 28,
     enemyBonusDmgPct: 26,
-    enemyStartShield: 0,
     enemyAiSmartness: 0.94,
     bossEntity: BOSS_ENTITIES.mini_kora,
     rewards: {
@@ -2154,7 +2121,6 @@ export const STORY_BATTLES: StoryBattleNode[] = [
     enemyStartEvo: 3,
     enemyBonusHpPct: 30,
     enemyBonusDmgPct: 28,
-    enemyStartShield: 0,
     enemyAiSmartness: 0.95,
     bossModifier: BOSS_MODIFIERS.arcane_realm,
     bossEntity: BOSS_ENTITIES.vex9,
@@ -2199,7 +2165,6 @@ export const STORY_BATTLES: StoryBattleNode[] = [
     enemyStartEvo: 3,
     enemyBonusHpPct: 30,
     enemyBonusDmgPct: 28,
-    enemyStartShield: 0,
     enemyAiSmartness: 0.95,
     rewards: {
       gold: 1120,
@@ -2237,7 +2202,6 @@ export const STORY_BATTLES: StoryBattleNode[] = [
     enemyStartEvo: 3,
     enemyBonusHpPct: 26,
     enemyBonusDmgPct: 26,
-    enemyStartShield: 0,
     enemyAiSmartness: 0.96,
     challenge: {
       mode: 'survival',
@@ -2284,7 +2248,6 @@ export const STORY_BATTLES: StoryBattleNode[] = [
     enemyStartEvo: 3,
     enemyBonusHpPct: 34,
     enemyBonusDmgPct: 30,
-    enemyStartShield: 0,
     enemyAiSmartness: 0.98,
     bossEntity: BOSS_ENTITIES.mini_sol,
     rewards: {
@@ -2322,7 +2285,6 @@ export const STORY_BATTLES: StoryBattleNode[] = [
     enemyStartEvo: 3,
     enemyBonusHpPct: 36,
     enemyBonusDmgPct: 32,
-    enemyStartShield: 0,
     enemyAiSmartness: 1.0,
     bossModifier: BOSS_MODIFIERS.citadel_realm,
     bossEntity: BOSS_ENTITIES.xylaroth,
@@ -2365,7 +2327,6 @@ export const STORY_BATTLES: StoryBattleNode[] = [
     enemyStartEvo: 3,
     enemyBonusHpPct: 38,
     enemyBonusDmgPct: 34,
-    enemyStartShield: 0,
     enemyAiSmartness: 1.0,
     bossEntity: BOSS_ENTITIES.guardian_astral,
     challenge: {
@@ -2481,7 +2442,6 @@ export function buildStoryEnemyArmy(battle: StoryBattleNode): ArmyState {
     activeSynergyIds: [],
     globalHpBonusPct: battle.enemyBonusHpPct,
     globalDmgBonusPct: battle.enemyBonusDmgPct,
-    startShieldBonus: battle.enemyStartShield,
     squads: army.squads.map((sq, idx) => {
       let count = sq.unitLevels.length;
       if (isEliteArmyChallenge) {
