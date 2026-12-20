@@ -3820,9 +3820,10 @@ export function computeArmyRowFormationPositions(
       const line = getUnitCombatLine(def);
       const topEvo = Math.max(1, ...sq.unitLevels);
       const visScale = getLevelVisualScale(topEvo);
-      // Adapted per-row capacities so enlarged sprites have clear breathing room and zero overlap
-      const baseCap = visScale >= 1.48 ? 4 : visScale >= 1.16 ? 5 : 6;
-      const cap = Math.min(8, baseCap + capBonus);
+      // Keep larger squads together in wider rows where the arena width allows it.
+      // The final position spacing is compressed to fit the row inside the arena bounds.
+      const baseCap = visScale >= 1.48 ? 8 : visScale >= 1.16 ? 10 : 12;
+      const cap = Math.min(12, baseCap + capBonus);
       const rowCounts = computeStrictUnitRowCounts(sq.unitLevels.length, cap);
       let cursor = 0;
       for (const countInRow of rowCounts) {
