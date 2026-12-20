@@ -219,9 +219,12 @@ export class CombatEngine {
         };
         const x = clamp(slot.x, 54, ARENA_W - 54);
         const isAssassin = isAssassinUnit(def.id);
-        // Assassins deploy at the deepest rear edge and stay there until teleporting.
+        const assassinRadius = computeCombatCollisionRadius(def.radius, evoLevel);
+        // Keep Assassins at the deepest rear edge of the playable floor, fully inside it.
         const y = isAssassin
-          ? (team === 'player' ? ARENA_H - 58 : 58)
+          ? (team === 'player'
+              ? SANDY_MAX_Y - assassinRadius
+              : SANDY_MIN_Y + assassinRadius)
           : clamp(slot.y, 102, ARENA_H - 42);
         const stats = getUnitStatsForEvo(def, evoLevel, sq.masteryIds);
         const standardSpec = def.provisionalCombatTemplate ? getStandardUnitSpec(def.id) : undefined;
