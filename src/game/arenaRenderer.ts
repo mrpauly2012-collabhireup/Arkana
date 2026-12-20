@@ -209,7 +209,9 @@ export function computeArenaTransform(
   const islandH = isShortLandscape ? ARENA_H : isCompactViewport ? ARENA_H + 18 : ARENA_H + 28;
   const scale = Math.min(availW / islandW, availH / islandH);
   const offsetX = (canvasW - ARENA_W * scale) / 2;
-  const offsetY = safeTop + (availH - ARENA_H * scale) / 2;
+  // Anchor the arena to the bottom of the available canvas so portrait phones
+  // do not show a large unused sky/blue strip beneath the battlefield.
+  const offsetY = Math.max(safeTop, canvasH - safeBottom - ARENA_H * scale);
   return { scale, offsetX, offsetY };
 }
 
