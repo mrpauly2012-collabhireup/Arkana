@@ -224,7 +224,6 @@ export interface SynergyBonus {
   hpBonusPct: number;
   dmgBonusPct: number;
   spdBonusPct: number;
-  shieldStart: number;
 }
 
 export interface ArmyState {
@@ -237,7 +236,6 @@ export interface ArmyState {
   globalHpBonusPct: number;
   globalDmgBonusPct: number;
   globalAtkSpdPct: number;
-  startShieldBonus: number;
 }
 
 export interface StartingFormationOption {
@@ -257,7 +255,6 @@ export type RewardType =
   | 'rare_special';
 
 export type RareSpecialKind =
-  | 'shield'
   | 'vanguard_reinforce'
   | 'ascend_all'
   | 'elite_recruit';
@@ -334,7 +331,6 @@ export interface CombatUnit {
   postAttackRecoverySeconds?: number;
   /** Number of visible hits in the normal attack sequence; total damage remains the sequence total. */
   attackHitCount?: number;
-  shield: number;
   damage: number;
   attackSpeed: number;
   moveSpeed: number;
@@ -368,8 +364,6 @@ export interface CombatUnit {
   knockbackVy: number;
   damageReduction: number;
   damageReductionTimer: number;
-  /** Brief timer set only when an active shield ability is cast (prevents permanent passive shield bubbles) */
-  shieldVisualTimer?: number;
   seed: number;
   /** Optional live army-growth staging animation properties */
   spawnDropHeight?: number;
@@ -436,7 +430,6 @@ export interface VisualEffect {
     | 'blossom_wave'
     | 'nanite_beam'
     | 'briar_ring'
-    | 'shield_pop'
     | 'hex_barrier'
     | 'stone_armor'
     | 'lightning_arc'
@@ -673,7 +666,6 @@ export interface StoryBattleNode {
   enemyStartEvo: number;
   enemyBonusHpPct: number;
   enemyBonusDmgPct: number;
-  enemyStartShield: number;
   enemyAiSmartness: number; // 0.4..1.0
   bossModifier?: BossBattleModifier;
   bossEntity?: BossEntityConfig;
