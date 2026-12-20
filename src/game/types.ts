@@ -329,6 +329,11 @@ export interface CombatUnit {
   resistanceType?: IncomingDamageType;
   resistanceRating?: number;
   normalAttackDamageType?: IncomingDamageType;
+  /** Standard Unit Bible timing: visual attack animation and post-animation recovery are separate. */
+  sourceAttackDurationSeconds?: number;
+  postAttackRecoverySeconds?: number;
+  /** Number of visible hits in the normal attack sequence; total damage remains the sequence total. */
+  attackHitCount?: number;
   shield: number;
   damage: number;
   attackSpeed: number;
