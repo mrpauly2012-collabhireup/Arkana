@@ -7,6 +7,9 @@ const SANDY_MIN_X = 72;
 const SANDY_MAX_X = ARENA_W - 72;
 const SANDY_MIN_Y = 150;
 const SANDY_MAX_Y = 760;
+
+// Reduce all live combat walking movement by 50%; x2 battle speed remains unchanged.
+const COMBAT_WALK_SPEED_MULTIPLIER = 0.5;
 import {
   CHARACTER_MAP,
   getLevelVisualScale,
@@ -218,7 +221,14 @@ export class CombatEngine {
           y: team === 'player' ? ARENA_H - 180 : 180,
         };
         const x = clamp(slot.x, 54, ARENA_W - 54);
-        const y = clamp(slot.y, 102, ARENA_H - 42);
+        const isAssassin = isAssassinUnit(def.id);
+        const assassinRadius = computeCombatCollisionRadius(def.radius, evoLevel);
+        // Keep Assassins at the deepest rear edge of the playable floor, fully inside it.
+        const y = isAssassin
+          ? (team === 'player'
+              ? SANDY_MAX_Y - assassinRadius
+              : SANDY_MIN_Y + assassinRadius)
+          : clamp(slot.y, 102, ARENA_H - 42);
         const stats = getUnitStatsForEvo(def, evoLevel, sq.masteryIds);
         const standardSpec = def.provisionalCombatTemplate ? getStandardUnitSpec(def.id) : undefined;
         const combatLine = getUnitCombatLine(def);
@@ -1674,20 +1684,40 @@ export class CombatEngine {
       u.attackCooldown = Math.max(0, u.attackCooldown - clampedDt);
       u.abilityCooldown = Math.max(0, u.abilityCooldown - clampedDt);
 
-      // Acquire / Validate target with crowd-aware distribution so units don't dogpile one foe
-      const target = this.selectTarget(u, livingUnits);
-      u.targetUid = target ? target.uid : null;
+      // Keep the current target and facing stable until an attack/ability animation
+      // has completed. Re-targeting or turning mid-swing causes visible snapping.
+      const actionStillPlaying =
+        (u.animState === 'attack' || u.animState === 'ability') &&
+        u.animTimer <= (u.actionAnimDuration ?? 0.42);
+      const lockedTarget = actionStillPlaying && u.targetUid
+        ? livingUnits.find((candidate) => candidate.uid === u.targetUid && !candidate.dead && !candidate.vanished)
+        : undefined;
+      const target = actionStillPlaying
+        ? (lockedTarget ?? null)
+        : this.selectTarget(u, livingUnits);
+      if (!actionStillPlaying) {
+        u.targetUid = target ? target.uid : null;
+      }
 
       if (!target) {
-        u.animState = 'idle';
+        if (!actionStillPlaying) u.animState = 'idle';
+        // Finish the current action in place even if its target has just fallen.
         continue;
       }
 
       const dx = target.x - u.x;
       const dy = target.y - u.y;
       const dist = Math.hypot(dx, dy);
-      if (Math.abs(dx) > 2) {
-        u.facing = dx >= 0 ? 1 : -1;
+      // Facing has a small dead zone while walking; never turn during an active action.
+      if (!actionStillPlaying && Math.abs(dx) > 12) {
+        const desiredFacing = dx >= 0 ? 1 : -1;
+        if (desiredFacing !== u.facing) u.facing = desiredFacing;
+      }
+
+      if (actionStillPlaying) {
+        u.vx = 0;
+        u.vy = 0;
+        continue;
       }
 
       const effectiveRange = u.attackRange + target.radius + u.radius * 0.7;
@@ -1742,6 +1772,24 @@ export class CombatEngine {
         continue;
       }
 
+      // Reappeared assassins hold their teleport landing point and attack from behind.
+      // They never chase targets or drift from this position.
+      if (isAssassinUnit(u.characterId) && u.assassinPhase === 'reappeared') {
+        u.vx = 0;
+        u.vy = 0;
+        if (!isHealingAlly && dist <= effectiveRange && u.attackCooldown <= 0) {
+          this.performBasicAttack(u, target, overtimeMult);
+          const finalAtkSpd = u.attackSpeed * u.buffAtkSpdMult * chillAtkMult;
+          u.attackCooldown = 1 / Math.max(0.28, finalAtkSpd);
+          u.actionAnimDuration = u.sourceAttackDurationSeconds ?? clamp(0.56 / Math.max(0.45, finalAtkSpd), 0.24, 0.64);
+          u.animState = 'attack';
+          u.animTimer = 0.01;
+        } else if (u.animState !== 'attack' && u.animState !== 'ability') {
+          u.animState = 'idle';
+        }
+        continue;
+      }
+
       // Attack / Heal when inside range — with smart tactical kiting for backline units under melee pressure
       if (dist <= effectiveRange) {
         u.vx = 0;
@@ -1765,7 +1813,7 @@ export class CombatEngine {
           const awayX = -dx / (dist || 1);
           const awayY = -dy / (dist || 1);
           // Smoothly reposition backward/diagonally away from melee diver while attack is recharging
-          const kiteSpeed = u.moveSpeed * 0.68 * chillMoveMult;
+          const kiteSpeed = u.moveSpeed * 0.68 * chillMoveMult * COMBAT_WALK_SPEED_MULTIPLIER;
           const stepX = awayX * kiteSpeed * clampedDt;
           const stepY =
             (awayY * flipY >= -0.2 ? awayY : flipY * 0.65) * kiteSpeed * clampedDt;
@@ -1919,9 +1967,9 @@ export class CombatEngine {
             u.animState = 'idle';
           }
         } else {
-          const effSpeed = u.moveSpeed * chillMoveMult;
-          const steer = this.computeBacklineSteering(u, goalX, goalY, livingUnits);
+          const effSpeed = u.moveSpeed * chillMoveMult * COMBAT_WALK_SPEED_MULTIPLIER;
           const stepLen = Math.min(effSpeed * clampedDt, distToGoal);
+          const steer = this.computeBacklineSteering(u, goalX, goalY, livingUnits);
           const nextX = clamp(u.x + steer.x * stepLen, SANDY_MIN_X, SANDY_MAX_X);
           let nextY = clamp(u.y + steer.y * stepLen, SANDY_MIN_Y, SANDY_MAX_Y);
           if (safeFrontCapY !== null) {
@@ -2214,19 +2262,17 @@ export class CombatEngine {
     // 1. SPECIALIST ASSASSINS (reappeared behind enemy back row):
     // Attack enemy backline -> midline -> nearest remaining enemy from their specialist position
     if (isReappearedAssassin) {
-      const assassinPool =
-        enemyRearline.length > 0
-          ? enemyRearline
-          : enemyMidline.length > 0
-          ? enemyMidline
-          : enemies;
-      if (u.targetUid) {
-        const existing = assassinPool.find((e) => e.uid === u.targetUid);
-        if (existing && distTo(existing) <= u.attackRange + existing.radius + u.radius + 65) {
-          return existing;
-        }
-      }
-      return pickClosestWithSpread(assassinPool, 26, 0.08);
+      return enemies.reduce((best, candidate) =>
+        distTo(candidate) < distTo(best) ? candidate : best
+      );
+    }
+
+    // Reappeared assassins are immediate flank threats; defenders prioritise them.
+    const flankingAssassins = enemies.filter((e) => e.assassinPhase === 'reappeared');
+    if (flankingAssassins.length > 0) {
+      return flankingAssassins.reduce((best, candidate) =>
+        distTo(candidate) < distTo(best) ? candidate : best
+      );
     }
 
     // 2. RANGED / MIDLINE / BACKLINE ATTACKERS:

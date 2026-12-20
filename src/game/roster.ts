@@ -550,24 +550,30 @@ export function getUnitStatsForEvo(
   return {
     // Standard Units use their individual Bible starting values directly. Legacy role scaling
     // remains available only to non-standard characters; evolution and selected masteries still apply.
-    hp: Math.round(
+    // Global battle pacing pass: reduce survivability and increase outgoing attack
+    // power consistently for every unit, while preserving each unit's relative stats.
+    hp: Math.max(1, Math.round(
       def.baseHp *
         (hasStandardBibleStats ? 1 : tuning.hpScale) *
         tier.hpMult *
-        (1 + masteryHpPct / 100)
-    ),
+        (1 + masteryHpPct / 100) *
+        0.5
+    )),
     damage: Math.max(
       hasStandardBibleStats && standardSpec?.supportOnly ? 0 : 1,
       Math.round(
         def.baseDamage *
           (hasStandardBibleStats ? 1 : tuning.dmgScale) *
           tier.dmgMult *
-          (1 + masteryDmgPct / 100)
+          (1 + masteryDmgPct / 100) *
+          1.25
       )
     ),
-    armor: def.baseArmor + (hasStandardBibleStats ? 0 : tuning.armorBonus) +
+    armor: Math.max(0, Math.round((
+      def.baseArmor + (hasStandardBibleStats ? 0 : tuning.armorBonus) +
       (hasStandardBibleStats ? 0 : (def.baseArmor >= 12 ? (clamped - 1) * 4 : (clamped - 1) * 2)) +
-      masteryArmor,
+      masteryArmor
+    ) * 0.75)),
     attackSpeed: hasStandardBibleStats
       ? attackCycleSeconds > 0 ? Number((1 / attackCycleSeconds).toFixed(4)) : 0
       : Number((def.attackSpeed * (1 + masteryAtkSpdPct / 100)).toFixed(2)),
