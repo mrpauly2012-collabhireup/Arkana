@@ -18,6 +18,7 @@ import {
   VolumeX,
 } from 'lucide-react';
 import { ArenaBiomeTheme, ArenaViewportInsets, renderBattleCanvas } from '../game/arenaRenderer';
+import { preloadSquadBattleSprites } from '../game/characterSprites';
 import {
   animateStageEnemyReward,
   BattleMomentumSnapshot,
@@ -207,6 +208,10 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
 
   // Initialize fresh CombatEngine for each new round & run 3 -> 2 -> 1 -> FIGHT! countdown
   useEffect(() => {
+    // Preload approved character animation sheets before the first live clash.
+    preloadSquadBattleSprites(playerArmy.squads.map((s) => s.characterId), 'player');
+    preloadSquadBattleSprites(aiArmy.squads.map((s) => s.characterId), 'ai');
+
     const prefersReducedMotion =
       typeof window !== 'undefined' &&
       window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -396,10 +401,10 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
           w,
           h,
           visualTime,
+          stage.units,
           [],
-          [],
-          [],
-          [],
+          stage.effects,
+          stage.floatingTexts,
           false,
           cosmeticRef.current,
           stageInsetsRef.current,
@@ -514,10 +519,10 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
           w,
           h,
           visualTime,
-          [],
-          [],
-          [],
-          [],
+          engine.units,
+          engine.projectiles,
+          engine.effects,
+          engine.floatingTexts,
           false,
           cosmeticRef.current,
           liveCombatInsetsRef.current,
