@@ -661,7 +661,7 @@ export function generateArenaWave(
       sizeScale: Math.min(1.3, 0.65 + loopIndex * 0.1),
       hpBonusPct: Math.min(75, Math.round(loopIndex * 10)),
       dmgBonusPct: Math.min(60, Math.round(loopIndex * 8)),
-      startShield: 0, 25 + loopIndex * 22),
+      startShield: 0,
       unlockAbilities: true,
     });
 
@@ -704,7 +704,7 @@ export function generateArenaWave(
   const dmgBonusPct = Math.round(
     waveNumber === 1 ? -14 : waveNumber === 2 ? -6 : (waveNumber - 3) * 5 + (isElite ? 7 : 0)
   );
-  const startShield = waveNumber <= 2 ? 0 : Math.min(150, (waveNumber - 2) * 10 + (isElite ? 20 : 0));
+  const startShield = 0;
 
   const aiArmy = buildArenaEnemyArmy(
     isElite ? `Elite ${arch.name}` : arch.name,
