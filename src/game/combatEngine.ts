@@ -219,6 +219,7 @@ export class CombatEngine {
         const x = clamp(slot.x, 54, ARENA_W - 54);
         const y = clamp(slot.y, 102, ARENA_H - 42);
         const stats = getUnitStatsForEvo(def, evoLevel, sq.masteryIds);
+        const standardSpec = def.provisionalCombatTemplate ? getStandardUnitSpec(def.id) : undefined;
         const combatLine = getUnitCombatLine(def);
         const isVanguardRole = def.role === 'Tank' || def.role === 'Frontline' || def.role === 'Melee';
         const isArcaneRole =
@@ -282,6 +283,10 @@ export class CombatEngine {
           attackSpeed: atkSpd,
           moveSpeed: stats.moveSpeed * mutatorMoveMult,
           attackRange: def.attackRange,
+          normalAttackDamageType: standardSpec?.attackDamageType,
+          sourceAttackDurationSeconds: standardSpec?.attackAnimationMs != null ? standardSpec.attackAnimationMs / 1000 : undefined,
+          postAttackRecoverySeconds: standardSpec?.postAnimationRecoverySeconds ?? standardSpec?.postAttackRecoveryOverrideSeconds,
+          attackHitCount: standardSpec?.hitCount,
           radius: computeCombatCollisionRadius(def.radius, evoLevel),
           isFlying: def.isFlying,
           isStationary: def.isStationary,
@@ -1786,7 +1791,7 @@ export class CombatEngine {
           }
           const finalAtkSpd = u.attackSpeed * u.buffAtkSpdMult * chillAtkMult;
           u.attackCooldown = 1 / Math.max(0.28, finalAtkSpd);
-          u.actionAnimDuration = clamp(0.56 / Math.max(0.45, finalAtkSpd), 0.24, 0.64);
+          u.actionAnimDuration = u.sourceAttackDurationSeconds ?? clamp(0.56 / Math.max(0.45, finalAtkSpd), 0.24, 0.64);
           u.animState = 'attack';
           u.animTimer = 0.01;
         } else if (!canBackstep) {
