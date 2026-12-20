@@ -3746,22 +3746,24 @@ export function computeArmyRowFormationPositions(
 
   // Safe vertical zones accounting for foot-anchored enlarged sprites:
   // Preserves exact frontline engagement distance while giving front/mid/rear ranks generous visual breathing room.
+  // Keep every formation row on the visible arena floor, clear of the decorative border.
+  // Player deploys in the lower half; AI deploys in the upper half, mirrored across the centre.
   const zoneFrontY =
     mode === 'combat'
       ? team === 'player'
-        ? 556
-        : 364
+        ? 560
+        : 360
       : team === 'player'
-      ? 634
-      : 282;
+        ? 590
+        : 330;
   const zoneRearY =
     mode === 'combat'
       ? team === 'player'
-        ? 886
-        : 84
+        ? 770
+        : 150
       : team === 'player'
-      ? 884
-      : 80;
+        ? 770
+        : 150;
   const zoneMinY = Math.min(zoneFrontY, zoneRearY);
   const zoneMaxY = Math.max(zoneFrontY, zoneRearY);
   const availableDepth = zoneMaxY - zoneMinY;
