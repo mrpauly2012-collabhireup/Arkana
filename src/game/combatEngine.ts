@@ -1691,7 +1691,7 @@ export class CombatEngine {
 
       const hasFriendlyFrontline =
         isBackline &&
-        livingUnits.some(
+        frameUnits.some(
           (o) =>
             o.team === u.team &&
             !o.dead &&
@@ -1875,9 +1875,9 @@ export class CombatEngine {
           ARENA_W - 42
         );
 
-        const horizOffset = target.x - goalX;
+        const horizOffset = targetFrame.x - goalX;
         const vertReach = Math.sqrt(Math.max(16, desiredDist * desiredDist - horizOffset * horizOffset));
-        let goalY = clamp(target.y + flipY * vertReach, 44, ARENA_H - 44);
+        let goalY = clamp(targetFrame.y + flipY * vertReach, 44, ARENA_H - 44);
 
         // Never advance past our own melee frontline screen while friendly melee remain alive
         if (safeFrontCapY !== null) {
@@ -1888,7 +1888,7 @@ export class CombatEngine {
         }
 
         // Never needlessly retreat backward past current position if target is already forward
-        const targetIsAhead = (target.y - u.y) * flipY < 0;
+        const targetIsAhead = (targetFrame.y - u.y) * flipY < 0;
         if (targetIsAhead) {
           goalY = u.team === 'player' ? Math.min(u.y, goalY) : Math.max(u.y, goalY);
         }
@@ -2305,7 +2305,6 @@ export class CombatEngine {
       const existing = enemies.find((e) => e.uid === u.targetUid);
       if (existing) {
         const dExisting = distTo(existing);
-        const existingCrowd = crowdCounts.get(existing.uid) ?? 0;
         if (dExisting <= u.attackRange + existing.radius + u.radius * 0.75 + 24) {
           return existing;
         }
