@@ -12,7 +12,6 @@ import {
   Pause,
   Play,
   RotateCcw,
-  Shield,
   Skull,
   Sparkles,
   Swords,
@@ -135,7 +134,6 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
     )
   );
   const [armyVitality, setArmyVitality] = useState<number>(1.0); // 0.35 -> 1.0 carryover between waves
-  const [nextWaveShieldBonus, setNextWaveShieldBonus] = useState<number>(0);
   const [phase, setPhase] = useState<ArenaPhase>('fighting');
 
   const [wavesCleared, setWavesCleared] = useState(0);
@@ -358,15 +356,7 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
       }
     };
 
-    const battleArmy: ArmyState =
-      nextWaveShieldBonus > 0
-        ? {
-            ...playerArmyRef.current,
-            startShieldBonus: playerArmyRef.current.startShieldBonus + nextWaveShieldBonus,
-          }
-        : playerArmyRef.current;
-
-    const engine = new CombatEngine(battleArmy, currentWave.aiArmy, {
+    const engine = new CombatEngine(playerArmyRef.current, currentWave.aiArmy, {
       onHitSfx: (k) => sound.playCombat(k),
       onImpactEvent: handleImpactEvent,
       bossEntity: currentWave.bossEntity,
@@ -730,8 +720,6 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
 
     if (action === 'mend') {
       setArmyVitality((v) => Math.min(1, v + 0.3));
-    } else if (action === 'fortify') {
-      setNextWaveShieldBonus((s) => s + 110);
     } else if (action === 'rally') {
       setPlayerArmy((prev) => {
         const next = { ...prev, globalDmgBonusPct: prev.globalDmgBonusPct + 8 };
@@ -1164,11 +1152,6 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
                       style={{ width: `${vitalityPct}%` }}
                     />
                   </div>
-                  {nextWaveShieldBonus > 0 && (
-                    <div className="mt-1 text-[10.5px] font-bold text-sky-600">
-                      +{nextWaveShieldBonus} Opening Shield Ready!
-                    </div>
-                  )}
                 </div>
 
                 <div className="rounded-2xl bg-white border-2 border-slate-200 p-3">
@@ -1200,19 +1183,13 @@ export const ArenaRunScreen: React.FC<ArenaRunScreenProps> = ({
                   )}
                 </div>
 
-                <div className="grid grid-cols-3 gap-2">
+                <div className="grid grid-cols-2 gap-2">
                   {[
                     {
                       id: 'mend' as CampActionId,
                       title: 'Rest & Mend',
                       sub: '+30% Vitality',
                       icon: <Heart className="w-4 h-4 text-emerald-600" />,
-                    },
-                    {
-                      id: 'fortify' as CampActionId,
-                      title: 'Fortify Camp',
-                      sub: '+110 Shield',
-                      icon: <Shield className="w-4 h-4 text-sky-600" />,
                     },
                     {
                       id: 'rally' as CampActionId,
