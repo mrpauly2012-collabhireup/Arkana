@@ -45,8 +45,8 @@ const RARITY_MAP: Record<string, CharacterDef['rarity']> = {
 const importedGameIds = new Map<string, ImportedCharacterAsset>();
 
 /**
- * Creates the 51 non-duplicate, non-excluded imported units. Canonical Moss Golem is retained
- * separately from its duplicate pack copy. Role-matched legacy definitions are used only as
+ * Creates the 52 approved standard units. The canonical Moss Golem uses the moss_golem game ID;
+ * Frost Golem and Shogun Snail are excluded. Role-matched legacy definitions are used only as
  * provisional compatibility templates for fields the Bible deliberately leaves unresolved.
  * They are never added to the selectable roster or returned from the live character map.
  */
@@ -69,11 +69,11 @@ export function buildImportedStandardRoster(templates: CharacterDef[]): Characte
   importedGameIds.clear();
 
   const activeAssets = IMPORTED_STANDARD_UNIT_ASSETS.filter(
-    (asset) => asset.id !== 'moss-golem' && asset.id !== 'frost-golem' && asset.id !== 'shogun-snail'
+    (asset) => asset.id !== 'frost-golem' && asset.id !== 'shogun-snail'
   );
 
   return activeAssets.map((asset) => {
-    const gameId = `pack_${asset.id}`;
+    const gameId = asset.id === 'moss-golem' ? 'moss_golem' : `pack_${asset.id}`;
     const spec = getStandardUnitSpec(gameId);
     if (!spec) throw new Error(`Missing approved Standard Unit specification for ${gameId}`);
 
