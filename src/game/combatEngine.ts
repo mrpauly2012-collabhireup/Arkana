@@ -23,6 +23,7 @@ import {
   CombatLine,
   CombatUnit,
   FloatingText,
+  IncomingDamageType,
   MAX_EVOLUTION_LEVEL,
   Projectile,
   RewardCard,
@@ -2557,11 +2558,12 @@ export class CombatEngine {
               ? 370
               : 290,
           damage: hitDamage,
+          damageType: standardSpec?.attackDamageType,
           kind,
           color: def.id === 'ember_drake' ? '#38bdf8' : def.palette.glow,
           aoeRadius: def.attackType === 'aoe' ? (kind === 'missile' ? 44 : 48) : 0,
           knockback: def.attackType === 'aoe' ? (kind === 'missile' ? 42 : 52) : 0,
-          poisonDps: kind === 'poison' ? Math.round(dmg * 0.34) : 0,
+          poisonDps: kind === 'poison' ? Math.round(hitDamage * 0.34) : 0,
           chillDuration: def.id === 'ember_drake' || def.id === 'skybow' ? 1.4 : 0,
           alive: true,
           isCrit,
@@ -3390,7 +3392,7 @@ export class CombatEngine {
       const enemies = this.units.filter((u) => u.team !== p.team && !u.dead && !u.vanished);
       for (const e of enemies) {
         if (Math.hypot(e.x - p.targetX, e.y - p.targetY) <= p.aoeRadius + e.radius) {
-          this.applyDamage(source ?? null, e, p.damage, Boolean(p.isCrit), armorPierce);
+          this.applyDamage(source ?? null, e, p.damage, Boolean(p.isCrit), armorPierce, p.damageType);
           if (p.poisonDps) {
             e.poisonTimer = 4.0;
             e.poisonDps = Math.max(e.poisonDps, p.poisonDps);
@@ -3417,7 +3419,7 @@ export class CombatEngine {
     } else {
       const tgt = this.units.find((u) => u.uid === p.targetUid && !u.dead && !u.vanished);
       if (tgt) {
-        this.applyDamage(source ?? null, tgt, p.damage, Boolean(p.isCrit), armorPierce);
+        this.applyDamage(source ?? null, tgt, p.damage, Boolean(p.isCrit), armorPierce, p.damageType);
         if (p.poisonDps) {
           tgt.poisonTimer = 3.5;
           tgt.poisonDps = Math.max(tgt.poisonDps, p.poisonDps);
