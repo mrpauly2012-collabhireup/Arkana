@@ -377,7 +377,7 @@ const WAVE_ARCHETYPES: Array<{ name: string; roster: string[]; hint: string }> =
   {
     name: 'Arcane Foundry',
     roster: ['aegis_bot', 'volt_turret', 'rail_vanguard', 'nano_medic'],
-    hint: 'Shielded constructs backed by repair drones and sniper rails.',
+    hint: 'Armoured constructs backed by repair drones and sniper rails.',
   },
   {
     name: 'Infernal Legion',
