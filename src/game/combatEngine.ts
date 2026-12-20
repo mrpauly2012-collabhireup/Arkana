@@ -1216,7 +1216,7 @@ export class CombatEngine {
 
   /**
    * Triggers a fair, telegraphed Story Boss special battlefield ability using the exact
-   * same shield, buff, damage, and VFX systems as regular combat units.
+   * same buff, damage, and VFX systems as regular combat units.
    */
   private triggerBossModifier(mod: BossBattleModifier) {
     const aiUnits = this.units.filter((u) => !u.dead && u.team === 'ai');
@@ -1718,11 +1718,6 @@ export class CombatEngine {
         hasFriendlyFrontline &&
         this.elapsed < 2.6 &&
         dist > 155;
-
-      // Enforce clean shield cap so stacked barriers stay tactical and never cause infinite stalemates
-
-
-
 
 
       // Cast Ability when ready and in range (Giant Bosses use their dedicated multi-phase Boss abilities)
@@ -2634,7 +2629,7 @@ export class CombatEngine {
 
     switch (def.abilityType) {
       case 'shield_wall': {
-        // Orc Warrior — Bastion Shield: tactical barrier absorbing incoming frontline burst without stalling battles
+        // Defensive stance: reduces incoming frontline damage without adding a separate shield pool
         u.damageReduction = Math.max(u.damageReduction, 0.2);
         u.damageReductionTimer = Math.max(u.damageReductionTimer, 2.8);
         for (const a of allies) {
