@@ -1715,8 +1715,7 @@ export class CombatEngine {
         isBackline &&
         !isHealingAlly &&
         !this.frontlineEngaged &&
-        hasFriendlyFrontline &&
-        dist > 155;
+        hasFriendlyFrontline;
 
 
       // Cast Ability when ready and in range (Giant Bosses use their dedicated multi-phase Boss abilities)
