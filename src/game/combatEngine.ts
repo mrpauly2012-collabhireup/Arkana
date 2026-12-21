@@ -1963,7 +1963,7 @@ export class CombatEngine {
         }
       } else {
         // FRONTLINE / MELEE: Advance naturally to engage enemies with crowd-aware slots
-        const effSpeed = u.moveSpeed * chillMoveMult;
+        const effSpeed = u.moveSpeed * chillMoveMult * COMBAT_WALK_SPEED_MULTIPLIER;
         const steer = this.computeSteering(u, target, livingUnits, effectiveRange);
         const desiredStep = effSpeed * clampedDt;
         const gapToRange = Math.max(0, dist - effectiveRange + 2);
