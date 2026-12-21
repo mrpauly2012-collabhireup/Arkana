@@ -5,6 +5,7 @@ import {
   Heart,
   Lock,
   Sparkles,
+  Shield,
   Swords,
   Users,
   X,
