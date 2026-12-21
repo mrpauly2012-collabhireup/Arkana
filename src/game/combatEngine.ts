@@ -2013,13 +2013,13 @@ export class CombatEngine {
               const aMinY = SANDY_MIN_Y;
               const aMaxY = SANDY_MAX_Y;
               a.x = clamp(a.x - nx * pushA, SANDY_MIN_X, SANDY_MAX_X);
-              a.y = clamp(a.y - ny * pushA, aMinY, aMaxY);
+              a.y = clamp(a.y - ny * pushA * (sameTeam ? 0.35 : 1), aMinY, aMaxY);
             }
             if (!b.isStationary) {
               const bMinY = SANDY_MIN_Y;
               const bMaxY = SANDY_MAX_Y;
               b.x = clamp(b.x + nx * pushB, SANDY_MIN_X, SANDY_MAX_X);
-              b.y = clamp(b.y + ny * pushB, bMinY, bMaxY);
+              b.y = clamp(b.y + ny * pushB * (sameTeam ? 0.35 : 1), bMinY, bMaxY);
             }
           }
         }
