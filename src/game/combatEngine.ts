@@ -997,8 +997,7 @@ export class CombatEngine {
               for (const p of pUnits) {
                 if (Math.hypot(p.x - pt.x, p.y - pt.y) <= 76) {
                   this.applyDamage(boss, p, Math.round(baseDmg * 0.9), true);
-                }
-              }
+                }              }
               this.effects.push(
                 {
                   id: this.nextId('fx'),
@@ -1716,7 +1715,6 @@ export class CombatEngine {
         !isHealingAlly &&
         !this.frontlineEngaged &&
         hasFriendlyFrontline &&
-        this.elapsed < 2.6 &&
         dist > 155;
 
 
@@ -1997,8 +1995,7 @@ export class CombatEngine {
           const enemyReachCap = Math.max(
             32,
             Math.max(a.attackRange, b.attackRange) + a.radius + b.radius * 0.65 - 2
-          );
-          const minGap = sameTeam
+          );          const minGap = sameTeam
             ? Math.max(52, (a.radius + b.radius) * 1.72 + 16)
             : Math.min(Math.max(38, (a.radius + b.radius) * 1.42 + 8), enemyReachCap);
           if (dist < minGap) {
@@ -2997,8 +2994,7 @@ export class CombatEngine {
             if (e.uid !== target.uid && Math.hypot(e.x - target.x, e.y - target.y) < 58) {
               this.applyDamage(u, e, Math.round(dmgBase * 0.75));
             }
-          }
-        }
+          }        }
         break;
       }
 
@@ -3997,8 +3993,7 @@ function makeStageUnit(
     radius: computeCombatCollisionRadius(def.radius, evoLevel),
     isFlying: def.isFlying,
     isStationary: def.isStationary,
-    attackCooldown: 0,
-    abilityCooldown: 0,
+    attackCooldown: 0,    abilityCooldown: 0,
     abilityMaxCooldown: def.abilityCooldown,
     abilityUnlocked: sq.abilityUnlocked,
     abilityRank: sq.abilityRank,
@@ -4997,125 +4992,3 @@ export function queueLiveFormationDualSpawn(
 
     return startOffsetSec + Math.max(0, addCount - 1) * interval;
   };
-
-  // Player deploys immediately; Enemy AI visibly reveals & deploys its pick right alongside
-  const playerEnd = scheduleTeamFormationSpawn('player', updatedPlayerArmy, playerCharId, 0.08);
-  if (updatedAiArmy && aiCharId) {
-    scheduleTeamFormationSpawn('ai', updatedAiArmy, aiCharId, playerEnd + 0.24);
-  }
-
-  stage.finishAt = maxEventTime + 0.56;
-}
-
-/**
- * Updates the top-half Enemy Army on an active LiveArmyStage so visible enemy rewards
- * or upgrades appear accurately before Round 1 begins.
- */
-export function syncStageEnemyArmy(stage: LiveArmyStage, aiArmy: ArmyState) {
-  stage.units = stage.units.filter((u) => u.team !== 'ai');
-  const aiPositions = computeStagingFormationPositions(aiArmy, 'ai');
-  for (const sq of aiArmy.squads) {
-    const slots = aiPositions.get(sq.characterId) ?? [];
-    sq.unitLevels.forEach((evoLv, idx) => {
-      const slot = slots[idx] ?? { x: ARENA_W * 0.5, y: 106 };
-      stage.units.push(makeStageUnit(`SAI_${stage.seq++}`, aiArmy, sq, evoLv, slot.x, slot.y, 'ai'));
-    });
-  }
-}
-
-/**
- * Smoothly moves both armies on the live stage from outer staging margins into their
- * balanced, symmetric Round 1 battle formations so both complete armies are prominently
- * visible face-to-face on the unobstructed pre-battle battlefield.
- */
-export function repositionStageToPreBattle(
-  stage: LiveArmyStage,
-  playerArmy: ArmyState,
-  aiArmy: ArmyState
-) {
-  const playerSlots = computeArmyRowFormationPositions(playerArmy, 'player', 'combat');
-  const aiSlots = computeArmyRowFormationPositions(aiArmy, 'ai', 'combat');
-
-  for (const sq of playerArmy.squads) {
-    const existing = stage.units.filter(
-      (u) => u.team === 'player' && u.characterId === sq.characterId
-    );
-    const slots = playerSlots.get(sq.characterId) ?? [];
-    existing.forEach((u, idx) => {
-      const slot = slots[idx];
-      if (slot) {
-        u.targetX = slot.x;
-        u.targetY = slot.y;
-        u.animState = 'walk';
-      }
-    });
-  }
-
-  for (const sq of aiArmy.squads) {
-    const existing = stage.units.filter(
-      (u) => u.team === 'ai' && u.characterId === sq.characterId
-    );
-    const slots = aiSlots.get(sq.characterId) ?? [];
-    existing.forEach((u, idx) => {
-      const slot = slots[idx];
-      if (slot) {
-        u.targetX = slot.x;
-        u.targetY = slot.y;
-        u.animState = 'walk';
-      }
-    });
-  }
-}
-
-/**
- * Visibly updates the Enemy Army on the top half of the live stage when the AI selects
- * a between-round reward or upgrade, spawning highlight auras and a clear floating callout.
- */
-export function animateStageEnemyReward(
-  stage: LiveArmyStage,
-  updatedAiArmy: ArmyState,
-  card: RewardCard
-) {
-  syncStageEnemyArmy(stage, updatedAiArmy);
-
-  const aiUnits = stage.units.filter((u) => u.team === 'ai');
-  const affectedUnits = card.characterId
-    ? aiUnits.filter((u) => u.characterId === card.characterId)
-    : aiUnits;
-
-  const anchorUnits = affectedUnits.length > 0 ? affectedUnits : aiUnits;
-  for (const u of anchorUnits) {
-    u.spawnScale = card.type === 'evolve' ? 1.24 : 0.82;
-    u.buffTimer = 0.95;
-  }
-
-  if (anchorUnits.length > 0) {
-    const avgX = anchorUnits.reduce((sum, u) => sum + u.x, 0) / anchorUnits.length;
-    const avgY = anchorUnits.reduce((sum, u) => sum + u.y, 0) / anchorUnits.length;
-
-    stage.effects.push({
-      id: `fx_ai_rew_${stage.seq++}`,
-      kind: card.type === 'evolve' ? 'level_glow' : 'buff_aura',
-      x: avgX,
-      y: avgY,
-      radius: card.type === 'evolve' ? 46 : 36,
-      color: card.type === 'evolve' ? '#fbbf24' : '#fb7185',
-      age: 0,
-      duration: 0.78,
-    });
-
-    stage.floatingTexts.push({
-      id: `ft_ai_rew_${stage.seq++}`,
-      x: clamp(avgX, 110, ARENA_W - 110),
-      y: Math.max(36, avgY - 26),
-      text: `Enemy: ${card.title}`,
-      color: card.type === 'evolve' ? '#fde047' : '#fda4af',
-      age: 0,
-      duration: 1.25,
-      isCrit: card.type === 'evolve' || card.type === 'double_squad',
-    });
-  }
-}
-
-
-
