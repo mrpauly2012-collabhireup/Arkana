@@ -146,7 +146,7 @@ export class CombatEngine {
   private playerStartingMaxHpSum = 1;
   private aiStartingMaxHpSum = 1;
   private overtimeAnnounced = false;
-  private frontlineEngaged = false;
+  private frontlineEngaged: Record<'player' | 'ai', boolean> = { player: false, ai: false };
   private stepParity = 0;
   private pendingTelegraphs: PendingBossTelegraph[] = [];
   private playerUnitStats = new Map<string, UnitBattleContribution>();
@@ -1714,7 +1714,7 @@ export class CombatEngine {
       const waitingForFrontlineClash =
         isBackline &&
         !isHealingAlly &&
-        !this.frontlineEngaged &&
+        !this.frontlineEngaged[u.team] &&
         hasFriendlyFrontline;
 
 
@@ -1730,7 +1730,7 @@ export class CombatEngine {
           def.abilityType === 'energy_barrier')
       ) {
         if (!isBackline && !isHealingAlly && !isAssassinUnit(u.characterId) && dist <= effectiveRange + 20) {
-          this.frontlineEngaged = true;
+          this.frontlineEngaged[u.team] = true;
         }
         this.castAbility(u, target, livingUnits, overtimeMult);
         u.abilityCooldown = u.abilityMaxCooldown / Math.max(0.85, 1 + (u.abilityRank - 1) * 0.08);
@@ -1802,7 +1802,7 @@ export class CombatEngine {
             this.performHealAction(u, target);
           } else {
             if (!isBackline && !isAssassinUnit(u.characterId)) {
-              this.frontlineEngaged = true;
+              this.frontlineEngaged[u.team] = true;
             }
             this.performBasicAttack(u, target, overtimeMult);
           }
