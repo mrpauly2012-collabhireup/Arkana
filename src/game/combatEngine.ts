@@ -1233,9 +1233,7 @@ export class CombatEngine {
         a.damageReduction = Math.max(a.damageReduction, 0.25);
         a.damageReductionTimer = Math.max(a.damageReductionTimer, 3.5);
       }
-      const lead = targets[0];
-      this.effects.push({
-        id: this.nextId('fx'),
+      this.floatingTexts.push({
         id: this.nextId('ft'),
         x: ARENA_W * 0.5,
         y: 120,
