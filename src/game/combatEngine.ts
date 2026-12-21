@@ -2423,6 +2423,11 @@ export class CombatEngine {
     let dirX = dx / dist;
     let dirY = dy / dist;
 
+    // Gently favour each frontline unit's original horizontal lane without overriding its target or melee engagement slot.
+    const homeX = u.homeX ?? u.x;
+    const laneOffset = clamp((homeX - u.x) / 180, -0.18, 0.18);
+    dirX += laneOffset;
+
     // Soft separation + lateral bypass around blocking allies so row formations never jam or bunch
     let sepX = 0;
     let sepY = 0;
