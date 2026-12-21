@@ -480,6 +480,8 @@ export class CombatEngine {
   }
 
   private spawnChallengeWave(wave: ChallengeWaveDef) {
+    // A fresh enemy wave must earn its own frontline engagement before its backline advances.
+    this.frontlineEngaged.ai = false;
     const hpBonus = 1 + this.aiArmyRef.globalHpBonusPct / 100;
     const dmgBonus = 1 + this.aiArmyRef.globalDmgBonusPct / 100;
     const totalCount = wave.unitIds.length;
