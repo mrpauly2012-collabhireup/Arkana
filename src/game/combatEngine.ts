@@ -2646,7 +2646,6 @@ export class CombatEngine {
         this.effects.push(
           {
             id: this.nextId('fx'),
-            id: this.nextId('fx'),
             kind: 'level_glow',
             x: u.x,
             y: u.y - 6,
@@ -2702,6 +2701,15 @@ export class CombatEngine {
         }
         this.effects.push({
           id: this.nextId('fx'),
+          kind: 'hex_barrier',
+          x: u.x,
+          y: u.y - 10,
+          radius: 44,
+          color: '#22d3ee',
+          age: 0,
+          duration: 0.54,
+        });
+        if (u.abilityUnlocked) {
           for (const e of enemies) {
             const d = Math.hypot(e.x - u.x, e.y - u.y);
             if (d < 68) {
@@ -2861,12 +2869,6 @@ export class CombatEngine {
             duration: 0.42,
           }
         );
-        if (u.abilityUnlocked) {
-          const ally = allies.find((a) => a.uid !== u.uid);
-          if (ally) {
-            this.effects.push({
-              id: this.nextId('fx'),
-        }
         break;
       }
 
